@@ -1,0 +1,21 @@
+---
+// Moldura de uma cena animada em SVG: palco pautado, botão Tocar/Pausar e barra para avançar.
+// Começa parada no último quadro — o estado que ensina — e toca sozinha quando entra na tela.
+interface Props { nome: string; viewBox: string; rotulo: string; legenda: string }
+const { nome, viewBox, rotulo, legenda } = Astro.props;
+---
+<figure class="demo" data-cena={nome}>
+  <div class="stage">
+    <svg viewBox={viewBox} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={rotulo}>
+      <slot />
+    </svg>
+  </div>
+  <figcaption class="bar">
+    <button type="button" data-play>Tocar</button>
+    <input class="scrub" type="range" min="0" max="1000" value="995" aria-label="Avançar a animação" />
+    <span class="cap">{legenda}</span>
+  </figcaption>
+</figure>
+<script>
+  import '../scripts/cenas';
+</script>

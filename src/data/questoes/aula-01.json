@@ -1,0 +1,92 @@
+{
+  "aula": "aula-01",
+  "titulo": "A identidade dos materiais",
+  "questoes": [
+    {
+      "id": "praticar-densidade",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Três sólidos de <strong>mesmo volume</strong> são colocados num recipiente com água (d = 1,0 g/cm³). O sólido <strong>A</strong> boia, o <strong>B</strong> fica suspenso no meio e o <strong>C</strong> afunda até o fundo.</p><p>A ordem crescente de densidades é:</p>",
+      "alternativas": ["A < B < C", "C < B < A", "B < A < C", "A = B = C", "Não é possível comparar"],
+      "correta": 0,
+      "explicacao": "Como o volume é o mesmo nos três, quem boia é o menos denso. A boia, então é o menor; C afunda até o fundo, então é o maior; B fica suspenso, no meio. Logo A < B < C."
+    },
+    {
+      "id": "enem-2014-ppl-86",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "pontos": 1,
+      "fonte": "ENEM 2014 · PPL · caderno branco · questão 86",
+      "enunciado": "<p>Em um experimento, foram separados três recipientes A, B e C, contendo 200 mL de líquidos distintos: o recipiente A continha <strong>água</strong>, com densidade de 1,00 g/mL; o recipiente B, <strong>álcool etílico</strong>, com densidade de 0,79 g/mL; e o recipiente C, <strong>clorofórmio</strong>, com densidade de 1,48 g/mL. Em cada um desses recipientes foi adicionada uma <strong>pedra de gelo</strong>, com densidade próxima a 0,90 g/mL.</p><p>O que se observa com a pedra de gelo em cada recipiente?</p>",
+      "alternativas": [
+        "Flutua em A, flutua em B e flutua em C.",
+        "Flutua em A, afunda em B e flutua em C.",
+        "Afunda em A, afunda em B e flutua em C.",
+        "Afunda em A, flutua em B e afunda em C.",
+        "Flutua em A, afunda em B e afunda em C."
+      ],
+      "correta": 1,
+      "explicacao": "O gelo tem 0,90. É menos denso que a água (1,00) e que o clorofórmio (1,48), então flutua nos dois. Mas é mais denso que o álcool (0,79), então afunda nele."
+    },
+    {
+      "id": "tenacidade-diamante",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "pontos": 1,
+      "enunciado": "<p>Um joalheiro deixa cair um diamante no chão de pedra e ele lasca. Um colega diz: “Impossível, o diamante é o material mais duro que existe.”</p><p>O erro do colega é confundir:</p>",
+      "alternativas": ["densidade com dureza", "dureza com tenacidade", "maleabilidade com ductilidade", "ponto de fusão com dureza", "condutividade com tenacidade"],
+      "correta": 1,
+      "explicacao": "Dureza é a resistência ao risco; tenacidade é a resistência ao impacto. O diamante tem dureza máxima, mas tenacidade baixa: lasca com uma pancada."
+    },
+    {
+      "id": "condutividade-panela",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "pontos": 1,
+      "enunciado": "<p>O cabo de uma panela costuma ser de baquelite, um tipo de plástico, e não do mesmo metal do corpo da panela.</p><p>A propriedade que justifica essa escolha é:</p>",
+      "alternativas": ["alta densidade", "alta dureza", "baixa condutividade térmica", "alta maleabilidade", "baixa solubilidade em água"],
+      "correta": 2,
+      "explicacao": "O plástico conduz mal o calor. O corpo de metal esquenta, mas o calor quase não passa para o cabo, e dá para segurar a panela."
+    },
+    {
+      "id": "calculo-densidade",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "pontos": 1,
+      "enunciado": "<p>Um objeto de 60 g ocupa 40 cm³. Qual é sua densidade, e o que acontece se ele for colocado na água (d = 1,0 g/cm³)?</p>",
+      "alternativas": ["0,67 g/cm³ — boia", "1,5 g/cm³ — afunda", "1,5 g/cm³ — boia", "2400 g/cm³ — afunda", "0,67 g/cm³ — afunda"],
+      "correta": 1,
+      "explicacao": "d = m / V = 60 ÷ 40 = 1,5 g/cm³. Como 1,5 é maior que 1,0, o objeto afunda."
+    },
+    {
+      "id": "v1", "tipo": "aberta", "uso": ["pratica"],
+      "enunciado": "O que é matéria?",
+      "resposta": "Tudo que tem massa e ocupa lugar no espaço."
+    },
+    {
+      "id": "v2", "tipo": "aberta", "uso": ["pratica"],
+      "enunciado": "Qual a diferença entre propriedade geral e específica? Dê um exemplo de cada.",
+      "resposta": "A geral aparece em toda matéria e não identifica nada (massa, volume, inércia). A específica varia de material para material e serve para identificar (densidade, ponto de fusão, dureza)."
+    },
+    {
+      "id": "v3", "tipo": "aberta", "uso": ["pratica"],
+      "enunciado": "Um objeto de 50 g ocupa 20 cm³. Qual é sua densidade? Ele boia ou afunda na água?",
+      "resposta": "d = 50 ÷ 20 = 2,5 g/cm³. Como 2,5 é maior que 1,0, o objeto afunda."
+    },
+    {
+      "id": "v4", "tipo": "aberta", "uso": ["pratica"],
+      "enunciado": "O diamante é o mais duro da escala de Mohs. Por que pode ser partido com uma martelada?",
+      "resposta": "Porque dureza e tenacidade são propriedades diferentes. Ele resiste ao risco como nenhum outro material, mas seus planos de clivagem cedem a uma pancada seca."
+    },
+    {
+      "id": "v5", "tipo": "aberta", "uso": ["pratica"],
+      "enunciado": "Por que os fios elétricos residenciais são de cobre, e não de ferro?",
+      "resposta": "Porque o cobre conduz eletricidade muito melhor que o ferro e é bastante dúctil, formando fios finos sem romper."
+    },
+    {
+      "id": "v6", "tipo": "aberta", "uso": ["pratica"],
+      "enunciado": "Cite duas propriedades que justificam o uso do granito em bancadas.",
+      "resposta": "Dureza elevada (o quartzo resiste a riscos de facas e panelas) e resistência ao calor (não deforma ao receber uma panela quente). Também vale a baixa solubilidade em água e produtos de limpeza."
+    }
+  ]
+}

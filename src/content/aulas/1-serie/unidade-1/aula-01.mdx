@@ -1,0 +1,245 @@
+---
+titulo: A identidade dos materiais
+numero: 1
+serie: 1-serie
+unidade: 1
+habilidade: EM13CNT101QUIa/ES
+duracao: 50
+resumo: Propriedades físicas que funcionam como impressão digital de cada material.
+gancho: Por que a bancada é de granito e o fio é de cobre?
+proxima:
+  pergunta: A temperatura muda a identidade da matéria?
+  tema: Transformações físicas, mudanças de estado e curvas de aquecimento
+---
+
+import Caixa from '../../../../components/Caixa.astro';
+import Nota from '../../../../components/Nota.astro';
+import Mohs from '../../../../components/Mohs.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import Verificacao from '../../../../components/Verificacao.astro';
+import Densidade from '../../../../cenas/Densidade.astro';
+import Tenacidade from '../../../../cenas/Tenacidade.astro';
+import LaminaFio from '../../../../cenas/LaminaFio.astro';
+import Solubilidade from '../../../../cenas/Solubilidade.astro';
+import Condutividade from '../../../../cenas/Condutividade.astro';
+
+<p class="lead">No fim desta aula você vai olhar para a sua cozinha de um jeito diferente.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar o que é matéria e separar propriedade **geral** de **específica**
+- Reconhecer nove propriedades físicas e dizer o que cada uma mede
+- Escolher o material certo para uma aplicação usando essas propriedades
+</Caixa>
+
+## O gancho
+
+Três objetos da sua casa, três materiais diferentes: a **bancada** é de granito, o **fio elétrico** é de cobre, o **cabo da panela** é de plástico.
+
+<Nota>E se a gente trocasse os materiais entre eles? Pensa antes de descer — a resposta está no fim da aula.</Nota>
+
+## O ponto de partida
+
+<Caixa tipo="definicao">
+**Matéria** é tudo que tem massa e ocupa lugar no espaço.
+</Caixa>
+
+<Nota>Você, o ar da sala e o café da cantina — tudo é matéria.</Nota>
+
+A Química estuda **do que** a matéria é feita e **como** ela se transforma. Tudo começa por uma pergunta simples: como diferenciar um material do outro?
+
+### Nem toda propriedade serve para identificar
+
+<Caixa tipo="cuidado" rotulo="Geral">
+Toda matéria tem. **Não identifica nada.**
+
+massa · volume · inércia · impenetrabilidade · divisibilidade
+</Caixa>
+
+<Caixa tipo="definicao" rotulo="Específica">
+Muda de material para material. **É a impressão digital.**
+
+densidade · ponto de fusão · ponto de ebulição · dureza · tenacidade · maleabilidade · ductilidade · solubilidade · condutividade
+</Caixa>
+
+<Nota>Dizer que uma pedra tem massa é como dizer que uma pessoa tem nome. Não ajuda a achar ela na multidão.</Nota>
+
+## Densidade
+
+<Caixa tipo="definicao">
+**Densidade (d)** é quanta massa cabe em certo volume.
+
+<span class="formula">d = m / V</span> — em g/cm³
+</Caixa>
+
+<Densidade />
+
+<div class="tw">
+
+| Material | d (g/cm³) |
+| --- | --: |
+| Isopor | 0,03 |
+| Gelo | 0,92 |
+| <mark>Água</mark> | <mark>1,00</mark> |
+| Alumínio | 2,70 |
+| Granito | ~2,70 |
+| Ferro | 7,87 |
+| Mercúrio | 13,6 |
+| Ouro | 19,3 |
+
+</div>
+
+<Caixa tipo="dia">
+Óleo vazado no mar **flutua** — densidade menor que a da água. É por isso que a contenção é feita com barreiras boiando na superfície, e não com rede no fundo.
+
+E uma porca de aço boia no mercúrio líquido: 7,87 contra 13,6.
+</Caixa>
+
+## Fusão e ebulição
+
+<Caixa tipo="definicao">
+**Ponto de fusão (PF)** — temperatura em que o sólido vira líquido.
+
+**Ponto de ebulição (PE)** — temperatura em que o líquido vira gás.
+
+Para uma substância pura, são **constantes**. É o que permite identificá-la.
+</Caixa>
+
+<div class="tw">
+
+| Substância | PF (°C) | PE (°C) |
+| --- | --: | --: |
+| Mercúrio | −39 | 357 |
+| Água | 0 | 100 |
+| Alumínio | 660 | 2.470 |
+| Ferro | 1.538 | 2.861 |
+| <mark>Tungstênio</mark> | <mark>3.422</mark> | <mark>5.555</mark> |
+
+</div>
+
+<Caixa tipo="dia">
+O filamento da lâmpada incandescente é de **tungstênio**: chega a brilhar a 2.500 °C sem derreter. Qualquer outro metal da tabela já teria virado poça.
+</Caixa>
+
+## Dureza
+
+<Caixa tipo="definicao">
+**Dureza** é a resistência do material a ser **riscado**.
+
+Escala de Mohs — o de número maior risca o de número menor.
+
+<Mohs />
+</Caixa>
+
+<Caixa tipo="dia">
+O granito tem quartzo na composição — dureza entre **6 e 7**. Por isso a faca não risca a bancada: o aço fica em torno de **5,5**.
+</Caixa>
+
+<Nota>O Espírito Santo é o maior produtor de rochas ornamentais do Brasil. A propriedade que sustenta esse mercado inteiro é a dureza.</Nota>
+
+## Dureza não é tenacidade
+
+<Caixa tipo="cuidado">
+São coisas diferentes e a prova adora essa confusão.
+
+**Dureza** = resiste ao **risco**. **Tenacidade** = resiste ao **impacto**.
+</Caixa>
+
+<Tenacidade />
+
+<div class="tw">
+
+| Material | Duro? | Tenaz? |
+| --- | --- | --- |
+| Diamante | sim | não |
+| Vidro | sim | não |
+| Borracha | não | sim |
+
+</div>
+
+<Nota>O material mais duro do planeta pode ser partido por um martelo de R$ 20.</Nota>
+
+## Maleabilidade e ductilidade
+
+<Caixa tipo="definicao">
+**Maleabilidade** — capacidade de virar lâmina ou folha.
+
+**Ductilidade** — capacidade de virar fio.
+
+<mark>MaLeável → Lâmina. Dúctil → fio.</mark>
+</Caixa>
+
+<LaminaFio />
+
+<Caixa tipo="dia">
+O ouro é tão maleável que **1 grama** vira uma folha de quase **1 m²**. O cobre é tão dúctil que vira o fio fininho dentro do carregador do seu celular.
+</Caixa>
+
+<Quiz aula="aula-01" id="praticar-densidade" />
+
+## Solubilidade
+
+<Caixa tipo="definicao">
+**Solubilidade** é a quantidade máxima de uma substância que se dissolve em certa quantidade de solvente, **a uma dada temperatura**.
+</Caixa>
+
+<Solubilidade />
+
+<Caixa tipo="dia">
+Por que o açúcar some mais rápido no café quente? Porque a solubilidade da maioria dos sólidos **aumenta com a temperatura**. Com gases a lógica se inverte — por isso o refrigerante gelado segura mais gás.
+</Caixa>
+
+<Nota>Essa relação vira gráfico de solubilidade mais pra frente na unidade.</Nota>
+
+## Condutividade
+
+<Caixa tipo="definicao">
+**Condutividade** é a facilidade com que o material deixa passar calor (térmica) ou corrente elétrica (elétrica).
+
+**Melhores condutores elétricos:** prata > cobre > ouro > alumínio > ferro
+
+**Isolantes:** plástico, madeira, borracha, vidro
+</Caixa>
+
+<Condutividade />
+
+<Caixa tipo="dia">
+A fiação da sua casa é de **cobre** — conduz quase tanto quanto a prata e custa uma fração do preço. Já os cabos de alta tensão são de **alumínio**: conduzem menos, mas um cabo de cobre naquele vão arrebentaria pelo próprio peso.
+</Caixa>
+
+## O mapa das propriedades
+
+<div class="tw">
+
+| Propriedade | O que mede | Onde você vê |
+| --- | --- | --- |
+| **Densidade** | massa por volume | óleo boiando na água |
+| **Ponto de fusão** | temperatura de sólido → líquido | filamento de tungstênio |
+| **Ponto de ebulição** | temperatura de líquido → gás | água fervendo a 100 °C |
+| **Dureza** | resistência ao risco | bancada de granito |
+| **Tenacidade** | resistência ao impacto | borracha que não quebra |
+| **Maleabilidade** | vira lâmina | papel-alumínio |
+| **Ductilidade** | vira fio | fio do carregador |
+| **Solubilidade** | quanto dissolve | açúcar no café |
+| **Condutividade** | deixa passar calor ou corrente | fiação de cobre |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Bancada de cobre?">
+Mole, risca com tudo, oxida e custa uma fortuna.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Fio de granito?">
+Granito é isolante. A casa fica no escuro.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Cabo de panela de granito?">
+Conduz mal o calor, até aí tudo bem. O problema é a tenacidade: na primeira queda, lasca.
+</Caixa>
+
+<Nota>A pergunta de um químico nunca é qual material é o melhor. É o melhor **para quê**.</Nota>
+
+<Verificacao aula="aula-01" />
+
+<Quiz aula="aula-01" id="enem-2014-ppl-86" rotulo="Agora uma do ENEM" />

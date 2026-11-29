@@ -1,0 +1,17 @@
+---
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="densidade" viewBox="165 130 370 510" legenda="Mesmo volume, densidades diferentes."
+  rotulo="Três sólidos de mesmo volume soltos na água: o isopor boia, a bola de borracha fica no meio e o parafuso afunda">
+  <path data-el="agua" d="" fill="#bfe6fb" fill-opacity=".9" stroke="none" />
+  <path data-el="superficie" d="" stroke="#2fa8de" stroke-width="5" fill="none" stroke-linecap="round" />
+  <path class="ink" d="M 198 170 L 228 596 Q 230 622 258 623 L 442 623 Q 470 622 472 596 L 502 170" />
+  <path class="ink" d="M 188 168 Q 350 156 512 168" />
+  <g data-el="isopor"><rect x="-30" y="-30" width="60" height="60" rx="7" fill="#fdfdf8" class="inkf" /></g>
+  <g data-el="bola"><circle r="29" fill="#b0b8bf" class="inkf" /><circle cx="-9" cy="-9" r="6" fill="#fff" opacity=".8" stroke="none" /></g>
+  <g data-el="parafuso">
+    <rect x="-13" y="-30" width="26" height="46" rx="4" fill="#9aa3ab" class="inkf" />
+    <path d="M -13 16 L 0 38 L 13 16 Z" fill="#9aa3ab" class="inkf" />
+    <path d="M -9 -20 L 9 -20 M -9 -8 L 9 -8 M -9 4 L 9 4" class="thin" />
+  </g>
+</Cena>

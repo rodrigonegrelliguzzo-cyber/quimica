@@ -1,0 +1,227 @@
+/* Caderno de Química — identidade visual
+   Coluna única de leitura sobre papel pautado, com margem de caderno.
+   Cenas animadas ocupam cartões largos; o texto respira numa medida de ~65 caracteres.
+   Toda cor é token: o tema escuro ("caderno à noite") redefine só os tokens. */
+
+:root {
+  --paper: #fffdf4; --rule: #dfeaf5; --margin: #f6c9cf;
+  --ink: #16324f; --ink-soft: #5a7184; --surface: #ffffff; --surface-2: #f7f4ea;
+  --pen: #1f6feb; --hl: #ffe94a; --hl-ink: #16324f;
+  --green: #7fa72c; --blue: #2fa8de; --pink: #e06b92; --amber: #d99a0c; --purple: #8e6fc4;
+  --ok: #2f8f5b; --no: #c4453f;
+  --line: #e2ddcd;
+  --display: "Oswald", "Arial Narrow", sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --hand: "Caveat", "Comic Sans MS", cursive;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121a24; --rule: #1d2a38; --margin: #3b2733;
+    --ink: #e9eff6; --ink-soft: #93a5b8; --surface: #1a2430; --surface-2: #16202b;
+    --pen: #78b0ff; --hl: rgba(255, 233, 74, .20); --hl-ink: #f6f1dc;
+    --green: #a3cf3f; --blue: #5bc8f5; --pink: #f28fb0; --amber: #f5b921; --purple: #b79dd9;
+    --ok: #5ec98e; --no: #ff8a84;
+    --line: #2a3645;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121a24; --rule: #1d2a38; --margin: #3b2733;
+  --ink: #e9eff6; --ink-soft: #93a5b8; --surface: #1a2430; --surface-2: #16202b;
+  --pen: #78b0ff; --hl: rgba(255, 233, 74, .20); --hl-ink: #f6f1dc;
+  --green: #a3cf3f; --blue: #5bc8f5; --pink: #f28fb0; --amber: #f5b921; --purple: #b79dd9;
+  --ok: #5ec98e; --no: #ff8a84;
+  --line: #2a3645;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; }
+[hidden] { display: none !important; }
+
+.wrap {
+  max-width: 760px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+h1, h2, h3, .lbl { font-family: var(--display); font-weight: 600; letter-spacing: .02em; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.05; margin: 0; text-transform: uppercase; letter-spacing: .01em; }
+h2 { font-size: clamp(1.45rem, 4.2vw, 2rem); line-height: 1.12; margin: 0; text-transform: uppercase; }
+h3 { font-size: 1.12rem; margin: 0; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+p { margin: 0; }
+a { color: var(--pen); }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+/* ---------- topo e rodapé ---------- */
+.topo { border-bottom: 1px solid var(--line); background: var(--paper); }
+.topo-in { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .6rem; }
+.marca { font-family: var(--display); text-transform: uppercase; letter-spacing: .12em; font-size: .85rem;
+  color: var(--ink); text-decoration: none; }
+footer { padding-block: 2rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--ink-soft); margin-top: 2rem; }
+
+/* ---------- capa ---------- */
+.cover {
+  padding-block: 2.6rem 2.2rem;
+  background:
+    linear-gradient(90deg, transparent 0 46px, var(--margin) 46px 48px, transparent 48px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px);
+  border-bottom: 2px solid var(--line);
+}
+.cover .wrap { display: flex; flex-direction: column; gap: .55rem; }
+.eyebrow { font-family: var(--display); text-transform: uppercase; letter-spacing: .17em; font-size: .76rem; color: var(--ink-soft); }
+.cover .sub { font-family: var(--hand); font-size: 1.45rem; line-height: 1.3; color: var(--pen); }
+.cover .meta { font-size: .9rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin-top: .35rem; }
+
+/* ---------- mapa do curso ---------- */
+section { padding-block: 2.6rem; }
+.unit { background: var(--surface-2); border-block: 1px solid var(--line); }
+.aulas { list-style: none; padding: 0; margin: 1.2rem 0 0; display: flex; flex-direction: column; gap: .5rem; }
+.aulas li {
+  display: grid; grid-template-columns: 2.3rem 1fr auto; gap: .85rem; align-items: center;
+  padding: .72rem .9rem; border: 1.5px solid var(--line); border-radius: 4px; background: var(--surface);
+  min-width: 0; position: relative;
+}
+.aulas li.on { border-color: var(--green); border-width: 2px; }
+.aulas li.on:hover { background: var(--surface-2); }
+.aulas .n { font-family: var(--display); font-size: 1.25rem; color: var(--ink-soft); text-align: center; }
+.aulas li.on .n { color: var(--green); }
+.aulas .t { min-width: 0; }
+.aulas .t b, .aulas .t a { font-weight: 600; display: block; color: var(--ink); text-decoration: none; }
+.aulas .t a::after { content: ""; position: absolute; inset: 0; }
+.aulas .t span { font-size: .82rem; color: var(--ink-soft); }
+.tag { font-family: var(--display); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+  padding: .2rem .5rem; border-radius: 3px; white-space: nowrap; }
+.tag.now { background: var(--green); color: #101a08; }
+.tag.soon { background: transparent; color: var(--ink-soft); border: 1.5px solid var(--line); }
+
+/* ---------- corpo da aula ---------- */
+.aula-corpo { display: flex; flex-direction: column; gap: 1.15rem; padding-block: 2.2rem; }
+.aula-corpo > h2 { margin-top: 1.6rem; }
+.aula-corpo > h3 { margin-top: .8rem; }
+.aula-corpo ul, .aula-corpo ol { margin: 0; padding-left: 1.2rem; }
+.lead { font-size: 1.1rem; }
+.termo, strong { font-weight: 600; }
+
+.box { border: 2.5px solid var(--line); background: var(--surface); border-radius: 3px; padding: 1rem 1.05rem;
+  display: flex; flex-direction: column; gap: .45rem; }
+.box .lbl { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; }
+.box ul { margin: 0; padding-left: 1.1rem; }
+.box.def { border-color: var(--green); }  .box.def > .lbl { color: var(--green); }
+.box.dia { border-color: var(--blue); }   .box.dia > .lbl { color: var(--blue); }
+.box.cui { border-color: var(--pink); }   .box.cui > .lbl { color: var(--pink); }
+.box.pra { border-color: var(--amber); }  .box.pra > .lbl { color: var(--amber); }
+.box.ver { border-color: var(--purple); } .box.ver > .lbl { color: var(--purple); }
+
+mark { background: var(--hl); color: var(--hl-ink); padding: .05em .22em; border-radius: 2px; }
+.nota { font-family: var(--hand); font-size: 1.22rem; line-height: 1.35; color: var(--pen);
+  border-left: 3px solid var(--margin); padding-left: .8rem; }
+.formula { font-family: var(--display); font-size: 1.3rem; }
+
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); }
+th { font-family: var(--display); font-weight: 500; text-transform: uppercase; font-size: .74rem; letter-spacing: .09em; color: var(--ink-soft); }
+td { font-variant-numeric: tabular-nums; }
+
+/* ---------- cena animada ---------- */
+.demo { border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); overflow: hidden; margin: 0; }
+.demo .stage { background: repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule) 27px 28px); }
+.demo svg { display: block; width: 100%; height: auto; }
+.demo .bar { display: flex; align-items: center; gap: .7rem; padding: .55rem .8rem; border-top: 1.5px solid var(--line);
+  background: var(--surface-2); min-width: 0; }
+.demo .cap { font-size: .86rem; color: var(--ink-soft); min-width: 0; flex: 1; }
+.scrub { flex: 0 1 120px; min-width: 70px; accent-color: var(--pen); }
+
+button { font-family: var(--display); font-size: .8rem; letter-spacing: .07em; text-transform: uppercase;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  padding: .34rem .7rem; border-radius: 3px; cursor: pointer; }
+button:hover { background: var(--ink); color: var(--paper); }
+
+/* traço das cenas — segue o tema */
+.ink { stroke: var(--ink); stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.inkf { stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.thin { stroke: var(--ink); stroke-width: 3.5; fill: none; stroke-linecap: round; }
+.paperfill { fill: var(--surface); }
+.divisor { stroke: var(--ink); opacity: .45; }
+
+/* ---------- escala de Mohs ---------- */
+.mohs { display: flex; gap: 3px; margin-top: .2rem; }
+.mohs span { flex: 1; height: 30px; border-radius: 3px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-size: .8rem; }
+.mohs-leg { display: flex; justify-content: space-between; font-size: .76rem; color: var(--ink-soft);
+  font-family: var(--display); letter-spacing: .08em; text-transform: uppercase; margin-top: .25rem; }
+
+/* ---------- exercícios ---------- */
+.alts { display: flex; flex-direction: column; gap: .4rem; margin-top: .3rem; }
+.alt { display: flex; gap: .6rem; align-items: flex-start; text-align: left; width: 100%;
+  font-family: var(--body); font-size: 1rem; letter-spacing: 0; text-transform: none;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  padding: .6rem .75rem; border-radius: 3px; cursor: pointer; line-height: 1.45; }
+.alt:hover { background: var(--surface-2); color: var(--ink); }
+.alt .k { font-family: var(--display); color: var(--ink-soft); flex: 0 0 1.1rem; }
+.alt.ok { border-color: var(--ok); border-width: 2.5px; }
+.alt.ok .k { color: var(--ok); }
+.alt.no { border-color: var(--no); border-width: 2.5px; opacity: .75; }
+.alt.no .k { color: var(--no); }
+.alt[disabled] { cursor: default; }
+.fb { margin-top: .6rem; padding: .6rem .75rem; border-radius: 3px; font-size: .96rem;
+  border-left: 4px solid var(--ok); background: var(--surface-2); }
+.fb.no { border-left-color: var(--no); }
+.fb b { font-family: var(--display); text-transform: uppercase; letter-spacing: .07em; font-size: .82rem;
+  display: block; margin-bottom: .15rem; }
+.fonte { font-size: .8rem; color: var(--ink-soft); margin-top: .5rem; }
+
+.qlist { list-style: none; padding: 0; margin: .4rem 0 0; display: flex; flex-direction: column; gap: .55rem; }
+.qlist li { border-bottom: 1px solid var(--line); padding-bottom: .55rem; }
+.q { display: flex; gap: .7rem; align-items: flex-start; }
+.q .n { font-family: var(--display); background: var(--hl); color: var(--hl-ink);
+  width: 1.55rem; height: 1.55rem; flex: 0 0 auto; border-radius: 3px;
+  display: flex; align-items: center; justify-content: center; font-size: .9rem; margin-top: .12rem; }
+.q .txt { flex: 1; min-width: 0; }
+.resp { margin: .5rem 0 0 2.25rem; color: var(--pen); font-size: .97rem; }
+.mini { font-size: .72rem; letter-spacing: .08em; padding: .22rem .5rem; margin-left: 2.25rem; margin-top: .4rem; }
+
+/* ---------- vídeo ---------- */
+.video { border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface-2); overflow: hidden; margin: 0; }
+.video .tela { position: relative; aspect-ratio: 16 / 9; max-width: 100%; display: flex; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule) 27px 28px); }
+.video .tela iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video .play { font-size: .95rem; padding: .6rem 1rem; background: var(--surface); }
+.video figcaption { padding: .55rem .8rem; border-top: 1.5px solid var(--line); font-size: .86rem; color: var(--ink-soft); }
+
+/* ---------- próxima aula ---------- */
+.prox { background: var(--surface-2); border-block: 1px solid var(--line); text-align: center; }
+.prox .big { font-family: var(--hand); font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.22; margin: .6rem 0; }
+
+/* ---------- página de teste ---------- */
+.teste { border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); padding: 1rem 1.05rem;
+  display: flex; flex-direction: column; gap: .6rem; }
+.teste .cab { display: flex; gap: .7rem; align-items: baseline; }
+.teste .num { font-family: var(--display); font-size: 1.6rem; color: var(--ink-soft); line-height: 1; }
+.teste ol { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: .25rem; }
+.status { display: flex; flex-wrap: wrap; gap: .4rem; }
+.status button { font-size: .72rem; }
+.status button[aria-pressed="true"].ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.status button[aria-pressed="true"].no { background: var(--no); border-color: var(--no); color: #fff; }
+.campo { display: flex; gap: .5rem; flex-wrap: wrap; }
+.campo input { flex: 1 1 220px; min-width: 0; font: inherit; padding: .45rem .6rem; border: 1.5px solid var(--line);
+  border-radius: 3px; background: var(--surface); color: var(--ink); }
+pre.codigo { margin: 0; max-height: 14rem; overflow: auto; padding: .7rem; background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 3px; font-size: .8rem; line-height: 1.45; }
+code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .9em; }
+
+@media (max-width: 430px) {
+  body { font-size: 16px; }
+  .aulas li { grid-template-columns: 1.9rem 1fr; row-gap: .35rem; }
+  .aulas .tag { grid-column: 2; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

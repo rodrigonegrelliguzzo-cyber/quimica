@@ -1,0 +1,53 @@
+---
+import '@fontsource/oswald/latin-500.css';
+import '@fontsource/oswald/latin-600.css';
+import '@fontsource/source-sans-3/latin-400.css';
+import '@fontsource/source-sans-3/latin-400-italic.css';
+import '@fontsource/source-sans-3/latin-600.css';
+import '@fontsource/caveat/latin-500.css';
+import '@fontsource/caveat/latin-700.css';
+import '../styles/caderno.css';
+import { url } from '../lib/url';
+
+interface Props {
+  titulo: string;
+  descricao?: string;
+}
+const { titulo, descricao = 'Caderno de Química do Prof. Dr. Rodrigo Guzzo — aulas do Ensino Médio alinhadas ao Currículo SEDU-ES.' } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <script is:inline>
+      try { var t = localStorage.getItem('tema'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <header class="topo">
+      <div class="wrap topo-in">
+        <a class="marca" href={url('')}>Caderno de Química</a>
+        <button id="tema" type="button">Tema</button>
+      </div>
+    </header>
+    <slot />
+    <footer>
+      <div class="wrap">Caderno de Química · Prof. Dr. Rodrigo Guzzo · conteúdo aberto para uso em sala</div>
+    </footer>
+    <script>
+      const b = document.getElementById('tema');
+      const atual = () =>
+        document.documentElement.getAttribute('data-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      b?.addEventListener('click', () => {
+        const novo = atual() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', novo);
+        try { localStorage.setItem('tema', novo); } catch (e) {}
+      });
+    </script>
+  </body>
+</html>

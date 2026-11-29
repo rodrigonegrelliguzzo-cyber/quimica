@@ -1,0 +1,18 @@
+---
+// As cinco caixas recorrentes do caderno. Sempre as mesmas cores e rótulos.
+type Tipo = 'definicao' | 'dia' | 'cuidado' | 'praticar' | 'verifique';
+interface Props { tipo: Tipo; rotulo?: string }
+const mapa: Record<Tipo, [string, string]> = {
+  definicao: ['def', 'Definição'],
+  dia: ['dia', 'No seu dia a dia'],
+  cuidado: ['cui', 'Cuidado!'],
+  praticar: ['pra', 'Vamos praticar'],
+  verifique: ['ver', 'Verifique seus conhecimentos'],
+};
+const { tipo, rotulo } = Astro.props;
+const [classe, padrao] = mapa[tipo];
+---
+<div class={`box ${classe}`}>
+  <span class="lbl">{rotulo ?? padrao}</span>
+  <slot />
+</div>

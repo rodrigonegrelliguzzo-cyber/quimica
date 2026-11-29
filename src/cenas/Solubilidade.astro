@@ -1,0 +1,33 @@
+---
+import Cena from '../components/Cena.astro';
+const xicara = 'M -92 -58 L 92 -58 L 72 100 Q 70 120 46 120 L -46 120 Q -70 120 -72 100 Z';
+const cafe = 'M -82 -46 L 82 -46 L 66 92 Q 64 108 46 108 L -46 108 Q -64 108 -66 92 Z';
+const asa = 'M 86 -28 Q 132 -22 130 24 Q 128 62 84 62';
+---
+<Cena nome="solubilidade" viewBox="40 145 620 385" legenda="Mesmo açúcar, temperaturas diferentes."
+  rotulo="Mesma quantidade de açúcar em café quente e em café frio: no quente dissolve antes de chegar ao fundo, no frio assenta como sedimento">
+  <g data-el="quente">
+    <path d={cafe} fill="#6b4226" fill-opacity=".9" stroke="none" />
+    <path class="ink" d={xicara} />
+    <path class="ink" d={asa} />
+    <g stroke="#9fb4c4" stroke-width="5" fill="none" stroke-linecap="round">
+      <path data-el="vapor1" d="M -40 -80 q 16 -26 0 -52 q -16 -26 0 -52" />
+      <path data-el="vapor2" d="M 0 -80 q 16 -26 0 -52 q -16 -26 0 -52" />
+      <path data-el="vapor3" d="M 40 -80 q 16 -26 0 -52 q -16 -26 0 -52" />
+    </g>
+  </g>
+  <g data-el="frio">
+    <path d={cafe} fill="#6b4226" fill-opacity=".9" stroke="none" />
+    <path class="ink" d={xicara} />
+    <path class="ink" d={asa} />
+    <g data-el="floco" stroke="#5bc8f5" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M 0 -34 L 0 34 M -29 -17 L 29 17 M -29 17 L 29 -17" />
+      <path d="M -9 -27 L 0 -34 L 9 -27 M -9 27 L 0 34 L 9 27" />
+      <path d="M -29 -6 L -29 -17 L -19 -22 M 29 6 L 29 17 L 19 22" />
+      <path d="M -29 6 L -29 17 L -19 22 M 29 -6 L 29 -17 L 19 -22" />
+    </g>
+  </g>
+  {['q1', 'q2', 'q3', 'f1', 'f2', 'f3'].map((k) => (
+    <g data-el={k}><rect x="-11" y="-11" width="22" height="22" rx="3" fill="#fbfbf7" class="inkf" /></g>
+  ))}
+</Cena>

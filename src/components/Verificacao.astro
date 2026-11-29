@@ -1,0 +1,31 @@
+---
+// "Verifique seus conhecimentos": as questões abertas da aula, com a resposta escondida.
+import { banco } from '../lib/questoes';
+interface Props { aula: string }
+const { aula } = Astro.props;
+const abertas = banco(aula).questoes.filter((q) => q.tipo === 'aberta' && q.uso.includes('pratica'));
+---
+<div class="box ver">
+  <span class="lbl">Verifique seus conhecimentos</span>
+  <ul class="qlist">
+    {abertas.map((q, i) => (
+      <li>
+        <div class="q"><span class="n">{i + 1}</span><span class="txt" set:html={q.enunciado} /></div>
+        <button type="button" class="mini" data-revela={`${aula}-${q.id}`} aria-expanded="false" aria-controls={`r-${aula}-${q.id}`}>Ver resposta</button>
+        <p class="resp" id={`r-${aula}-${q.id}`} hidden set:html={q.resposta} />
+      </li>
+    ))}
+  </ul>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-revela]').forEach((b) => {
+    const r = document.getElementById(b.getAttribute('aria-controls') ?? '');
+    if (!r) return;
+    b.addEventListener('click', () => {
+      const aberto = !r.hidden;
+      r.hidden = aberto;
+      b.textContent = aberto ? 'Ver resposta' : 'Esconder';
+      b.setAttribute('aria-expanded', String(!aberto));
+    });
+  });
+</script>

@@ -1,0 +1,165 @@
+---
+// Fase 0: quatro testes para rodar num Chromebook com conta de aluno, na rede da escola.
+import Base from '../layouts/Base.astro';
+import Densidade from '../cenas/Densidade.astro';
+import { url } from '../lib/url';
+import script from '../../ferramentas/gerar-forms.gs?raw';
+
+const testes = [
+  { id: 't1', nome: 'O site abre na rede da escola' },
+  { id: 't1b', nome: 'A animação se mexe' },
+  { id: 't2', nome: 'O vídeo embutido toca' },
+  { id: 't3', nome: 'O Apps Script roda na conta @educador' },
+  { id: 't4', nome: 'A nota do Forms chega ao Sala de Aula' },
+];
+---
+<Base titulo="Teste da Fase 0 — Caderno de Química" descricao="Página de teste para rodar num Chromebook com conta de aluno.">
+  <div class="cover">
+    <div class="wrap">
+      <div class="eyebrow">Fase 0 · antes de construir</div>
+      <h1>Página de teste</h1>
+      <p class="sub">Abra num Chromebook com conta de aluno, na rede da escola.</p>
+      <div class="meta"><span>Marque cada teste e, no fim, copie o resultado para o Claude.</span></div>
+    </div>
+  </div>
+
+  <main class="wrap aula-corpo">
+
+    <div class="teste" data-teste="t1">
+      <div class="cab"><span class="num">1</span><h2>O site abre</h2></div>
+      <p>Se você está lendo isto no Chromebook de um aluno, logado com a conta <code>@aluno.edu.es.gov.br</code> e na rede da escola, o filtro da SEDU deixa o site passar.</p>
+      <p>Confira também se a <a href={url('')}>página inicial</a> e a <a href={url('aulas/1-serie/unidade-1/aula-01/')}>Aula 1</a> abrem.</p>
+      <div class="status" role="group" aria-label="Resultado do teste 1">
+        <button type="button" class="ok" data-r="passou" aria-pressed="false">Passou</button>
+        <button type="button" class="no" data-r="falhou" aria-pressed="false">Falhou</button>
+      </div>
+    </div>
+
+    <div class="teste" data-teste="t1b">
+      <div class="cab"><span class="num">1b</span><h2>A animação se mexe</h2></div>
+      <p>Os três sólidos devem cair na água e parar em alturas diferentes. Se não se mexer sozinha, aperte Tocar.</p>
+      <Densidade />
+      <div class="status" role="group" aria-label="Resultado do teste 1b">
+        <button type="button" class="ok" data-r="passou" aria-pressed="false">Passou</button>
+        <button type="button" class="no" data-r="falhou" aria-pressed="false">Falhou</button>
+      </div>
+    </div>
+
+    <div class="teste" data-teste="t2">
+      <div class="cab"><span class="num">2</span><h2>O vídeo toca</h2></div>
+      <ol>
+        <li>No seu canal do YouTube, suba um vídeo curto como <strong>não listado</strong>.</li>
+        <li>Copie o link do vídeo e cole abaixo.</li>
+        <li>Com a conta de aluno, aperte Assistir e veja se o vídeo toca.</li>
+      </ol>
+      <div class="campo">
+        <input id="link-video" type="url" placeholder="https://youtu.be/..." aria-label="Link do vídeo no YouTube" />
+        <button type="button" id="carregar-video">Carregar</button>
+      </div>
+      <figure class="video" id="video-teste" hidden>
+        <div class="tela"></div>
+        <figcaption>Vídeo de teste, no modo de privacidade aprimorada</figcaption>
+      </figure>
+      <p class="fonte">Se aparecer "vídeo indisponível" ou "restrito", é o modo restrito da SEDU. Anote a mensagem exata.</p>
+      <div class="status" role="group" aria-label="Resultado do teste 2">
+        <button type="button" class="ok" data-r="passou" aria-pressed="false">Passou</button>
+        <button type="button" class="no" data-r="falhou" aria-pressed="false">Falhou</button>
+      </div>
+    </div>
+
+    <div class="teste" data-teste="t3">
+      <div class="cab"><span class="num">3</span><h2>O script cria o formulário</h2></div>
+      <p>Este teste é no seu computador, com a sua conta de professor — não precisa do Chromebook.</p>
+      <ol>
+        <li>Entre em <a href="https://script.google.com" rel="noopener">script.google.com</a> com a conta <code>@educador.edu.es.gov.br</code>.</li>
+        <li>Clique em <strong>Novo projeto</strong>, apague o que estiver no editor e cole o script abaixo.</li>
+        <li>Salve, escolha a função <code>criarFormulario</code> e clique em <strong>Executar</strong>.</li>
+        <li>Autorize o acesso quando o Google pedir.</li>
+        <li>O link do formulário aparece no <strong>Registro de execução</strong>.</li>
+      </ol>
+      <div class="campo"><button type="button" id="copiar-script">Copiar o script</button></div>
+      <pre class="codigo"><code id="script">{script}</code></pre>
+      <div class="status" role="group" aria-label="Resultado do teste 3">
+        <button type="button" class="ok" data-r="passou" aria-pressed="false">Passou</button>
+        <button type="button" class="no" data-r="falhou" aria-pressed="false">Falhou</button>
+      </div>
+    </div>
+
+    <div class="teste" data-teste="t4">
+      <div class="cab"><span class="num">4</span><h2>A nota chega ao Sala de Aula</h2></div>
+      <ol>
+        <li>Numa turma sua do Google Sala de Aula, crie uma <strong>Atividade</strong> e anexe, pelo Drive, o formulário que o script criou.</li>
+        <li>Se aparecer a opção <strong>Importação de notas</strong>, ative.</li>
+        <li>Responda o formulário com uma conta de aluno.</li>
+        <li>Veja se a nota aparece na aba <strong>Notas</strong> da turma.</li>
+      </ol>
+      <div class="status" role="group" aria-label="Resultado do teste 4">
+        <button type="button" class="ok" data-r="passou" aria-pressed="false">Passou</button>
+        <button type="button" class="no" data-r="falhou" aria-pressed="false">Falhou</button>
+      </div>
+    </div>
+
+    <div class="box ver">
+      <span class="lbl">Resultado</span>
+      <p>Anote qualquer mensagem de erro e copie o resumo para mandar ao Claude.</p>
+      <textarea id="obs" rows="3" aria-label="Observações" style="font:inherit;padding:.5rem;border:1.5px solid var(--line);border-radius:3px;background:var(--surface);color:var(--ink);width:100%"></textarea>
+      <div class="campo"><button type="button" id="copiar-resultado">Copiar resultado</button></div>
+      <pre class="codigo" id="resumo"></pre>
+    </div>
+  </main>
+</Base>
+
+<script define:vars={{ testes }}>
+  const chave = 'fase0';
+  let estado = {};
+  try { estado = JSON.parse(localStorage.getItem(chave) || '{}'); } catch (e) {}
+  const salvar = () => { try { localStorage.setItem(chave, JSON.stringify(estado)); } catch (e) {} };
+
+  function resumo() {
+    const linhas = testes.map((t) => `${t.id} — ${t.nome}: ${estado[t.id] || 'não testado'}`);
+    const obs = document.getElementById('obs').value.trim();
+    if (obs) linhas.push('', 'Observações: ' + obs);
+    linhas.unshift('Fase 0 — ' + new Date().toLocaleDateString('pt-BR') + ' — ' + navigator.userAgent.split(') ')[0] + ')');
+    document.getElementById('resumo').textContent = linhas.join('\n');
+  }
+
+  document.querySelectorAll('[data-teste]').forEach((bloco) => {
+    const id = bloco.dataset.teste;
+    const botoes = bloco.querySelectorAll('.status button');
+    const marcar = (v) => botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.r === v)));
+    if (estado[id]) marcar(estado[id]);
+    botoes.forEach((b) => b.addEventListener('click', () => {
+      estado[id] = b.dataset.r; salvar(); marcar(b.dataset.r); resumo();
+    }));
+  });
+
+  try { document.getElementById('obs').value = localStorage.getItem(chave + ':obs') || ''; } catch (e) {}
+  document.getElementById('obs').addEventListener('input', (e) => {
+    try { localStorage.setItem(chave + ':obs', e.target.value); } catch (er) {}
+    resumo();
+  });
+
+  function copiar(texto, botao) {
+    const ok = () => { const t = botao.textContent; botao.textContent = 'Copiado'; setTimeout(() => (botao.textContent = t), 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(texto).then(ok, () => {});
+  }
+  document.getElementById('copiar-resultado').addEventListener('click', (e) => copiar(document.getElementById('resumo').textContent, e.currentTarget));
+  document.getElementById('copiar-script').addEventListener('click', (e) => copiar(document.getElementById('script').textContent, e.currentTarget));
+
+  document.getElementById('carregar-video').addEventListener('click', () => {
+    const v = document.getElementById('link-video').value.trim();
+    const m = v.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || v.match(/^([\w-]{11})$/);
+    const fig = document.getElementById('video-teste');
+    const tela = fig.querySelector('.tela');
+    fig.hidden = false;
+    if (!m) { tela.textContent = 'Não reconheci esse link. Cole o endereço completo do vídeo.'; return; }
+    const ifr = document.createElement('iframe');
+    ifr.src = 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0';
+    ifr.title = 'Vídeo de teste';
+    ifr.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+    ifr.allowFullscreen = true;
+    tela.replaceChildren(ifr);
+  });
+
+  resumo();
+</script>

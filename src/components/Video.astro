@@ -1,0 +1,27 @@
+---
+// Vídeo do YouTube no modo de privacidade aprimorada (youtube-nocookie.com).
+// Nada é carregado do YouTube até o aluno apertar o play.
+interface Props { id: string; titulo: string }
+const { id, titulo } = Astro.props;
+const m = id.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+const vid = m ? m[1] : id;
+---
+<figure class="video" data-video={vid}>
+  <div class="tela">
+    <button type="button" class="play">▶ Assistir: {titulo}</button>
+  </div>
+  <figcaption>{titulo}</figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>('figure.video[data-video]').forEach((f) => {
+    const b = f.querySelector('.play');
+    b?.addEventListener('click', () => {
+      const ifr = document.createElement('iframe');
+      ifr.src = `https://www.youtube-nocookie.com/embed/${f.dataset.video}?autoplay=1&rel=0`;
+      ifr.title = f.querySelector('figcaption')?.textContent ?? 'Vídeo';
+      ifr.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      ifr.allowFullscreen = true;
+      f.querySelector('.tela')?.replaceChildren(ifr);
+    });
+  });
+</script>

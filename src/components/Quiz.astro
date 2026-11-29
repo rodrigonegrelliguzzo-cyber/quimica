@@ -1,0 +1,25 @@
+---
+// Questão de múltipla escolha que corrige na hora. Não guarda nada do aluno.
+import { questao } from '../lib/questoes';
+interface Props { aula: string; id: string; rotulo?: string }
+const { aula, id, rotulo = 'Vamos praticar' } = Astro.props;
+const q = questao(aula, id);
+if (q.tipo !== 'multipla' || !q.alternativas || q.correta === undefined) {
+  throw new Error(`Quiz precisa de questão de múltipla escolha: ${aula}/${id}`);
+}
+const letras = ['a', 'b', 'c', 'd', 'e', 'f'];
+---
+<div class="box pra quiz" data-correta={q.correta}>
+  <span class="lbl">{rotulo}</span>
+  <Fragment set:html={q.enunciado} />
+  <div class="alts">
+    {q.alternativas.map((a, i) => (
+      <button type="button" class="alt" data-i={i}><span class="k">{letras[i]})</span><span>{a}</span></button>
+    ))}
+  </div>
+  <div class="fb" hidden data-explica={q.explicacao ?? ''}></div>
+  {q.fonte && <p class="fonte">{q.fonte}</p>}
+</div>
+<script>
+  import '../scripts/quiz';
+</script>

@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { curso } from '../data/curso';
+import { url } from '../lib/url';
+
+const aulas = await getCollection('aulas');
+const achar = (serie: string, unidade: number, numero: number) =>
+  aulas.find((a) => a.data.serie === serie && a.data.unidade === unidade && a.data.numero === numero);
+---
+<Base titulo="Caderno de Química">
+  <div class="cover">
+    <div class="wrap">
+      <div class="eyebrow">Ensino Médio · Currículo SEDU-ES</div>
+      <h1>Caderno de Química</h1>
+      <p class="sub">Aulas com animações, exercícios que corrigem na hora e questões de ENEM.</p>
+      <div class="meta"><span>Prof. Dr. Rodrigo Guzzo</span></div>
+    </div>
+  </div>
+
+  {curso.map((serie) => serie.unidades.map((u) => (
+    <section class="unit">
+      <div class="wrap">
+        <div class="eyebrow">{serie.nome} · Unidade {u.numero}</div>
+        <h2 style="margin-top:.3rem">{u.titulo}</h2>
+        <p style="margin-top:.5rem;color:var(--ink-soft);font-size:.92rem">{u.aulas.length} aulas de 50 minutos · {u.habilidades.join(' · ')}</p>
+        <ul class="aulas">
+          {u.aulas.map((a) => {
+            const pronta = achar(serie.id, u.numero, a.numero);
+            return (
+              <li class={pronta ? 'on' : ''}>
+                <span class="n">{a.numero}</span>
+                <span class="t">
+                  {pronta ? <a href={url(`aulas/${pronta.id}/`)}>{a.titulo}</a> : <b>{a.titulo}</b>}
+                  <span>{a.resumo}</span>
+                </span>
+                <span class={`tag ${pronta ? 'now' : 'soon'}`}>{pronta ? 'Disponível' : 'Em breve'}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )))}
+</Base>

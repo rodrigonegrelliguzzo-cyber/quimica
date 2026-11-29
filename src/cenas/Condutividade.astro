@@ -1,0 +1,29 @@
+---
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="condutividade" viewBox="110 210 540 380" legenda="O calor sobe pelo metal e para no plástico."
+  rotulo="O calor sobe pelo corpo metálico da panela e para na junção com o cabo de plástico">
+  <defs>
+    <linearGradient id="cena-calor" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e8502e" />
+      <stop data-el="stop1" offset=".01" stop-color="#f5b921" />
+      <stop data-el="stop2" offset=".02" stop-color="#c9ced3" />
+    </linearGradient>
+  </defs>
+  <g data-el="chama">
+    <path d="M -86 0 Q -64 -84 -26 -118 Q -35 -64 -3 -99 Q 26 -67 16 -26 Q 48 -64 54 -13 Q 74 -70 86 0 Z"
+      fill="#f5b921" stroke="#e08a3c" stroke-width="5" stroke-linejoin="round" />
+    <path d="M -42 0 Q -29 -54 0 -77 Q 29 -54 42 0 Z" fill="#e8502e" stroke="none" />
+  </g>
+  <path d="M -150 -96 L 150 -96 L 128 72 Q 126 92 100 92 L -100 92 Q -126 92 -128 72 Z"
+    fill="url(#cena-calor)" class="inkf" stroke-width="6" transform="translate(290,420)" />
+  <g transform="translate(290,420)">
+    <path d="M 148 -94 L 300 -94 Q 326 -94 326 -62 Q 326 -30 300 -30 L 148 -30 Z" fill="#2f373d" class="inkf" />
+    <path d="M 186 -62 L 292 -62" stroke="#6b7883" stroke-width="7" stroke-linecap="round" fill="none" />
+  </g>
+  <g data-el="barreira" opacity="0">
+    <path d="M 0 -108 L 0 36" stroke="#e8502e" stroke-width="9" stroke-dasharray="14 12" stroke-linecap="round" fill="none" />
+    <path d="M -34 -128 q 17 -22 0 -44 M 0 -136 q 17 -22 0 -44 M 34 -128 q 17 -22 0 -44"
+      stroke="#e8502e" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75" />
+  </g>
+</Cena>
