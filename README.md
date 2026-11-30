@@ -2,7 +2,7 @@
 
 Aulas de Química do Ensino Médio com animações, exercícios que corrigem na hora e questões de vestibular, alinhadas ao Currículo da SEDU-ES.
 
-**Site:** https://rodrigonegrelliguzzo-cyber.github.io/qu-mica/
+**Site:** https://rodrigonegrelliguzzo-cyber.github.io/quimica/
 
 Prof. Dr. Rodrigo Guzzo · rede estadual do Espírito Santo
 

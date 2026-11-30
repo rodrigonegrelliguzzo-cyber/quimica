@@ -14,7 +14,7 @@
  */
 
 // Endereço do site. A cópia da página /teste/ já vem com o valor certo.
-const SITE = 'https://rodrigonegrelliguzzo-cyber.github.io/qu-mica';
+const SITE = 'https://rodrigonegrelliguzzo-cyber.github.io/quimica';
 const AULA = 'aula-01';
 
 function criarFormulario() {
