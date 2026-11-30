@@ -62,6 +62,10 @@ Regra de escrita: um conceito por bloco, frases curtas, termo técnico em **negr
 | `<Mohs />` | escala de dureza |
 | `<Densidade />`, `<Tenacidade />`, `<LaminaFio />`, `<Solubilidade />`, `<Condutividade />` | cenas animadas |
 
+**Marca-texto nas palavras-chave:** `<mark>**Termo**</mark>` grifa em amarelo; `<mark class="verde|rosa|azul|laranja|roxo">` troca a cor. Amarelo vai no termo que está sendo definido. Dois conceitos que se opõem ganham duas cores (na Aula 1: dureza rosa × tenacidade azul, maleabilidade verde × ductilidade laranja) e mantêm essas cores sempre que voltarem. Não grifar frase inteira nem mais de um ou dois termos por caixa. Uma linha que **começa** com `<mark>` dentro de uma caixa vira bloco e o grifo ocupa a largura toda — comece a linha com texto.
+
+**Títulos de seção** (`##` da aula) saem em lettering: letra de caneta com contorno de marca-texto, cor girando entre verde, roxo, azul e rosa. É automático, pelo CSS; não precisa marcar nada no MDX.
+
 Em MDX, separe linhas dentro de uma caixa com linha em branco — uma quebra simples vira espaço. Tabelas largas vão dentro de `<div class="tw">` com linha em branco antes e depois.
 
 ## Cenas animadas

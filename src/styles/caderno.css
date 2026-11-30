@@ -10,6 +10,9 @@
   --green: #7fa72c; --blue: #2fa8de; --pink: #e06b92; --amber: #d99a0c; --purple: #8e6fc4;
   --ok: #2f8f5b; --no: #c4453f;
   --line: #e2ddcd;
+  --mt-a: 1;
+  --le1-t: #1f7a32; --le1-h: #bdf04f;  --le2-t: #6431b0; --le2-h: #d7c4ff;
+  --le3-t: #0e5fae; --le3-h: #a6dcff;  --le4-t: #b5165a; --le4-h: #ffbdd6;
   --display: "Oswald", "Arial Narrow", sans-serif;
   --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   --hand: "Caveat", "Comic Sans MS", cursive;
@@ -23,6 +26,9 @@
     --green: #a3cf3f; --blue: #5bc8f5; --pink: #f28fb0; --amber: #f5b921; --purple: #b79dd9;
     --ok: #5ec98e; --no: #ff8a84;
     --line: #2a3645;
+    --mt-a: .5;
+    --le1-t: #c9f26c; --le1-h: #2c4a14;  --le2-t: #d3c0ff; --le2-h: #3a2766;
+    --le3-t: #9fdcff; --le3-h: #143a5c;  --le4-t: #ffb3d1; --le4-h: #5a1835;
     color-scheme: dark;
   }
 }
@@ -33,6 +39,9 @@
   --green: #a3cf3f; --blue: #5bc8f5; --pink: #f28fb0; --amber: #f5b921; --purple: #b79dd9;
   --ok: #5ec98e; --no: #ff8a84;
   --line: #2a3645;
+  --mt-a: .5;
+  --le1-t: #c9f26c; --le1-h: #2c4a14;  --le2-t: #d3c0ff; --le2-h: #3a2766;
+  --le3-t: #9fdcff; --le3-h: #143a5c;  --le4-t: #ffb3d1; --le4-h: #5a1835;
   color-scheme: dark;
 }
 
@@ -152,6 +161,31 @@ section { padding-block: 2.6rem; }
 /* ---------- corpo da aula ---------- */
 .aula-corpo { display: flex; flex-direction: column; gap: 1.15rem; padding-block: 2.2rem; }
 .aula-corpo > h2 { margin-top: 1.6rem; }
+
+/* ---------- títulos em lettering ----------
+   Título de seção da aula escrito à mão com contorno de marca-texto, como no caderno de quem faz lettering.
+   A cor gira a cada título. O contorno é um anel de text-shadow: funciona em qualquer navegador. */
+.aula-corpo > h2 {
+  --r: .085em;
+  font-family: var(--hand); font-weight: 700; text-transform: none; letter-spacing: .005em;
+  font-size: clamp(2.25rem, 8vw, 2.9rem); line-height: 1.02; margin-top: 2rem;
+  width: fit-content; max-width: 100%; padding-inline: .12em;
+  color: var(--le-t, var(--ink));
+  transform: rotate(-1.4deg); transform-origin: 0 60%;
+  text-shadow:
+    var(--r) 0 0 var(--le-h), calc(var(--r) * -1) 0 0 var(--le-h),
+    0 var(--r) 0 var(--le-h), 0 calc(var(--r) * -1) 0 var(--le-h),
+    calc(var(--r) * .924) calc(var(--r) * .383) 0 var(--le-h), calc(var(--r) * -.924) calc(var(--r) * .383) 0 var(--le-h),
+    calc(var(--r) * .924) calc(var(--r) * -.383) 0 var(--le-h), calc(var(--r) * -.924) calc(var(--r) * -.383) 0 var(--le-h),
+    calc(var(--r) * .707) calc(var(--r) * .707) 0 var(--le-h), calc(var(--r) * -.707) calc(var(--r) * .707) 0 var(--le-h),
+    calc(var(--r) * .707) calc(var(--r) * -.707) 0 var(--le-h), calc(var(--r) * -.707) calc(var(--r) * -.707) 0 var(--le-h),
+    calc(var(--r) * .383) calc(var(--r) * .924) 0 var(--le-h), calc(var(--r) * -.383) calc(var(--r) * .924) 0 var(--le-h),
+    calc(var(--r) * .383) calc(var(--r) * -.924) 0 var(--le-h), calc(var(--r) * -.383) calc(var(--r) * -.924) 0 var(--le-h);
+}
+.aula-corpo > h2:nth-of-type(4n+1) { --le-t: var(--le1-t); --le-h: var(--le1-h); }
+.aula-corpo > h2:nth-of-type(4n+2) { --le-t: var(--le2-t); --le-h: var(--le2-h); }
+.aula-corpo > h2:nth-of-type(4n+3) { --le-t: var(--le3-t); --le-h: var(--le3-h); }
+.aula-corpo > h2:nth-of-type(4n+4) { --le-t: var(--le4-t); --le-h: var(--le4-h); }
 .aula-corpo > h3 { margin-top: .8rem; }
 .aula-corpo ul, .aula-corpo ol { margin: 0; padding-left: 1.2rem; }
 .lead { font-size: 1.1rem; }
@@ -167,7 +201,29 @@ section { padding-block: 2.6rem; }
 .box.pra { border-color: var(--amber); }  .box.pra > .lbl { color: var(--amber); }
 .box.ver { border-color: var(--purple); } .box.ver > .lbl { color: var(--purple); }
 
-mark { background: var(--hl); color: var(--hl-ink); padding: .05em .22em; border-radius: 2px; }
+/* ---------- marca-texto ----------
+   Palavra-chave grifada: faixa translúcida, mais forte no começo do traço, pontas inclinadas.
+   <mark> é amarelo; class="verde|rosa|azul|laranja|roxo" troca a caneta.
+   Regra de uso: amarelo para o termo que está sendo definido; dois conceitos que se opõem ganham
+   duas cores diferentes (dureza × tenacidade, maleável × dúctil). */
+mark {
+  --mt: 255 222 0;
+  color: inherit;
+  margin: 0 -.28em; padding: .02em .28em .06em;
+  border-radius: .8em .3em .9em .25em;
+  background: linear-gradient(to right,
+    rgb(var(--mt) / calc(.15 * var(--mt-a))),
+    rgb(var(--mt) / calc(.78 * var(--mt-a))) 5%,
+    rgb(var(--mt) / calc(.5 * var(--mt-a))) 55%,
+    rgb(var(--mt) / calc(.62 * var(--mt-a))) 95%,
+    rgb(var(--mt) / calc(.2 * var(--mt-a))));
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+mark.verde { --mt: 140 225 40; }
+mark.rosa { --mt: 255 105 165; }
+mark.azul { --mt: 70 190 255; }
+mark.laranja { --mt: 255 155 30; }
+mark.roxo { --mt: 180 135 255; }
 .nota { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: .85rem; align-items: start; margin: 0; }
 .nota .rosto { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); display: block; }
 .nota .fala { position: relative; font-family: var(--hand); font-size: 1.24rem; line-height: 1.32; color: var(--pen);
