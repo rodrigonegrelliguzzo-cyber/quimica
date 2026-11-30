@@ -1,32 +1,45 @@
 ---
+// Uma aula: src/content/aulas/<serie>/aula-NN.mdx sai em /<serie>/aula-NN/.
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { curso } from '../../data/curso';
+import { serie as acharSerie, tema as acharTema } from '../../data/curso';
 import { url } from '../../lib/url';
 import Mascote from '../../components/Mascote.astro';
 
 export async function getStaticPaths() {
   const aulas = await getCollection('aulas');
-  return aulas.map((aula) => ({ params: { id: aula.id }, props: { aula } }));
+  return aulas.map((aula) => {
+    const [serie, arquivo] = aula.id.split('/');
+    if (serie !== aula.data.serie) {
+      throw new Error(`${aula.id}: o arquivo está na pasta ${serie}, mas o frontmatter diz serie: ${aula.data.serie}`);
+    }
+    return { params: { serie, aula: arquivo }, props: { aula } };
+  });
 }
 
 const { aula } = Astro.props;
 const { Content } = await render(aula);
 const d = aula.data;
-const serie = curso.find((s) => s.id === d.serie);
+const s = acharSerie(d.serie);
+const t = acharTema(d.serie, d.tema);
+const voltar = url(`${s.id}/#trimestre-${t.trimestre}`);
 ---
 <Base titulo={`Aula ${d.numero} — ${d.titulo}`} descricao={d.resumo}>
   <div class="cover">
     <div class="wrap capa">
       <div class="capa-topo">
-        <div class="eyebrow">{serie?.nome ?? d.serie} · Unidade {d.unidade} · Aula {d.numero}</div>
+        <nav class="trilha" aria-label="Onde você está">
+          <a href={url(`${s.id}/`)}>{s.nome}</a>
+          <a href={voltar}>{t.trimestre}º trimestre</a>
+          <span>Aula {d.numero}</span>
+        </nav>
         <h1>{d.titulo}</h1>
       </div>
       <Mascote fala={d.gancho} />
       <div class="meta">
+        <span>{t.titulo}</span>
         <span>{d.habilidade}</span>
         <span>{d.duracao} minutos</span>
-        <a href={url('')}>Voltar ao caderno</a>
       </div>
     </div>
   </div>
@@ -42,4 +55,7 @@ const serie = curso.find((s) => s.id === d.serie);
       </div>
     </section>
   )}
+  <div class="wrap volta-serie">
+    <a href={voltar}>Voltar para a {s.nome}, {t.trimestre}º trimestre</a>
+  </div>
 </Base>

@@ -1,0 +1,98 @@
+---
+# MODELO DE AULA — copie para src/content/aulas/<serie>/aula-NN.mdx e troque tudo que está entre < >.
+# A Aula 1 da 1ª série (src/content/aulas/1-serie/aula-01.mdx) é o exemplo completo deste modelo.
+titulo: <Título curto, como capa de capítulo>
+numero: <N>                     # ordem na série; precisa bater com src/data/curso.ts
+serie: <1-serie|2-serie|3-serie>
+tema: <id do tema em src/data/curso.ts, ex.: propriedades>
+habilidade: <código conferido em src/data/curriculo.json, ex.: EM13CNT101QUIa/ES>
+duracao: 50
+resumo: <uma frase sobre o que a aula ensina>
+gancho: <a pergunta provocativa da capa — sai no balão do mascote e é respondida no fim>
+proxima:
+  pergunta: <a pergunta que abre a próxima aula>
+  tema: <o assunto da próxima aula>
+---
+
+{/* Os caminhos de import partem de src/content/aulas/<serie>/ — por isso '../../../'. Apague o que não usar. */}
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Video from '../../../components/Video.astro';
+import Curiosidade from '../../../components/Curiosidade.astro';
+import VerCuriosidade from '../../../components/VerCuriosidade.astro';
+import Elemento from '../../../components/Elemento.astro';
+{/* Cenas: reaproveite as de src/cenas/ ou crie uma nova (ver CLAUDE.md, "Cenas animadas"). */}
+import Densidade from '../../../cenas/Densidade.astro';
+
+<p class="lead"><Uma frase que promete o que o aluno vai ganhar com a aula.></p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- <Verbo de ação + objetivo 1>
+- <Verbo de ação + objetivo 2>
+- <Verbo de ação + objetivo 3>
+</Caixa>
+
+## O gancho
+
+<Situação do cotidiano — de preferência capixaba — que leva à pergunta da capa.>
+
+<Nota><O mascote provoca: pensa antes de descer, a resposta está no fim.></Nota>
+
+{/* ---------- BLOCO DE CONCEITO (8–10 min). Repita este bloco 3 a 5 vezes. ---------- */}
+
+## <Nome do conceito>
+
+<Caixa tipo="definicao">
+<mark>**<Termo>**</mark> é <definição em uma frase>.
+
+<fórmula ou segunda linha, se houver — separada por linha em branco>
+</Caixa>
+
+<Densidade />
+
+<Caixa tipo="dia">
+<Onde o aluno vê isso na vida real.>
+</Caixa>
+
+<Nota><Comentário curto do mascote, com humor ou analogia.></Nota>
+
+{/* Erro clássico de prova? Caixa rosa. Dois conceitos que se opõem ganham duas cores de marca-texto:
+    <Caixa tipo="cuidado">
+    <mark class="rosa">**<Conceito A>**</mark> = … <mark class="azul">**<Conceito B>**</mark> = …
+    </Caixa> */}
+
+{/* Entre dois blocos de conceito, uma prática rápida (questão do banco, uso "pratica"): */}
+<Quiz aula="<serie>/aula-NN" id="<id-da-questao>" />
+
+{/* Curiosidade opcional: aprofunda, mas a aula funciona sem ela.
+    Gatilho no texto ou na tabela: <VerCuriosidade id="<id>"><palavra></VerCuriosidade>
+    Gatilho explícito numa caixa: Quer ver isso acontecendo? <VerCuriosidade id="<id>">Abra a curiosidade de …</VerCuriosidade>
+    O cartão:
+    <Curiosidade id="<id>" titulo="<Título com gancho>">
+    …texto, cena, <Elemento z={..} simbolo=".." nome="..">lista</Elemento>, e uma pergunta com
+    <details><summary>Ver resposta</summary>…</details>
+    </Curiosidade> */}
+
+## O mapa <da aula>
+
+<div class="tw">
+
+| Conceito | O que mede | Onde você vê |
+| --- | --- | --- |
+| **<Conceito>** | <…> | <…> |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="<Retomada do gancho, parte 1>">
+<Resposta curta.>
+</Caixa>
+
+<Nota><A frase de fechamento do mascote — a ideia que fica.></Nota>
+
+<Verificacao aula="<serie>/aula-NN" />
+
+<Quiz aula="<serie>/aula-NN" id="<id-da-questao-de-vestibular>" rotulo="Agora uma do ENEM" />

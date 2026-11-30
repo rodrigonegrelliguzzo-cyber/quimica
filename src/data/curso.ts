@@ -1,29 +1,142 @@
-// Mapa do curso: o que está planejado, por série e unidade.
-// Uma aula aparece como "Disponível" quando existe o arquivo .mdx correspondente;
-// enquanto não existe, aparece como "Em breve".
-export type AulaPlanejada = { numero: number; titulo: string; resumo: string };
-export type Unidade = { numero: number; titulo: string; habilidades: string[]; aulas: AulaPlanejada[] };
-export type Serie = { id: string; nome: string; unidades: Unidade[] };
+// Mapa do curso: série → trimestre → tema → aulas.
+//
+// A base é src/data/curriculo.json, extraído das Orientações Curriculares de Química da SEDU-ES (2026):
+// uma entrada por página de habilidade, com trimestre, código e objetos de conhecimento.
+// Um tema junta as páginas do mesmo trimestre que tratam do mesmo objeto de conhecimento.
+//
+// As aulas planejadas de cada tema ficam em `aulas`. A aula aparece como "Disponível" quando existe
+// src/content/aulas/<serie>/aula-NN.mdx com o mesmo número; antes disso, "Em breve".
+// Tema sem `aulas` aparece como "aulas em preparação", mostrando o que vai ser estudado.
+import curriculo from './curriculo.json';
 
-export const curso: Serie[] = [
+export type Habilidade = {
+  pagina: number;
+  trimestre: number;
+  codigo: string;
+  unidade_tematica: string;
+  habilidade: string;
+  objeto: string;
+  objetos: string[];
+  expectativas: string[];
+};
+export type AulaPlanejada = { numero: number; titulo: string; resumo: string };
+export type Tema = {
+  id: string;
+  titulo: string;
+  trimestre: 1 | 2 | 3;
+  paginas: number[];
+  aulas?: AulaPlanejada[];
+};
+export type Serie = { id: string; nome: string; numeral: string; temas: Tema[] };
+
+export const fonteCurriculo: string = curriculo.fonte;
+const paginas = curriculo.series as Record<string, Habilidade[]>;
+
+export const series: Serie[] = [
   {
     id: '1-serie',
     nome: '1ª série',
-    unidades: [
+    numeral: '1ª',
+    temas: [
       {
-        numero: 1,
-        titulo: 'Propriedades dos materiais e substâncias',
-        habilidades: ['EM13CNT101QUIa/ES', 'EM13CNT302', 'EM13CNT205QUIa/ES'],
+        id: 'propriedades', trimestre: 1, titulo: 'Propriedades dos materiais e substâncias', paginas: [12, 13, 14],
         aulas: [
-          { numero: 1, titulo: 'A identidade dos materiais', resumo: 'Propriedades físicas · EM13CNT101QUIa/ES' },
+          { numero: 1, titulo: 'A identidade dos materiais', resumo: 'Propriedades físicas que identificam cada material' },
           { numero: 2, titulo: 'Mudanças de estado', resumo: 'Transformações físicas e curvas de aquecimento' },
           { numero: 3, titulo: 'O ciclo da água', resumo: 'Transformações físicas na natureza' },
-          { numero: 4, titulo: 'Substância pura × mistura', resumo: 'Classificação · EM13CNT302' },
-          { numero: 5, titulo: 'Misturas eutéticas e azeotrópicas', resumo: 'Comportamento nas mudanças de estado' },
+          { numero: 4, titulo: 'Substância pura × mistura', resumo: 'Simples, composta, homogênea e heterogênea' },
+          { numero: 5, titulo: 'Misturas eutéticas e azeotrópicas', resumo: 'Como as misturas mudam de estado' },
           { numero: 6, titulo: 'Gráficos de solubilidade', resumo: 'Leitura e interpretação' },
-          { numero: 7, titulo: 'Técnicas de separação', resumo: 'Destilação, cromatografia · EM13CNT205QUIa/ES' },
+          { numero: 7, titulo: 'Técnicas de separação', resumo: 'Filtração, destilação, cromatografia e outras' },
         ],
       },
+      { id: 'modelos-atomicos', trimestre: 1, titulo: 'Estrutura da matéria e modelos atômicos', paginas: [15] },
+      { id: 'tabela-periodica', trimestre: 1, titulo: 'Tabela periódica', paginas: [16] },
+      { id: 'ligacoes', trimestre: 2, titulo: 'Ligações químicas', paginas: [17, 18] },
+      { id: 'transformacoes', trimestre: 2, titulo: 'Transformações químicas', paginas: [19, 20] },
+      { id: 'funcoes-inorganicas', trimestre: 3, titulo: 'Funções inorgânicas', paginas: [21, 22] },
+      { id: 'estequiometria', trimestre: 3, titulo: 'Cálculo estequiométrico', paginas: [23, 24] },
+    ],
+  },
+  {
+    id: '2-serie',
+    nome: '2ª série',
+    numeral: '2ª',
+    temas: [
+      { id: 'estequiometria', trimestre: 1, titulo: 'Cálculo estequiométrico', paginas: [27, 28] },
+      { id: 'solucoes', trimestre: 1, titulo: 'Soluções', paginas: [29, 30] },
+      { id: 'termoquimica', trimestre: 2, titulo: 'Termoquímica', paginas: [31, 32, 33, 34] },
+      { id: 'cinetica', trimestre: 2, titulo: 'Cinética química', paginas: [35, 36] },
+      { id: 'eletroquimica', trimestre: 3, titulo: 'Eletroquímica', paginas: [37, 38] },
+      { id: 'equilibrio', trimestre: 3, titulo: 'Equilíbrio químico', paginas: [39] },
+    ],
+  },
+  {
+    id: '3-serie',
+    nome: '3ª série',
+    numeral: '3ª',
+    temas: [
+      { id: 'radioatividade', trimestre: 1, titulo: 'Radioatividade', paginas: [41, 42] },
+      { id: 'compostos-organicos', trimestre: 2, titulo: 'Estrutura dos compostos orgânicos', paginas: [43] },
+      { id: 'hidrocarbonetos', trimestre: 2, titulo: 'Hidrocarbonetos', paginas: [44, 45] },
+      { id: 'funcoes-organicas', trimestre: 3, titulo: 'Funções orgânicas', paginas: [46] },
     ],
   },
 ];
+
+export const TRIMESTRES = [1, 2, 3] as const;
+
+export function serie(id: string): Serie {
+  const s = series.find((x) => x.id === id);
+  if (!s) throw new Error(`Série não existe em curso.ts: ${id}`);
+  return s;
+}
+
+export function tema(serieId: string, temaId: string): Tema {
+  const t = serie(serieId).temas.find((x) => x.id === temaId);
+  if (!t) throw new Error(`Tema "${temaId}" não existe na ${serieId} (veja src/data/curso.ts)`);
+  return t;
+}
+
+/** As páginas do currículo de um tema, na ordem do documento. */
+export function habilidadesDoTema(serieId: string, t: Tema): Habilidade[] {
+  return t.paginas.map((p) => {
+    const h = paginas[serieId]?.find((x) => x.pagina === p);
+    if (!h) throw new Error(`Página ${p} não está no currículo da ${serieId}`);
+    if (h.trimestre !== t.trimestre) {
+      throw new Error(`Tema ${t.id}: a página ${p} é do ${h.trimestre}º trimestre, não do ${t.trimestre}º`);
+    }
+    return h;
+  });
+}
+
+/** Objetos de conhecimento do tema, sem repetir, sem ponto final. */
+export function objetosDoTema(serieId: string, t: Tema): string[] {
+  const vistos = new Set<string>();
+  const lista: string[] = [];
+  for (const h of habilidadesDoTema(serieId, t)) {
+    for (const o of h.objetos) {
+      const limpo = o.replace(/[.;:]\s*$/, '').trim();
+      const chave = limpo.toLowerCase();
+      if (!vistos.has(chave)) { vistos.add(chave); lista.push(limpo); }
+    }
+  }
+  return lista;
+}
+
+export function codigosDoTema(serieId: string, t: Tema): string[] {
+  return [...new Set(habilidadesDoTema(serieId, t).map((h) => h.codigo))];
+}
+
+export function unidadeTematica(serieId: string, t: Tema): string {
+  const u = habilidadesDoTema(serieId, t)[0].unidade_tematica.toLowerCase();
+  return u.charAt(0).toUpperCase() + u.slice(1);
+}
+
+// Toda página de habilidade do currículo precisa estar em algum tema — confere no build.
+for (const s of series) {
+  const usadas = new Set(s.temas.flatMap((t) => t.paginas));
+  const faltam = (paginas[s.id] ?? []).filter((h) => !usadas.has(h.pagina)).map((h) => h.pagina);
+  if (faltam.length) throw new Error(`${s.id}: páginas do currículo sem tema: ${faltam.join(', ')}`);
+  for (const t of s.temas) habilidadesDoTema(s.id, t);
+}

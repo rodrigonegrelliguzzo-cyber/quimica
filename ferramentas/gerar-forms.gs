@@ -10,12 +10,12 @@
  *  6. O link do formulário aparece no "Registro de execução", embaixo
  *
  * As questões vêm do site: entram só as marcadas como "avaliativa" no banco da aula.
- * Para outra aula, troque o valor de AULA (ex.: 'aula-02') e rode de novo.
+ * Para outra aula, troque o valor de AULA (ex.: '1-serie/aula-02') e rode de novo.
  */
 
 // Endereço do site. A cópia da página /teste/ já vem com o valor certo.
 const SITE = 'https://rodrigonegrelliguzzo-cyber.github.io/quimica';
-const AULA = 'aula-01';
+const AULA = '1-serie/aula-01'; // série/aula
 
 function criarFormulario() {
   const endereco = SITE + '/questoes/' + AULA + '.json';

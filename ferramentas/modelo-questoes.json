@@ -1,0 +1,42 @@
+{
+  "aula": "<serie>/aula-NN",
+  "titulo": "<Título da aula>",
+  "questoes": [
+    {
+      "id": "praticar-<assunto>",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Contexto da questão.</p><p>Pergunta?</p>",
+      "alternativas": ["<a>", "<b>", "<c>", "<d>"],
+      "correta": 0,
+      "explicacao": "Por que a certa é a certa, em uma ou duas frases."
+    },
+    {
+      "id": "enem-<ano>-<edicao>-<numero>",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Enunciado conferido em duas fontes.</p>",
+      "alternativas": ["<a>", "<b>", "<c>", "<d>", "<e>"],
+      "correta": 1,
+      "explicacao": "…",
+      "fonte": "ENEM <ano> · <regular|PPL> · caderno <cor> · questão <n>"
+    },
+    {
+      "id": "<avaliativa-que-nao-aparece-no-site>",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>…</p>",
+      "alternativas": ["<a>", "<b>", "<c>", "<d>"],
+      "correta": 2,
+      "explicacao": "…",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Pergunta aberta da verificação.</p>",
+      "resposta": "Resposta esperada, curta."
+    }
+  ]
+}

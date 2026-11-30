@@ -1,4 +1,4 @@
-// Banco de questões: um JSON por aula em src/data/questoes/<aula>.json.
+// Banco de questões: um JSON por aula em src/data/questoes/<serie>/aula-NN.json; o id do banco é "<serie>/aula-NN".
 // O mesmo arquivo alimenta os exercícios do site e o Google Forms avaliativo.
 export type Questao = {
   id: string;
@@ -14,7 +14,7 @@ export type Questao = {
 };
 export type Banco = { aula: string; titulo: string; questoes: Questao[] };
 
-const arquivos = import.meta.glob<Banco>('../data/questoes/*.json', { eager: true, import: 'default' });
+const arquivos = import.meta.glob<Banco>('../data/questoes/**/*.json', { eager: true, import: 'default' });
 
 export function bancos(): Banco[] {
   return Object.values(arquivos);

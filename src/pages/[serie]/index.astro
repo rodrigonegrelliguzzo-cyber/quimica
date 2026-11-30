@@ -1,0 +1,84 @@
+---
+// A página de uma série: os três trimestres, cada um com os temas do currículo SEDU-ES,
+// o que se estuda em cada tema e as aulas (prontas ou em preparação).
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Mascote from '../../components/Mascote.astro';
+import { series, TRIMESTRES, objetosDoTema, codigosDoTema, unidadeTematica, type Serie } from '../../data/curso';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return series.map((s) => ({ params: { serie: s.id }, props: { s } }));
+}
+
+const { s } = Astro.props as { s: Serie };
+const aulas = (await getCollection('aulas')).filter((a) => a.data.serie === s.id);
+const pronta = (numero: number) => aulas.find((a) => a.data.numero === numero);
+const linkAula = (id: string) => url(`${id}/`);
+const nProntas = aulas.length;
+---
+<Base titulo={`${s.nome} — Caderno de Química`} descricao={`Química da ${s.nome} do Ensino Médio, por trimestre, seguindo o currículo da SEDU-ES.`}>
+  <div class="cover">
+    <div class="wrap capa">
+      <div class="capa-topo">
+        <nav class="trilha" aria-label="Onde você está">
+          <a href={url('')}>Caderno de Química</a>
+          <span>{s.nome}</span>
+        </nav>
+        <h1>{s.nome}</h1>
+        <p class="sub">O ano inteiro em três trimestres, na ordem do currículo da SEDU-ES.</p>
+      </div>
+      <Mascote fala="Escolha o trimestre e depois a aula. O que já está pronto fica marcado em verde." />
+      <div class="meta">
+        <span>{s.temas.length} temas</span>
+        <span>{nProntas === 0 ? 'Aulas em preparação' : nProntas === 1 ? '1 aula disponível' : `${nProntas} aulas disponíveis`}</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="trimestres" aria-label="Trimestres">
+    <div class="wrap">
+      {TRIMESTRES.map((n) => <a href={`#trimestre-${n}`} data-n={n}>{n}º trimestre</a>)}
+    </div>
+  </nav>
+
+  <main class="wrap serie-corpo">
+    {TRIMESTRES.map((n) => (
+      <section class="trimestre" id={`trimestre-${n}`} data-n={n} aria-labelledby={`trimestre-${n}-titulo`}>
+        <h2 class="tri-titulo" id={`trimestre-${n}-titulo`}>{n}º trimestre</h2>
+        {s.temas.filter((t) => t.trimestre === n).map((t) => (
+          <article class="tema">
+            <div class="tema-cab">
+              <h3>{t.titulo}</h3>
+              <span class="ut">{unidadeTematica(s.id, t)}</span>
+            </div>
+            <p class="rot">O que você vai estudar</p>
+            <ul class="estudar">
+              {objetosDoTema(s.id, t).map((o) => <li>{o}</li>)}
+            </ul>
+            {t.aulas ? (
+              <ul class="aulas">
+                {t.aulas.map((a) => {
+                  const ok = pronta(a.numero);
+                  return (
+                    <li class={ok ? 'on' : ''}>
+                      <span class="n">{a.numero}</span>
+                      <span class="t">
+                        {ok ? <a href={linkAula(ok.id)}>{a.titulo}</a> : <b>{a.titulo}</b>}
+                        <span>{a.resumo}</span>
+                      </span>
+                      <span class={`tag ${ok ? 'now' : 'soon'}`}>{ok ? 'Disponível' : 'Em breve'}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p class="preparo">Aulas em preparação.</p>
+            )}
+            <p class="hab">Habilidades do currículo: {codigosDoTema(s.id, t).join(', ')}</p>
+          </article>
+        ))}
+      </section>
+    ))}
+  </main>
+</Base>

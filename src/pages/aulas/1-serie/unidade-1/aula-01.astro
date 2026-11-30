@@ -1,0 +1,18 @@
+---
+// Endereço antigo da Aula 1 (antes da organização por série e trimestre). Só redireciona.
+import { url } from '../../../../lib/url';
+const destino = url('1-serie/aula-01/');
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${destino}`} />
+    <link rel="canonical" href={destino} />
+    <meta name="robots" content="noindex" />
+    <title>A Aula 1 mudou de endereço</title>
+  </head>
+  <body>
+    <p>A Aula 1 mudou de endereço. <a href={destino}>Abrir a Aula 1</a>.</p>
+  </body>
+</html>

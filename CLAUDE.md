@@ -9,30 +9,42 @@ O plano completo do projeto (arquitetura, fases, riscos) está no documento "Pla
 1. **Nenhum dado de aluno entra neste repositório.** Ele é público. Nome, e-mail, matrícula, nota, resposta, foto — nada. Dado de aluno vive só no Google institucional da SEDU (Sala de Aula e Forms), sob a conta `@educador.edu.es.gov.br` do professor. O site não tem login, não tem formulário que envie dados, não tem banco de dados.
 2. **Questão de vestibular nunca é inventada.** Antes de usar uma questão como ENEM ou vestibular: achar na web, confirmar enunciado, alternativas e gabarito em pelo menos duas fontes independentes, conferir se a lógica fecha, e registrar prova, ano, edição (regular ou PPL), caderno e número no campo `fonte`. Questão escrita por nós não leva `fonte`.
 3. **Sem propriedade intelectual de terceiros.** Nada de personagens de desenho, memes, logos, páginas escaneadas de livros. As animações são desenhadas aqui. O livro de referência (*O Grande Livro de Química do Manual do Mundo*) inspira os princípios didáticos, não o layout nem as ilustrações.
-4. **Código de habilidade só depois de conferido** nas Orientações Curriculares de Química da SEDU-ES. Nunca citar de memória.
+4. **Código de habilidade só depois de conferido** nas Orientações Curriculares de Química da SEDU-ES. A extração do PDF oficial de 2026 está em `src/data/curriculo.json` (uma entrada por página, com o número da página): confira lá. Nunca citar de memória.
 5. **Revisar antes de publicar.** Todo push para `main` vai ao ar. Rode o build e a conferência (abaixo) antes de cada commit.
 
 ## Estrutura
 
 ```
 src/
-  content/aulas/<serie>/unidade-<n>/aula-NN.mdx   uma aula = um arquivo
-  cenas/                                          animações SVG (um componente por cena)
-  components/                                     Caixa, Nota, Mohs, Cena, Quiz, Verificacao, Video
-  data/questoes/aula-NN.json                      banco de questões da aula
-  data/curso.ts                                   mapa do curso (aulas planejadas)
-  scripts/cenas.ts                                motor das animações (render de cada cena)
-  styles/caderno.css                              identidade visual (tokens, caixas, cenas)
-  pages/                                          mapa do curso, rota das aulas, teste da Fase 0, JSON das questões
-ferramentas/gerar-forms.gs                        Apps Script que cria o Google Forms avaliativo
+  content/aulas/<serie>/aula-NN.mdx      uma aula = um arquivo; sai em /<serie>/aula-NN/
+  cenas/                                 animações SVG (um componente por cena)
+  components/                            Caixa, Nota, Mascote, Quiz, Verificacao, Video, Curiosidade, Elemento…
+  data/curriculo.json                    Orientações Curriculares SEDU-ES 2026, extraídas página a página
+  data/curso.ts                          série → trimestre → tema → aulas planejadas (usa o curriculo.json)
+  data/questoes/<serie>/aula-NN.json     banco de questões da aula
+  scripts/cenas.ts                       motor das animações (render de cada cena)
+  styles/caderno.css                     identidade visual (tokens, caixas, cenas, lettering, marca-texto)
+  pages/                                 início, página da série, aula, teste da Fase 0, JSON das questões
+ferramentas/modelo-aula.mdx              MODELO de aula — toda aula nova começa copiando este arquivo
+ferramentas/modelo-questoes.json         modelo do banco de questões
+ferramentas/gerar-forms.gs               Apps Script que cria o Google Forms avaliativo
 ```
+
+## Como o site é organizado
+
+- **Início** (`/`): uma entrada para cada série, com os temas dos três trimestres.
+- **Série** (`/<serie>/`): 1º, 2º e 3º trimestre (âncoras `#trimestre-N`). Cada trimestre lista os **temas** do currículo; cada tema mostra o que se estuda (objetos de conhecimento), as aulas (Disponível / Em breve) e os códigos das habilidades.
+- **Aula** (`/<serie>/aula-NN/`): trilha "série › trimestre › aula" no alto e link de volta para o trimestre no fim.
+- Os temas estão em `src/data/curso.ts`, cada um apontando para as páginas do `curriculo.json`. O build falha se alguma página do currículo ficar sem tema ou cair no trimestre errado.
+- Aula numerada na ordem da série (Aula 1, 2, 3… atravessando os trimestres).
+- O endereço antigo da Aula 1 (`/aulas/1-serie/unidade-1/aula-01/`) redireciona para o novo.
 
 ## Como uma aula é feita
 
-1. **Currículo.** Ler a página inteira da habilidade nas Orientações Curriculares: objetos de conhecimento, expectativas de aprendizagem, temas integradores, práticas dos Cadernos Metodológicos. Listar o que a aula precisa cobrir.
-2. **Roteiro.** Criar `src/content/aulas/<serie>/unidade-<n>/aula-NN.mdx` com o frontmatter completo (o schema está em `src/content.config.ts`). Uma habilidade costuma render de 4 a 8 aulas de 50 minutos — não espremer.
-3. **Mapa.** Conferir se a aula está em `src/data/curso.ts`. A aula aparece como "Disponível" no mapa quando o `.mdx` existe com a mesma série, unidade e número.
-4. **Questões.** Criar `src/data/questoes/aula-NN.json`. Marcar `uso`: `pratica` aparece no site, `avaliativa` vai para o Google Forms. As avaliativas devem incluir questões que **não** aparecem resolvidas no site.
+1. **Currículo.** Achar o tema em `src/data/curso.ts` e ler as páginas dele em `src/data/curriculo.json`: habilidade, objetos de conhecimento, expectativas de aprendizagem. Listar o que a aula precisa cobrir. Uma habilidade costuma render de 4 a 8 aulas de 50 minutos — não espremer.
+2. **Plano.** Se o tema ainda não tem `aulas` em `curso.ts`, planejar a sequência e registrar lá (número, título, resumo) antes de escrever.
+3. **Roteiro.** Copiar `ferramentas/modelo-aula.mdx` para `src/content/aulas/<serie>/aula-NN.mdx` e preencher. A Aula 1 da 1ª série é o exemplo completo. O número e o tema precisam bater com `curso.ts`; aí a aula aparece como "Disponível" na página da série.
+4. **Questões.** Copiar `ferramentas/modelo-questoes.json` para `src/data/questoes/<serie>/aula-NN.json` (o campo `aula` é `"<serie>/aula-NN"`). Marcar `uso`: `pratica` aparece no site, `avaliativa` vai para o Google Forms. As avaliativas devem incluir questões que **não** aparecem resolvidas no site.
 5. **Cenas.** Reaproveitar as existentes ou criar novas (ver abaixo).
 6. **Conferir e publicar.**
 
@@ -42,7 +54,22 @@ capa (gancho no frontmatter) → o que você vai conseguir fazer → gancho prov
 
 O gancho de abertura sempre é respondido no fechamento. Usar exemplos capixabas quando couber: rochas ornamentais, granito, café, moqueca. O ES é o maior produtor de rochas ornamentais do Brasil.
 
-Regra de escrita: um conceito por bloco, frases curtas, termo técnico em **negrito** na primeira vez. O humor vem do texto e das analogias.
+Regra de escrita: um conceito por bloco, frases curtas, termo técnico em **negrito** na primeira vez. O humor vem do texto e das analogias. Português correto sempre — nada de maiúscula no meio da palavra como macete (o professor pediu): para destacar uma letra, use negrito.
+
+### O padrão da aula (conferir antes de publicar)
+
+Firmado com o professor na Aula 1. Toda aula nova segue:
+
+- [ ] **Capa:** título, trilha série › trimestre › aula, e o mascote fazendo a pergunta-gancho no balão (vem do `gancho`).
+- [ ] **Abertura:** frase-promessa (`<p class="lead">`) e a caixa verde "Nesta aula você vai conseguir" com 3 objetivos.
+- [ ] **Títulos de seção** (`##`) — saem em lettering automaticamente; título curto, de 1 a 4 palavras.
+- [ ] **Marca-texto:** termo definido em amarelo; par que se opõe em duas cores (ver abaixo). Máximo de um ou dois grifos por caixa.
+- [ ] **Notas do mascote** (`<Nota>`) entre os blocos: humor, analogia, ligação com o ES.
+- [ ] **Uma cena animada** por conceito que se mexe (no máximo 220 px de altura).
+- [ ] **Prática no meio** (`<Quiz>`) e **verificação** (`<Verificacao>`) no fim.
+- [ ] **Questão de vestibular** real, conferida em duas fontes, com `fonte` completa.
+- [ ] **Curiosidade** opcional (`<Curiosidade>`), com dois gatilhos.
+- [ ] **Voltando ao começo** responde o gancho; **próxima aula** no frontmatter.
 
 ## Componentes
 
@@ -56,8 +83,8 @@ Regra de escrita: um conceito por bloco, frases curtas, termo técnico em **negr
 | `rotulo="..."` | troca o rótulo padrão da caixa, mantendo a cor |
 | `<Nota>` | o mascote comentando, com o rosto dele e um balão — a voz do professor |
 | `<Mascote fala="..." />` | mascote de corpo inteiro com balão; usado na capa (fala = gancho), no mapa e na próxima aula |
-| `<Quiz aula="aula-01" id="..." rotulo="...">` | múltipla escolha que corrige na hora |
-| `<Verificacao aula="aula-01" />` | lista as questões abertas de prática, com resposta escondida |
+| `<Quiz aula="1-serie/aula-01" id="..." rotulo="...">` | múltipla escolha que corrige na hora |
+| `<Verificacao aula="1-serie/aula-01" />` | lista as questões abertas de prática, com resposta escondida |
 | `<Video id="link ou id do YouTube" titulo="..." />` | vídeo não listado, via youtube-nocookie, só carrega ao clicar |
 | `<Mohs />` | escala de dureza |
 | `<Curiosidade id="..." titulo="...">` | cartão que abre por cima da aula (fecha no botão, no Esc ou clicando fora); o conteúdo é MDX livre |
@@ -109,9 +136,10 @@ Antes de cada commit: abrir cada página alterada em largura de celular (390 px)
 
 ## Google Forms avaliativo
 
-O site publica cada banco em `/quimica/questoes/aula-NN.json`. O script `ferramentas/gerar-forms.gs` lê esse JSON (a cópia oferecida na página `/teste/` já traz o endereço certo em `SITE`) e cria o formulário em modo teste, com gabarito, pontuação e feedback. Ele roda na conta `@educador` do professor, em script.google.com — nunca daqui. Para outra aula, troca-se a constante `AULA`.
+O site publica cada banco em `/quimica/questoes/<serie>/aula-NN.json`. O script `ferramentas/gerar-forms.gs` lê esse JSON (a cópia oferecida na página `/teste/` já traz o endereço certo em `SITE`) e cria o formulário em modo teste, com gabarito, pontuação e feedback. Ele roda na conta `@educador` do professor, em script.google.com — nunca daqui. Para outra aula, troca-se a constante `AULA` (formato `'1-serie/aula-02'`).
 
 ## Estado
 
 - Fase 0 (testes num Chromebook de aluno): página em `/quimica/teste/`.
-- Aula 1 da Unidade 1 da 1ª série publicada. Aulas 2 a 7 planejadas em `src/data/curso.ts`.
+- Site organizado por série e trimestre, com o currículo inteiro das três séries mapeado em temas.
+- Aula 1 da 1ª série publicada (tema Propriedades dos materiais, 1º trimestre). Aulas 2 a 7 do mesmo tema planejadas em `src/data/curso.ts`; os demais temas ainda sem aulas planejadas.
