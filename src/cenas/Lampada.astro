@@ -1,0 +1,70 @@
+---
+// Duas lâmpadas esquentando juntas: filamento de ferro (derrete a 1.538 °C) e de tungstênio (3.422 °C).
+// O número no alto é a temperatura do filamento. O estado final ensina: ferro partido e apagado,
+// tungstênio branco de tão quente e inteiro.
+import Cena from '../components/Cena.astro';
+
+const CY = 190; // centro do bulbo
+const lampadas = [
+  { k: 'fe', cx: 170, nome: 'Ferro', pf: 'derrete a 1.538 °C' },
+  { k: 'w', cx: 470, nome: 'Tungstênio', pf: 'derrete a 3.422 °C' },
+];
+const bulbo = (cx: number) =>
+  `M ${cx - 30} 285 C ${cx - 30} 258 ${cx - 86} 246 ${cx - 86} ${CY} A 86 86 0 0 1 ${cx + 86} ${CY} C ${cx + 86} 246 ${cx + 30} 258 ${cx + 30} 285 Z`;
+// meia espiral do filamento, do suporte até o meio (coordenadas locais)
+const meia = (lado: 1 | -1) => {
+  const ys = [0, -6, 6, -6, 6, -6, 6, -6, 0];
+  return 'M ' + ys.map((y, i) => `${lado * i * 5} ${y}`).join(' L ');
+};
+const raios = [-180, -150, -120, -90, -60, -30, 0].map((g) => {
+  const a = (g * Math.PI) / 180;
+  return { x1: Math.cos(a) * 102, y1: Math.sin(a) * 102, x2: Math.cos(a) * 124, y2: Math.sin(a) * 124 };
+});
+---
+<Cena nome="lampada" viewBox="20 6 600 440"
+  rotulo="Duas lâmpadas aquecendo juntas: o filamento de ferro derrete a 1.538 graus e a lâmpada apaga; o de tungstênio chega a 2.500 graus e brilha branco sem derreter"
+  legenda="Ferro derrete; tungstênio brilha.">
+  <defs>
+    <radialGradient id="cena-lamp-brilho">
+      <stop offset="0" stop-color="#fffbe6" />
+      <stop offset=".35" stop-color="#ffe27a" stop-opacity=".85" />
+      <stop offset=".7" stop-color="#ffb733" stop-opacity=".25" />
+      <stop offset="1" stop-color="#ffb733" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <text x="320" y="30" text-anchor="middle" class="txt-soft" font-size="18">temperatura do filamento</text>
+  <text data-el="temp" x="320" y="72" text-anchor="middle" class="txt" font-size="42">2.500 °C</text>
+
+  {lampadas.map(({ k, cx, nome, pf }) => (
+    <g>
+      <circle data-el={`${k}-brilho`} cx={cx} cy={CY + 10} r="112" fill="url(#cena-lamp-brilho)" opacity="0" />
+      {k === 'w' && (
+        <g data-el="w-raios" opacity="0" transform={`translate(${cx},${CY})`}>
+          {raios.map((r) => (
+            <line x1={r.x1.toFixed(1)} y1={r.y1.toFixed(1)} x2={r.x2.toFixed(1)} y2={r.y2.toFixed(1)}
+              stroke="#f5b921" stroke-width="6" stroke-linecap="round" />
+          ))}
+        </g>
+      )}
+      <path data-el={`${k}-luz`} d={bulbo(cx)} fill="#fff1a8" opacity="0" />
+      <path d={`M ${cx - 12} 285 L ${cx - 40} ${CY + 10} M ${cx + 12} 285 L ${cx + 40} ${CY + 10}`}
+        stroke="#8b939b" stroke-width="3.5" stroke-linecap="round" fill="none" />
+      <g data-el={`${k}-esq`} transform={`translate(${cx - 40},${CY + 10})`}>
+        <path data-el={`${k}-esq-fio`} d={meia(1)} stroke="#4a4a4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </g>
+      <g data-el={`${k}-dir`} transform={`translate(${cx + 40},${CY + 10})`}>
+        <path data-el={`${k}-dir-fio`} d={meia(-1)} stroke="#4a4a4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </g>
+      {k === 'fe' && <circle data-el="fe-gota" cx={cx} cy={CY + 10} r="6" fill="#ff8a1a" opacity="0" />}
+      <path d={bulbo(cx)} class="ink" />
+      <path d={`M ${cx - 60} ${CY - 34} A 64 64 0 0 1 ${cx - 22} ${CY - 66}`} class="thin" opacity=".4" />
+      <rect x={cx - 30} y="285" width="60" height="44" rx="4" fill="#c3c8ce" class="inkf" />
+      <path d={`M ${cx - 30} 298 L ${cx + 30} 294 M ${cx - 30} 311 L ${cx + 30} 307 M ${cx - 30} 324 L ${cx + 30} 320`} class="thin" />
+      <path d={`M ${cx - 18} 329 L ${cx - 10} 343 L ${cx + 10} 343 L ${cx + 18} 329 Z`} fill="#6b7883" class="inkf" />
+      <text x={cx} y="381" text-anchor="middle" class="txt" font-size="29">{nome}</text>
+      <text x={cx} y="408" text-anchor="middle" class="txt-soft" font-size="21">{pf}</text>
+      <text data-el={`${k}-status`} x={cx} y="438" text-anchor="middle" class={k === 'fe' ? 'txt-no' : 'txt-ok'} font-size="25" />
+    </g>
+  ))}
+</Cena>

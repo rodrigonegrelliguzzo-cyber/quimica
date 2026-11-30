@@ -1,0 +1,17 @@
+---
+// Ficha de um elemento: o quadradinho da tabela periódica e, ao lado, os dados que a aula usa.
+interface Props {
+  z: number;
+  simbolo: string;
+  nome: string;
+}
+const { z, simbolo, nome } = Astro.props;
+---
+<div class="elemento">
+  <div class="tile" aria-hidden="true">
+    <span class="z">{z}</span>
+    <span class="sim">{simbolo}</span>
+    <span class="nome">{nome}</span>
+  </div>
+  <div class="fatos"><slot /></div>
+</div>

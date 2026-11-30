@@ -22,6 +22,10 @@ import Tenacidade from '../../../../cenas/Tenacidade.astro';
 import LaminaFio from '../../../../cenas/LaminaFio.astro';
 import Solubilidade from '../../../../cenas/Solubilidade.astro';
 import Condutividade from '../../../../cenas/Condutividade.astro';
+import Lampada from '../../../../cenas/Lampada.astro';
+import Curiosidade from '../../../../components/Curiosidade.astro';
+import VerCuriosidade from '../../../../components/VerCuriosidade.astro';
+import Elemento from '../../../../components/Elemento.astro';
 
 <p class="lead">No fim desta aula você vai olhar para a sua cozinha de um jeito diferente.</p>
 
@@ -112,13 +116,61 @@ Para uma substância pura, são **constantes**. É o que permite identificá-la.
 | Água | 0 | 100 |
 | Alumínio | 660 | 2.470 |
 | Ferro | 1.538 | 2.861 |
-| <mark>Tungstênio</mark> | <mark>3.422</mark> | <mark>5.555</mark> |
+| <mark><VerCuriosidade id="tungstenio">Tungstênio</VerCuriosidade></mark> | <mark>3.422</mark> | <mark>5.555</mark> |
 
 </div>
 
 <Caixa tipo="dia">
 O filamento da lâmpada incandescente é de **tungstênio**: chega a brilhar a 2.500 °C sem derreter. Qualquer outro metal da tabela já teria virado poça.
+
+Quer ver isso acontecendo? <VerCuriosidade id="tungstenio">Abra a curiosidade do tungstênio</VerCuriosidade>
 </Caixa>
+
+<Curiosidade id="tungstenio" titulo="O metal que aguenta temperaturas absurdas">
+
+<Lampada />
+
+O **tungstênio (W)** tem o maior ponto de fusão entre todos os metais: **3.422 °C**.
+
+### Por que ele vai no filamento?
+
+Quando a corrente elétrica atravessa o filamento, a resistência elétrica transforma energia elétrica em calor. O fio passa de 2.000 °C: nas lâmpadas comuns, fica entre 2.100 e 2.500 °C; nas halógenas, chega perto de 3.000 °C.
+
+Nessa temperatura, ele emite luz visível. Esse fenômeno se chama **incandescência**.
+
+O tungstênio é ideal por três motivos:
+
+1. **Altíssimo ponto de fusão:** aguenta temperaturas muito altas sem derreter.
+2. **Resistência elétrica adequada:** esquenta bastante quando a corrente passa.
+3. **Baixa pressão de vapor:** evapora devagar, e o filamento dura mais.
+
+### E se fosse de ferro?
+
+O ferro derrete a 1.538 °C, muito antes da temperatura em que o filamento produz luz com eficiência. É o que a animação lá em cima mostra. O tungstênio fica praticamente branco de tão quente, sem derreter.
+
+### Ficha do elemento
+
+<Elemento z={74} simbolo="W" nome="Tungstênio">
+
+- **Símbolo:** W, de *wolfram*, o nome do elemento em alemão
+- **Número atômico:** 74
+- **Ponto de fusão:** 3.422 °C
+- **Classificação:** metal de transição
+
+</Elemento>
+
+<Caixa tipo="praticar" rotulo="Pergunta para pensar">
+Se o tungstênio aguenta mais de 3.400 °C, por que o filamento de uma lâmpada incandescente não dura para sempre?
+
+<details>
+<summary>Ver resposta</summary>
+
+Porque, mesmo sem derreter, o tungstênio **evapora** devagar na temperatura altíssima do filamento. O fio vai afinando até romper. A mancha escura que aparece por dentro do vidro de uma lâmpada velha é tungstênio que evaporou e grudou ali.
+
+</details>
+</Caixa>
+
+</Curiosidade>
 
 ## Dureza
 

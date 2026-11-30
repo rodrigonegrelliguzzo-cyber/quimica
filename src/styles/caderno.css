@@ -13,6 +13,7 @@
   --mt-a: 1;
   --le1-t: #1f7a32; --le1-h: #bdf04f;  --le2-t: #6431b0; --le2-h: #d7c4ff;
   --le3-t: #0e5fae; --le3-h: #a6dcff;  --le4-t: #b5165a; --le4-h: #ffbdd6;
+  --le5-h: #ffe03a;
   --display: "Oswald", "Arial Narrow", sans-serif;
   --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   --hand: "Caveat", "Comic Sans MS", cursive;
@@ -28,7 +29,7 @@
     --line: #2a3645;
     --mt-a: .5;
     --le1-t: #c9f26c; --le1-h: #2c4a14;  --le2-t: #d3c0ff; --le2-h: #3a2766;
-    --le3-t: #9fdcff; --le3-h: #143a5c;  --le4-t: #ffb3d1; --le4-h: #5a1835;
+    --le3-t: #9fdcff; --le3-h: #143a5c;  --le4-t: #ffb3d1; --le4-h: #5a1835;  --le5-h: #6a5300;
     color-scheme: dark;
   }
 }
@@ -41,7 +42,7 @@
   --line: #2a3645;
   --mt-a: .5;
   --le1-t: #c9f26c; --le1-h: #2c4a14;  --le2-t: #d3c0ff; --le2-h: #3a2766;
-  --le3-t: #9fdcff; --le3-h: #143a5c;  --le4-t: #ffb3d1; --le4-h: #5a1835;
+  --le3-t: #9fdcff; --le3-h: #143a5c;  --le4-t: #ffb3d1; --le4-h: #5a1835;  --le5-h: #6a5300;
   color-scheme: dark;
 }
 
@@ -165,7 +166,7 @@ section { padding-block: 2.6rem; }
 /* ---------- títulos em lettering ----------
    Título de seção da aula escrito à mão com contorno de marca-texto, como no caderno de quem faz lettering.
    A cor gira a cada título. O contorno é um anel de text-shadow: funciona em qualquer navegador. */
-.aula-corpo > h2 {
+.aula-corpo > h2, .curio .curio-titulo {
   --r: .085em;
   font-family: var(--hand); font-weight: 700; text-transform: none; letter-spacing: .005em;
   font-size: clamp(2.25rem, 8vw, 2.9rem); line-height: 1.02; margin-top: 2rem;
@@ -242,9 +243,10 @@ td { font-variant-numeric: tabular-nums; }
 .demo { border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); overflow: hidden; margin: 0; }
 .demo .stage { background: repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule) 27px 28px); }
 .demo svg { display: block; width: 100%; height: auto; }
-.demo .bar { display: flex; align-items: center; gap: .7rem; padding: .55rem .8rem; border-top: 1.5px solid var(--line);
+.demo .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; padding: .55rem .8rem; border-top: 1.5px solid var(--line);
   background: var(--surface-2); min-width: 0; }
-.demo .cap { font-size: .86rem; color: var(--ink-soft); min-width: 0; flex: 1; }
+/* legenda desce para a linha de baixo quando sobra pouco espaço ao lado dos controles */
+.demo .cap { font-size: .86rem; color: var(--ink-soft); min-width: 0; flex: 1 1 11rem; }
 .scrub { flex: 0 1 120px; min-width: 70px; accent-color: var(--pen); }
 
 button { font-family: var(--display); font-size: .8rem; letter-spacing: .07em; text-transform: uppercase;
@@ -310,6 +312,61 @@ button:hover { background: var(--ink); color: var(--paper); }
 .prox .balao { font-size: clamp(1.5rem, 4.6vw, 2rem); }
 .prox .meta { font-size: .95rem; color: var(--ink-soft); }
 .prox .capa .boneco { height: 190px; }
+
+/* ---------- curiosidade ----------
+   Palavra com lampadinha abre um cartão por cima da aula (<dialog>). */
+.ver-curio {
+  font: inherit; font-weight: 600; letter-spacing: normal; text-transform: none;
+  color: var(--pen); background: none; border: 0; border-radius: 2px; padding: 0;
+  text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: .2em;
+  display: inline-flex; align-items: center; gap: .15em; cursor: pointer;
+}
+.ver-curio:hover { background: none; color: var(--ink); text-decoration-style: solid; }
+.lampadinha { width: 1.1em; height: 1.1em; flex: none; fill: #ffd84a;
+  stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+dialog.curio {
+  padding: 0; border: 2.5px solid var(--amber); border-radius: 6px;
+  background: var(--paper); color: var(--ink);
+  width: min(680px, calc(100% - 20px)); max-height: calc(100dvh - 20px); overflow: auto;
+  box-shadow: 0 18px 50px rgb(0 0 0 / .35);
+}
+dialog.curio::backdrop { background: rgb(12 22 34 / .62); }
+.curio-in { padding: 0 1.15rem 1.4rem; display: flex; flex-direction: column; gap: 1rem; }
+.curio-cab {
+  position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  margin: 0 -1.15rem; padding: .7rem 1.15rem; background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.curio-cab .lbl { color: var(--amber); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+.curio .curio-titulo { --le-t: var(--ink); --le-h: var(--le5-h); margin: .4rem 0 0; font-size: clamp(1.9rem, 6.5vw, 2.45rem); }
+.curio-corpo { display: flex; flex-direction: column; gap: .9rem; }
+.curio-corpo h3 { margin-top: .5rem; }
+.curio-corpo ol, .curio-corpo ul { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: .35rem; }
+.curio details > summary {
+  display: inline-block; cursor: pointer; list-style: none;
+  font-family: var(--display); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+  border: 1.5px solid var(--ink); border-radius: 3px; padding: .22rem .5rem;
+}
+.curio details > summary::-webkit-details-marker { display: none; }
+.curio details[open] > summary { background: var(--ink); color: var(--paper); }
+.curio details > p { margin-top: .55rem; color: var(--pen); }
+
+/* ficha do elemento: o quadradinho da tabela periódica */
+.elemento { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; }
+.tile {
+  width: 96px; aspect-ratio: 1; display: grid; grid-template-rows: auto 1fr auto; text-align: center;
+  padding: .3rem .35rem .35rem; border: 2.5px solid var(--ink); border-radius: 4px; background: var(--surface);
+}
+.tile .z { font-family: var(--display); font-size: .85rem; line-height: 1; text-align: left; color: var(--ink-soft); }
+.tile .sim { font-family: var(--display); font-weight: 600; font-size: 2.4rem; line-height: 1; align-self: center; }
+.tile .nome { font-size: .7rem; line-height: 1.1; }
+.elemento .fatos ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .15rem; }
+
+/* texto dentro das cenas */
+.demo svg .txt { fill: var(--ink); font-family: var(--display); font-weight: 600; }
+.demo svg .txt-soft { fill: var(--ink-soft); font-family: var(--body); }
+.demo svg .txt-ok { fill: var(--ok); font-family: var(--hand); font-weight: 700; }
+.demo svg .txt-no { fill: var(--no); font-family: var(--hand); font-weight: 700; }
 
 /* ---------- página de teste ---------- */
 .teste { border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); padding: 1rem 1.05rem;

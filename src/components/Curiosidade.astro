@@ -1,0 +1,32 @@
+---
+// Cartão de curiosidade que abre por cima da aula. Quem abre é um <VerCuriosidade id="...">
+// em qualquer lugar da página (no texto, numa tabela). Fecha no botão, no Esc ou clicando fora.
+interface Props {
+  id: string;
+  titulo: string;
+}
+const { id, titulo } = Astro.props;
+---
+<dialog class="curio" id={`curio-${id}`} aria-labelledby={`curio-${id}-titulo`}>
+  <div class="curio-in">
+    <div class="curio-cab">
+      <span class="lbl">Curiosidade</span>
+      <button type="button" class="curio-fechar" data-fecha>Fechar</button>
+    </div>
+    <h2 class="curio-titulo" id={`curio-${id}-titulo`}>{titulo}</h2>
+    <div class="curio-corpo"><slot /></div>
+  </div>
+</dialog>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-curio]').forEach((b) => {
+    const d = document.getElementById(`curio-${b.dataset.curio}`) as HTMLDialogElement | null;
+    if (!d || b.dataset.ligado) return;
+    b.dataset.ligado = '1';
+    b.addEventListener('click', () => d.showModal());
+  });
+  document.querySelectorAll<HTMLDialogElement>('dialog.curio').forEach((d) => {
+    d.querySelector('[data-fecha]')?.addEventListener('click', () => d.close());
+    // o diálogo não tem preenchimento próprio: clique nele mesmo é clique no fundo escurecido
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  });
+</script>

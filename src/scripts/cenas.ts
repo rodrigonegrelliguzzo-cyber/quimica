@@ -141,7 +141,75 @@ const CENAS: Record<string, Render> = {
     op(el('barreira'), p > 0.62 ? 0.55 + 0.45 * Math.abs(Math.sin((p - 0.62) * Math.PI * 5)) : 0);
     xf(el('barreira'), 445, 420);
   },
+
+  // Filamento de ferro × tungstênio esquentando até 2.500 °C.
+  lampada(p, el) {
+    const FE = 170, W = 470, FY = 200, PF_FE = 1538, TMAX = 2500;
+    const T = 20 + (TMAX - 20) * seg(p, 0.04, 0.62);
+    const pDerrete = 0.04 + ((PF_FE - 20) / (TMAX - 20)) * 0.58;
+    const temp = el('temp');
+    if (temp) temp.textContent = `${(Math.round(T / 10) * 10).toLocaleString('pt-BR')} °C`;
+
+    const brilho = (t: number) => Math.pow(seg(t, 650, TMAX), 1.4);
+    const pinta = (k: string, cor: string) => {
+      at(el(`${k}-esq-fio`), 'stroke', cor);
+      at(el(`${k}-dir-fio`), 'stroke', cor);
+    };
+
+    // tungstênio: esquenta até o fim e fica inteiro
+    pinta('w', corIncandescente(T));
+    op(el('w-brilho'), brilho(T));
+    op(el('w-luz'), 0.55 * seg(T, 1200, TMAX));
+    op(el('w-raios'), seg(T, 1900, TMAX));
+    const ws = el('w-status');
+    if (ws) ws.textContent = T >= TMAX - 1 ? 'brilha sem derreter' : '';
+
+    // ferro: igual até 1.538 °C; depois parte, pinga e apaga
+    const fs = el('fe-status');
+    if (p < pDerrete) {
+      pinta('fe', corIncandescente(T));
+      op(el('fe-brilho'), brilho(T));
+      op(el('fe-luz'), 0.55 * seg(T, 1200, TMAX));
+      xf(el('fe-esq'), FE - 40, FY); xf(el('fe-dir'), FE + 40, FY);
+      op(el('fe-gota'), 0);
+      if (fs) fs.textContent = '';
+    } else {
+      const q = seg(p, pDerrete, pDerrete + 0.12);
+      const esfria = seg(p, pDerrete, pDerrete + 0.16);
+      pinta('fe', misturaCor(corIncandescente(PF_FE), '#4a4a4a', esfria));
+      op(el('fe-brilho'), brilho(PF_FE) * (1 - seg(p, pDerrete, pDerrete + 0.03)));
+      op(el('fe-luz'), 0);
+      const cai = easeIn(q) * 58;
+      xf(el('fe-esq'), FE - 40, FY, cai); xf(el('fe-dir'), FE + 40, FY, -cai);
+      const g = el('fe-gota');
+      op(g, 1);
+      at(g, 'cy', (FY + easeIn(q) * 66).toFixed(1));
+      at(g, 'fill', misturaCor('#ff8a1a', '#5a5a5a', esfria));
+      if (fs) fs.textContent = 'derreteu e apagou';
+    }
+  },
 };
+
+// Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.
+const PARADAS: [number, string][] = [
+  [0, '#4a4a4a'], [550, '#4a4a4a'], [700, '#7a1d12'], [1000, '#c62d1f'],
+  [1400, '#ff6a1a'], [1900, '#ffb02e'], [2300, '#ffe58a'], [2500, '#fff8e6'],
+];
+function corIncandescente(t: number) {
+  for (let i = 1; i < PARADAS.length; i++) {
+    const [t1, c1] = PARADAS[i];
+    if (t <= t1) {
+      const [t0, c0] = PARADAS[i - 1];
+      return misturaCor(c0, c1, t1 === t0 ? 1 : (t - t0) / (t1 - t0));
+    }
+  }
+  return PARADAS[PARADAS.length - 1][1];
+}
+function misturaCor(a: string, b: string, k: number) {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * cl01(k)).toString(16).padStart(2, '0')).join('');
+}
 
 type Estado = {
   fig: HTMLElement; fn: Render; el: El; p: number;

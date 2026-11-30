@@ -60,7 +60,12 @@ Regra de escrita: um conceito por bloco, frases curtas, termo técnico em **negr
 | `<Verificacao aula="aula-01" />` | lista as questões abertas de prática, com resposta escondida |
 | `<Video id="link ou id do YouTube" titulo="..." />` | vídeo não listado, via youtube-nocookie, só carrega ao clicar |
 | `<Mohs />` | escala de dureza |
-| `<Densidade />`, `<Tenacidade />`, `<LaminaFio />`, `<Solubilidade />`, `<Condutividade />` | cenas animadas |
+| `<Curiosidade id="..." titulo="...">` | cartão que abre por cima da aula (fecha no botão, no Esc ou clicando fora); o conteúdo é MDX livre |
+| `<VerCuriosidade id="...">palavra</VerCuriosidade>` | abre a curiosidade de mesmo `id`; funciona no texto e dentro de tabela, com lampadinha |
+| `<Elemento z={74} simbolo="W" nome="Tungstênio">` | quadradinho da tabela periódica com uma lista de dados ao lado |
+| `<Densidade />`, `<Tenacidade />`, `<LaminaFio />`, `<Solubilidade />`, `<Condutividade />`, `<Lampada />` | cenas animadas (`Lampada`: filamento de ferro × tungstênio) |
+
+Curiosidade é para aprofundar, não para conteúdo que cai na prova: a aula tem que funcionar sem abrir o cartão. Cada uma tem dois gatilhos — um onde o termo aparece (ex.: a linha da tabela) e um explícito numa caixa ("Abra a curiosidade…"). Resposta escondida dentro dela usa `<details><summary>Ver resposta</summary>…</details>`.
 
 **Marca-texto nas palavras-chave:** `<mark>**Termo**</mark>` grifa em amarelo; `<mark class="verde|rosa|azul|laranja|roxo">` troca a cor. Amarelo vai no termo que está sendo definido. Dois conceitos que se opõem ganham duas cores (na Aula 1: dureza rosa × tenacidade azul, maleabilidade verde × ductilidade laranja) e mantêm essas cores sempre que voltarem. Não grifar frase inteira nem mais de um ou dois termos por caixa. Uma linha que **começa** com `<mark>` dentro de uma caixa vira bloco e o grifo ocupa a largura toda — comece a linha com texto.
 
