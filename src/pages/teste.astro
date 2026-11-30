@@ -3,7 +3,11 @@
 import Base from '../layouts/Base.astro';
 import Densidade from '../cenas/Densidade.astro';
 import { url } from '../lib/url';
-import script from '../../ferramentas/gerar-forms.gs?raw';
+import scriptBase from '../../ferramentas/gerar-forms.gs?raw';
+
+// O script copiado daqui já sai com o endereço real do site, seja qual for o nome do repositório.
+const site = new URL(import.meta.env.BASE_URL, Astro.site).href.replace(/\/$/, '');
+const script = scriptBase.replace(/const SITE = '[^']*';/, `const SITE = '${site}';`);
 
 const testes = [
   { id: 't1', nome: 'O site abre na rede da escola' },

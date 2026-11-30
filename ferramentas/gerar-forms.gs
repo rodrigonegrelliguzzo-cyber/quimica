@@ -13,7 +13,8 @@
  * Para outra aula, troque o valor de AULA (ex.: 'aula-02') e rode de novo.
  */
 
-const SITE = 'https://rodrigonegrelliguzzo-cyber.github.io/quimica';
+// Endereço do site. A cópia da página /teste/ já vem com o valor certo.
+const SITE = 'https://rodrigonegrelliguzzo-cyber.github.io/qu-mica';
 const AULA = 'aula-01';
 
 function criarFormulario() {

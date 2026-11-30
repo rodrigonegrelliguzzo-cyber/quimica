@@ -1,6 +1,6 @@
 # Caderno de Química — instruções para o Claude
 
-Site de aulas de Química do Ensino Médio do Prof. Dr. Rodrigo Guzzo, professor da rede estadual do Espírito Santo. Cada aula é um roteiro em MDX com animações em SVG, exercícios que corrigem na hora e questões de vestibular. Publicado no GitHub Pages em `https://rodrigonegrelliguzzo-cyber.github.io/quimica/`.
+Site de aulas de Química do Ensino Médio do Prof. Dr. Rodrigo Guzzo, professor da rede estadual do Espírito Santo. Cada aula é um roteiro em MDX com animações em SVG, exercícios que corrigem na hora e questões de vestibular. Publicado no GitHub Pages em `https://rodrigonegrelliguzzo-cyber.github.io/qu-mica/` (o GitHub transformou "química" em `qu-mica`). O caminho segue o nome do repositório: se ele for renomeado, `astro.config.mjs` acompanha sozinho no deploy.
 
 O plano completo do projeto (arquitetura, fases, riscos) está no documento "Plano da Sala de Aula Virtual", no projeto "Professor de Química" do Claude.
 
@@ -88,16 +88,16 @@ Tokens em `src/styles/caderno.css`: papel creme `#fffdf4` com pauta `#dfeaf5`, t
 ```bash
 npm ci            # primeira vez
 npm run build     # precisa terminar sem erro
-npm run preview   # serve em http://localhost:4321/quimica/
+npm run preview   # serve em http://localhost:4321/qu-mica/
 ```
 
 Antes de cada commit: abrir cada página alterada em largura de celular (390 px) e de computador, nos dois temas; confirmar que nada estoura a largura, que as cenas animam e que os quizzes corrigem. Um push em `main` dispara `.github/workflows/deploy.yml`, que gera e publica no Pages.
 
 ## Google Forms avaliativo
 
-O site publica cada banco em `/quimica/questoes/aula-NN.json`. O script `ferramentas/gerar-forms.gs` lê esse JSON e cria o formulário em modo teste, com gabarito, pontuação e feedback. Ele roda na conta `@educador` do professor, em script.google.com — nunca daqui. Para outra aula, troca-se a constante `AULA`.
+O site publica cada banco em `/qu-mica/questoes/aula-NN.json`. O script `ferramentas/gerar-forms.gs` lê esse JSON (a cópia oferecida na página `/teste/` já traz o endereço certo em `SITE`) e cria o formulário em modo teste, com gabarito, pontuação e feedback. Ele roda na conta `@educador` do professor, em script.google.com — nunca daqui. Para outra aula, troca-se a constante `AULA`.
 
 ## Estado
 
-- Fase 0 (testes num Chromebook de aluno): página em `/quimica/teste/`.
+- Fase 0 (testes num Chromebook de aluno): página em `/qu-mica/teste/`.
 - Aula 1 da Unidade 1 da 1ª série publicada. Aulas 2 a 7 planejadas em `src/data/curso.ts`.

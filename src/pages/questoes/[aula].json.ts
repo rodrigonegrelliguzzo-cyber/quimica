@@ -1,4 +1,4 @@
-// Publica o banco de questões de cada aula como JSON, em /quimica/questoes/<aula>.json.
+// Publica o banco de questões de cada aula como JSON, em /<repositorio>/questoes/<aula>.json.
 // O script do Google Forms (ferramentas/gerar-forms.gs) lê daqui.
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { bancos, textoPuro, type Banco } from '../../lib/questoes';
