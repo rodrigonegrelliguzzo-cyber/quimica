@@ -209,7 +209,7 @@ section { padding-block: 2.6rem; }
 mark {
   --mt: 255 222 0;
   color: inherit;
-  margin: 0 -.28em; padding: .02em .28em .06em;
+  margin: 0 -.1em; padding: .02em .24em .06em;
   border-radius: .8em .3em .9em .25em;
   background: linear-gradient(to right,
     rgb(var(--mt) / calc(.15 * var(--mt-a))),
