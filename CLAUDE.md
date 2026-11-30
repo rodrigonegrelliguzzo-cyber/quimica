@@ -54,7 +54,8 @@ Regra de escrita: um conceito por bloco, frases curtas, termo técnico em **negr
 | `<Caixa tipo="praticar">` | amarelo — prática no meio da aula |
 | `<Caixa tipo="verifique">` | roxo — fechamento |
 | `rotulo="..."` | troca o rótulo padrão da caixa, mantendo a cor |
-| `<Nota>` | nota manuscrita na margem — a voz do professor |
+| `<Nota>` | o mascote comentando, com o rosto dele e um balão — a voz do professor |
+| `<Mascote fala="..." />` | mascote de corpo inteiro com balão; usado na capa (fala = gancho), no mapa e na próxima aula |
 | `<Quiz aula="aula-01" id="..." rotulo="...">` | múltipla escolha que corrige na hora |
 | `<Verificacao aula="aula-01" />` | lista as questões abertas de prática, com resposta escondida |
 | `<Video id="link ou id do YouTube" titulo="..." />` | vídeo não listado, via youtube-nocookie, só carrega ao clicar |
@@ -80,6 +81,8 @@ Armadilhas:
 - `id` dentro do SVG precisa ser único na página (ex.: gradiente). Para o resto, use `data-el`.
 
 ## Identidade visual
+
+O mascote (cientista de jaleco, óculos de proteção na cabeça) é do professor. Ficam em `public/mascote/`: `mascote.png` (corpo inteiro, fundo transparente) e `mascote-rosto.png` (recorte do rosto para as notas). Ele fica de pé sobre a linha de baixo da capa e fala sempre por balão; a imagem é decorativa (`alt=""`) e o texto do balão é o conteúdo. Ao trocar a imagem por uma versão maior, manter o fundo transparente e conferir o rabicho do balão apontando para a cabeça.
 
 Tokens em `src/styles/caderno.css`: papel creme `#fffdf4` com pauta `#dfeaf5`, tinta `#16324f`, caneta `#1f6feb`, marca-texto `#ffe94a`. No tema escuro ("caderno à noite") só os tokens mudam. Fontes servidas pelo próprio site (Oswald nos títulos, Source Sans 3 no corpo, Caveat nas notas) — nenhuma requisição a terceiros além do YouTube, e só quando o aluno aperta o play.
 

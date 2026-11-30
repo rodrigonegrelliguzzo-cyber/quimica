@@ -1,4 +1,8 @@
 ---
-// A nota lateral manuscrita — a voz do professor na margem do caderno.
+// A nota da margem: o mascote comentando a aula, com a voz do professor.
+import { url } from '../lib/url';
 ---
-<div class="nota"><slot /></div>
+<aside class="nota">
+  <img class="rosto" src={url('mascote/mascote-rosto.png')} alt="" width="78" height="78" decoding="async" />
+  <div class="fala"><slot /></div>
+</aside>

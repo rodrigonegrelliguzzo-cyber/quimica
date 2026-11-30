@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { curso } from '../../data/curso';
 import { url } from '../../lib/url';
+import Mascote from '../../components/Mascote.astro';
 
 export async function getStaticPaths() {
   const aulas = await getCollection('aulas');
@@ -16,14 +17,16 @@ const serie = curso.find((s) => s.id === d.serie);
 ---
 <Base titulo={`Aula ${d.numero} — ${d.titulo}`} descricao={d.resumo}>
   <div class="cover">
-    <div class="wrap">
-      <div class="eyebrow">{serie?.nome ?? d.serie} · Unidade {d.unidade} · Aula {d.numero}</div>
-      <h1>{d.titulo}</h1>
-      <p class="sub">{d.gancho}</p>
+    <div class="wrap capa">
+      <div class="capa-topo">
+        <div class="eyebrow">{serie?.nome ?? d.serie} · Unidade {d.unidade} · Aula {d.numero}</div>
+        <h1>{d.titulo}</h1>
+      </div>
+      <Mascote fala={d.gancho} />
       <div class="meta">
         <span>{d.habilidade}</span>
         <span>{d.duracao} minutos</span>
-        <a href={url('')}>← voltar ao caderno</a>
+        <a href={url('')}>Voltar ao caderno</a>
       </div>
     </div>
   </div>
@@ -32,10 +35,10 @@ const serie = curso.find((s) => s.id === d.serie);
   </main>
   {d.proxima && (
     <section class="prox">
-      <div class="wrap">
-        <div class="eyebrow">Na próxima aula</div>
-        <p class="big">{d.proxima.pergunta}</p>
-        <p style="color:var(--pen)">→ {d.proxima.tema}</p>
+      <div class="wrap capa">
+        <div class="capa-topo"><div class="eyebrow">Na próxima aula</div></div>
+        <Mascote fala={d.proxima.pergunta} />
+        <p class="meta">{d.proxima.tema}</p>
       </div>
     </section>
   )}

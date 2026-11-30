@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { curso } from '../data/curso';
 import { url } from '../lib/url';
+import Mascote from '../components/Mascote.astro';
 
 const aulas = await getCollection('aulas');
 const achar = (serie: string, unidade: number, numero: number) =>
@@ -10,10 +11,13 @@ const achar = (serie: string, unidade: number, numero: number) =>
 ---
 <Base titulo="Caderno de Química">
   <div class="cover">
-    <div class="wrap">
-      <div class="eyebrow">Ensino Médio · Currículo SEDU-ES</div>
-      <h1>Caderno de Química</h1>
-      <p class="sub">Aulas com animações, exercícios que corrigem na hora e questões de ENEM.</p>
+    <div class="wrap capa">
+      <div class="capa-topo">
+        <div class="eyebrow">Ensino Médio · Currículo SEDU-ES</div>
+        <h1>Caderno de Química</h1>
+        <p class="sub">Aulas com animações, exercícios que corrigem na hora e questões de ENEM.</p>
+      </div>
+      <Mascote fala="Toda aula começa com uma pergunta. Escolha uma aí embaixo." />
       <div class="meta"><span>Prof. Dr. Rodrigo Guzzo</span></div>
     </div>
   </div>

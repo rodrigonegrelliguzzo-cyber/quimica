@@ -1,0 +1,14 @@
+---
+// O mascote do caderno com um balão de fala. A imagem é decorativa; o conteúdo é o texto do balão.
+// Os dois elementos entram direto no grid de quem o usa (.capa), por isso o invólucro usa display: contents.
+import { url } from '../lib/url';
+
+interface Props {
+  fala: string;
+}
+const { fala } = Astro.props;
+---
+<div class="mascote">
+  <p class="balao">{fala}</p>
+  <img class="boneco" src={url('mascote/mascote.png')} alt="" width="113" height="321" decoding="async" />
+</div>
