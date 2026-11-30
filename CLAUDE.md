@@ -80,6 +80,8 @@ Cada cena tem duas partes:
 1. **O desenho**, em `src/cenas/Nome.astro`, dentro de `<Cena nome="..." viewBox="..." rotulo="..." legenda="...">`. Todo elemento que se move leva `data-el="chave"`.
 2. **O movimento**, em `src/scripts/cenas.ts`: uma função `nome(p, el)` no objeto `CENAS`, com `p` indo de 0 a 1. Ela posiciona os elementos por quadro, sem animação CSS.
 
+Tamanho: a cena é uma ilustração no meio do texto, não um pôster. O desenho tem no máximo 220 px de altura e o cartão no máximo 460 px de largura (340 px quando o `viewBox` é mais alto que largo). Pedido do professor: não aumentar.
+
 Coreografia que funciona em sala: o movimento acontece nos primeiros ~45% da volta e o resto é repouso no estado final — é esse estado que ensina. A cena começa parada no último quadro e toca sozinha quando entra na tela (exceto com `prefers-reduced-motion`).
 
 Armadilhas:

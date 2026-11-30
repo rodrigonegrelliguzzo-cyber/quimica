@@ -240,9 +240,12 @@ th { font-family: var(--display); font-weight: 500; text-transform: uppercase; f
 td { font-variant-numeric: tabular-nums; }
 
 /* ---------- cena animada ---------- */
-.demo { border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); overflow: hidden; margin: 0; }
+.demo { border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); overflow: hidden;
+  width: 100%; max-width: 460px; margin: 0 auto; }
+/* Cena do tamanho de uma ilustração no meio do texto: desenho com no máximo 220 px de altura, centralizado. */
+.demo.em-pe { max-width: 340px; }
 .demo .stage { background: repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule) 27px 28px); }
-.demo svg { display: block; width: 100%; height: auto; }
+.demo svg { display: block; width: 100%; height: auto; max-height: 220px; }
 .demo .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; padding: .55rem .8rem; border-top: 1.5px solid var(--line);
   background: var(--surface-2); min-width: 0; }
 /* legenda desce para a linha de baixo quando sobra pouco espaço ao lado dos controles */

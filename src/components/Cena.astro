@@ -3,8 +3,11 @@
 // Começa parada no último quadro — o estado que ensina — e toca sozinha quando entra na tela.
 interface Props { nome: string; viewBox: string; rotulo: string; legenda: string }
 const { nome, viewBox, rotulo, legenda } = Astro.props;
+// desenho em pé (copo, martelo) ganha um cartão mais estreito
+const [, , largura, altura] = viewBox.trim().split(/\s+/).map(Number);
+const emPe = altura > largura;
 ---
-<figure class="demo" data-cena={nome}>
+<figure class:list={['demo', { 'em-pe': emPe }]} data-cena={nome}>
   <div class="stage">
     <svg viewBox={viewBox} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={rotulo}>
       <slot />
