@@ -1,0 +1,190 @@
+---
+titulo: Mudanças de estado
+numero: 2
+serie: 1-serie
+tema: propriedades
+habilidade: EM13CNT101QUIa/ES
+duracao: 50
+resumo: Transformação física, as seis mudanças de estado e a curva de aquecimento.
+gancho: A temperatura muda a identidade da matéria?
+proxima:
+  pergunta: A água que você bebeu hoje já foi nuvem?
+  tema: O ciclo da água
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Estados from '../../../cenas/Estados.astro';
+import CurvaAquecimento from '../../../cenas/CurvaAquecimento.astro';
+
+<p class="lead">Gelo, água e vapor parecem três coisas diferentes. No fim desta aula você vai saber por que são uma só.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Diferenciar transformação física de transformação química
+- Nomear as seis mudanças de estado e dizer quais absorvem e quais liberam energia
+- Ler uma curva de aquecimento e achar nela o ponto de fusão e o ponto de ebulição
+</Caixa>
+
+## O gancho
+
+Na Aula 1, cada material tinha a sua impressão digital: densidade, ponto de fusão, ponto de ebulição.
+
+Agora pega um cubo de gelo. Na sua mão, ele vira água. No fogo, a água vira vapor e some no ar.
+
+<Nota>Três aparências diferentes. Continua sendo a mesma substância? Guarda essa pergunta — ela volta no fim.</Nota>
+
+## Física ou química?
+
+<Caixa tipo="definicao">
+<mark class="verde">**Transformação física**</mark> muda a forma, o tamanho ou o estado do material, mas a substância continua a mesma.
+
+<mark class="roxo">**Transformação química**</mark> produz substâncias **novas**, que não existiam antes.
+</Caixa>
+
+<div class="tw">
+
+| Acontecimento | Tipo | Por quê |
+| --- | --- | --- |
+| Gelo derretendo | física | continua sendo água |
+| Bloco de granito cortado em placas | física | a rocha é a mesma, mudou só a forma |
+| Açúcar dissolvido no café | física | o açúcar continua lá, espalhado na água |
+| Papel queimando | química | vira cinza, gás carbônico e vapor d'água |
+| Prego enferrujando | química | aparece uma substância nova, a ferrugem |
+
+</div>
+
+<Caixa tipo="cuidado">
+"Sumir" não é virar outra coisa. A água da roupa no varal some, mas continua sendo água — agora espalhada no ar, como vapor.
+</Caixa>
+
+## Os três estados
+
+<Caixa tipo="definicao">
+Toda matéria é feita de **partículas** que não param de se mexer. De um estado para outro, muda **quanto** elas se agitam e **quão perto** ficam umas das outras.
+</Caixa>
+
+<Estados />
+
+<div class="tw">
+
+| Estado | Forma | Volume | As partículas |
+| --- | --- | --- | --- |
+| **Sólido** | própria | próprio | bem juntas, vibram no lugar |
+| **Líquido** | a do recipiente | próprio | juntas, mas deslizam umas sobre as outras |
+| **Gasoso** | a do recipiente | ocupa todo o espaço | afastadas, voam em todas as direções |
+
+</div>
+
+<Nota>Por isso você não atravessa a parede, mergulha na piscina e anda pelo ar o dia inteiro sem nem perceber.</Nota>
+
+## As seis mudanças
+
+Aquecer dá energia às partículas: elas se agitam mais e se afastam. Resfriar tira energia: elas se acalmam e se aproximam.
+
+<div class="tw">
+
+| Mudança | De → para | Exemplo |
+| --- | --- | --- |
+| **Fusão** | sólido → líquido | gelo derretendo no copo |
+| **Solidificação** | líquido → sólido | água virando gelo no congelador |
+| **Vaporização** | líquido → gasoso | água fervendo na chaleira |
+| **Condensação** | gasoso → líquido | gotinhas por fora da lata gelada |
+| **Sublimação** | sólido → gasoso | gelo-seco virando gás sem passar pelo líquido |
+| **Ressublimação** | gasoso → sólido | gelo se formando nas paredes do congelador |
+
+</div>
+
+<Caixa tipo="definicao">
+Fusão, vaporização e sublimação <mark class="laranja">**absorvem energia**</mark>: as partículas precisam ganhar agitação.
+
+Solidificação, condensação e ressublimação <mark class="azul">**liberam energia**</mark>: as partículas perdem agitação.
+</Caixa>
+
+<Caixa tipo="dia">
+Por que o suor refresca? Para evaporar, a água do suor **absorve energia** da sua pele. A pele perde calor e você sente frio — o mesmo vale para sair da piscina num dia de vento.
+</Caixa>
+
+<Nota>A "fumaça" branca do gelo-seco não é o gás carbônico: ele é invisível. A névoa é vapor d'água do ar que esfriou perto do gelo-seco e condensou.</Nota>
+
+### A vaporização tem três jeitos
+
+<Caixa tipo="cuidado">
+**Evaporação** acontece devagar, só na superfície do líquido, em qualquer temperatura — a roupa secando no varal.
+
+**Ebulição** acontece na temperatura de ebulição, com bolhas se formando no líquido inteiro — a água fervendo na panela.
+
+**Calefação** é a vaporização instantânea: a gota que cai na chapa muito quente e "dança" antes de sumir.
+</Caixa>
+
+<Quiz aula="1-serie/aula-02" id="praticar-lata" />
+
+## A curva de aquecimento
+
+Pega um bloco de gelo a −20 °C e aquece sempre com a mesma chama. Anotando a temperatura de tempo em tempo, o gráfico sai assim:
+
+<CurvaAquecimento />
+
+<Caixa tipo="definicao">
+Enquanto uma **substância pura** muda de estado, a temperatura fica parada. Na curva, isso aparece como um <mark>**patamar**</mark>: a linha deita até o estado mudar por completo.
+</Caixa>
+
+<Caixa tipo="dia">
+Os patamares da água estão em **0 °C** e **100 °C**: o ponto de fusão e o ponto de ebulição, as constantes da Aula 1. É por isso que dá para reconhecer uma substância pelo gráfico.
+</Caixa>
+
+<Nota>O patamar da ebulição é bem mais comprido que o da fusão: afastar as partículas até virar gás gasta muito mais energia do que só soltá-las para virar líquido.</Nota>
+
+## A pressão também conta
+
+Os 100 °C valem ao nível do mar. Mudou a pressão em cima do líquido, muda o ponto de ebulição.
+
+<Caixa tipo="definicao">
+**Mais pressão**, ponto de ebulição **mais alto**. **Menos pressão**, ponto de ebulição **mais baixo**.
+</Caixa>
+
+<div class="tw">
+
+| Onde | Pressão | A água ferve a |
+| --- | --- | --: |
+| Dentro da panela de pressão | cerca de 2 atm | perto de 120 °C |
+| Na praia, em Vitória | 1 atm | 100 °C |
+| No alto do Pico da Bandeira, a quase 2.900 m | cerca de 0,7 atm | perto de 90 °C |
+
+</div>
+
+<Caixa tipo="dia">
+Por isso o feijão cozinha tão mais rápido na panela de pressão: a água lá dentro passa de 100 °C. E no alto do Pico da Bandeira, na divisa com Minas, o macarrão demora mais para ficar pronto.
+</Caixa>
+
+## O mapa da aula
+
+<div class="tw">
+
+| Ideia | Em uma frase |
+| --- | --- |
+| **Transformação física** | muda o estado ou a forma, não a substância |
+| **Estados físicos** | sólido, líquido e gasoso: partículas mais ou menos agitadas |
+| **Aquecer** | fusão, vaporização e sublimação absorvem energia |
+| **Resfriar** | solidificação, condensação e ressublimação liberam energia |
+| **Patamar** | na mudança de estado de uma substância pura, a temperatura para |
+| **Pressão** | mais pressão, ponto de ebulição mais alto |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="A temperatura muda a identidade?">
+Não. Gelo, água líquida e vapor são a **mesma substância**: água, H₂O. A temperatura muda o **estado físico** — o jeito como as partículas se arrumam e se mexem —, não quem elas são.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Quando a identidade muda">
+Se aparece substância nova, é transformação química: o papel que queima, o prego que enferruja, o ovo que cozinha. Esse assunto volta no 2º trimestre.
+</Caixa>
+
+<Nota>A prova adora perguntar se derreter é reação química. Agora você sabe: não é.</Nota>
+
+<Verificacao aula="1-serie/aula-02" />
+
+<Quiz aula="1-serie/aula-02" id="enem-2010-58" rotulo="Agora uma do ENEM" />

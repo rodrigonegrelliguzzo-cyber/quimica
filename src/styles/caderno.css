@@ -435,6 +435,8 @@ dialog.curio::backdrop { background: rgb(12 22 34 / .62); }
 .demo svg .txt-soft { fill: var(--ink-soft); font-family: var(--body); }
 .demo svg .txt-ok { fill: var(--ok); font-family: var(--hand); font-weight: 700; }
 .demo svg .txt-no { fill: var(--no); font-family: var(--hand); font-weight: 700; }
+/* rótulo sobre desenho colorido: contorno da cor do papel para ler em cima de qualquer fundo */
+.demo svg .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
 
 /* ---------- página de teste ---------- */
 .teste { border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); padding: 1rem 1.05rem;

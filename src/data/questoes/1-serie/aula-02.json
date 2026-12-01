@@ -1,0 +1,141 @@
+{
+  "aula": "1-serie/aula-02",
+  "titulo": "Mudanças de estado",
+  "questoes": [
+    {
+      "id": "praticar-lata",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Num dia quente, você tira uma lata de refrigerante da geladeira. Em poucos minutos, ela fica coberta de gotinhas por fora.</p><p>De onde vêm essas gotas?</p>",
+      "alternativas": [
+        "O refrigerante atravessou o alumínio da lata.",
+        "O vapor d'água do ar condensou ao tocar a lata fria.",
+        "O gelo da geladeira derreteu em cima da lata.",
+        "O gás do refrigerante virou líquido do lado de fora."
+      ],
+      "correta": 1,
+      "explicacao": "O ar tem vapor d'água invisível. Ao encostar na lata gelada, ele perde energia e condensa: passa de gasoso para líquido. A lata não está suando."
+    },
+    {
+      "id": "enem-2010-58",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Sob pressão normal (ao nível do mar), a água entra em ebulição à temperatura de 100 ºC. Tendo por base essa informação, um garoto residente em uma cidade litorânea fez a seguinte experiência:</p><p>• Colocou uma caneca metálica contendo água no fogareiro do fogão de sua casa.</p><p>• Quando a água começou a ferver, encostou cuidadosamente a extremidade mais estreita de uma seringa de injeção, desprovida de agulha, na superfície do líquido e, erguendo o êmbolo da seringa, aspirou certa quantidade de água para seu interior, tapando-a em seguida.</p><p>• Verificando após alguns instantes que a água da seringa havia parado de ferver, ele ergueu o êmbolo da seringa, constatando, intrigado, que a água voltou a ferver após um pequeno deslocamento do êmbolo.</p><p>Considerando o procedimento anterior, a água volta a ferver porque esse deslocamento</p>",
+      "alternativas": [
+        "permite a entrada de calor do ambiente externo para o interior da seringa.",
+        "provoca, por atrito, um aquecimento da água contida na seringa.",
+        "produz um aumento de volume que aumenta o ponto de ebulição da água.",
+        "proporciona uma queda de pressão no interior da seringa que diminui o ponto de ebulição da água.",
+        "possibilita uma diminuição da densidade da água que facilita sua ebulição."
+      ],
+      "correta": 3,
+      "explicacao": "Ao puxar o êmbolo, o espaço dentro da seringa aumenta e a pressão sobre a água cai. Com menos pressão, o ponto de ebulição fica abaixo da temperatura em que a água já está — e ela volta a ferver.",
+      "fonte": "ENEM 2010 · 1º dia · caderno azul · questão 58"
+    },
+    {
+      "id": "av-congelador",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Nas paredes do congelador forma-se uma camada de gelo a partir do vapor d'água do ar, sem que a água passe pelo estado líquido.</p><p>Essa mudança de estado se chama</p>",
+      "alternativas": ["fusão.", "condensação.", "ressublimação.", "solidificação."],
+      "correta": 2,
+      "explicacao": "Do gasoso direto para o sólido é ressublimação (também chamada de deposição).",
+      "pontos": 1
+    },
+    {
+      "id": "av-energia",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Quais mudanças de estado absorvem energia?</p>",
+      "alternativas": [
+        "Fusão, vaporização e sublimação.",
+        "Fusão, condensação e solidificação.",
+        "Vaporização, condensação e ressublimação.",
+        "Solidificação, sublimação e fusão."
+      ],
+      "correta": 0,
+      "explicacao": "As mudanças no sentido do aquecimento — sólido → líquido → gasoso, e sólido → gasoso — precisam de energia para agitar mais as partículas.",
+      "pontos": 1
+    },
+    {
+      "id": "av-patamar",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Na curva de aquecimento de uma substância pura, a temperatura fica parada em 80 °C durante 10 minutos, embora o aquecimento continue.</p><p>Nesse intervalo, a substância está</p>",
+      "alternativas": [
+        "toda no estado sólido.",
+        "mudando de estado, com dois estados físicos ao mesmo tempo.",
+        "passando por uma reação química.",
+        "perdendo a energia que recebe."
+      ],
+      "correta": 1,
+      "explicacao": "Patamar na curva de uma substância pura é mudança de estado: a energia recebida vai para separar as partículas, não para subir a temperatura.",
+      "pontos": 1
+    },
+    {
+      "id": "av-pressao",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Em qual destes lugares a água pura ferve na temperatura mais baixa?</p>",
+      "alternativas": [
+        "Dentro de uma panela de pressão.",
+        "Numa praia de Vitória.",
+        "No alto do Pico da Bandeira.",
+        "Numa cozinha em Vila Velha, ao nível do mar."
+      ],
+      "correta": 2,
+      "explicacao": "Quanto mais alto, menor a pressão do ar e menor o ponto de ebulição. No alto do Pico da Bandeira, a quase 2.900 m, a água ferve perto de 90 °C.",
+      "pontos": 1
+    },
+    {
+      "id": "av-quimica",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual destes acontecimentos é uma transformação química?</p>",
+      "alternativas": [
+        "Gelo derretendo num copo.",
+        "Álcool evaporando da pele.",
+        "Palha de aço enferrujando na pia.",
+        "Bloco de granito sendo cortado em placas."
+      ],
+      "correta": 2,
+      "explicacao": "A ferrugem é uma substância nova, que não existia antes. Nos outros casos a substância continua a mesma: muda só o estado ou a forma.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Pensando nas partículas, explique por que um líquido toma a forma do copo e um sólido não.</p>",
+      "resposta": "No sólido as partículas ficam presas umas às outras e só vibram no lugar. No líquido continuam juntas, mas deslizam umas sobre as outras, então se acomodam no formato do recipiente."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Dê o nome da mudança de estado e diga se ela absorve ou libera energia: (a) a roupa secando no varal; (b) o vidro do carro embaçando por dentro numa manhã fria.</p>",
+      "resposta": "(a) Vaporização, do tipo evaporação: absorve energia. (b) Condensação: libera energia."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Uma curva de aquecimento tem patamares em 0 °C e em 100 °C. Que substância deve ser, e o que acontece em cada patamar?</p>",
+      "resposta": "Água pura. Em 0 °C acontece a fusão (sólido e líquido juntos); em 100 °C, a ebulição (líquido e gás juntos). Nos dois, a temperatura fica constante."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que o feijão cozinha mais rápido na panela de pressão?</p>",
+      "resposta": "Lá dentro a pressão fica maior que a do ambiente, e com mais pressão a água só ferve perto de 120 °C. Água mais quente cozinha mais depressa."
+    },
+    {
+      "id": "v5",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Derreter gelo é uma transformação física ou química? Justifique.</p>",
+      "resposta": "Física. Gelo e água líquida são a mesma substância, H₂O; mudou só o estado físico."
+    }
+  ]
+}

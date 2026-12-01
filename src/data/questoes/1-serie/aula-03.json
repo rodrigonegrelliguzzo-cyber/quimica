@@ -1,0 +1,108 @@
+{
+  "aula": "1-serie/aula-03",
+  "titulo": "O ciclo da água",
+  "questoes": [
+    {
+      "id": "praticar-neblina",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Numa manhã fria na região serrana do Espírito Santo, a neblina cobre a estrada.</p><p>A neblina é formada por</p>",
+      "alternativas": [
+        "vapor d'água, que é invisível.",
+        "gotinhas de água líquida.",
+        "fumaça de queimadas.",
+        "gás oxigênio que saiu das plantas."
+      ],
+      "correta": 1,
+      "explicacao": "Neblina é uma nuvem rente ao chão: o vapor do ar esfriou e condensou em gotinhas de água líquida. Se fosse vapor, você não veria nada."
+    },
+    {
+      "id": "enem-2009-ciclo",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O ciclo da água é fundamental para a preservação da vida no planeta. As condições climáticas da Terra permitem que a água sofra mudanças de fase e a compreensão dessas transformações é fundamental para se entender o ciclo hidrológico. Numa dessas mudanças, a água ou a umidade da terra absorve o calor do sol e dos arredores. Quando já foi absorvido calor suficiente, algumas das moléculas do líquido podem ter energia necessária para começar a subir para a atmosfera.</p><p>Disponível em: http://www.keroagua.blogspot.com. Acesso em: 30 mar. 2009 (adaptado).</p><p>A transformação mencionada no texto é a</p>",
+      "alternativas": ["fusão.", "liquefação.", "evaporação.", "solidificação.", "condensação."],
+      "correta": 2,
+      "explicacao": "A água líquida absorve energia do Sol e algumas moléculas escapam para o ar como vapor: passagem do líquido para o gasoso na superfície, em qualquer temperatura. É a evaporação.",
+      "fonte": "ENEM 2009 · prova cancelada (1ª versão, divulgada antes da aplicação) · Ciências da Natureza"
+    },
+    {
+      "id": "av-motor",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A principal fonte de energia que mantém o ciclo da água funcionando é</p>",
+      "alternativas": ["o calor do interior da Terra.", "a energia do Sol.", "o vento.", "a atração da Lua."],
+      "correta": 1,
+      "explicacao": "É a energia do Sol que evapora a água dos mares, rios e solos e faz as plantas transpirarem. A gravidade traz a água de volta.",
+      "pontos": 1
+    },
+    {
+      "id": "av-chaleira",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A \"fumacinha\" branca que sai do bico da chaleira é formada por</p>",
+      "alternativas": [
+        "vapor d'água.",
+        "gotinhas de água líquida, formadas pela condensação do vapor.",
+        "ar quente.",
+        "gás oxigênio que saiu da água."
+      ],
+      "correta": 1,
+      "explicacao": "O vapor que sai do bico é invisível; ao encontrar o ar mais frio, ele condensa em gotinhas — e as gotinhas a gente vê. É o mesmo que acontece na nuvem.",
+      "pontos": 1
+    },
+    {
+      "id": "av-sem-mudanca",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual etapa do ciclo da água acontece sem mudança de estado físico?</p>",
+      "alternativas": ["Evaporação.", "Condensação.", "Transpiração.", "Escoamento."],
+      "correta": 3,
+      "explicacao": "No escoamento a água líquida só muda de lugar: desce pela superfície até os rios e o mar. As outras três envolvem passagem entre líquido e gasoso.",
+      "pontos": 1
+    },
+    {
+      "id": "av-alagamento",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Em cidades com muito asfalto e concreto, os alagamentos depois de uma chuva forte são mais comuns porque</p>",
+      "alternativas": [
+        "a evaporação aumenta.",
+        "a infiltração diminui e mais água escorre pela superfície.",
+        "chove mais nas cidades do que no campo.",
+        "a condensação passa a acontecer no chão."
+      ],
+      "correta": 1,
+      "explicacao": "Asfalto e concreto não deixam a água entrar no solo. Sem infiltração, quase toda a chuva escoa ao mesmo tempo pelas ruas.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Explique por que a nuvem que você vê no céu não é feita de vapor d'água.</p>",
+      "resposta": "Vapor d'água é invisível. A nuvem é feita de gotinhas de água líquida — e, nas partes mais frias, de cristais de gelo — que se formaram quando o vapor esfriou."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Que mudança de estado acontece na evaporação e na condensação? Em qual delas a água absorve energia?</p>",
+      "resposta": "Evaporação: líquido → gasoso, absorve energia. Condensação: gasoso → líquido, libera energia."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que desmatar uma floresta pode diminuir a quantidade de vapor que vai para a atmosfera?</p>",
+      "resposta": "Porque as plantas soltam vapor pelas folhas, na transpiração. Menos plantas, menos transpiração, menos vapor no ar."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Parte da chuva não chega aos rios pela superfície. Para onde ela vai, e por que isso importa?</p>",
+      "resposta": "Ela infiltra no solo e abastece o lençol freático, a água subterrânea que alimenta nascentes, poços e os próprios rios nos meses sem chuva."
+    }
+  ]
+}

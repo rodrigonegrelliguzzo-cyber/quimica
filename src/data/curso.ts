@@ -42,8 +42,8 @@ export const series: Serie[] = [
         id: 'propriedades', trimestre: 1, titulo: 'Propriedades dos materiais e substâncias', paginas: [12, 13, 14],
         aulas: [
           { numero: 1, titulo: 'A identidade dos materiais', resumo: 'Propriedades físicas que identificam cada material' },
-          { numero: 2, titulo: 'Mudanças de estado', resumo: 'Transformações físicas e curvas de aquecimento' },
-          { numero: 3, titulo: 'O ciclo da água', resumo: 'Transformações físicas na natureza' },
+          { numero: 2, titulo: 'Mudanças de estado', resumo: 'Transformação física, as seis mudanças de estado e a curva de aquecimento' },
+          { numero: 3, titulo: 'O ciclo da água', resumo: 'As mudanças de estado que levam a água do mar à nuvem e de volta' },
           { numero: 4, titulo: 'Substância pura × mistura', resumo: 'Simples, composta, homogênea e heterogênea' },
           { numero: 5, titulo: 'Misturas eutéticas e azeotrópicas', resumo: 'Como as misturas mudam de estado' },
           { numero: 6, titulo: 'Gráficos de solubilidade', resumo: 'Leitura e interpretação' },

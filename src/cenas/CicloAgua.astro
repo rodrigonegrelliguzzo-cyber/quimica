@@ -1,0 +1,73 @@
+---
+// O ciclo da água numa paisagem: o Sol esquenta o mar e a planta (evaporação e transpiração),
+// o vapor sobe e vira nuvem (condensação), chove na serra (precipitação), a água desce pelo rio
+// até o mar (escoamento) e entra no solo (infiltração). No estado final tudo acontece ao mesmo tempo.
+import Cena from '../components/Cena.astro';
+
+const onda = (x: number, y: number) => `M ${x} ${y} q 9 -14 0 -28 q -9 -14 0 -28 q 9 -14 0 -28`;
+const raios = Array.from({ length: 8 }, (_, i) => {
+  const a = (i * Math.PI) / 4;
+  return `M ${(75 + Math.cos(a) * 40).toFixed(1)} ${(62 + Math.sin(a) * 40).toFixed(1)} L ${(75 + Math.cos(a) * 54).toFixed(1)} ${(62 + Math.sin(a) * 54).toFixed(1)}`;
+});
+const gotas = Array.from({ length: 9 }, (_, i) => 428 + i * 12);
+---
+<Cena nome="ciclo" viewBox="0 0 640 360" duracao={8000}
+  rotulo="Paisagem com o Sol, o mar, uma árvore, uma serra e um rio. O Sol aquece o mar e a árvore e o vapor sobe; o vapor vira nuvem; a nuvem chove sobre a serra; a água desce pelo rio até o mar e parte entra no solo."
+  legenda="A mesma água, mudando de estado e de lugar.">
+  <!-- Sol -->
+  <g data-el="raios" stroke="#f5b921" stroke-width="6" stroke-linecap="round">
+    {raios.map((d) => <path d={d} />)}
+  </g>
+  <circle cx="75" cy="62" r="30" fill="#ffd24a" class="inkf" style="stroke-width:3.5" />
+
+  <!-- mar -->
+  <path d="M 0 292 Q 30 284 60 292 T 120 292 T 180 292 T 240 292 L 262 360 L 0 360 Z" fill="#5bc8f5" fill-opacity=".55" />
+  <path d="M 0 292 Q 30 284 60 292 T 120 292 T 180 292 T 240 292" stroke="#2f86c9" stroke-width="4" fill="none" stroke-linecap="round" />
+
+  <!-- terra e serra -->
+  <path d="M 236 300 Q 300 296 340 290 L 420 230 Q 470 160 520 150 Q 575 170 640 228 L 640 360 L 256 360 Z" fill="#9bc47a" class="inkf" style="stroke-width:3.5" />
+  <path d="M 262 336 Q 400 330 640 334 L 640 360 L 268 360 Z" fill="#7a5c3e" fill-opacity=".35" />
+
+  <!-- rio: o leito e a correnteza -->
+  <path d="M 488 182 Q 470 230 420 250 Q 360 272 330 286 Q 290 300 244 300" stroke="#2f86c9" stroke-width="8" fill="none" stroke-linecap="round" />
+  <path data-el="correnteza" d="M 488 182 Q 470 230 420 250 Q 360 272 330 286 Q 290 300 244 300" stroke="#dff4ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="10 14" opacity="0" />
+
+  <!-- árvore -->
+  <rect x="294" y="248" width="11" height="44" fill="#7a5c3e" class="inkf" style="stroke-width:3" />
+  <circle cx="300" cy="236" r="24" fill="#4f9a4a" class="inkf" style="stroke-width:3" />
+
+  <!-- infiltração -->
+  <g data-el="infiltra" stroke="#2f86c9" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="3 7" fill="none" opacity="0">
+    <path d="M 372 300 L 372 340" /><path d="M 402 296 L 402 340" /><path d="M 432 290 L 432 340" />
+  </g>
+
+  <!-- vapor do mar e da árvore -->
+  <g data-el="vap-mar" stroke="#8fb3cc" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0">
+    <path d={onda(112, 276)} /><path d={onda(152, 276)} /><path d={onda(192, 276)} />
+  </g>
+  <g data-el="vap-arv" stroke="#8fb3cc" stroke-width="4" stroke-linecap="round" fill="none" opacity="0">
+    <path d={onda(286, 206)} /><path d={onda(316, 206)} />
+  </g>
+
+  <!-- nuvem -->
+  <g data-el="nuvem" opacity="0" transform="translate(470,92)">
+    <g data-el="nuvem-cor" fill="#f4f7fa" class="inkf" style="stroke-width:3">
+      <path d="M -62 22 Q -78 20 -76 2 Q -74 -16 -54 -14 Q -50 -40 -22 -38 Q -6 -58 20 -44 Q 46 -54 56 -28 Q 80 -26 78 -2 Q 78 22 56 22 Z" />
+    </g>
+  </g>
+
+  <!-- chuva -->
+  <g stroke="#2f86c9" stroke-width="4" stroke-linecap="round">
+    {gotas.map((x, i) => <path data-el={`gota${i}`} d={`M ${x} 0 l -4 12`} opacity="0" />)}
+  </g>
+
+  <!-- rótulos -->
+  <g class="txt halo" font-size="20">
+    <text data-el="t-evap" x="150" y="148" text-anchor="middle" opacity="0">evaporação</text>
+    <text data-el="t-transp" x="304" y="140" text-anchor="middle" opacity="0">transpiração</text>
+    <text data-el="t-cond" x="470" y="32" text-anchor="middle" opacity="0">condensação</text>
+    <text data-el="t-prec" x="636" y="146" text-anchor="end" opacity="0">precipitação</text>
+    <text data-el="t-esc" x="344" y="322" text-anchor="middle" opacity="0">escoamento</text>
+    <text data-el="t-inf" x="520" y="352" text-anchor="middle" opacity="0">infiltração</text>
+  </g>
+</Cena>

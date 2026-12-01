@@ -90,11 +90,13 @@ Firmado com o professor na Aula 1. Toda aula nova segue:
 | `<Curiosidade id="..." titulo="...">` | cartão que abre por cima da aula (fecha no botão, no Esc ou clicando fora); o conteúdo é MDX livre |
 | `<VerCuriosidade id="...">palavra</VerCuriosidade>` | abre a curiosidade de mesmo `id`; funciona no texto e dentro de tabela, com lampadinha |
 | `<Elemento z={74} simbolo="W" nome="Tungstênio">` | quadradinho da tabela periódica com uma lista de dados ao lado |
-| `<Densidade />`, `<Tenacidade />`, `<LaminaFio />`, `<Solubilidade />`, `<Condutividade />`, `<Lampada />` | cenas animadas (`Lampada`: filamento de ferro × tungstênio) |
+| `<Densidade />`, `<Tenacidade />`, `<LaminaFio />`, `<Solubilidade />`, `<Condutividade />`, `<Lampada />` | cenas da Aula 1 (`Lampada`: filamento de ferro × tungstênio, na curiosidade) |
+| `<Estados />`, `<CurvaAquecimento />` | Aula 2: partículas nos três estados; curva de aquecimento da água com os patamares |
+| `<CicloAgua />` | Aula 3: paisagem com evaporação, transpiração, condensação, precipitação, escoamento e infiltração |
 
 Curiosidade é para aprofundar, não para conteúdo que cai na prova: a aula tem que funcionar sem abrir o cartão. Cada uma tem dois gatilhos — um onde o termo aparece (ex.: a linha da tabela) e um explícito numa caixa ("Abra a curiosidade…"). Resposta escondida dentro dela usa `<details><summary>Ver resposta</summary>…</details>`.
 
-**Marca-texto nas palavras-chave:** `<mark>**Termo**</mark>` grifa em amarelo; `<mark class="verde|rosa|azul|laranja|roxo">` troca a cor. Amarelo vai no termo que está sendo definido. Dois conceitos que se opõem ganham duas cores (na Aula 1: dureza rosa × tenacidade azul, maleabilidade verde × ductilidade laranja) e mantêm essas cores sempre que voltarem. Não grifar frase inteira nem mais de um ou dois termos por caixa. Uma linha que **começa** com `<mark>` dentro de uma caixa vira bloco e o grifo ocupa a largura toda — comece a linha com texto.
+**Marca-texto nas palavras-chave:** `<mark>**Termo**</mark>` grifa em amarelo; `<mark class="verde|rosa|azul|laranja|roxo">` troca a cor. Amarelo vai no termo que está sendo definido. Dois conceitos que se opõem ganham duas cores e mantêm essas cores sempre que voltarem: dureza rosa × tenacidade azul e maleabilidade verde × ductilidade laranja (Aula 1); transformação física verde × química roxo e **absorve energia laranja × libera energia azul** (Aula 2 em diante — as mesmas cores das setas "aquecer" e "resfriar" da cena dos estados). Não grifar frase inteira nem mais de um ou dois termos por caixa. Uma linha que **começa** com `<mark>` dentro de uma caixa vira bloco e o grifo ocupa a largura toda — comece a linha com texto.
 
 **Títulos de seção** (`##` da aula) saem em lettering: letra de caneta com contorno de marca-texto, cor girando entre verde, roxo, azul e rosa. É automático, pelo CSS; não precisa marcar nada no MDX.
 
@@ -106,6 +108,8 @@ Cada cena tem duas partes:
 
 1. **O desenho**, em `src/cenas/Nome.astro`, dentro de `<Cena nome="..." viewBox="..." rotulo="..." legenda="...">`. Todo elemento que se move leva `data-el="chave"`.
 2. **O movimento**, em `src/scripts/cenas.ts`: uma função `nome(p, el)` no objeto `CENAS`, com `p` indo de 0 a 1. Ela posiciona os elementos por quadro, sem animação CSS.
+
+Cada volta dura 3,4 s; cena com várias etapas pede mais (`<Cena duracao={8000}>`). A cena repete enquanto está na tela, então movimento contínuo (partículas, chuva) usa frequências inteiras de `p` para a volta emendar sem pulo. Rótulo escrito sobre desenho colorido leva a classe `halo`.
 
 Tamanho: a cena é uma ilustração no meio do texto, não um pôster. O desenho tem no máximo 220 px de altura e o cartão no máximo 460 px de largura (340 px quando o `viewBox` é mais alto que largo). Pedido do professor: não aumentar.
 
@@ -142,4 +146,4 @@ O site publica cada banco em `/quimica/questoes/<serie>/aula-NN.json`. O script 
 
 - Fase 0 (testes num Chromebook de aluno): página em `/quimica/teste/`.
 - Site organizado por série e trimestre, com o currículo inteiro das três séries mapeado em temas.
-- Aula 1 da 1ª série publicada (tema Propriedades dos materiais, 1º trimestre). Aulas 2 a 7 do mesmo tema planejadas em `src/data/curso.ts`; os demais temas ainda sem aulas planejadas.
+- Aulas 1, 2 e 3 da 1ª série publicadas (tema Propriedades dos materiais, 1º trimestre). Aulas 4 a 7 do mesmo tema planejadas em `src/data/curso.ts`; os demais temas ainda sem aulas planejadas.

@@ -1,0 +1,167 @@
+---
+titulo: O ciclo da água
+numero: 3
+serie: 1-serie
+tema: propriedades
+habilidade: EM13CNT101QUIa/ES
+duracao: 50
+resumo: As mudanças de estado que levam a água do mar à nuvem, da nuvem ao rio e de volta ao mar.
+gancho: A água que você bebeu hoje já foi nuvem?
+proxima:
+  pergunta: Água mineral é uma substância pura?
+  tema: Substância pura e mistura
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Curiosidade from '../../../components/Curiosidade.astro';
+import VerCuriosidade from '../../../components/VerCuriosidade.astro';
+import CicloAgua from '../../../cenas/CicloAgua.astro';
+
+<p class="lead">A água da sua garrafa tem uma história bem mais longa que a sua. Hoje você vai aprender a contar essa história.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Descrever as etapas do ciclo da água e a mudança de estado de cada uma
+- Explicar de onde vem a energia que faz o ciclo girar
+- Representar o ciclo num esquema, com as mudanças de estado e a energia de cada etapa
+</Caixa>
+
+## O gancho
+
+A água da torneira na Grande Vitória sai de rios como o **Santa Maria da Vitória** e o **Jucu**. O rio se enche com a chuva. A chuva caiu de uma nuvem. E a nuvem?
+
+<Nota>Pensa: quantas mudanças de estado a água da sua garrafa já fez até chegar na sua mão? A conta está no fim da aula.</Nota>
+
+## O ciclo em uma frase
+
+<Caixa tipo="definicao">
+O <mark>**ciclo da água**</mark> (ou ciclo hidrológico) é o caminho que a água percorre entre o mar, o ar, a terra e os seres vivos, mudando de **estado** e de **lugar**.
+</Caixa>
+
+<CicloAgua />
+
+<Caixa tipo="dia">
+A quantidade de água do planeta quase não muda. No ciclo, ela não é criada nem destruída: só troca de estado e de endereço.
+</Caixa>
+
+## O motor
+
+<Caixa tipo="definicao">
+Quem faz o ciclo girar é a **energia do Sol**: ela esquenta a água e faz evaporar. A **gravidade** faz o resto — puxa a chuva para baixo e faz os rios descerem até o mar.
+</Caixa>
+
+## Subindo: evaporação e transpiração
+
+<Caixa tipo="definicao">
+<mark>**Evaporação**</mark>: a água de mares, rios, lagos e do solo absorve energia do Sol e vira vapor.
+
+**Transpiração**: as plantas puxam água do solo pelas raízes e soltam vapor pelas folhas.
+</Caixa>
+
+É a mesma vaporização da Aula 2 — e, como toda vaporização, **absorve energia**.
+
+<Nota>Uma floresta funciona como um borrifador gigante. A Mata Atlântica que ainda cobre parte do Espírito Santo devolve ao ar, pelas folhas, muita da água que a chuva trouxe.</Nota>
+
+<Caixa tipo="dia">
+O vapor que sai das florestas pode viajar milhares de quilômetros antes de virar chuva. Quer saber como? <VerCuriosidade id="rios-voadores">Abra a curiosidade dos rios voadores</VerCuriosidade>
+</Caixa>
+
+## Lá em cima: condensação
+
+<Caixa tipo="definicao">
+O ar úmido sobe e esfria. O vapor perde energia e vira gotinhas de água líquida: é a <mark>**condensação**</mark>. Bilhões dessas gotinhas juntas formam a **nuvem**.
+
+Nas partes mais frias da nuvem, o vapor pode virar direto cristal de gelo — a ressublimação da Aula 2.
+</Caixa>
+
+<Caixa tipo="cuidado">
+Nuvem não é vapor. O vapor d'água é invisível. O que você vê no céu — e na "fumacinha" do bico da chaleira — são gotinhas de água líquida, já condensadas.
+</Caixa>
+
+<Caixa tipo="dia">
+A neblina que cobre a estrada na região serrana de manhã cedo é uma nuvem que se formou rente ao chão. E o orvalho na grama é vapor do ar que condensou na folha fria durante a noite.
+</Caixa>
+
+<Quiz aula="1-serie/aula-03" id="praticar-neblina" />
+
+## Descendo: precipitação
+
+<Caixa tipo="definicao">
+Quando as gotinhas da nuvem se juntam e ficam pesadas demais, elas caem: é a <mark>**precipitação**</mark>. Pode vir como chuva, granizo ou neve.
+</Caixa>
+
+<Nota>Granizo é água que congelou dentro de nuvens de tempestade muito altas e frias. É uma solidificação acontecendo lá em cima.</Nota>
+
+## Na terra: escoamento e infiltração
+
+<Caixa tipo="definicao">
+Parte da chuva **escorre** pela superfície até os rios, e os rios levam a água ao mar: é o <mark>**escoamento**</mark>.
+
+Outra parte **infiltra** no solo e abastece o **lençol freático**, a água subterrânea que alimenta nascentes e poços.
+</Caixa>
+
+<Caixa tipo="dia">
+Asfalto e concreto não deixam a água entrar no solo. Numa cidade muito impermeabilizada, a chuva escorre toda de uma vez para as ruas — e vem o alagamento.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Mão na massa: desenhe o ciclo">
+No caderno, desenhe o ciclo da água com o Sol, o mar, uma nuvem, uma serra, um rio e uma árvore. Depois:
+
+1. Escreva o nome de cada etapa numa seta.
+2. Ao lado de cada seta, escreva a mudança de estado — por exemplo, líquido → gasoso. Se a água só muda de lugar, escreva "sem mudança de estado".
+3. Pinte de laranja as setas em que a água <mark class="laranja">absorve energia</mark> e de azul as que <mark class="azul">liberam energia</mark>.
+</Caixa>
+
+## O mapa do ciclo
+
+<div class="tw">
+
+| Etapa | Mudança de estado e energia | Onde você vê |
+| --- | --- | --- |
+| **Evaporação** | líquido → gasoso; absorve energia | mar ao sol, roupa secando |
+| **<VerCuriosidade id="rios-voadores">Transpiração</VerCuriosidade>** | líquido → gasoso, nas folhas; absorve energia | mata depois da chuva |
+| **Condensação** | gasoso → líquido; libera energia | nuvem, neblina, orvalho |
+| **Precipitação** | nenhuma: a água cai (no granizo, solidificação) | chuva, granizo |
+| **Escoamento** | nenhuma: a água muda de lugar | rio indo para o mar |
+| **Infiltração** | nenhuma: a água entra no solo | poço, nascente |
+
+</div>
+
+<Curiosidade id="rios-voadores" titulo="Rios que correm pelo céu">
+
+**Rios voadores** são correntes de ar úmido que carregam vapor d'água por milhares de quilômetros. Formam uma coluna de vapor com cerca de 3 km de altura e centenas de quilômetros de largura.
+
+Grande parte desse vapor vem do oceano Atlântico, trazida pelos ventos. Outra parte sai da floresta amazônica: da água que evapora do solo e da que as plantas soltam pela **transpiração**.
+
+Medido num ponto do trajeto, esse fluxo chegou a **3.200 m³ de água por segundo** — mais do que a vazão do rio São Francisco.
+
+Nos dias em que passa sobre a Amazônia, esse ar úmido leva mais umidade ao Centro-Oeste, ao Sudeste e ao Sul do Brasil e aumenta a chance de chuva por lá. O nome "rios voadores" foi cunhado pelo climatologista José Marengo, do Inpe.
+
+<Caixa tipo="praticar" rotulo="Pergunta para pensar">
+Se a floresta amazônica for derrubada, por que isso pode afetar a chuva no Sudeste, a milhares de quilômetros dali?
+
+<details>
+<summary>Ver resposta</summary>
+
+Porque parte do vapor que viaja nos rios voadores sai das árvores, pela transpiração. Menos floresta, menos vapor no ar — e menos umidade chegando ao Centro-Oeste, ao Sudeste e ao Sul.
+
+</details>
+</Caixa>
+
+<p class="fonte">Fonte: "Um rio que flui pelo ar", revista Pesquisa FAPESP.</p>
+
+</Curiosidade>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="A água que você bebeu já foi nuvem?">
+Quase com certeza, sim. A água da torneira vem de um rio, o rio vem da chuva, a chuva caiu de uma nuvem, e a nuvem se formou com vapor que subiu do mar, de outro rio ou de uma floresta. A água só muda de estado e de lugar — e faz isso há bilhões de anos.
+</Caixa>
+
+<Nota>A conta mínima: evaporou (líquido → gasoso) e condensou na nuvem (gasoso → líquido). Pelo menos duas mudanças de estado até a sua garrafa — e, se ela já foi granizo, mais algumas.</Nota>
+
+<Verificacao aula="1-serie/aula-03" />
+
+<Quiz aula="1-serie/aula-03" id="enem-2009-ciclo" rotulo="Agora uma do ENEM" />

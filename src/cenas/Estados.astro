@@ -1,0 +1,39 @@
+---
+// Os três estados físicos lado a lado, vistos "por dentro": no sólido as partículas vibram no lugar,
+// no líquido deslizam umas sobre as outras, no gasoso voam livres pela caixa inteira.
+// As posições de cada partícula saem do render em src/scripts/cenas.ts (estados).
+import Cena from '../components/Cena.astro';
+
+const caixas = [
+  { k: 's', x: 15, nome: 'Sólido' },
+  { k: 'l', x: 240, nome: 'Líquido' },
+  { k: 'g', x: 465, nome: 'Gasoso' },
+];
+const N = { s: 16, l: 16, g: 10 } as const;
+---
+<Cena nome="estados" viewBox="0 0 660 282"
+  rotulo="Três caixas com partículas de água: no sólido elas vibram arrumadas, no líquido deslizam juntas no fundo, no gasoso voam espalhadas pela caixa toda. Aquecer leva da esquerda para a direita; resfriar, da direita para a esquerda."
+  legenda="Mesma substância, partículas mais ou menos agitadas.">
+  <g stroke="#e8743b" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M 130 22 L 636 22" />
+    <path d="M 622 12 L 638 22 L 622 32" stroke-linejoin="round" />
+  </g>
+  <text x="15" y="29" class="txt" font-size="21" fill="#e8743b" style="fill:#e8743b">aquecer</text>
+
+  {caixas.map(({ k, x, nome }) => (
+    <g>
+      <text x={x + 90} y="62" text-anchor="middle" class="txt" font-size="24">{nome}</text>
+      {k === 'l' && <rect x={x + 3} y="128" width="174" height="101" fill="#5bc8f5" fill-opacity=".22" />}
+      <rect x={x} y="72" width="180" height="160" rx="6" class="ink" />
+      {Array.from({ length: N[k as keyof typeof N] }, (_, i) => (
+        <circle data-el={`${k}${i}`} cx={x + 90} cy="152" r="10.5" fill="#2f86c9" stroke="#16324f" stroke-width="2.5" />
+      ))}
+    </g>
+  ))}
+
+  <g stroke="#2f86c9" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M 24 258 L 530 258" />
+    <path d="M 38 248 L 22 258 L 38 268" stroke-linejoin="round" />
+  </g>
+  <text x="645" y="265" text-anchor="end" class="txt" font-size="21" style="fill:#2f86c9">resfriar</text>
+</Cena>

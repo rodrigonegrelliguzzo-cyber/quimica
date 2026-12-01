@@ -1,0 +1,42 @@
+---
+// Curva de aquecimento da água pura, de −20 °C a 120 °C, com aquecimento constante.
+// A linha é desenhada aos poucos; nos dois patamares a temperatura para — fusão a 0 °C, ebulição a 100 °C.
+// Proporções esquemáticas: o patamar da ebulição é mais longo que o da fusão, como na realidade.
+import Cena from '../components/Cena.astro';
+
+// eixo: tempo 0–100 → x 80–580; temperatura −20–120 °C → y 280–40
+const X = (t: number) => 80 + t * 5;
+const Y = (T: number) => 280 - (T + 20) * (240 / 140);
+// rótulo de cada trecho, em coordenadas do gráfico (x, y já calculados)
+const rotulos = [
+  { k: 'ra', x: X(13), y: 272, a: 'sólido', b: '' },
+  { k: 'rb', x: X(18), y: Y(0) - 36, a: 'fusão', b: 'sólido + líquido' },
+  { k: 'rc', x: X(30), y: Y(55), a: 'líquido', b: '' },
+  { k: 'rd', x: X(70), y: Y(100) - 36, a: 'ebulição', b: 'líquido + gás' },
+  { k: 're', x: X(95.5), y: Y(110) - 22, a: 'gás', b: '' },
+];
+---
+<Cena nome="curva" viewBox="0 0 600 330" duracao={6500}
+  rotulo="Gráfico de temperatura por tempo da água aquecida de menos 20 a 120 graus: a temperatura sobe, fica parada em 0 grau durante a fusão, sobe de novo, fica parada em 100 graus durante a ebulição e volta a subir no estado gasoso"
+  legenda="Na mudança de estado, a temperatura para.">
+  <g class="thin" stroke-dasharray="7 8" opacity=".55">
+    <path d={`M 80 ${Y(0)} L 580 ${Y(0)}`} />
+    <path d={`M 80 ${Y(100)} L 580 ${Y(100)}`} />
+  </g>
+  <path d="M 80 30 L 80 280 L 585 280" class="ink" />
+  <path d="M 72 42 L 80 28 L 88 42 M 573 272 L 587 280 L 573 288" class="ink" />
+  <text x="70" y={Y(0) + 7} text-anchor="end" class="txt" font-size="20">0 °C</text>
+  <text x="70" y={Y(100) + 7} text-anchor="end" class="txt" font-size="20">100 °C</text>
+  <text x="96" y="30" class="txt-soft" font-size="18">temperatura</text>
+  <text x="580" y="310" text-anchor="end" class="txt-soft" font-size="18">tempo (aquecendo sempre igual)</text>
+
+  <path data-el="linha" d={`M ${X(0)} ${Y(-20)}`} stroke="#e8743b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <circle data-el="ponto" cx={X(0)} cy={Y(-20)} r="9" fill="#e8743b" class="inkf" style="stroke-width:3" />
+
+  {rotulos.map(({ k, x, y, a, b }) => (
+    <g data-el={k} opacity="0">
+      <text x={x} y={y} text-anchor="middle" class="txt" font-size="21">{a}</text>
+      {b && <text x={x} y={y + 22} text-anchor="middle" class="txt-soft" font-size="16">{b}</text>}
+    </g>
+  ))}
+</Cena>
