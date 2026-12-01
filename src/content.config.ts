@@ -18,4 +18,19 @@ const aulas = defineCollection({
   }),
 });
 
-export const collections = { aulas };
+// Série "A história das moléculas": uma página de curiosidade por episódio do Reel do Instagram.
+// src/content/moleculas/ep-NN.mdx sai em /moleculas/ep-NN/.
+const moleculas = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/moleculas' }),
+  schema: z.object({
+    titulo: z.string(),
+    numero: z.number(),
+    resumo: z.string(),           // uma frase, aparece na lista da série
+    gancho: z.string(),           // pergunta de abertura, sai no balão do mascote
+    moleculas: z.array(z.string()), // nomes das moléculas do episódio
+    reel: z.string().url().optional(), // link do Reel no Instagram
+    leitura: z.number(),          // minutos de leitura
+  }),
+});
+
+export const collections = { aulas, moleculas };

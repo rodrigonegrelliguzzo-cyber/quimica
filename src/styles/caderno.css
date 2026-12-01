@@ -14,6 +14,7 @@
   --le1-t: #1f7a32; --le1-h: #bdf04f;  --le2-t: #6431b0; --le2-h: #d7c4ff;
   --le3-t: #0e5fae; --le3-h: #a6dcff;  --le4-t: #b5165a; --le4-h: #ffbdd6;
   --le5-h: #ffe03a;
+  --mol-o: #c8312b; --mol-n: #1f4fbf; --mol-hl: #ffd75a;
   --display: "Oswald", "Arial Narrow", sans-serif;
   --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   --hand: "Caveat", "Comic Sans MS", cursive;
@@ -30,6 +31,7 @@
     --mt-a: .5;
     --le1-t: #c9f26c; --le1-h: #2c4a14;  --le2-t: #d3c0ff; --le2-h: #3a2766;
     --le3-t: #9fdcff; --le3-h: #143a5c;  --le4-t: #ffb3d1; --le4-h: #5a1835;  --le5-h: #6a5300;
+    --mol-o: #ff8a80; --mol-n: #8ab4ff; --mol-hl: rgba(255, 215, 90, .38);
     color-scheme: dark;
   }
 }
@@ -43,6 +45,7 @@
   --mt-a: .5;
   --le1-t: #c9f26c; --le1-h: #2c4a14;  --le2-t: #d3c0ff; --le2-h: #3a2766;
   --le3-t: #9fdcff; --le3-h: #143a5c;  --le4-t: #ffb3d1; --le4-h: #5a1835;  --le5-h: #6a5300;
+  --mol-o: #ff8a80; --mol-n: #8ab4ff; --mol-hl: rgba(255, 215, 90, .38);
   color-scheme: dark;
 }
 
@@ -239,6 +242,22 @@ mark.roxo { --mt: 180 135 255; }
   background: var(--surface); border: 1.5px solid var(--line); border-right: 0; border-top: 0; transform: rotate(45deg); }
 .formula { font-family: var(--display); font-size: 1.3rem; }
 
+/* ---------- fórmulas estruturais (A história das moléculas) ----------
+   Desenho de livro sobre o papel: traço na cor da tinta, O e N coloridos, destaque em amarelo. */
+.mols { margin: 0; border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); overflow: hidden; }
+.mols-lista { display: flex; flex-wrap: wrap; justify-content: center; }
+.mol-item { flex: 1 1 15rem; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .1rem;
+  padding: 1rem .8rem .9rem; }
+.mol-item + .mol-item { border-left: 1.5px dashed var(--line); }
+.mol-desenho { display: flex; align-items: center; justify-content: center; min-height: 6rem; max-width: 100%; }
+.mol-desenho svg { display: block; max-width: 100%; height: auto; }
+.mol-nome { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-top: .45rem; }
+.mol-leg { font-size: .88rem; color: var(--ink-soft); }
+.mols figcaption { padding: .55rem .8rem; border-top: 1.5px solid var(--line); background: var(--surface-2); font-size: .86rem; color: var(--ink-soft); }
+@media (max-width: 560px) {
+  .mol-item + .mol-item { border-left: 0; border-top: 1.5px dashed var(--line); }
+}
+
 .tw { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); }
@@ -334,6 +353,11 @@ button:hover { background: var(--ink); color: var(--paper); }
 [data-cor="1"], [data-n="1"] { --le-t: var(--le1-t); --le-h: var(--le1-h); }
 [data-cor="2"], [data-n="2"] { --le-t: var(--le2-t); --le-h: var(--le2-h); }
 [data-cor="3"], [data-n="3"] { --le-t: var(--le3-t); --le-h: var(--le3-h); }
+[data-cor="4"] { --le-t: var(--le4-t); --le-h: var(--le4-h); }
+.extra-titulo { font-family: var(--display); text-transform: uppercase; letter-spacing: .17em; font-size: .76rem;
+  color: var(--ink-soft); margin-top: 1.2rem; }
+.serie-card.extra .numeral { font-size: 2.4rem; }
+.aula-corpo ol.aulas { padding-left: 0; margin-top: 0; }
 
 /* ---------- início: uma entrada por série ---------- */
 .series { display: flex; flex-direction: column; gap: 1rem; padding-block: 2.2rem 3rem; }
@@ -453,14 +477,17 @@ dialog.curio::backdrop { background: rgb(12 22 34 / .62); }
 .curio-corpo { display: flex; flex-direction: column; gap: .9rem; }
 .curio-corpo h3 { margin-top: .5rem; }
 .curio-corpo ol, .curio-corpo ul { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: .35rem; }
-.curio details > summary {
+.curio details > summary, .box details > summary {
   display: inline-block; cursor: pointer; list-style: none;
   font-family: var(--display); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
   border: 1.5px solid var(--ink); border-radius: 3px; padding: .22rem .5rem;
 }
-.curio details > summary::-webkit-details-marker { display: none; }
-.curio details[open] > summary { background: var(--ink); color: var(--paper); }
+.curio details > summary::-webkit-details-marker, .box details > summary::-webkit-details-marker { display: none; }
+.curio details[open] > summary, .box details[open] > summary { background: var(--ink); color: var(--paper); }
 .curio details > p { margin-top: .55rem; color: var(--pen); }
+.box details { color: var(--pen); margin-left: 1.2rem; }
+.box details > summary { color: var(--ink); margin-bottom: .35rem; }
+.box ol { margin: 0; padding-left: 1.2rem; }
 
 /* ficha do elemento: o quadradinho da tabela periódica */
 .elemento { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; }

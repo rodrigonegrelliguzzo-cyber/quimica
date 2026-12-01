@@ -1,0 +1,42 @@
+---
+// Um episódio de "A história das moléculas": src/content/moleculas/ep-NN.mdx sai em /moleculas/ep-NN/.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Mascote from '../../components/Mascote.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const eps = await getCollection('moleculas');
+  return eps.map((ep) => ({ params: { ep: ep.id }, props: { ep } }));
+}
+
+const { ep } = Astro.props;
+const { Content } = await render(ep);
+const d = ep.data;
+---
+<Base titulo={`Episódio ${d.numero} — ${d.titulo}`} descricao={d.resumo}>
+  <div class="cover">
+    <div class="wrap capa">
+      <div class="capa-topo">
+        <nav class="trilha" aria-label="Onde você está">
+          <a href={url('')}>Caderno de Química</a>
+          <a href={url('moleculas/')}>A história das moléculas</a>
+          <span>Episódio {d.numero}</span>
+        </nav>
+        <h1>{d.titulo}</h1>
+      </div>
+      <Mascote fala={d.gancho} />
+      <div class="meta">
+        <span>{d.moleculas.join(' · ')}</span>
+        <span>{d.leitura} minutos de leitura</span>
+        {d.reel && <a href={d.reel} rel="noopener">Ver o Reel no Instagram</a>}
+      </div>
+    </div>
+  </div>
+  <main class="wrap aula-corpo">
+    <Content />
+  </main>
+  <div class="wrap volta-serie">
+    <a href={url('moleculas/')}>Ver todos os episódios de A história das moléculas</a>
+  </div>
+</Base>

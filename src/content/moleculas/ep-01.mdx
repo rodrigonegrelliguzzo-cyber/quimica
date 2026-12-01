@@ -1,0 +1,141 @@
+---
+titulo: A pimenta que mudou o mundo
+numero: 1
+resumo: Como a piperina, o eugenol e o isoeugenol levaram navios até a América e trocaram Nova York por uma ilha de noz-moscada.
+gancho: Você sabia que a pimenta-do-reino levou os europeus até a América?
+moleculas: [piperina, eugenol, isoeugenol]
+reel: https://www.instagram.com/reel/Dgadxk1gfSl/
+leitura: 8
+---
+
+import Caixa from '../../components/Caixa.astro';
+import Nota from '../../components/Nota.astro';
+import Molecula from '../../components/Molecula.astro';
+
+<p class="lead">Pimenta, cravo e noz-moscada: hoje cabem num potinho da cozinha. Há quinhentos anos, valiam guerras, navios e impérios.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta página você vai descobrir">
+- Por que os temperos valiam uma fortuna na Europa
+- Que molécula faz a pimenta arder (e por que arder não é um sabor)
+- Como duas moléculas quase gêmeas dão o cheiro do cravo e da noz-moscada
+</Caixa>
+
+## Um mundo sem geladeira
+
+Na Europa da Idade Média, não existia geladeira. A carne estragava rápido, e as **especiarias** ajudavam a conservar e, principalmente, a disfarçar o gosto da comida que já estava passando do ponto.
+
+A pimenta-do-reino vinha da Índia e passava por muitas mãos até chegar à mesa europeia. Os mercadores de **Veneza** controlavam a revenda e cobravam caro por isso.
+
+<Nota>Tempero caro, comida velha e um intermediário lucrando no meio. Dá para entender por que todo mundo queria outro caminho até a Índia.</Nota>
+
+## Atalho para a Índia
+
+Portugal foi pelo sul: contornou a África e, em **1498**, Vasco da Gama chegou à Índia pelo mar.
+
+A Espanha apostou no oeste. Em **1492**, Cristóvão Colombo navegou para chegar às especiarias da Ásia, mas encontrou um continente no meio do caminho: a **América**.
+
+Lá não havia pimenta-do-reino. Havia as **pimentas americanas**, como a malagueta e a pimenta-caiena, que os povos nativos já usavam. Levadas para a Europa, elas se espalharam e, em poucas décadas, já estavam na comida da África e da Ásia.
+
+<Caixa tipo="dia">
+A comida apimentada da Índia e da Tailândia parece tradicional desde sempre, mas só ganhou as pimentas americanas depois de 1492. Antes, o ardido vinha da pimenta-do-reino e do gengibre.
+</Caixa>
+
+## Por que arde?
+
+O ardido da pimenta-do-reino vem de uma molécula chamada <mark>**piperina**</mark>.
+
+<Molecula itens={[{ arquivo: 'piperina', nome: 'Piperina', legenda: 'o ardido da pimenta-do-reino' }]} />
+
+Ardência **não é um sabor** como doce, salgado ou amargo. É um alarme de dor. Nas terminações nervosas da boca existe um sensor que dispara quando algo está quente demais. A piperina se encaixa nesse sensor como uma chave numa fechadura, e o cérebro recebe o recado: "estou queimando!". Só que não tem fogo nenhum.
+
+<Nota>É o mesmo sensor que avisa quando você encosta numa panela quente. A pimenta engana o seu corpo direitinho.</Nota>
+
+A pimenta americana usa outra chave, a **capsaicina**. O gengibre tem a **zingerona**. São moléculas parentes: chaves um pouco diferentes que abrem a mesma fechadura.
+
+<Molecula itens={[
+  { arquivo: 'capsaicina', nome: 'Capsaicina', legenda: 'pimentas americanas' },
+  { arquivo: 'zingerona', nome: 'Zingerona', legenda: 'gengibre' },
+]} />
+
+<Caixa tipo="dia" rotulo="Repare no anel">
+A capsaicina e a zingerona têm o mesmo pedaço: um anel com **OH** e **O–CH₃** ao lado. Guarde esse desenho, porque ele vai aparecer de novo daqui a pouco.
+</Caixa>
+
+## Ilhas mais caras que Nova York
+
+Se a pimenta era ouro, o **cravo** e a **noz-moscada** eram diamantes. O cravo só crescia em ilhas como Ternate e Tidore, e a noz-moscada só nas minúsculas **ilhas Banda**. Todas ficam nas Molucas, na atual Indonésia. Era o único lugar do mundo.
+
+Em 1519, Fernão de Magalhães partiu da Espanha com cinco navios para chegar às Molucas pelo oeste. Ele morreu no caminho, nas Filipinas. Em 1522, só um navio voltou, o **Vitória**, com 18 homens e o porão cheio de cravo. Era a primeira volta ao mundo.
+
+Depois vieram os holandeses, que tomaram o controle das ilhas à força, com violência e massacres contra os povos de Banda. Faltava uma ilhota, **Run**, que estava com os ingleses.
+
+<Caixa tipo="praticar" rotulo="A troca mais estranha da história">
+Os ingleses tinham tomado dos holandeses uma colônia na América do Norte, **Nova Amsterdã**. Em 1667, o Tratado de Breda acertou as contas: a ilha de Run ficou com os holandeses, e Nova Amsterdã ficou com os ingleses.
+
+Nova Amsterdã virou **Nova York**. Na época, a ilhota de noz-moscada parecia o melhor negócio.
+</Caixa>
+
+## Quase gêmeas
+
+O cheiro do cravo vem do <mark class="verde">**eugenol**</mark>. A noz-moscada tem o <mark class="azul">**isoeugenol**</mark>. Olhe as duas lado a lado:
+
+<Molecula
+  itens={[
+    { arquivo: 'eugenol', nome: 'Eugenol', legenda: 'no cravo' },
+    { arquivo: 'isoeugenol', nome: 'Isoeugenol', legenda: 'na noz-moscada' },
+  ]}
+  legenda="Em amarelo, a ligação dupla. É a única diferença entre as duas."
+/>
+
+As duas têm os mesmos átomos (C₁₀H₁₂O₂) e o mesmo anel com OH e O–CH₃, o mesmo da capsaicina e da zingerona. A única diferença é **onde fica a ligação dupla** na cadeia: na ponta, no eugenol, ou colada no anel, no isoeugenol. Uma mudança desse tamanho já muda o cheiro.
+
+<Caixa tipo="definicao" rotulo="Isso tem nome">
+Moléculas com a mesma fórmula molecular e estruturas diferentes são <mark>**isômeros**</mark>. Quando a diferença é só a posição de uma ligação dupla (ou de um grupo), é **isomeria de posição**.
+</Caixa>
+
+<Nota>Isso é conteúdo de Química Orgânica, na 3ª série. Se alguém perguntar para que serve isomeria, a resposta está no potinho de cravo.</Nota>
+
+## Noz-moscada contra a peste?
+
+Durante as epidemias de peste na Europa, muita gente acreditava que a noz-moscada protegia da doença, e havia quem andasse com ela pendurada no pescoço.
+
+As plantas fabricam moléculas como o isoeugenol para se defender dos insetos. O livro *Os botões de Napoleão* levanta uma hipótese: talvez essas moléculas espantassem as pulgas que transmitiam a peste. É uma ideia interessante, mas **ninguém comprovou**. Fica como hipótese.
+
+<Caixa tipo="cuidado" rotulo="Noz-moscada não é brinquedo">
+A noz-moscada também tem **miristicina**. Em excesso, ela causa enjoo, coração acelerado, confusão e até alucinações, que podem durar mais de um dia. Os centros de informação toxicológica alertam que cerca de duas colheres de chá de noz-moscada em pó (uns 10 gramas) já podem causar sintomas.
+
+No bolo, só uma pitadinha.
+</Caixa>
+
+## O fim do império
+
+O monopólio não durou. Mudas de cravo e de noz-moscada foram levadas escondidas para outras regiões do mundo. Depois veio a refrigeração, e a principal razão para usar tanta especiaria desapareceu. Os temperos voltaram a ser só temperos.
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="A pimenta levou os europeus até a América?">
+Indiretamente, sim. A pimenta valia tanto que os europeus arriscaram navios e vidas atrás de um caminho novo até a Índia. Colombo foi pelo oeste atrás das especiarias e encontrou a América.
+</Caixa>
+
+<Nota>A história não é feita só de reis e batalhas. Às vezes, ela é decidida pelo jeito como meia dúzia de átomos estão ligados.</Nota>
+
+<Caixa tipo="verifique" rotulo="Teste rápido">
+1. Se ardência não é um sabor, o que é?
+
+<details><summary>Ver resposta</summary>É um sinal de dor. A piperina (ou a capsaicina) ativa o sensor de calor das terminações nervosas, e o cérebro entende que a boca está queimando.</details>
+
+2. O que muda do eugenol para o isoeugenol?
+
+<details><summary>Ver resposta</summary>Só a posição da ligação dupla na cadeia. A fórmula molecular é a mesma (C₁₀H₁₂O₂): são isômeros de posição.</details>
+
+3. Por que os holandeses aceitaram trocar Nova Amsterdã pela ilha de Run?
+
+<details><summary>Ver resposta</summary>A noz-moscada só crescia nas ilhas Banda e valia uma fortuna. Com Run, os holandeses completavam o monopólio. Nova Amsterdã, na época, era só um posto comercial.</details>
+</Caixa>
+
+## Para saber mais
+
+- Penny Le Couteur e Jay Burreson, *Os botões de Napoleão: as 17 moléculas que mudaram a história*, capítulo 1 (Pimenta, noz-moscada e cravo-da-índia).
+- Podcast **Planeta Química**, do prof. Emiliano Chemello, episódio sobre o capítulo 1 do livro.
+- Sobre a intoxicação por noz-moscada: [MedlinePlus, Biblioteca Nacional de Medicina dos EUA](https://medlineplus.gov/ency/article/002899.htm) (em inglês).
+- Desenhos das moléculas feitos para este caderno.

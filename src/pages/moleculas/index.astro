@@ -1,0 +1,42 @@
+---
+// A série "A história das moléculas": lista dos episódios (um por Reel do Instagram).
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Mascote from '../../components/Mascote.astro';
+import { url } from '../../lib/url';
+
+const eps = (await getCollection('moleculas')).sort((a, b) => a.data.numero - b.data.numero);
+---
+<Base titulo="A história das moléculas — Caderno de Química" descricao="Moléculas pequenas que mudaram a história do mundo. Curiosidades da série do Instagram do Prof. Rodrigo Guzzo.">
+  <div class="cover">
+    <div class="wrap capa">
+      <div class="capa-topo">
+        <nav class="trilha" aria-label="Onde você está">
+          <a href={url('')}>Caderno de Química</a>
+          <span>Curiosidades</span>
+        </nav>
+        <h1>A história das moléculas</h1>
+        <p class="sub">Moléculas pequenas que mudaram o mundo. Cada episódio tem um Reel no Instagram e uma página aqui, com o que não coube no vídeo.</p>
+      </div>
+      <Mascote fala="Uma molécula pode mudar o mapa do mundo. Escolha um episódio!" />
+      <div class="meta"><span>{eps.length === 1 ? '1 episódio' : `${eps.length} episódios`}</span></div>
+    </div>
+  </div>
+  <main class="wrap aula-corpo">
+    <ol class="aulas">
+      {eps.map((e) => (
+        <li class="on">
+          <span class="n">{e.data.numero}</span>
+          <span class="t">
+            <a href={url(`moleculas/${e.id}/`)}>{e.data.titulo}</a>
+            <span>{e.data.moleculas.join(' · ')}</span>
+          </span>
+          <span class="tag now">Ler</span>
+        </li>
+      ))}
+    </ol>
+  </main>
+  <div class="wrap volta-serie">
+    <a href={url('')}>Voltar para o início</a>
+  </div>
+</Base>

@@ -8,6 +8,7 @@ import { url } from '../lib/url';
 
 const aulas = await getCollection('aulas');
 const prontas = (serie: string) => aulas.filter((a) => a.data.serie === serie).length;
+const eps = (await getCollection('moleculas')).length;
 ---
 <Base titulo="Caderno de Química">
   <div class="cover">
@@ -42,5 +43,17 @@ const prontas = (serie: string) => aulas.filter((a) => a.data.serie === serie).l
         </a>
       );
     })}
+
+    <p class="extra-titulo">Para ler por curiosidade</p>
+    <a class="serie-card extra" href={url('moleculas/')} data-cor="4">
+      <span class="serie-nome"><span class="numeral">Extra</span> curiosidades</span>
+      <span class="tri-resumo">
+        <span class="linha">
+          <b>Série</b>
+          <span><strong>A história das moléculas</strong>: moléculas pequenas que mudaram o mundo, da pimenta à noz-moscada.</span>
+        </span>
+      </span>
+      <span class="status tem">{eps === 1 ? '1 episódio disponível' : `${eps} episódios disponíveis`}</span>
+    </a>
   </main>
 </Base>

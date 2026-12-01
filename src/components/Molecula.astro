@@ -1,0 +1,32 @@
+---
+// Fórmulas estruturais lado a lado, no estilo de livro, com o nome embaixo.
+// Os desenhos ficam em src/assets/moleculas/<arquivo>.svg e são gerados pelo RDKit
+// (script desenhar_moleculas_svg.py do projeto do Instagram): o traço segue o tema (var(--ink)),
+// O e N usam --mol-o e --mol-n e o destaque usa --mol-hl.
+interface Item { arquivo: string; nome: string; legenda?: string }
+interface Props { itens: Item[]; legenda?: string }
+const { itens, legenda } = Astro.props;
+
+const desenhos = import.meta.glob<string>('../assets/moleculas/*.svg', { query: '?raw', import: 'default', eager: true });
+const ESCALA = 1.5;
+const svg = (arquivo: string) => {
+  const bruto = desenhos[`../assets/moleculas/${arquivo}.svg`];
+  if (!bruto) throw new Error(`Molécula sem desenho: src/assets/moleculas/${arquivo}.svg`);
+  const largura = Number(/width='([\d.]+)px'/.exec(bruto)?.[1] ?? 200);
+  return bruto
+    .replace(/ width='[\d.]+px' height='[\d.]+px'/, ` style='width:${Math.round(largura * ESCALA)}px'`)
+    .replace(/<rect [^>]*>(<\/rect>)?/, '');
+};
+---
+<figure class="mols" data-n={itens.length}>
+  <div class="mols-lista">
+    {itens.map((m) => (
+      <div class="mol-item">
+        <div class="mol-desenho" set:html={svg(m.arquivo)} />
+        <p class="mol-nome">{m.nome}</p>
+        {m.legenda && <p class="mol-leg">{m.legenda}</p>}
+      </div>
+    ))}
+  </div>
+  {legenda && <figcaption>{legenda}</figcaption>}
+</figure>
