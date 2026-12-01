@@ -17,9 +17,9 @@ const eps = (await getCollection('moleculas')).sort((a, b) => a.data.numero - b.
         </nav>
         <h1>A história das moléculas</h1>
         <p class="sub">Moléculas pequenas que mudaram o mundo. Cada episódio tem um Reel no Instagram e uma página aqui, com o que não coube no vídeo.</p>
+        <div class="meta"><span>{eps.length === 1 ? '1 episódio' : `${eps.length} episódios`}</span></div>
       </div>
       <Mascote fala="Uma molécula pode mudar o mapa do mundo. Escolha um episódio!" />
-      <div class="meta"><span>{eps.length === 1 ? '1 episódio' : `${eps.length} episódios`}</span></div>
     </div>
   </div>
   <main class="wrap aula-corpo">

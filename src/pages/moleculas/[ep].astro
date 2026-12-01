@@ -24,13 +24,13 @@ const d = ep.data;
           <span>Episódio {d.numero}</span>
         </nav>
         <h1>{d.titulo}</h1>
+        <p class="capa-tema">{d.moleculas.join(' · ')}</p>
+        <div class="meta">
+          <span>{d.leitura} minutos de leitura</span>
+          {d.reel && <a href={d.reel} rel="noopener">Ver o Reel no Instagram</a>}
+        </div>
       </div>
       <Mascote fala={d.gancho} />
-      <div class="meta">
-        <span>{d.moleculas.join(' · ')}</span>
-        <span>{d.leitura} minutos de leitura</span>
-        {d.reel && <a href={d.reel} rel="noopener">Ver o Reel no Instagram</a>}
-      </div>
     </div>
   </div>
   <main class="wrap aula-corpo">
