@@ -27,12 +27,12 @@ const nProntas = aulas.length;
         </nav>
         <h1>{s.nome}</h1>
         <p class="sub">O ano inteiro em três trimestres, na ordem do currículo da SEDU-ES.</p>
+        <div class="meta">
+          <span>{s.temas.length} temas</span>
+          <span>{nProntas === 0 ? 'Aulas em preparação' : nProntas === 1 ? '1 aula disponível' : `${nProntas} aulas disponíveis`}</span>
+        </div>
       </div>
       <Mascote fala="Escolha o trimestre e depois a aula. O que já está pronto fica marcado em verde." />
-      <div class="meta">
-        <span>{s.temas.length} temas</span>
-        <span>{nProntas === 0 ? 'Aulas em preparação' : nProntas === 1 ? '1 aula disponível' : `${nProntas} aulas disponíveis`}</span>
-      </div>
     </div>
   </div>
 

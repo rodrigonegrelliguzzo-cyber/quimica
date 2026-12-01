@@ -60,7 +60,7 @@ Regra de escrita: um conceito por bloco, frases curtas, termo técnico em **negr
 
 Firmado com o professor na Aula 1. Toda aula nova segue:
 
-- [ ] **Capa:** título, trilha série › trimestre › aula, e o mascote fazendo a pergunta-gancho no balão (vem do `gancho`).
+- [ ] **Capa:** trilha série › trimestre › aula, título, o **tema** em lettering verde-limão (vem do `tema`, automático) e os dados; tudo num bloco centralizado na altura do mascote, que faz a pergunta-gancho no balão (vem do `gancho`).
 - [ ] **Abertura:** frase-promessa (`<p class="lead">`) e a caixa verde "Nesta aula você vai conseguir" com 3 objetivos.
 - [ ] **Títulos de seção** (`##`) — saem em lettering automaticamente; título curto, de 1 a 4 palavras.
 - [ ] **Marca-texto:** termo definido em amarelo; par que se opõe em duas cores (ver abaixo). Máximo de um ou dois grifos por caixa.

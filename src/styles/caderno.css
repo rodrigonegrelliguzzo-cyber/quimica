@@ -91,16 +91,22 @@ footer { padding-block: 2rem; border-top: 1px solid var(--line); font-size: .85r
 .cover .sub { font-family: var(--hand); font-size: 1.45rem; line-height: 1.3; color: var(--pen); }
 .cover .meta { font-size: .9rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin-top: .35rem; }
 
+/* tema da aula na capa: lettering verde-limão, sempre a mesma cor */
+.capa .capa-tema { --le-t: var(--le1-t); --le-h: var(--le1-h); margin: .1rem 0 .1rem .1rem;
+  font-size: clamp(1.45rem, 4.6vw, 1.95rem); line-height: 1.1; }
+
 /* ---------- mascote ----------
    O mascote fica de pé sobre a linha de baixo da capa e fala pelo balão.
-   Celular: título em cima, balão à esquerda apontando para a cabeça dele.
-   Computador: título à esquerda, balão sobre a cabeça dele à direita. */
+   Celular: o bloco de texto em cima, balão à esquerda apontando para a cabeça dele.
+   Computador: o bloco de texto à esquerda, centralizado na altura do mascote; balão sobre a cabeça dele.
+   O bloco de texto (.capa-topo) leva trilha, título, tema e dados juntos. */
 .cover { --pe: 2.2rem; }
 .prox { --pe: 2.6rem; }
 .cover .wrap.capa, .prox .wrap.capa {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .9rem 1.1rem;
-  grid-template-areas: "topo topo" "meta meta" "balao boneco";
+  grid-template-areas: "topo topo" "balao boneco";
 }
+.capa-topo .meta { margin-top: .15rem; }
 .capa-topo { grid-area: topo; display: flex; flex-direction: column; gap: .55rem; min-width: 0; }
 .capa .meta { grid-area: meta; margin: 0; }
 .capa .sub { font-family: var(--body); font-size: 1.1rem; line-height: 1.45; color: var(--ink-soft); max-width: 34ch; }
@@ -122,9 +128,9 @@ footer { padding-block: 2rem; border-top: 1px solid var(--line); font-size: .85r
 @media (min-width: 700px) {
   .cover .wrap.capa {
     grid-template-columns: minmax(0, 1fr) 16rem; column-gap: 2.2rem;
-    grid-template-areas: "topo balao" "topo boneco" "meta boneco"; grid-template-rows: auto 1fr auto;
+    grid-template-areas: "topo balao" "topo boneco"; grid-template-rows: auto 1fr;
   }
-  .cover .capa-topo { align-self: end; }
+  .cover .capa-topo { align-self: center; padding-block: .4rem; }
   .cover .balao { align-self: end; font-size: 1.6rem; }
   .cover .balao::after { top: auto; bottom: -10px; right: 34px; border: 2px solid var(--ink); border-left: 0; border-top: 0; }
   .cover .capa .boneco { height: 250px; }
@@ -166,7 +172,7 @@ section { padding-block: 2.6rem; }
 /* ---------- títulos em lettering ----------
    Título de seção da aula escrito à mão com contorno de marca-texto, como no caderno de quem faz lettering.
    A cor gira a cada título. O contorno é um anel de text-shadow: funciona em qualquer navegador. */
-.aula-corpo > h2, .curio .curio-titulo, .serie-corpo .tri-titulo, .serie-card .numeral {
+.aula-corpo > h2, .curio .curio-titulo, .serie-corpo .tri-titulo, .serie-card .numeral, .capa .capa-tema {
   --r: .085em;
   font-family: var(--hand); font-weight: 700; text-transform: none; letter-spacing: .005em;
   font-size: clamp(2.25rem, 8vw, 2.9rem); line-height: 1.02; margin-top: 2rem;
