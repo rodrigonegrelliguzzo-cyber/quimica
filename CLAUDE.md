@@ -92,6 +92,7 @@ Firmado com o professor na Aula 1. Toda aula nova segue:
 | `<Elemento z={74} simbolo="W" nome="Tungstênio">` | quadradinho da tabela periódica com uma lista de dados ao lado |
 | `<Densidade />`, `<Tenacidade />`, `<LaminaFio />`, `<Solubilidade />`, `<Condutividade />`, `<Lampada />` | cenas da Aula 1 (`Lampada`: filamento de ferro × tungstênio, na curiosidade) |
 | `<Estados />`, `<CurvaAquecimento />` | Aula 2: partículas nos três estados; curva de aquecimento da água com os patamares |
+| `<MudancasEstado />` | diagrama das seis mudanças de estado (setas laranja = absorve, azuis = libera); cada nome aparece ao clicar no "?", com o exemplo embaixo — pedido do professor no lugar da tabela |
 | `<CicloAgua />` | Aula 3: paisagem com evaporação, transpiração, condensação, precipitação, escoamento e infiltração |
 
 Curiosidade é para aprofundar, não para conteúdo que cai na prova: a aula tem que funcionar sem abrir o cartão. Cada uma tem dois gatilhos — um onde o termo aparece (ex.: a linha da tabela) e um explícito numa caixa ("Abra a curiosidade…"). Resposta escondida dentro dela usa `<details><summary>Ver resposta</summary>…</details>`.

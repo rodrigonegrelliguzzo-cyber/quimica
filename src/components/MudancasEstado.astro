@@ -1,0 +1,95 @@
+---
+// Diagrama das seis mudanças de estado: sólido, líquido e gasoso lado a lado, setas de aquecer
+// (laranja, por cima) e de resfriar (azul, por baixo). Cada seta tem um "?" que revela o nome;
+// embaixo aparece o exemplo da mudança revelada. Os nomes estão no HTML desde o início.
+// As setas são SVG (viewBox 640 × 400); os botões ficam por cima, em porcentagem do mesmo quadro.
+type Mudanca = { id: string; nome: string; de: string; para: string; energia: 'absorve' | 'libera'; exemplo: string; x: number; y: number };
+const mudancas: Mudanca[] = [
+  { id: 'fusao', nome: 'Fusão', de: 'sólido', para: 'líquido', energia: 'absorve', exemplo: 'gelo derretendo no copo', x: 215, y: 114 },
+  { id: 'vaporizacao', nome: 'Vaporização', de: 'líquido', para: 'gasoso', energia: 'absorve', exemplo: 'água fervendo na chaleira', x: 425, y: 114 },
+  { id: 'sublimacao', nome: 'Sublimação', de: 'sólido', para: 'gasoso', energia: 'absorve', exemplo: 'gelo-seco virando gás sem passar pelo líquido', x: 320, y: 46 },
+  { id: 'solidificacao', nome: 'Solidificação', de: 'líquido', para: 'sólido', energia: 'libera', exemplo: 'água virando gelo no congelador', x: 215, y: 276 },
+  { id: 'condensacao', nome: 'Condensação', de: 'gasoso', para: 'líquido', energia: 'libera', exemplo: 'gotinhas por fora da lata gelada', x: 425, y: 276 },
+  { id: 'ressublimacao', nome: 'Ressublimação', de: 'gasoso', para: 'sólido', energia: 'libera', exemplo: 'gelo se formando nas paredes do congelador', x: 320, y: 354 },
+];
+// partículas de cada estado, em volta do centro do cartão (cx) — desenho parado
+const estados = [
+  { nome: 'Sólido', cx: 110, pts: [-22, 0, 22].flatMap((dx) => [-12, 10].map((dy) => [dx, dy])) },
+  { nome: 'Líquido', cx: 320, pts: [[-24, 14], [-6, 16], [12, 14], [28, 12], [-16, -2], [4, 0], [22, -3]] },
+  { nome: 'Gasoso', cx: 530, pts: [[-28, -14], [20, -16], [-4, 4], [30, 12], [-24, 16]] },
+];
+const CY = 182; // centro das partículas
+---
+<figure class="mudancas" data-mudancas>
+  <div class="mud-quadro">
+    <svg viewBox="0 0 640 400" aria-hidden="true">
+      {estados.map(({ nome, cx, pts }) => (
+        <g>
+          <rect x={cx - 55} y="140" width="110" height="108" rx="10" class="paperfill" style="stroke:var(--line);stroke-width:2.5" />
+          <rect x={cx - 42} y="152" width="84" height="56" rx="4" class="thin" style="stroke-width:2.5" />
+          {nome === 'Líquido' && <rect x={cx - 40} y="168" width="80" height="38" fill="#5bc8f5" fill-opacity=".25" />}
+          {pts.map(([dx, dy]) => <circle cx={cx + dx} cy={CY + dy} r="7" fill="#2f86c9" stroke="#16324f" stroke-width="1.5" />)}
+          <text x={cx} y="236" text-anchor="middle" class="mud-estado">{nome}</text>
+        </g>
+      ))}
+      <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#e8743b">
+          <path d="M 172 172 L 256 172 M 246 164 L 258 172 L 246 180" />
+          <path d="M 382 172 L 466 172 M 456 164 L 468 172 L 456 180" />
+          <path d="M 110 138 L 110 52 Q 110 46 116 46 L 524 46 Q 530 46 530 52 L 530 134 M 522 124 L 530 136 L 538 124" />
+        </g>
+        <g stroke="#2f86c9">
+          <path d="M 258 216 L 174 216 M 184 208 L 172 216 L 184 224" />
+          <path d="M 468 216 L 384 216 M 394 208 L 382 216 L 394 224" />
+          <path d="M 530 250 L 530 348 Q 530 354 524 354 L 116 354 Q 110 354 110 348 L 110 254 M 102 264 L 110 252 L 118 264" />
+        </g>
+      </g>
+    </svg>
+    {mudancas.map((m) => (
+      <button type="button" class={`mud-rot ${m.energia}`} data-id={m.id}
+        data-dica={`${m.nome}: de ${m.de} para ${m.para}, ${m.energia} energia. Exemplo: ${m.exemplo}.`}
+        style={`left:${(m.x / 640 * 100).toFixed(2)}%;top:${(m.y / 400 * 100).toFixed(2)}%`}
+        data-rotulo={`Mudança de ${m.de} para ${m.para}: revelar o nome`}
+        aria-label={`Mudança de ${m.de} para ${m.para}: revelar o nome`}>
+        <span class="mud-q" aria-hidden="true">?</span>
+        <span class="mud-nome">{m.nome}</span>
+      </button>
+    ))}
+  </div>
+  <figcaption class="mud-pe">
+    <p class="mud-dica" aria-live="polite">Clique em cada <b>?</b> para descobrir o nome da mudança.</p>
+    <p class="mud-legenda">Setas <mark class="laranja">laranja</mark> absorvem energia; setas <mark class="azul">azuis</mark> liberam energia.</p>
+    <div class="mud-botoes">
+      <button type="button" data-todas>Mostrar todas</button>
+      <button type="button" data-esconder>Esconder todas</button>
+    </div>
+  </figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-mudancas]').forEach((fig) => {
+    if (fig.dataset.pronto) return;
+    fig.dataset.pronto = '1';
+    const dica = fig.querySelector<HTMLElement>('.mud-dica')!;
+    const inicial = dica.innerHTML;
+    const rotulos = [...fig.querySelectorAll<HTMLButtonElement>('.mud-rot')];
+    const revelar = (b: HTMLButtonElement) => {
+      b.classList.add('aberto');
+      b.setAttribute('aria-label', b.dataset.dica ?? '');
+    };
+    rotulos.forEach((b) => b.addEventListener('click', () => {
+      revelar(b);
+      dica.textContent = b.dataset.dica ?? '';
+    }));
+    fig.querySelector('[data-todas]')?.addEventListener('click', () => {
+      rotulos.forEach(revelar);
+      dica.textContent = 'Todas reveladas. Clique numa mudança para ver o exemplo.';
+    });
+    fig.querySelector('[data-esconder]')?.addEventListener('click', () => {
+      rotulos.forEach((b) => {
+        b.classList.remove('aberto');
+        b.setAttribute('aria-label', b.dataset.rotulo ?? '');
+      });
+      dica.innerHTML = inicial;
+    });
+  });
+</script>

@@ -18,6 +18,7 @@ import Quiz from '../../../components/Quiz.astro';
 import Verificacao from '../../../components/Verificacao.astro';
 import Estados from '../../../cenas/Estados.astro';
 import CurvaAquecimento from '../../../cenas/CurvaAquecimento.astro';
+import MudancasEstado from '../../../components/MudancasEstado.astro';
 
 <p class="lead">Gelo, água e vapor parecem três coisas diferentes. No fim desta aula você vai saber por que são uma só.</p>
 
@@ -83,18 +84,7 @@ Toda matéria é feita de **partículas** que não param de se mexer. De um esta
 
 Aquecer dá energia às partículas: elas se agitam mais e se afastam. Resfriar tira energia: elas se acalmam e se aproximam.
 
-<div class="tw">
-
-| Mudança | De → para | Exemplo |
-| --- | --- | --- |
-| **Fusão** | sólido → líquido | gelo derretendo no copo |
-| **Solidificação** | líquido → sólido | água virando gelo no congelador |
-| **Vaporização** | líquido → gasoso | água fervendo na chaleira |
-| **Condensação** | gasoso → líquido | gotinhas por fora da lata gelada |
-| **Sublimação** | sólido → gasoso | gelo-seco virando gás sem passar pelo líquido |
-| **Ressublimação** | gasoso → sólido | gelo se formando nas paredes do congelador |
-
-</div>
+<MudancasEstado />
 
 <Caixa tipo="definicao">
 Fusão, vaporização e sublimação <mark class="laranja">**absorvem energia**</mark>: as partículas precisam ganhar agitação.
