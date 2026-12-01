@@ -103,6 +103,13 @@
       "uso": ["pratica"],
       "enunciado": "<p>Parte da chuva não chega aos rios pela superfície. Para onde ela vai, e por que isso importa?</p>",
       "resposta": "Ela infiltra no solo e abastece o lençol freático, a água subterrânea que alimenta nascentes, poços e os próprios rios nos meses sem chuva."
+    },
+    {
+      "id": "v5",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Pesquisadores da ONU disseram que o mundo entrou em \"falência hídrica\". Isso quer dizer que a quantidade total de água da Terra está diminuindo? Explique usando o ciclo da água.</p>",
+      "resposta": "Não. A quantidade total de água praticamente não muda: no ciclo ela só troca de estado e de lugar. O que diminui é a água doce disponível onde as pessoas precisam — aquíferos e lagos esvaziados mais rápido do que a chuva repõe, geleiras derretendo para o mar e rios poluídos."
     }
   ]
 }
