@@ -1,0 +1,42 @@
+---
+// 2 H₂ + O₂ → 2 H₂O: as ligações se desfazem, os mesmos átomos se rearrumam e formam água.
+import Cena from '../components/Cena.astro';
+// [x inicial, y inicial, x final, y final]
+const H = [[62, 78, 364, 120], [104, 78, 434, 120], [62, 140, 474, 120], [104, 140, 544, 120]];
+const O = [[170, 109, 399, 84], [230, 109, 509, 84]];
+---
+<Cena nome="rearranjo" viewBox="0 0 600 196" duracao={5600}
+  rotulo="Duas moléculas de hidrogênio e uma de oxigênio. As ligações se desfazem, os átomos se movem e se juntam de outro jeito, formando duas moléculas de água. São os mesmos quatro hidrogênios e dois oxigênios."
+  legenda="Na reação, os átomos não somem nem aparecem: trocam de parceiro.">
+  <g data-el="lig-antes">
+    <line x1="62" y1="78" x2="104" y2="78" class="ink" style="stroke-width:5" />
+    <line x1="62" y1="140" x2="104" y2="140" class="ink" style="stroke-width:5" />
+    <line x1="170" y1="103" x2="230" y2="103" class="ink" style="stroke-width:4" />
+    <line x1="170" y1="115" x2="230" y2="115" class="ink" style="stroke-width:4" />
+  </g>
+  <g data-el="lig-depois" opacity="0">
+    <line x1="399" y1="84" x2="364" y2="120" class="ink" style="stroke-width:5" />
+    <line x1="399" y1="84" x2="434" y2="120" class="ink" style="stroke-width:5" />
+    <line x1="509" y1="84" x2="474" y2="120" class="ink" style="stroke-width:5" />
+    <line x1="509" y1="84" x2="544" y2="120" class="ink" style="stroke-width:5" />
+  </g>
+  <g data-el="fantasma" opacity="0">
+    {O.map(([x0, y0]) => <circle cx={x0} cy={y0} r="21" class="thin" style="fill:none" stroke-dasharray="4 4" />)}
+    {H.map(([x0, y0]) => <circle cx={x0} cy={y0} r="14" class="thin" style="fill:none" stroke-dasharray="4 4" />)}
+    <text x="146" y="182" text-anchor="middle" class="txt-soft" font-size="19">antes</text>
+  </g>
+  {O.map(([x0, y0, x1, y1], k) => (
+    <g data-el={`o${k}`} data-x0={x0} data-y0={y0} data-x1={x1} data-y1={y1} transform={`translate(${x1},${y1})`}>
+      <circle r="21" fill="#e05d5d" stroke="#16324f" stroke-width="2" /><text y="7" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">O</text>
+    </g>
+  ))}
+  {H.map(([x0, y0, x1, y1], k) => (
+    <g data-el={`h${k}`} data-x0={x0} data-y0={y0} data-x1={x1} data-y1={y1} transform={`translate(${x1},${y1})`}>
+      <circle r="14" fill="#f4f4f4" stroke="#16324f" stroke-width="2" /><text y="6" text-anchor="middle" font-size="17" font-weight="700" fill="#16324f">H</text>
+    </g>
+  ))}
+  <text data-el="t-antes" x="140" y="30" text-anchor="middle" class="txt" font-size="22">2 H₂ + O₂</text>
+  <text x="300" y="30" text-anchor="middle" class="txt" font-size="22">→</text>
+  <text data-el="t-depois" x="454" y="30" text-anchor="middle" class="txt" font-size="22" opacity="0">2 H₂O</text>
+  <text data-el="t-conta" x="454" y="182" text-anchor="middle" class="txt-soft" font-size="20" opacity="0">depois: os mesmos 4 H e 2 O</text>
+</Cena>

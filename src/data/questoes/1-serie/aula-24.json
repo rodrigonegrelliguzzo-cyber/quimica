@@ -1,0 +1,93 @@
+{
+  "aula": "1-serie/aula-24",
+  "titulo": "Evidências de transformação",
+  "questoes": [
+    {
+      "id": "praticar-evidencia",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Ao misturar duas soluções incolores num tubo de ensaio, aparece um sólido amarelo que vai para o fundo. Esse sólido é</p>",
+      "alternativas": ["uma bolha de gás.", "um precipitado, evidência de reação química.", "a água que congelou.", "o soluto que derreteu."],
+      "correta": 1,
+      "explicacao": "Um sólido que surge dentro de uma solução é um precipitado. Como ele não estava em nenhuma das soluções, é uma pista de que uma substância nova se formou."
+    },
+    {
+      "id": "enem-2015-62",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Em um experimento, colocou-se água até a metade da capacidade de um frasco de vidro e, em seguida, adicionaram-se três gotas de solução alcoólica de fenolftaleína. Adicionou-se bicarbonato de sódio comercial, em pequenas quantidades, até que a solução se tornasse rosa. Dentro do frasco, acendeu-se um palito de fósforo, o qual foi apagado assim que a cabeça terminou de queimar. Imediatamente, o frasco foi tampado. Em seguida, agitou-se o frasco tampado e observou-se o desaparecimento da cor rosa.</p><p>MATEUS, A. L. <b>Química na cabeça</b>. Belo Horizonte: UFMG, 2001 (adaptado).</p><p>A explicação para o desaparecimento da cor rosa é que, com a combustão do palito de fósforo, ocorreu o(a)</p>",
+      "alternativas": ["formação de óxidos de caráter ácido.", "evaporação do indicador fenolftaleína.", "vaporização de parte da água do frasco.", "vaporização dos gases de caráter alcalino.", "aumento do pH da solução no interior do frasco."],
+      "correta": 0,
+      "explicacao": "A queima do fósforo é uma transformação química: produz gases novos, como o gás carbônico e o dióxido de enxofre (a cabeça do fósforo tem enxofre). Esses óxidos se dissolvem na água e a tornam ácida. A fenolftaleína é rosa só em meio básico: com a água acidificada, a cor some. Duas evidências numa questão: a luz da chama e a mudança de cor. Ácidos e bases são o tema do 3º trimestre.",
+      "fonte": "ENEM 2015 · 1º dia · caderno azul · questão 62"
+    },
+    {
+      "id": "av-fisica",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual dos fenômenos abaixo é uma transformação física?</p>",
+      "alternativas": ["Queima do gás de cozinha.", "Enferrujamento de um portão.", "Evaporação da água de uma roupa no varal.", "Escurecimento de uma banana madura."],
+      "correta": 2,
+      "explicacao": "Na evaporação, a água só muda de estado: continua sendo água. Nas outras, surgem substâncias novas.",
+      "pontos": 1
+    },
+    {
+      "id": "av-bolhas",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um estudante afirmou: \"Se aparecem bolhas, houve reação química.\" A afirmação está</p>",
+      "alternativas": [
+        "certa, porque toda bolha é um gás novo.",
+        "errada, porque bolhas também aparecem em transformações físicas, como na fervura da água.",
+        "certa, porque a fervura também é uma reação química.",
+        "errada, porque reações químicas nunca formam gás."
+      ],
+      "correta": 1,
+      "explicacao": "Bolha é pista, não prova. Na fervura, as bolhas são vapor da própria água: não surge substância nova.",
+      "pontos": 1
+    },
+    {
+      "id": "av-calor",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Ao misturar vinagre e bicarbonato de sódio num copo, observa-se efervescência e o copo fica levemente mais frio. As evidências e o tipo de energia envolvidos são</p>",
+      "alternativas": [
+        "liberação de gás; a reação libera calor.",
+        "liberação de gás; a reação absorve calor.",
+        "formação de precipitado; a reação absorve calor.",
+        "mudança de cor; a reação libera luz."
+      ],
+      "correta": 1,
+      "explicacao": "As bolhas são gás carbônico, que não existia antes. O copo esfria porque a reação retira calor do ambiente: absorve energia.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre transformação física e química? Dê um exemplo de cada.</p>",
+      "resposta": "Na física, a substância continua a mesma (gelo derretendo). Na química, surgem substâncias novas (papel queimando)."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Cite quatro evidências de que uma transformação química aconteceu.</p>",
+      "resposta": "Quatro entre: mudança de cor, liberação de gás, formação de precipitado, liberação ou absorção de calor, liberação de luz, mudança de cheiro."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que uma evidência sozinha não prova que houve reação química?</p>",
+      "resposta": "Porque algumas pistas aparecem também em transformações físicas (bolhas na fervura, cor nova ao misturar tintas). A prova é identificar uma substância nova, com propriedades diferentes."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>No experimento do vinagre com bicarbonato, quais evidências aparecem?</p>",
+      "resposta": "Liberação de gás (efervescência, gás carbônico) e absorção de calor (o copo esfria)."
+    }
+  ]
+}

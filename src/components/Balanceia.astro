@@ -1,0 +1,135 @@
+---
+// Balanceador de equações: o aluno ajusta os coeficientes com + e − e acompanha, numa tabela,
+// quantos átomos de cada elemento há nos reagentes e nos produtos. Avisa quando a equação fecha
+// e quando os coeficientes ainda podem ser simplificados. "Ver resposta" mostra os menores inteiros.
+//
+// <Balanceia equacoes={[{ nome: 'Água', reagentes: ['H2', 'O2'], produtos: ['H2O'] }]} />
+// Fórmulas em texto simples: números viram índices; aceita parênteses, como Ca(OH)2.
+interface Eq { nome: string; reagentes: string[]; produtos: string[] }
+interface Props { equacoes: Eq[]; titulo?: string }
+const { equacoes, titulo = 'Balanceador' } = Astro.props;
+---
+<figure class="balanceia" data-balanceia data-eqs={JSON.stringify(equacoes)}>
+  <div class="bal-cab">
+    <span class="lbl">{titulo}</span>
+    {equacoes.length > 1 && (
+      <div class="bal-nav" role="group" aria-label="Escolha a equação">
+        {equacoes.map((e, i) => <button type="button" data-bal-eq={i} aria-pressed={i === 0 ? 'true' : 'false'}>{e.nome}</button>)}
+      </div>
+    )}
+  </div>
+  <div class="bal-eq"></div>
+  <div class="bal-tab-wrap"><table class="bal-tab"><thead><tr><th>Elemento</th><th>Reagentes</th><th>Produtos</th><th></th></tr></thead><tbody></tbody></table></div>
+  <p class="bal-msg" aria-live="polite"></p>
+  <div class="mud-botoes bal-botoes">
+    <button type="button" data-bal-zera>Recomeçar</button>
+    <button type="button" data-bal-resp>Ver resposta</button>
+  </div>
+</figure>
+<script>
+  type Eq = { nome: string; reagentes: string[]; produtos: string[] };
+  type Conta = Record<string, number>;
+
+  function conta(f: string): Conta {
+    let i = 0;
+    const grupo = (): Conta => {
+      const r: Conta = {};
+      while (i < f.length && f[i] !== ')') {
+        let parte: Conta;
+        if (f[i] === '(') { i++; parte = grupo(); i++; }
+        else {
+          const m = /^[A-Z][a-z]?/.exec(f.slice(i));
+          if (!m) { i++; continue; }
+          i += m[0].length; parte = { [m[0]]: 1 };
+        }
+        const n = /^\d+/.exec(f.slice(i));
+        const k = n ? Number(n[0]) : 1;
+        if (n) i += n[0].length;
+        for (const [e, q] of Object.entries(parte)) r[e] = (r[e] ?? 0) + q * k;
+      }
+      return r;
+    };
+    return grupo();
+  }
+  const formula = (f: string) => f.replace(/(\d+)/g, '<sub>$1</sub>');
+  const mdc = (a: number, b: number): number => (b ? mdc(b, a % b) : a);
+  const MAX = 12;
+
+  document.querySelectorAll<HTMLElement>('[data-balanceia]').forEach((fig) => {
+    const eqs: Eq[] = JSON.parse(fig.dataset.eqs ?? '[]');
+    const dados = eqs.map((e) => {
+      const especies = [...e.reagentes, ...e.produtos];
+      const contas = especies.map(conta);
+      const elementos: string[] = [];
+      contas.forEach((c) => Object.keys(c).forEach((x) => { if (!elementos.includes(x)) elementos.push(x); }));
+      return { e, especies, contas, elementos, nr: e.reagentes.length, coef: especies.map(() => 1), resp: null as number[] | null };
+    });
+    let atual = 0;
+    const eqBox = fig.querySelector<HTMLElement>('.bal-eq')!;
+    const corpo = fig.querySelector<HTMLElement>('.bal-tab tbody')!;
+    const msg = fig.querySelector<HTMLElement>('.bal-msg')!;
+
+    const totais = (d: (typeof dados)[number], coef: number[]) =>
+      d.elementos.map((x) => {
+        let r = 0, p = 0;
+        d.contas.forEach((c, i) => { const q = (c[x] ?? 0) * coef[i]; if (i < d.nr) r += q; else p += q; });
+        return [x, r, p] as const;
+      });
+
+    const resposta = (d: (typeof dados)[number]) => {
+      if (d.resp) return d.resp;
+      const n = d.especies.length, c = new Array(n).fill(1);
+      let melhor: number[] | null = null, soma = Infinity;
+      const tenta = (k: number) => {
+        if (k === n) {
+          const s = c.reduce((a, b) => a + b, 0);
+          if (s < soma && totais(d, c).every(([, r, p]) => r === p)) { soma = s; melhor = [...c]; }
+          return;
+        }
+        for (let v = 1; v <= MAX; v++) { c[k] = v; tenta(k + 1); }
+      };
+      tenta(0);
+      d.resp = melhor;
+      return melhor;
+    };
+
+    const desenha = () => {
+      const d = dados[atual];
+      eqBox.innerHTML = d.especies.map((f, i) => {
+        const op = i === 0 ? '' : i === d.nr ? '<span class="bal-seta" aria-hidden="true">→</span>' : '<span class="bal-op" aria-hidden="true">+</span>';
+        const limpo = f.replace(/<[^>]+>/g, '');
+        return `${op}<span class="bal-sp"><span class="bal-passo"><button type="button" data-i="${i}" data-d="1" aria-label="Aumentar o coeficiente de ${limpo}">+</button><button type="button" data-i="${i}" data-d="-1" aria-label="Diminuir o coeficiente de ${limpo}">−</button></span><span class="bal-coef${d.coef[i] === 1 ? ' um' : ''}">${d.coef[i]}</span><span class="bal-form">${formula(f)}</span></span>`;
+      }).join('');
+      const t = totais(d, d.coef);
+      corpo.innerHTML = t.map(([x, r, p]) =>
+        `<tr class="${r === p ? 'ok' : 'nok'}"><th scope="row">${x}</th><td>${r}</td><td>${p}</td><td>${r === p ? '✓ igual' : '✗ diferente'}</td></tr>`).join('');
+      const fechou = t.every(([, r, p]) => r === p);
+      const g = d.coef.reduce((a, b) => mdc(a, b));
+      msg.className = 'bal-msg ' + (fechou && g === 1 ? 'ok' : '');
+      msg.textContent = !fechou
+        ? `Ainda não fecha: confira ${t.filter(([, r, p]) => r !== p).map(([x]) => x).join(', ')}.`
+        : g > 1
+          ? `Fecha, mas dá para simplificar: divida todos os coeficientes por ${g}.`
+          : 'Balanceada! Os mesmos átomos, nas mesmas quantidades, dos dois lados.';
+      fig.querySelectorAll<HTMLButtonElement>('[data-bal-eq]').forEach((b) =>
+        b.setAttribute('aria-pressed', String(Number(b.dataset.balEq) === atual)));
+    };
+
+    eqBox.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button[data-i]');
+      if (!b) return;
+      const d = dados[atual], i = Number(b.dataset.i);
+      d.coef[i] = Math.max(1, Math.min(MAX, d.coef[i] + Number(b.dataset.d)));
+      desenha();
+      eqBox.querySelector<HTMLButtonElement>(`button[data-i="${i}"][data-d="${b.dataset.d}"]`)?.focus();
+    });
+    fig.querySelectorAll<HTMLButtonElement>('[data-bal-eq]').forEach((b) =>
+      b.addEventListener('click', () => { atual = Number(b.dataset.balEq); desenha(); }));
+    fig.querySelector('[data-bal-zera]')?.addEventListener('click', () => { dados[atual].coef.fill(1); desenha(); });
+    fig.querySelector('[data-bal-resp]')?.addEventListener('click', () => {
+      const r = resposta(dados[atual]);
+      if (r) { dados[atual].coef = [...r]; desenha(); }
+    });
+    desenha();
+  });
+</script>

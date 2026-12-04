@@ -1,0 +1,99 @@
+{
+  "aula": "1-serie/aula-28",
+  "titulo": "Simples troca e dupla troca",
+  "questoes": [
+    {
+      "id": "praticar-zinco",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Uma lâmina de zinco é mergulhada numa solução azul de sulfato de cobre. Pela fila de reatividade, espera-se que</p>",
+      "alternativas": [
+        "nada aconteça, porque o zinco é menos reativo que o cobre.",
+        "o zinco se cubra de cobre avermelhado e a solução perca o azul.",
+        "saiam bolhas de hidrogênio da lâmina.",
+        "a solução fique de um azul mais forte."
+      ],
+      "correta": 1,
+      "explicacao": "O zinco vem antes do cobre na fila: desloca o cobre. Zn + CuSO₄ → ZnSO₄ + Cu, uma simples troca."
+    },
+    {
+      "id": "enem-2016-51",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Em meados de 2003, mais de 20 pessoas morreram no Brasil após terem ingerido uma suspensão de sulfato de bário utilizada como contraste em exames radiológicos. O sulfato de bário é um sólido pouquíssimo solúvel em água, que não se dissolve mesmo na presença de ácidos. As mortes ocorreram porque um laboratório farmacêutico forneceu o produto contaminado com carbonato de bário, que é solúvel em meio ácido. Um simples teste para verificar a existência de íons bário solúveis poderia ter evitado a tragédia. Esse teste consiste em tratar a amostra com solução aquosa de HCl e, após filtrar para separar os compostos insolúveis de bário, adiciona-se solução aquosa de H₂SO₄ sobre o filtrado e observa-se por 30 minutos.</p><p>TUBINO, M.; SIMONI, J. A. Refletindo sobre o caso Celobar®. <b>Química Nova</b>, n. 2, 2007 (adaptado).</p><p>A presença de íons bário solúveis na amostra é indicada pela</p>",
+      "alternativas": ["liberação de calor.", "alteração da cor para rosa.", "precipitação de um sólido branco.", "formação de gás hidrogênio.", "volatilização de gás cloro."],
+      "correta": 2,
+      "explicacao": "O ácido clorídrico dissolve o carbonato de bário (se houver) e deixa íons Ba²⁺ no filtrado. Ao juntar ácido sulfúrico, acontece uma dupla troca que forma sulfato de bário, insolúvel: BaCl₂ + H₂SO₄ → BaSO₄ + 2 HCl. A evidência é um precipitado branco.",
+      "fonte": "ENEM 2016 · 1º dia · caderno azul · questão 51"
+    },
+    {
+      "id": "enem-2014-86",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Grande quantidade dos maus odores do nosso dia a dia está relacionada a compostos alcalinos. Assim, em vários desses casos, pode-se utilizar o vinagre, que contém entre 3,5% e 5% de ácido acético, para diminuir ou eliminar o mau cheiro. Por exemplo, lavar as mãos com vinagre e depois enxaguá-las com água elimina o odor de peixe, já que a molécula de piridina (C₅H₅N) é uma das substâncias responsáveis pelo odor característico de peixe podre.</p><p>SILVA, V. A.; BENITE, A. M. C.; SOARES, M. H. F. B. Algo aqui não cheira bem… A química do mau cheiro. <b>Química Nova na Escola</b>, v. 33, n. 1, fev. 2011 (adaptado).</p><p>A eficiência do uso do vinagre nesse caso se explica pela</p>",
+      "alternativas": [
+        "sobreposição de odor, propiciada pelo cheiro característico do vinagre.",
+        "solubilidade da piridina, de caráter ácido, na solução ácida empregada.",
+        "inibição da proliferação das bactérias presentes, devido à ação do ácido acético.",
+        "degradação enzimática da molécula de piridina, acelerada pela presença de ácido acético.",
+        "reação de neutralização entre o ácido acético e a piridina, que resulta em compostos sem mau odor."
+      ],
+      "correta": 4,
+      "explicacao": "A piridina tem caráter básico (alcalino). O ácido acético do vinagre reage com ela numa neutralização e forma um sal, que não tem o mau cheiro. Ácidos, bases e sais são o tema do 3º trimestre.",
+      "fonte": "ENEM 2014 · 1º dia · caderno azul · questão 86"
+    },
+    {
+      "id": "av-classifica",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Classifique, na ordem, as reações:</p><p>I. Mg + 2 HCl → MgCl₂ + H₂<br>II. KCl + AgNO₃ → AgCl + KNO₃<br>III. 2 H₂O → 2 H₂ + O₂</p>",
+      "alternativas": [
+        "simples troca, dupla troca, decomposição.",
+        "dupla troca, simples troca, síntese.",
+        "simples troca, síntese, decomposição.",
+        "decomposição, dupla troca, simples troca."
+      ],
+      "correta": 0,
+      "explicacao": "I: o magnésio (substância simples) toma o lugar do hidrogênio. II: os dois compostos trocam de parceiro. III: um reagente forma dois produtos.",
+      "pontos": 1
+    },
+    {
+      "id": "av-fila",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Pela fila de reatividade (… Zn > Fe > H > Cu > Ag …), qual mistura <b>não</b> reage?</p>",
+      "alternativas": ["Ferro em ácido clorídrico.", "Zinco em sulfato de cobre.", "Cobre em nitrato de prata.", "Prata em sulfato de cobre."],
+      "correta": 3,
+      "explicacao": "A prata vem depois do cobre na fila: não consegue deslocá-lo. Nas outras, o metal colocado é mais reativo que o elemento que está no composto.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre simples troca e dupla troca? Dê um exemplo de cada.</p>",
+      "resposta": "Simples troca: uma substância simples toma o lugar de um elemento num composto (Fe + CuSO₄ → FeSO₄ + Cu). Dupla troca: dois compostos trocam de parceiro (NaCl + AgNO₃ → AgCl + NaNO₃)."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que um fio de cobre não reage com ácido clorídrico, mas uma lâmina de zinco reage?</p>",
+      "resposta": "Na fila de reatividade, o zinco vem antes do hidrogênio e o desloca, liberando H₂. O cobre vem depois do hidrogênio e não o desloca."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quais são os três sinais de que uma dupla troca aconteceu?</p>",
+      "resposta": "Formação de um precipitado, de um gás ou de água (neutralização)."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Classifique as quatro reações do 2º trimestre: CaO + H₂O → Ca(OH)₂; CaCO₃ → CaO + CO₂; Zn + 2 HCl → ZnCl₂ + H₂; HCl + NaOH → NaCl + H₂O.</p>",
+      "resposta": "Síntese; decomposição; simples troca; dupla troca (neutralização)."
+    }
+  ]
+}

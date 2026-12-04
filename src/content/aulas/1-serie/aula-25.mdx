@@ -1,0 +1,148 @@
+---
+titulo: Equações químicas
+numero: 25
+serie: 1-serie
+tema: transformacoes
+habilidade: EM13CNT101QUIc/ES
+duracao: 50
+resumo: Reagentes e produtos, estados físicos, coeficientes e índices, e o balanceamento por tentativas.
+gancho: Os ônibus a hidrogênio soltam só vapor de água pelo escapamento. Como escrever essa reação de um jeito que qualquer químico do mundo entenda?
+proxima:
+  pergunta: Uma tora de madeira de 10 kg vira um punhado de cinzas. Um prego enferruja e fica mais pesado. Onde a massa foi parar — e de onde veio?
+  tema: Leis de Lavoisier e de Proust
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Balanceia from '../../../components/Balanceia.astro';
+import Rearranjo from '../../../cenas/Rearranjo.astro';
+
+<p class="lead">A equação química é a frase da Química: curta, exata e igual em qualquer língua. Hoje você aprende a ler, a escrever e a acertar as contas dela.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Identificar reagentes, produtos e estados físicos numa equação química
+- Diferenciar coeficiente de índice e contar átomos
+- Balancear equações simples por tentativas
+</Caixa>
+
+## O gancho
+
+Em vários países já rodam ônibus movidos a **hidrogênio**. Dentro deles, o hidrogênio reage com o oxigênio do ar, e a energia da reação vira eletricidade para o motor. Pelo escapamento sai só vapor de água.
+
+<Nota>Um químico japonês, um alemão e um capixaba não falam a mesma língua. Mas escrevem essa reação exatamente igual. Como?</Nota>
+
+## Reagentes e produtos
+
+<Caixa tipo="definicao">
+Na **equação química**, as substâncias do início, os <mark class="rosa">**reagentes**</mark>, ficam à esquerda da seta. As que se formam, os <mark class="azul">**produtos**</mark>, ficam à direita.
+</Caixa>
+
+<div class="tw">
+
+| Símbolo | Lê-se |
+| --- | --- |
+| **+** | "e", "com" |
+| **→** | "produz", "forma" |
+| **(s)**, **(l)**, **(g)** | sólido, líquido, gasoso |
+| **(aq)** | dissolvido em água (aquoso) |
+| **Δ** sobre a seta | com aquecimento |
+
+</div>
+
+Exemplo, a queima do gás natural (metano) no fogão:
+
+**CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(g)**
+
+Lê-se: uma molécula de metano reage com duas de oxigênio e forma uma de gás carbônico e duas de água.
+
+## Os átomos se rearrumam
+
+<Rearranjo />
+
+Numa reação, as ligações dos reagentes se rompem e se formam ligações novas. Os átomos são os mesmos do começo ao fim: só trocam de parceiro. Por isso a equação tem que ter **o mesmo número de átomos de cada elemento dos dois lados**.
+
+## Coeficiente e índice
+
+<Caixa tipo="definicao">
+O <mark class="laranja">**coeficiente**</mark> é o número na frente da fórmula: quantas moléculas (ou unidades) participam.
+
+O <mark class="roxo">**índice**</mark> é o número pequeno, embaixo e à direita do símbolo: quantos átomos daquele elemento há em cada molécula.
+</Caixa>
+
+Em **2 H₂O** há 2 moléculas, cada uma com 2 H e 1 O. No total: 2 × 2 = **4 H** e 2 × 1 = **2 O**. A conta é sempre coeficiente × índice.
+
+<Revela
+  titulo="Quantos átomos?"
+  dica="Multiplique o coeficiente pelo índice de cada elemento."
+  itens={[
+    { nome: '3 CO₂', resposta: '3 C e 6 O', detalhe: '3 × 1 carbono; 3 × 2 oxigênios.', cor: 'laranja' },
+    { nome: '2 Al₂O₃', resposta: '4 Al e 6 O', detalhe: '2 × 2 alumínios; 2 × 3 oxigênios.', cor: 'laranja' },
+    { nome: 'Ca(OH)₂', resposta: '1 Ca, 2 O e 2 H', detalhe: 'O índice fora do parêntese multiplica tudo o que está dentro.', cor: 'laranja' },
+    { nome: '2 H₂SO₄', resposta: '4 H, 2 S e 8 O', detalhe: '2 × 2, 2 × 1 e 2 × 4.', cor: 'laranja' },
+  ]}
+/>
+
+<Caixa tipo="cuidado" rotulo="Nunca mexa no índice">
+Para acertar a equação, mude só os **coeficientes**. Mexer no índice muda a substância: H₂O é água, H₂O₂ é água oxigenada. Ninguém quer beber a segunda.
+</Caixa>
+
+## Balanceamento
+
+<Caixa tipo="definicao">
+Uma equação está <mark>**balanceada**</mark> quando cada elemento aparece com o mesmo número de átomos nos reagentes e nos produtos, usando os menores coeficientes inteiros possíveis.
+</Caixa>
+
+O método das **tentativas**, passo a passo, em CH₄ + O₂ → CO₂ + H₂O:
+
+1. **Carbono:** 1 de cada lado. Já fecha.
+2. **Hidrogênio:** 4 à esquerda, 2 à direita. Coloque **2** na frente da água: 2 H₂O.
+3. **Oxigênio, por último:** à direita agora há 2 (no CO₂) + 2 (nas duas águas) = 4. Coloque **2** na frente do O₂.
+4. **Confira:** CH₄ + 2 O₂ → CO₂ + 2 H₂O. C: 1 = 1. H: 4 = 4. O: 4 = 4.
+
+<Nota>Deixe para o fim o elemento que aparece sozinho, como o O₂: dá para mexer nele sem desmanchar o resto.</Nota>
+
+Agora é com você. Use + e − nos coeficientes e acompanhe a tabela:
+
+<Balanceia
+  equacoes={[
+    { nome: 'Água', reagentes: ['H2', 'O2'], produtos: ['H2O'] },
+    { nome: 'Amônia', reagentes: ['N2', 'H2'], produtos: ['NH3'] },
+    { nome: 'Metano', reagentes: ['CH4', 'O2'], produtos: ['CO2', 'H2O'] },
+    { nome: 'Óxido de ferro', reagentes: ['Fe', 'O2'], produtos: ['Fe2O3'] },
+    { nome: 'Gás de botijão', reagentes: ['C3H8', 'O2'], produtos: ['CO2', 'H2O'] },
+  ]}
+/>
+
+<Quiz aula="1-serie/aula-25" id="praticar-aluminio" />
+
+## O mapa
+
+<div class="tw">
+
+| Parte | Exemplo em 2 H₂(g) + O₂(g) → 2 H₂O(g) |
+| --- | --- |
+| <mark class="rosa">**Reagentes**</mark> | H₂ e O₂ |
+| <mark class="azul">**Produtos**</mark> | H₂O |
+| <mark class="laranja">**Coeficientes**</mark> | 2, 1 (não se escreve) e 2 |
+| <mark class="roxo">**Índices**</mark> | os 2 de H₂, O₂ e H₂O |
+| **Estados** | (g): tudo gasoso |
+| **Balanço** | 4 H e 2 O de cada lado |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Como qualquer químico escreve a reação do ônibus?">
+**2 H₂(g) + O₂(g) → 2 H₂O(g)**
+
+Duas moléculas de hidrogênio gasoso reagem com uma de oxigênio gasoso e formam duas moléculas de água no estado gasoso — o vapor do escapamento. Símbolos, fórmulas e números são os mesmos no Japão, na Alemanha e em Vitória.
+</Caixa>
+
+<Nota>A equação é a única frase que o mundo inteiro lê do mesmo jeito. Melhor que tradutor automático.</Nota>
+
+<Verificacao aula="1-serie/aula-25" />
+
+<Quiz aula="1-serie/aula-25" id="fuvest-2022-70" rotulo="Agora uma da Fuvest" />

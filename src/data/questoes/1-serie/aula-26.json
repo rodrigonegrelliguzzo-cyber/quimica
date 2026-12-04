@@ -1,0 +1,98 @@
+{
+  "aula": "1-serie/aula-26",
+  "titulo": "Leis de Lavoisier e de Proust",
+  "questoes": [
+    {
+      "id": "praticar-lavoisier",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Num recipiente fechado, 24 g de magnésio reagem completamente com 16 g de oxigênio, formando óxido de magnésio. A massa de óxido formada é</p>",
+      "alternativas": ["8 g", "16 g", "24 g", "40 g"],
+      "correta": 3,
+      "explicacao": "Lavoisier: massa dos produtos = massa dos reagentes = 24 g + 16 g = 40 g."
+    },
+    {
+      "id": "unicamp-2021-46",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>A remoção de sulfeto de hidrogênio presente em amostras de biogás é essencial, já que ele é altamente corrosivo para tubulações metálicas. A queima desse H₂S também é muito prejudicial ao meio ambiente, pois leva à formação de dióxido de enxofre. Um estudo de 2014 sugere que a remoção do H₂S pode ser realizada pelo uso de esponjas de óxido de ferro, que reage com esse gás, mas pode ser regenerado. Segundo o estudo, no dispositivo utilizado, 1,00 kg de óxido de ferro foi capaz de remover entre 0,200 e 0,716 kg de sulfeto de hidrogênio. Considere que apenas a reação abaixo equacionada esteja ocorrendo nessa remoção.</p><p>Fe₂O₃(s) + 3 H₂S(g) → Fe₂S₃(s) + 3 H₂O(l)</p><p>A partir desses dados, pode-se afirmar que, na condição de remoção máxima de sulfeto de hidrogênio relatada no estudo</p><p>Massas molares (g mol⁻¹): Fe = 56, H = 1, O = 16 e S = 32.</p>",
+      "alternativas": [
+        "restaram cerca de 33% de óxido de ferro para reagir, tomando por base a estequiometria da equação química fornecida.",
+        "restaram cerca de 67% de óxido de ferro para reagir, tomando por base a estequiometria da equação química fornecida.",
+        "foi removida uma quantidade maior de H₂S que a prevista pela estequiometria da equação química fornecida.",
+        "as quantidades reagiram na proporção estequiométrica da equação química fornecida."
+      ],
+      "correta": 2,
+      "explicacao": "É uma questão de Proust. Com as massas dadas: uma unidade de Fe₂O₃ \"pesa\" 2 × 56 + 3 × 16 = 160, e três H₂S \"pesam\" 3 × (2 + 32) = 102. A proporção fixa é 160 de óxido para 102 de H₂S, ou seja, 1,00 kg de óxido remove no máximo 1,00 × 102 ÷ 160 ≈ 0,64 kg de H₂S. O estudo relatou até 0,716 kg: mais do que a equação permite. Por isso a (C). Você vai fazer esse tipo de conta com folga no 3º trimestre.",
+      "fonte": "Unicamp 2021 · 1ª fase, 1º dia (Exatas, Tecnológicas, Humanas e Artes) · questão 46"
+    },
+    {
+      "id": "av-excesso",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Na formação da água, a proporção é de 1 g de hidrogênio para 8 g de oxigênio. Se 5 g de hidrogênio forem colocados para reagir com 32 g de oxigênio, a massa de água formada e o que sobra são</p>",
+      "alternativas": [
+        "37 g de água; não sobra nada.",
+        "36 g de água; sobra 1 g de hidrogênio.",
+        "45 g de água; sobram 8 g de oxigênio.",
+        "36 g de água; sobra 1 g de oxigênio."
+      ],
+      "correta": 1,
+      "explicacao": "32 g de oxigênio pedem 4 g de hidrogênio: formam 36 g de água. Sobra 1 g de hidrogênio (excesso). Conferindo Lavoisier: 5 + 32 = 36 + 1.",
+      "pontos": 1
+    },
+    {
+      "id": "av-aberto",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um comprimido efervescente de 4 g é colocado num copo com 200 g de água, sobre uma balança, com o copo aberto. Depois da efervescência, a balança marca menos de 204 g. Isso acontece porque</p>",
+      "alternativas": [
+        "a lei de Lavoisier não vale para comprimidos.",
+        "parte da massa do comprimido foi destruída na reação.",
+        "o gás carbônico formado escapou do copo aberto.",
+        "a água evaporou instantaneamente."
+      ],
+      "correta": 2,
+      "explicacao": "O sistema é aberto: o gás formado sai para o ar e não é pesado. Num recipiente fechado, a balança marcaria os 204 g o tempo todo.",
+      "pontos": 1
+    },
+    {
+      "id": "av-proust",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma amostra de gás carbônico tirada do ar e outra produzida na queima do carvão foram analisadas. Em ambas, para cada 3 g de carbono havia 8 g de oxigênio. Esse resultado ilustra a lei</p>",
+      "alternativas": ["de Lavoisier.", "de Proust.", "da conservação da energia.", "da gravitação."],
+      "correta": 1,
+      "explicacao": "Mesma substância, mesma proporção em massa, qualquer que seja a origem: lei das proporções definidas, de Proust.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Enuncie a lei de Lavoisier e explique por que ela precisa de um sistema fechado.</p>",
+      "resposta": "Num sistema fechado, a massa dos reagentes é igual à dos produtos. Num sistema aberto, gases podem entrar ou sair sem ser pesados, e a balança engana."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que o prego enferrujado pesa mais que o prego novo?</p>",
+      "resposta": "Porque o ferro se combinou com oxigênio (e água) do ar: a ferrugem tem os átomos do ferro e os que vieram do ar."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>No sulfeto de ferro, 7 g de ferro reagem com 4 g de enxofre. Quanto enxofre reage com 21 g de ferro, e quanto sulfeto se forma?</p>",
+      "resposta": "12 g de enxofre (o triplo) e 33 g de sulfeto de ferro (21 + 12)."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>A lei de Proust vale para o café com leite? Justifique.</p>",
+      "resposta": "Não. Café com leite é mistura, com composição variável. A lei de Proust vale para substâncias."
+    }
+  ]
+}

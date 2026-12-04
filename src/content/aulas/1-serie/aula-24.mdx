@@ -1,0 +1,141 @@
+---
+titulo: Evidências de transformação
+numero: 24
+serie: 1-serie
+tema: transformacoes
+habilidade: EM13CNT205QUIb/ES
+duracao: 50
+resumo: Transformação física ou química, e as pistas de que surgiu substância nova — cor, gás, precipitado, calor, luz e cheiro — com os limites dessas pistas.
+gancho: As paneleiras de Goiabeiras batem tinta de casca de mangue na panela ainda quente, e ela fica preta. Mudou só a cor ou surgiu uma substância nova?
+proxima:
+  pergunta: Os ônibus a hidrogênio soltam só vapor de água pelo escapamento. Como escrever essa reação de um jeito que qualquer químico do mundo entenda?
+  tema: Equações químicas
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Evidencias from '../../../cenas/Evidencias.astro';
+
+<p class="lead">Quando o bolo assa, o portão enferruja ou o fósforo acende, nasce matéria que não existia. Hoje você aprende a reconhecer as pistas — e a desconfiar delas.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Diferenciar transformação física de transformação química
+- Reconhecer as evidências de uma transformação química
+- Explicar por que uma evidência sozinha não prova que houve reação
+</Caixa>
+
+## O gancho
+
+Em Goiabeiras, em Vitória, as paneleiras moldam o barro do manguezal à mão, deixam secar e queimam as panelas numa fogueira a céu aberto. Com a panela ainda quente, batem nela, com uma vassourinha, uma tinta feita da casca do **mangue-vermelho**: o **tanino**.
+
+A panela fica preta. E a cor não sai na lavagem.
+
+<Nota>Em 2002, o ofício das paneleiras virou patrimônio cultural imaterial do Brasil. Sem a panela preta, não tem moqueca capixaba de verdade.</Nota>
+
+## Físico ou químico
+
+Você já viu as duas na Aula 2. Agora com mais detalhe:
+
+<Caixa tipo="definicao">
+Na <mark class="verde">**transformação física**</mark>, a substância muda de forma, de tamanho ou de estado, mas continua sendo a mesma substância.
+
+Na <mark class="roxo">**transformação química**</mark>, ou **reação química**, surgem substâncias novas, com propriedades diferentes das iniciais.
+</Caixa>
+
+<div class="tw">
+
+| Transformação física | Transformação química |
+| --- | --- |
+| gelo derretendo | papel queimando |
+| sal dissolvendo na água | palha de aço enferrujando |
+| vidro quebrando | bolo crescendo no forno |
+| água fervendo | leite azedando |
+
+</div>
+
+Por dentro: na física, as partículas só se afastam ou se reorganizam. Na química, os átomos **trocam de parceiro** — ligações se rompem e outras se formam. É o assunto da próxima aula.
+
+## As evidências
+
+Não dá para ver átomos trocando de parceiro. O que se vê são as pistas:
+
+<Evidencias />
+
+<div class="tw">
+
+| Evidência | Exemplo |
+| --- | --- |
+| **mudança de cor** | a maçã cortada escurece; o portão fica cor de ferrugem |
+| **liberação de gás** | o comprimido efervescente na água; o fermento no bolo |
+| **formação de precipitado** | um sólido aparece ao misturar duas soluções transparentes |
+| **liberação ou absorção de calor** | o gás do fogão aquece a panela; o bicarbonato só solta gás no bolo quando recebe calor |
+| **liberação de luz** | a chama do fósforo; os fogos de artifício |
+| **mudança de cheiro** | o leite azedo; a comida estragada |
+
+</div>
+
+<Caixa tipo="definicao">
+O <mark>**precipitado**</mark> é um sólido que se forma dentro de uma solução e, em geral, se deposita no fundo.
+</Caixa>
+
+<Caixa tipo="dia" rotulo="Calor que sai, calor que entra">
+Há reações que <mark class="azul">**liberam energia**</mark> — a combustão, a cal virgem com água, que esquenta. E há reações que <mark class="laranja">**absorvem energia**</mark> — vinagre com bicarbonato deixa o copo um pouco mais frio.
+</Caixa>
+
+<Quiz aula="1-serie/aula-24" id="praticar-evidencia" />
+
+## Pista não é prova
+
+<Caixa tipo="cuidado" rotulo="Bolha nem sempre é reação">
+A água fervendo solta bolhas, mas é só vapor de água: transformação física. Misturar tinta azul com amarela dá verde, sem reação nenhuma. E algumas reações acontecem sem nenhuma pista visível.
+
+A evidência é uma pista. A prova é a substância nova: dá para separá-la e medir propriedades diferentes das iniciais — temperatura de fusão, densidade, solubilidade (Aula 1).
+</Caixa>
+
+<Revela
+  titulo="Físico ou químico?"
+  dica="Pergunte: surgiu substância nova ou é a mesma em outra forma?"
+  itens={[
+    { nome: 'Água fervendo na chaleira', resposta: 'Física', detalhe: 'As bolhas são vapor de água: continua sendo água.', cor: 'verde' },
+    { nome: 'Comprimido efervescente na água', resposta: 'Química', detalhe: 'O gás carbônico das bolhas não existia no comprimido.', cor: 'roxo' },
+    { nome: 'Açúcar virando caramelo na panela', resposta: 'Química', detalhe: 'Mudam a cor, o cheiro e o sabor: são substâncias novas.', cor: 'roxo' },
+    { nome: 'Sal sumindo na água', resposta: 'Física', detalhe: 'Dissolveu: evaporando a água, o sal volta.', cor: 'verde' },
+    { nome: 'Prego enferrujando', resposta: 'Química', detalhe: 'A ferrugem é outra substância, quebradiça e avermelhada.', cor: 'roxo' },
+    { nome: 'Gelo derretendo no copo', resposta: 'Física', detalhe: 'Mudança de estado: continua sendo água.', cor: 'verde' },
+  ]}
+/>
+
+<Caixa tipo="praticar" rotulo="Experimente em casa">
+Num copo, uma colher de bicarbonato de sódio. Por cima, meio copo de vinagre. Segure o copo com a mão.
+
+Quantas evidências você consegue anotar? (Dica: são pelo menos duas — uma você vê, a outra você sente na mão.)
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| | <mark class="verde">**Física**</mark> | <mark class="roxo">**Química**</mark> |
+| --- | --- | --- |
+| **Substância** | a mesma | surgem novas |
+| **Átomos** | mesmos parceiros | trocam de parceiro |
+| **Pistas** | podem enganar (bolhas da fervura) | cor, gás, precipitado, calor, luz, cheiro |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Só a cor mudou?">
+Não. Na panela quente, o calor faz o tanino reagir e formar uma camada escura que não existia antes. Ela não sai com água e ainda ajuda a fechar os poros do barro, deixando a panela menos permeável.
+
+Cor nova e permanente, num material com propriedades novas: são pistas fortes de **transformação química**. A própria queima do barro na fogueira, que transforma a argila mole em cerâmica dura, também é.
+</Caixa>
+
+<Nota>Duas transformações químicas, um patrimônio do Brasil e uma moqueca. Química capixaba das boas.</Nota>
+
+<Verificacao aula="1-serie/aula-24" />
+
+<Quiz aula="1-serie/aula-24" id="enem-2015-62" rotulo="Agora uma do ENEM" />

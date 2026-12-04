@@ -1,0 +1,25 @@
+---
+// Simples troca: A entra no lugar de B (A + BC → AC + B).
+// Dupla troca: os pares trocam de parceiro, como numa quadrilha (AB + CD → AD + CB).
+import Cena from '../components/Cena.astro';
+const COR: Record<string, string> = { A: '#cfeea0', B: '#ffc3dc', C: '#bfdcf7', D: '#ffd2a1' };
+const bola = (k: string, el: string, x: number, y: number) => ({ k, el, x, y });
+const bolas = [
+  bola('A', 'a1', 70, 74), bola('B', 'b1', 330, 74), bola('C', 'c1', 376, 74),
+  bola('A', 'a2', 70, 178), bola('B', 'b2', 116, 178), bola('C', 'c2', 330, 178), bola('D', 'd2', 376, 178),
+];
+---
+<Cena nome="troca" viewBox="0 0 600 224" duracao={6000}
+  rotulo="Em cima, simples troca: a partícula A chega, toma o lugar de B ao lado de C, e B sai sozinha. Embaixo, dupla troca: dois pares, AB e CD, trocam de parceiros e viram AD e CB."
+  legenda="Simples troca: um entra, outro sai. Dupla troca: os dois pares trocam de parceiro.">
+  <text x="12" y="28" class="txt" font-size="20">simples troca</text>
+  <text x="588" y="28" text-anchor="end" class="txt-soft" font-size="19">A + BC → AC + B</text>
+  <text x="12" y="132" class="txt" font-size="20">dupla troca</text>
+  <text x="588" y="132" text-anchor="end" class="txt-soft" font-size="19">AB + CD → AD + CB</text>
+  {bolas.map((b) => (
+    <g data-el={b.el} data-x={b.x} data-y={b.y} transform={`translate(${b.x},${b.y})`}>
+      <circle r="22" fill={COR[b.k]} stroke="#16324f" stroke-width="2" />
+      <text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#16324f">{b.k}</text>
+    </g>
+  ))}
+</Cena>

@@ -1,0 +1,18 @@
+---
+// Síntese: duas substâncias se juntam numa só. Decomposição: uma se separa em duas.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="sintese" viewBox="0 0 600 200" duracao={5000}
+  rotulo="À esquerda, duas partículas diferentes se aproximam e se unem numa só: síntese. À direita, uma partícula formada por duas partes se separa em duas: decomposição."
+  legenda="Síntese junta; decomposição separa.">
+  <line x1="300" y1="20" x2="300" y2="180" class="thin" stroke-dasharray="6 6" />
+  <text x="150" y="34" text-anchor="middle" class="txt" font-size="22">síntese</text>
+  <text x="450" y="34" text-anchor="middle" class="txt" font-size="22">decomposição</text>
+  <g data-el="sa" transform="translate(62,100)"><circle r="24" fill="#cfeea0" stroke="#16324f" stroke-width="2" /><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#16324f">A</text></g>
+  <g data-el="sb" transform="translate(238,100)"><circle r="24" fill="#ffc3dc" stroke="#16324f" stroke-width="2" /><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#16324f">B</text></g>
+  <g data-el="da" transform="translate(426,100)"><circle r="24" fill="#cfeea0" stroke="#16324f" stroke-width="2" /><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#16324f">A</text></g>
+  <g data-el="db" transform="translate(474,100)"><circle r="24" fill="#ffc3dc" stroke="#16324f" stroke-width="2" /><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#16324f">B</text></g>
+  <path data-el="calor" d="M 450 150 C 438 140 442 128 450 116 C 458 128 462 140 450 150 Z" fill="#ff8a1a" opacity="0" />
+  <text x="150" y="176" text-anchor="middle" class="txt" font-size="21">A + B → AB</text>
+  <text x="450" y="176" text-anchor="middle" class="txt" font-size="21">AB → A + B</text>
+</Cena>

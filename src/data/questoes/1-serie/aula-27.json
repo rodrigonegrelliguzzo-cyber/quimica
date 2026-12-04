@@ -1,0 +1,88 @@
+{
+  "aula": "1-serie/aula-27",
+  "titulo": "Síntese e decomposição",
+  "questoes": [
+    {
+      "id": "praticar-classifica",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>A reação 2 NaN₃(s) → 2 Na(s) + 3 N₂(g), que enche os airbags dos carros num instante, é uma reação de</p>",
+      "alternativas": ["síntese.", "decomposição.", "simples troca.", "dupla troca."],
+      "correta": 1,
+      "explicacao": "Um único reagente (azida de sódio) forma dois produtos. O gás nitrogênio liberado infla a bolsa."
+    },
+    {
+      "id": "enem-2010-65",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>As misturas efervescentes, em pó ou comprimidos, são comuns para a administração de vitamina C ou de medicamentos para azia. Essa forma farmacêutica sólida foi desenvolvida para facilitar o transporte, aumentar a estabilidade de substâncias e, quando em solução, acelerar a absorção do fármaco pelo organismo.</p><p>As matérias primas que atuam na efervescência são, em geral, o ácido tartárico ou ácido cítrico que reagem como um sal de caráter básico, como o bicarbonato de sódio (NaHCO₃), quando em contato com a água. A partir do contato da mistura efervescente com a água, ocorre uma série de reações químicas simultâneas: liberação de íons, formação de ácido e liberação de gás carbônico – gerando a efervescência.</p><p>As equações a seguir representam as etapas da reação da mistura efervescente na água, em que foram omitidos os estados de agregação dos reagentes, e H₃A representa o ácido cítrico.</p><p>I – NaHCO₃ → Na⁺ + HCO₃⁻<br>II – H₂CO₃ ⇌ H₂O + CO₂<br>III – HCO₃⁻ + H⁺ ⇌ H₂CO₃<br>IV – H₃A ⇌ 3 H⁺ + A⁻</p><p>A ionização, a dissociação iônica, a formação do ácido e a liberação do gás ocorrem, respectivamente, nas seguintes etapas:</p>",
+      "alternativas": ["IV, I, II e III.", "I, IV, III e II.", "IV, III, I e II.", "I, IV, II e III.", "IV, I, III e II."],
+      "correta": 4,
+      "explicacao": "Ionização: o ácido cítrico, molecular, forma íons na água (IV). Dissociação: o bicarbonato de sódio, iônico, só separa os íons que já tinha (I). Formação do ácido: H⁺ e HCO₃⁻ se juntam em H₂CO₃ (III) — uma síntese. Liberação do gás: o H₂CO₃ se decompõe em água e CO₂ (II) — uma decomposição. Detalhe para leitor atento: a prova escreveu A⁻, mas, saindo 3 H⁺, o íon citrato tem carga 3−.",
+      "fonte": "ENEM 2010 · 1º dia · caderno azul · questão 65"
+    },
+    {
+      "id": "unicamp-2023-18",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A caiação ou pintura com cal hidratada (Ca(OH)₂) é uma das formas mais antigas para o revestimento da fachada de edifícios. A cal virgem (CaO) - produzida a partir do aquecimento do calcário (CaCO₃) –, ao ser colocada em água, forma a cal hidratada que, uma vez aplicada à parede e em contato com o CO₂ do ar atmosférico, vai se transformando em seu precursor, o carbonato de cálcio. Dessa forma, o carbonato de cálcio fica aderido à parede, protegendo-a, conservando-a e embelezando-a.</p><p>Considere as equações a seguir:<br>i) CaCO₃ → CaO + CO₂ ; ΔH = 178 kJ/mol<br>ii) CaO + H₂O → Ca(OH)₂ ; ΔH = -109 kJ/mol<br>iii) Ca(OH)₂ + CO₂ → CaCO₃ + H₂O ; ΔH = ?</p><p>Levando em conta apenas as equações do processo de transformação e produção do carbonato de cálcio (equações i a iii), pode-se afirmar que o processo</p>",
+      "alternativas": [
+        "pode ser considerado carbono neutro e que a última equação representa uma reação que levaria ao aquecimento da parede onde a cal foi aplicada.",
+        "pode ser considerado carbono neutro e que a última equação representa uma reação que levaria ao resfriamento da parede onde a cal foi aplicada.",
+        "não pode ser considerado carbono neutro e que a última equação representa uma reação que levaria ao aquecimento da parede onde a cal foi aplicada.",
+        "não pode ser considerado carbono neutro e que a última equação representa uma reação que levaria ao resfriamento da parede onde a cal foi aplicada."
+      ],
+      "correta": 0,
+      "explicacao": "O CO₂ liberado em (i) é o mesmo que volta a ser absorvido em (iii): considerando só as equações, carbono neutro. As três formam um ciclo que volta ao ponto de partida, então a energia também fecha a conta: 178 − 109 + ΔH(iii) = 0, e ΔH(iii) = −69 kJ/mol. Negativo: a reação libera calor e aquece a parede.",
+      "fonte": "Unicamp 2023 · 1ª fase · questão 18"
+    },
+    {
+      "id": "av-sintese",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual das equações representa uma reação de síntese?</p>",
+      "alternativas": ["2 H₂O → 2 H₂ + O₂", "CaCO₃ → CaO + CO₂", "2 Mg + O₂ → 2 MgO", "2 H₂O₂ → 2 H₂O + O₂"],
+      "correta": 2,
+      "explicacao": "Dois reagentes (magnésio e oxigênio) formam um único produto (óxido de magnésio). As outras têm um reagente e vários produtos: decomposições.",
+      "pontos": 1
+    },
+    {
+      "id": "av-fotolise",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A água oxigenada é vendida em frascos escuros porque se decompõe em água e oxigênio sob a ação da luz. Essa decomposição é chamada de</p>",
+      "alternativas": ["pirólise.", "eletrólise.", "fotólise.", "síntese."],
+      "correta": 2,
+      "explicacao": "Decomposição provocada pela luz: fotólise (\"foto\" = luz, \"lise\" = quebra).",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Como reconhecer, só olhando a equação, uma síntese e uma decomposição?</p>",
+      "resposta": "Síntese: vários reagentes, um único produto. Decomposição: um único reagente, vários produtos."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Dê os nomes das decomposições provocadas por calor, por luz e por eletricidade.</p>",
+      "resposta": "Pirólise (ou calcinação), fotólise e eletrólise."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre dissociação iônica e ionização?</p>",
+      "resposta": "Na dissociação, os íons já existiam no composto iônico e só se separam na água. Na ionização, os íons são formados a partir de moléculas, como num ácido em água."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que o bolo cresce no forno quando a receita leva bicarbonato?</p>",
+      "resposta": "O calor decompõe o bicarbonato de sódio e libera gás carbônico, que forma bolhas na massa."
+    }
+  ]
+}

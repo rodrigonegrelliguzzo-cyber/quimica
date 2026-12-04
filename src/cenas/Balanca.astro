@@ -1,0 +1,24 @@
+---
+// Vinagre com bicarbonato em dois frascos sobre balanças. No aberto, o gás escapa e a massa
+// medida cai. No fechado, o gás fica dentro e a massa não muda (Lavoisier).
+import Cena from '../components/Cena.astro';
+const XS = [150, 450];
+---
+<Cena nome="balanca" viewBox="0 0 600 230" duracao={6000}
+  rotulo="Dois frascos com vinagre e bicarbonato sobre balanças, ambos marcando 312,0 gramas. A reação faz bolhas nos dois. No frasco aberto o gás sai e a balança cai para 311,1 gramas. No frasco fechado a balança continua em 312,0 gramas."
+  legenda="Aberto, o gás foge e a balança acusa menos. Fechado, nada entra nem sai: a massa se conserva.">
+  {XS.map((x, k) => (
+    <g>
+      <path d={`M ${x - 14} 34 L ${x - 14} 70 L ${x - 52} 150 Q ${x - 56} 160 ${x - 44} 160 L ${x + 44} 160 Q ${x + 56} 160 ${x + 52} 150 L ${x + 14} 70 L ${x + 14} 34`} class="ink" style="stroke-width:3" fill="none" />
+      <path d={`M ${x - 37} 118 L ${x - 52} 150 Q ${x - 56} 160 ${x - 44} 160 L ${x + 44} 160 Q ${x + 56} 160 ${x + 52} 150 L ${x + 37} 118 Z`} fill="#f2d98a" fill-opacity=".55" />
+      {k === 1 && <rect x={x - 17} y="22" width="34" height="18" rx="3" fill="#9aa7b4" stroke="#16324f" stroke-width="2" />}
+      <rect x={x - 80} y="164" width="160" height="34" rx="5" fill="#dfe6ee" stroke="#16324f" stroke-width="2" />
+      <rect x={x - 46} y="170" width="92" height="22" rx="3" fill="#16324f" />
+      <text data-el={`visor${k}`} x={x} y="188" text-anchor="middle" font-size="19" font-weight="700" fill="#7CFC9A" font-family="monospace">312,0 g</text>
+      {Array.from({ length: 8 }, (_, j) => <circle data-el={`b${k}-${j}`} cx={x - 28 + (j * 13) % 56} cy="150" r={2.5 + (j % 3)} class="ink" style="stroke-width:1.4" opacity="0" />)}
+    </g>
+  ))}
+  {Array.from({ length: 6 }, (_, j) => <circle data-el={`g${j}`} cx={140 + (j % 3) * 10} cy="30" r="4" fill="#9aa7b4" opacity="0" />)}
+  <text x="150" y="222" text-anchor="middle" class="txt" font-size="20">aberto</text>
+  <text x="450" y="222" text-anchor="middle" class="txt" font-size="20">fechado</text>
+</Cena>

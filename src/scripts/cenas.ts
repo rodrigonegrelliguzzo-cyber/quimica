@@ -570,6 +570,85 @@ const CENAS: Record<string, Render> = {
     op(el('luz1'), 0.85 * luz * (0.9 + 0.1 * Math.sin(TAU * 6 * p)));
     op(el('r-acende'), seg(p, 0.24, 0.3));
   },
+
+  // Aula 24: as quatro pistas — cor nova, gás, precipitado, luz e calor.
+  evidencias(p, el) {
+    const TAU = Math.PI * 2;
+    op(el('cor'), 0.85 * seg(p, 0.05, 0.3));
+    const gas = seg(p, 0.06, 0.12);
+    for (let j = 0; j < 9; j++) {
+      const f = (p * 3 + j / 9) % 1;
+      at(el(`b${j}`), 'cy', (172 - 80 * f).toFixed(1));
+      op(el(`b${j}`), gas * (f < 0.1 ? f / 0.1 : 1 - f));
+    }
+    for (let j = 0; j < 14; j++) {
+      const t0 = 0.1 + j * 0.015, f = easeIn(seg(p, t0, t0 + 0.14));
+      const y0 = 108 + (j % 4) * 6, y1 = 172 - (j % 2) * 6;
+      at(el(`s${j}`), 'cy', (y0 + (y1 - y0) * f).toFixed(1));
+      op(el(`s${j}`), seg(p, t0, t0 + 0.03));
+    }
+    const fogo = seg(p, 0.2, 0.26);
+    op(el('chama'), fogo);
+    op(el('chama2'), fogo * (0.75 + 0.25 * Math.sin(TAU * 8 * p)));
+    op(el('brilho'), fogo * (0.45 + 0.1 * Math.sin(TAU * 5 * p)));
+  },
+
+  // Aula 25: as ligações se desfazem e os mesmos átomos formam água.
+  rearranjo(p, el) {
+    op(el('lig-antes'), 1 - seg(p, 0.1, 0.18));
+    op(el('fantasma'), 0.8 * seg(p, 0.22, 0.34));
+    const f = easeOut(seg(p, 0.18, 0.4));
+    for (const k of ['h0', 'h1', 'h2', 'h3', 'o0', 'o1']) {
+      const g = el(k) as SVGElement | null;
+      if (!g) continue;
+      const x0 = Number(g.dataset.x0), y0 = Number(g.dataset.y0), x1 = Number(g.dataset.x1), y1 = Number(g.dataset.y1);
+      xf(g, x0 + (x1 - x0) * f, y0 + (y1 - y0) * f - 26 * Math.sin(Math.PI * f));
+    }
+    op(el('lig-depois'), seg(p, 0.4, 0.46));
+    op(el('t-depois'), seg(p, 0.42, 0.48));
+    op(el('t-conta'), seg(p, 0.46, 0.52));
+  },
+
+  // Aula 26: frasco aberto perde massa (o gás foge); fechado, a balança não muda.
+  balanca(p, el) {
+    const reage = seg(p, 0.06, 0.12) * (1 - seg(p, 0.5, 0.6));
+    for (let k = 0; k < 2; k++) {
+      for (let j = 0; j < 8; j++) {
+        const f = (p * 4 + j / 8) % 1;
+        at(el(`b${k}-${j}`), 'cy', (155 - 36 * f).toFixed(1));
+        op(el(`b${k}-${j}`), reage * (1 - f));
+      }
+    }
+    for (let j = 0; j < 6; j++) {
+      const f = (p * 3 + j / 6) % 1;
+      const g = el(`g${j}`);
+      at(g, 'cy', (32 - 30 * f).toFixed(1));
+      at(g, 'cx', (140 + (j % 3) * 10 + (j % 2 ? 12 : -12) * f).toFixed(1));
+      op(g, 0.8 * reage * (1 - f));
+    }
+    const v = 312 - 0.9 * easeOut(seg(p, 0.1, 0.5));
+    const visor = el('visor0');
+    if (visor) visor.textContent = `${v.toFixed(1).replace('.', ',')} g`;
+  },
+
+  // Aula 27: síntese junta A e B; decomposição separa AB com calor.
+  sintese(p, el) {
+    const f = easeOut(seg(p, 0.06, 0.3));
+    xf(el('sa'), 62 + 64 * f, 100); xf(el('sb'), 238 - 64 * f, 100);
+    op(el('calor'), seg(p, 0.04, 0.1) * (1 - seg(p, 0.38, 0.46)));
+    const g = easeOut(seg(p, 0.14, 0.36));
+    xf(el('da'), 426 - 56 * g, 100); xf(el('db'), 474 + 56 * g, 100);
+  },
+
+  // Aula 28: simples troca (A entra, B sai) e dupla troca (os pares trocam de parceiro).
+  troca(p, el) {
+    const g = easeOut(seg(p, 0.06, 0.28)), f = easeOut(seg(p, 0.12, 0.34));
+    xf(el('b1'), 330 + 210 * g, 74 - 20 * Math.sin(Math.PI * g));
+    xf(el('a1'), 70 + 260 * f, 74);
+    const h = easeOut(seg(p, 0.22, 0.44));
+    xf(el('b2'), 116 + 260 * h, 178 - 34 * Math.sin(Math.PI * h));
+    xf(el('d2'), 376 - 260 * h, 178 + 20 * Math.sin(Math.PI * h));
+  },
 };
 
 // Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.

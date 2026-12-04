@@ -1,0 +1,88 @@
+{
+  "aula": "1-serie/aula-25",
+  "titulo": "Equações químicas",
+  "questoes": [
+    {
+      "id": "praticar-aluminio",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>O alumínio exposto ao ar se cobre de uma película fina de óxido:</p><p>__ Al(s) + __ O₂(g) → __ Al₂O₃(s)</p><p>Os menores coeficientes inteiros que balanceiam a equação são, na ordem,</p>",
+      "alternativas": ["2, 3 e 1", "4, 3 e 2", "1, 3 e 2", "2, 1 e 1"],
+      "correta": 1,
+      "explicacao": "O oxigênio aparece como O₂ e O₃: o menor múltiplo comum de 2 e 3 é 6. Então 3 O₂ e 2 Al₂O₃ (6 O de cada lado). Os 2 Al₂O₃ têm 4 Al: 4 Al à esquerda. Resultado: 4 Al + 3 O₂ → 2 Al₂O₃."
+    },
+    {
+      "id": "fuvest-2022-70",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Oxigênio (O₂) e ozônio (O₃) estão em constante processo de consumo e produção na estratosfera, como representado pelas equações químicas a seguir. As reações I e II ilustram etapas da produção de ozônio a partir de oxigênio, e a reação III mostra a restauração de oxigênio a partir de ozônio.</p><p>I. O₂ → 2 O<br>II. 2 O₂ + 2 O → 2 O₃<br>III. 2 O₃ → 3 O₂</p><p>A reação global balanceada, composta pelas etapas I e II, que representa a formação de ozônio é:</p>",
+      "alternativas": ["3 O → O₃", "4 O₂ → 4 O₃", "2 O₃ → 3 O₂", "3 O₂ → 2 O₃", "3 O₃ → 2 O₂"],
+      "correta": 3,
+      "explicacao": "Somando I e II: O₂ + 2 O₂ + 2 O → 2 O + 2 O₃. Os 2 O aparecem dos dois lados e se cancelam (são produzidos em I e consumidos em II). Sobra 3 O₂ → 2 O₃. Confira: 6 átomos de oxigênio de cada lado. A (C) é a reação III, que vai no sentido contrário.",
+      "fonte": "Fuvest 2022 · 1ª fase · prova V · questão 70 (sem os valores de ΔH, que não entram na resposta)"
+    },
+    {
+      "id": "av-contagem",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Quantos átomos de oxigênio há em 3 Ca(NO₃)₂?</p>",
+      "alternativas": ["6", "9", "12", "18"],
+      "correta": 3,
+      "explicacao": "Cada Ca(NO₃)₂ tem 2 × 3 = 6 oxigênios. Três unidades: 3 × 6 = 18.",
+      "pontos": 1
+    },
+    {
+      "id": "av-indice",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Para balancear H₂ + O₂ → H₂O, um estudante trocou a fórmula da água por H₂O₂, e a equação \"fechou\". O erro dele foi</p>",
+      "alternativas": [
+        "nenhum: a equação ficou balanceada.",
+        "mudar um índice, o que transforma a água em outra substância (água oxigenada).",
+        "usar coeficientes em vez de índices.",
+        "esquecer os estados físicos."
+      ],
+      "correta": 1,
+      "explicacao": "No balanceamento só se mudam coeficientes. A equação correta é 2 H₂ + O₂ → 2 H₂O.",
+      "pontos": 1
+    },
+    {
+      "id": "av-propano",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Na queima completa do propano, C₃H₈ + __ O₂ → 3 CO₂ + 4 H₂O, o coeficiente do O₂ que balanceia a equação é</p>",
+      "alternativas": ["3", "4", "5", "10"],
+      "correta": 2,
+      "explicacao": "À direita há 3 × 2 + 4 × 1 = 10 átomos de oxigênio. À esquerda, 5 O₂ = 10 O.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Na equação CaCO₃(s) → CaO(s) + CO₂(g), quais são os reagentes, os produtos e os estados físicos?</p>",
+      "resposta": "Reagente: carbonato de cálcio, sólido. Produtos: óxido de cálcio, sólido, e gás carbônico, gasoso."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre o 2 de \"2 O₂\" e o 2 de \"O₂\"?</p>",
+      "resposta": "O primeiro é coeficiente: são duas moléculas. O segundo é índice: cada molécula tem dois átomos de oxigênio."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Balanceie: N₂ + H₂ → NH₃.</p>",
+      "resposta": "N₂ + 3 H₂ → 2 NH₃ (2 N e 6 H de cada lado)."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que uma equação química precisa estar balanceada?</p>",
+      "resposta": "Porque na reação os átomos não somem nem aparecem: só se rearrumam. Cada elemento tem de ter o mesmo número de átomos dos dois lados."
+    }
+  ]
+}

@@ -502,6 +502,35 @@ button:hover { background: var(--ink); color: var(--paper); }
 .dist-sub, .dist-cam, .dist-val { font-size: 1.12rem; font-weight: 600; letter-spacing: .01em; overflow-wrap: anywhere; }
 .dist-aviso { font-size: .86rem; color: var(--ink-soft); font-style: italic; }
 
+/* ---------- balanceador de equações ---------- */
+.balanceia { margin: 0; border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); }
+.bal-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem;
+  padding: .6rem .85rem; border-bottom: 1.5px solid var(--line); background: var(--surface-2); }
+.bal-cab .lbl { color: var(--pen); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+.bal-nav { display: flex; flex-wrap: wrap; gap: .35rem; }
+.bal-nav button { text-transform: none; letter-spacing: 0; font: 600 .78rem/1 var(--body); padding: .4rem .6rem;
+  border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); }
+.bal-nav button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.bal-eq { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem .45rem; padding: .9rem .6rem .6rem; }
+.bal-sp { display: inline-flex; align-items: center; gap: .3rem; }
+.bal-passo { display: flex; flex-direction: column; gap: 3px; }
+.bal-passo button { min-width: 1.9rem; min-height: 1.45rem; padding: 0; font: 700 1rem/1 var(--body); letter-spacing: 0; }
+.bal-coef { font-family: var(--display); font-weight: 600; font-size: 1.45rem; color: var(--pen); min-width: 1.1ch; text-align: right; }
+.bal-coef.um { opacity: .35; }
+.bal-form { font-weight: 700; font-size: 1.3rem; }
+.bal-form sub { font-size: .7em; }
+.bal-op, .bal-seta { font-size: 1.3rem; font-weight: 700; color: var(--ink-soft); }
+.bal-tab-wrap { padding: 0 .85rem; overflow-x: auto; }
+.bal-tab { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.bal-tab th, .bal-tab td { padding: .3rem .45rem; border-bottom: 1px solid var(--line); text-align: center; }
+.bal-tab thead th { font-size: .78rem; color: var(--ink-soft); font-weight: 600; text-transform: none; letter-spacing: 0; }
+.bal-tab tbody th { font-family: var(--display); font-size: 1.05rem; text-transform: none; letter-spacing: 0; }
+.bal-tab tr.ok td:last-child { color: var(--ok); font-weight: 700; }
+.bal-tab tr.nok td:last-child { color: var(--no); font-weight: 700; }
+.bal-msg { margin: .6rem .85rem; font-weight: 600; }
+.bal-msg.ok { color: var(--ok); }
+.bal-botoes { padding: 0 .85rem .85rem; }
+
 /* ---------- nuclídeo: A em cima, Z embaixo ---------- */
 .nuc { white-space: nowrap; font-weight: 600; }
 .nuc-n { display: inline-flex; flex-direction: column; align-items: flex-end; font-size: .68em; line-height: 1; vertical-align: .5em; margin-right: .08em; font-weight: 500; }

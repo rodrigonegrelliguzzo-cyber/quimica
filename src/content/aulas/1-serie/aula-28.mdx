@@ -1,0 +1,133 @@
+---
+titulo: Simples troca e dupla troca
+numero: 28
+serie: 1-serie
+tema: transformacoes
+habilidade: EM13CNT205QUIb/ES
+duracao: 50
+resumo: Reações em que um elemento toma o lugar de outro e reações em que dois compostos trocam de parceiro, com a fila de reatividade e as condições para a dupla troca acontecer.
+gancho: Um prego de ferro mergulhado numa solução azul de sulfato de cobre sai coberto de uma camada avermelhada. O que aconteceu?
+proxima:
+  pergunta: Por que o limão é azedo, o sabão é escorregadio e o sal não é nenhum dos dois?
+  tema: Funções inorgânicas
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import TrocaPares from '../../../cenas/TrocaPares.astro';
+
+<p class="lead">Na quadrilha de festa junina, às vezes um dançarino rouba o par de outro, às vezes dois pares trocam de parceiro. Os átomos fazem igual — e hoje você aprende a prever quando a troca acontece.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Reconhecer reações de simples troca e de dupla troca pela equação
+- Usar a fila de reatividade para prever se uma simples troca acontece
+- Reconhecer quando uma dupla troca acontece: precipitado, gás ou água
+</Caixa>
+
+## O gancho
+
+A solução de sulfato de cobre é azul. Mergulhe nela um prego de ferro limpo e espere alguns minutos. O prego sai coberto de uma camada **avermelhada**, e a solução vai perdendo o azul.
+
+<Nota>O prego não foi pintado. A camada avermelhada estava dissolvida na solução azul. Como ela foi parar no prego?</Nota>
+
+## Simples troca
+
+<TrocaPares />
+
+<Caixa tipo="definicao">
+Na <mark class="laranja">**simples troca**</mark> (ou deslocamento), uma substância simples toma o lugar de um elemento numa substância composta: A + BC → AC + B.
+</Caixa>
+
+<div class="tw">
+
+| Simples troca | O que se vê |
+| --- | --- |
+| Fe + CuSO₄ → FeSO₄ + Cu | cobre avermelhado sobre o ferro |
+| Zn + 2 HCl → ZnCl₂ + H₂ | bolhas de hidrogênio no ácido |
+| Cl₂ + 2 NaBr → 2 NaCl + Br₂ | a solução fica alaranjada (bromo) |
+
+</div>
+
+### A fila de reatividade
+
+Nem toda troca acontece: **A só desloca B se for mais reativo que B**. Para os metais, a ordem é:
+
+<Caixa tipo="definicao" rotulo="Fila de reatividade dos metais">
+mais reativo · **K > Na > Ca > Mg > Al > Zn > Fe > H > Cu > Hg > Ag > Au** · menos reativo
+</Caixa>
+
+O ferro vem antes do cobre: desloca o cobre. O cobre, mergulhado numa solução de sulfato de ferro, não faz nada. E os metais depois do hidrogênio — cobre, prata, ouro — não soltam gás hidrogênio quando colocados em ácidos comuns.
+
+<Revela
+  titulo="Acontece ou não?"
+  dica="Quem está antes na fila desloca quem está depois."
+  itens={[
+    { nome: 'Zinco em sulfato de cobre', resposta: 'Acontece', detalhe: 'Zn vem antes de Cu: o zinco se cobre de cobre.', cor: 'laranja' },
+    { nome: 'Cobre em sulfato de ferro', resposta: 'Não acontece', detalhe: 'Cu vem depois de Fe: não desloca.', cor: 'rosa' },
+    { nome: 'Magnésio em ácido clorídrico', resposta: 'Acontece', detalhe: 'Mg vem antes de H: solta gás hidrogênio.', cor: 'laranja' },
+    { nome: 'Prata em ácido clorídrico', resposta: 'Não acontece', detalhe: 'Ag vem depois de H.', cor: 'rosa' },
+    { nome: 'Fio de cobre em nitrato de prata', resposta: 'Acontece', detalhe: 'Cu vem antes de Ag: cristais de prata crescem no fio.', cor: 'laranja' },
+  ]}
+/>
+
+<Quiz aula="1-serie/aula-28" id="praticar-zinco" />
+
+## Dupla troca
+
+<Caixa tipo="definicao">
+Na <mark class="azul">**dupla troca**</mark>, dois compostos trocam de parceiro: AB + CD → AD + CB.
+</Caixa>
+
+Ela só acontece de verdade quando um dos produtos **sai da solução** ou quase não forma íons. Três sinais:
+
+<div class="tw">
+
+| Forma-se… | Exemplo |
+| --- | --- |
+| **um precipitado** | NaCl(aq) + AgNO₃(aq) → AgCl(s) + NaNO₃(aq): sólido branco |
+| **um gás** | Na₂CO₃ + 2 HCl → 2 NaCl + H₂O + CO₂: efervescência |
+| **água** | HCl + NaOH → NaCl + H₂O: a neutralização |
+
+</div>
+
+<Caixa tipo="dia" rotulo="Dupla troca no estômago">
+O leite de magnésia, um antiácido, é hidróxido de magnésio. No estômago, ele reage com o ácido clorídrico do suco gástrico: Mg(OH)₂ + 2 HCl → MgCl₂ + 2 H₂O. Uma dupla troca que forma água e alivia a azia.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Misturou, mas não reagiu">
+Misture água com sal e água com nitrato de potássio: os íons Na⁺, Cl⁻, K⁺ e NO₃⁻ continuam todos dissolvidos, sem precipitado, gás ou água nova. Não houve dupla troca, só mistura.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="No laboratório da escola">
+Com o professor, de luvas e óculos: lixe um prego, amarre-o num fio e mergulhe metade dele numa solução de sulfato de cobre. Observe por 10 minutos e anote as evidências. O sulfato de cobre é tóxico: nada de provar, e a solução não vai para a pia sem orientação.
+</Caixa>
+
+## O mapa das quatro
+
+<div class="tw">
+
+| Tipo | Esquema | Exemplo |
+| --- | --- | --- |
+| <mark class="verde">**Síntese**</mark> | A + B → AB | CaO + H₂O → Ca(OH)₂ |
+| <mark class="rosa">**Decomposição**</mark> | AB → A + B | CaCO₃ → CaO + CO₂ |
+| <mark class="laranja">**Simples troca**</mark> | A + BC → AC + B | Fe + CuSO₄ → FeSO₄ + Cu |
+| <mark class="azul">**Dupla troca**</mark> | AB + CD → AD + CB | NaCl + AgNO₃ → AgCl + NaNO₃ |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="O que aconteceu com o prego?">
+Uma simples troca: **Fe + CuSO₄ → FeSO₄ + Cu**.
+
+O ferro é mais reativo que o cobre. Átomos de ferro do prego passam para a solução, e o cobre que estava dissolvido, na forma de íons, sai da solução como cobre metálico — a camada avermelhada. Com menos cobre dissolvido, o azul vai sumindo.
+</Caixa>
+
+<Nota>Por trás da troca, há elétrons passando do ferro para o cobre. Reação em que elétrons mudam de dono tem nome: oxirredução. Ela volta, com pilha e tudo, na Eletroquímica da 2ª série.</Nota>
+
+<Verificacao aula="1-serie/aula-28" />
+
+<Quiz aula="1-serie/aula-28" id="enem-2016-51" rotulo="Agora uma do ENEM" />
