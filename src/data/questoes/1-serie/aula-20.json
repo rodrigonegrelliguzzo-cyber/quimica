@@ -1,0 +1,94 @@
+{
+  "aula": "1-serie/aula-20",
+  "titulo": "Ligação iônica",
+  "questoes": [
+    {
+      "id": "praticar-nitreto",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>O cálcio (grupo 2) reage com o nitrogênio (grupo 15) formando o nitreto de cálcio, um composto iônico. A fórmula dele é</p>",
+      "alternativas": ["CaN", "Ca₂N₃", "Ca₃N₂", "CaN₂"],
+      "correta": 2,
+      "explicacao": "Os íons são Ca²⁺ e N³⁻. Cruzando as cargas: Ca₃N₂. Confira: 3 × (+2) = +6 e 2 × (−3) = −6."
+    },
+    {
+      "id": "fuvest-2022-68",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>A produção do vidro tem por base a modificação da estrutura cristalina do quartzo (SiO₂) por meio do seu aquecimento e da adição de óxidos alcalinos, dentre eles o Na₂O. Esse processo adiciona cátions sódio à estrutura do quartzo, tornando-a amorfa. Alguns vidros, como os utilizados em telas de smartphones, passam ainda por processo de troca iônica para aumentar a resistência a quedas e riscos. Para isso, o vidro é banhado em uma solução salina contendo íons potássio. Dessa forma, o potássio substitui o sódio na estrutura, sem que o volume do vidro se altere.</p><p>Com base nessas informações, é correto afirmar que os íons potássio</p>",
+      "alternativas": [
+        "são maiores do que os íons sódio, dessa forma, a estrutura torna-se mais preenchida e mais resistente ao choque físico.",
+        "são mais resistentes ao choque físico do que os íons sódio, e esse caráter é conferido ao vidro.",
+        "são menores do que os íons sódio, tornando a estrutura menos preenchida e o vidro mais flexível.",
+        "fazem com que a estrutura do vidro deixe de ser amorfa quando substituem os íons sódio, tornando o vidro menos resistente ao choque físico.",
+        "têm o mesmo tamanho que os íons sódio, visto que ambos são metais alcalinos, permitindo sua completa substituição no vidro."
+      ],
+      "correta": 0,
+      "explicacao": "Sódio e potássio são do grupo 1, mas o potássio tem uma camada a mais (Aula 17): o K⁺ é maior que o Na⁺. Encaixados nos lugares que eram do sódio, sem o vidro mudar de volume, os íons maiores deixam a superfície apertada, comprimida — e um vidro comprimido na superfície resiste melhor a trincas.",
+      "fonte": "Fuvest 2022 · 1ª fase · prova V · questão 68 (sem a figura)"
+    },
+    {
+      "id": "av-oxido-aluminio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O óxido de alumínio é o principal componente da bauxita, o minério do alumínio. Sabendo que o alumínio forma Al³⁺ e o oxigênio forma O²⁻, a fórmula do óxido de alumínio é</p>",
+      "alternativas": ["AlO", "Al₃O₂", "Al₂O₃", "AlO₃"],
+      "correta": 2,
+      "explicacao": "Cruzando as cargas: Al₂O₃. Soma das cargas: 2 × (+3) + 3 × (−2) = 0.",
+      "pontos": 1
+    },
+    {
+      "id": "av-reticulo",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Sobre o cloreto de sódio sólido, é correto afirmar que</p>",
+      "alternativas": [
+        "é formado por moléculas de NaCl, cada uma com um átomo de sódio e um de cloro.",
+        "é formado por íons Na⁺ e Cl⁻ arrumados num retículo, na proporção de 1 para 1.",
+        "o sódio ganha um elétron do cloro e fica com carga negativa.",
+        "o cloro e o sódio compartilham um par de elétrons."
+      ],
+      "correta": 1,
+      "explicacao": "Não existe molécula de NaCl: o sólido é um retículo de íons. O sódio perde o elétron (Na⁺) e o cloro ganha (Cl⁻); a fórmula indica só a proporção 1 : 1.",
+      "pontos": 1
+    },
+    {
+      "id": "av-qual-ionica",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Em qual das substâncias abaixo a ligação entre os átomos é iônica?</p>",
+      "alternativas": ["HCl", "H₂O", "KBr", "CO₂"],
+      "correta": 2,
+      "explicacao": "Potássio é metal (grupo 1) e bromo é ametal (grupo 17): K⁺Br⁻, ligação iônica. Nas outras, todos os átomos são ametais (o hidrogênio também).",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Explique, com a regra do octeto, por que o sódio forma Na⁺ e o cloro forma Cl⁻.</p>",
+      "resposta": "O sódio tem 1 elétron de valência: perdendo-o, fica com a camada de baixo, completa com 8. O cloro tem 7: ganhando 1, completa o octeto."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que não faz sentido falar em \"molécula de NaCl\"?</p>",
+      "resposta": "Porque o sal é um retículo de íons: cada Na⁺ fica cercado de Cl⁻ e vice-versa. Não há grupos isolados de um sódio e um cloro; a fórmula indica só a proporção."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Escreva a fórmula do composto formado por lítio (grupo 1) e enxofre (grupo 16).</p>",
+      "resposta": "Li⁺ e S²⁻: Li₂S."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O mármore é carbonato de cálcio, CaCO₃. Quais são os íons dele?</p>",
+      "resposta": "Ca²⁺ e o íon poliatômico carbonato, CO₃²⁻."
+    }
+  ]
+}

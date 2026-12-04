@@ -1,0 +1,82 @@
+{
+  "aula": "1-serie/aula-21",
+  "titulo": "Ligação covalente",
+  "questoes": [
+    {
+      "id": "praticar-co2",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>No gás carbônico (CO₂), o carbono fica no meio, ligado aos dois oxigênios. Para que todos fiquem com 8 elétrons, as ligações carbono–oxigênio são</p>",
+      "alternativas": ["duas simples.", "duas duplas.", "uma simples e uma tripla.", "duas triplas."],
+      "correta": 1,
+      "explicacao": "O carbono precisa de 4 ligações e cada oxigênio de 2. Com duas duplas (O=C=O) todos fecham a conta. Uma simples e uma tripla daria 4 ao carbono, mas um oxigênio ficaria com 1 ligação e o outro com 3."
+    },
+    {
+      "id": "desafio-acetileno",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O acetileno (etino), C₂H₂, é o gás usado no maçarico de solda oxiacetilênica. Na molécula, os dois carbonos ficam no meio e cada um se liga a um hidrogênio.</p><p>Seguindo a regra do octeto, a ligação entre os dois carbonos é</p>",
+      "alternativas": ["simples.", "dupla.", "tripla.", "iônica.", "metálica."],
+      "correta": 2,
+      "explicacao": "Cada carbono precisa de 4 ligações e já usa 1 com o hidrogênio. Sobram 3, que ele faz com o outro carbono: H–C≡C–H. A ligação é covalente porque carbono e hidrogênio são ametais."
+    },
+    {
+      "id": "av-pares",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Na molécula de amônia (NH₃), quantos pares de elétrons ficam em volta do nitrogênio, somando os compartilhados e os não ligantes?</p>",
+      "alternativas": ["3 pares compartilhados e nenhum não ligante.", "3 pares compartilhados e 1 não ligante.", "3 pares compartilhados e 2 não ligantes.", "4 pares compartilhados e nenhum não ligante."],
+      "correta": 1,
+      "explicacao": "O nitrogênio tem 5 elétrons de valência: usa 3 nas ligações com os hidrogênios e sobra 1 par só dele. Total: 4 pares, 8 elétrons.",
+      "pontos": 1
+    },
+    {
+      "id": "av-qual-covalente",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual das substâncias abaixo é formada por ligações covalentes?</p>",
+      "alternativas": ["NaCl", "MgO", "CaF₂", "CH₄"],
+      "correta": 3,
+      "explicacao": "Carbono e hidrogênio são ametais: compartilham pares. As outras unem um metal (Na, Mg, Ca) a um ametal: são iônicas.",
+      "pontos": 1
+    },
+    {
+      "id": "av-tripla",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Comparando as moléculas Cl₂, O₂ e N₂, a ordem correta das ligações entre os dois átomos é</p>",
+      "alternativas": ["Cl₂ tripla, O₂ dupla, N₂ simples.", "Cl₂ simples, O₂ dupla, N₂ tripla.", "as três são simples.", "Cl₂ dupla, O₂ simples, N₂ tripla."],
+      "correta": 1,
+      "explicacao": "Cloro (7 de valência) precisa de 1 par; oxigênio (6) de 2; nitrogênio (5) de 3: Cl–Cl, O=O, N≡N.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre a ligação iônica e a covalente?</p>",
+      "resposta": "Na iônica, um metal transfere elétrons a um ametal e os íons formados se atraem. Na covalente, dois ametais compartilham pares de elétrons."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Escreva a fórmula estrutural da água e diga quantos pares não ligantes tem o oxigênio.</p>",
+      "resposta": "H–O–H. O oxigênio tem 2 pares não ligantes."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que o nitrogênio do ar (N₂) reage tão pouco?</p>",
+      "resposta": "Porque os dois átomos estão unidos por uma ligação tripla, muito forte: é preciso muita energia para separá-los."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O diamante e o quartzo são covalentes, mas não são formados por moléculas separadas. Explique.</p>",
+      "resposta": "Neles os átomos formam uma rede contínua de ligações covalentes que atravessa o cristal inteiro, em vez de grupos isolados."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+---
+// Dois átomos de H se aproximam, as eletrosferas se sobrepõem e o par de elétrons fica entre eles:
+// H–H. Depois aparecem O=O (dois pares, ligação dupla) e N≡N (três pares, ligação tripla).
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="compartilha" viewBox="0 0 600 224" duracao={6200}
+  rotulo="Dois átomos de hidrogênio se aproximam até as eletrosferas se sobreporem; o par de elétrons fica entre os dois núcleos. Depois aparecem as fórmulas H–H, O=O e N≡N, com uma, duas e três ligações."
+  legenda="Um par compartilhado é uma ligação; dois pares, dupla; três, tripla.">
+  <g data-el="ha" transform="translate(150,70)">
+    <circle r="46" fill="#bfdcf7" fill-opacity=".55" stroke="#16324f" stroke-width="2" />
+    <circle r="7" fill="#e05d5d" /><text y="-18" text-anchor="middle" class="txt" font-size="20">H</text>
+  </g>
+  <g data-el="hb" transform="translate(450,70)">
+    <circle r="46" fill="#bfdcf7" fill-opacity=".55" stroke="#16324f" stroke-width="2" />
+    <circle r="7" fill="#e05d5d" /><text y="-18" text-anchor="middle" class="txt" font-size="20">H</text>
+  </g>
+  <circle data-el="ea" cx="150" cy="104" r="6" fill="#2f86c9" stroke="#16324f" stroke-width="1.5" />
+  <circle data-el="eb" cx="450" cy="104" r="6" fill="#2f86c9" stroke="#16324f" stroke-width="1.5" />
+  <text data-el="r-par" x="300" y="146" text-anchor="middle" class="txt halo" font-size="20" opacity="0">par compartilhado</text>
+  <g data-el="formulas" opacity="0">
+    <text x="100" y="204" text-anchor="middle" class="txt" font-size="30" font-weight="700">H–H</text>
+    <text x="300" y="204" text-anchor="middle" class="txt" font-size="30" font-weight="700">O=O</text>
+    <text x="500" y="204" text-anchor="middle" class="txt" font-size="30" font-weight="700">N≡N</text>
+    <text x="100" y="176" text-anchor="middle" class="txt-soft" font-size="19">simples</text>
+    <text x="300" y="176" text-anchor="middle" class="txt-soft" font-size="19">dupla</text>
+    <text x="500" y="176" text-anchor="middle" class="txt-soft" font-size="19">tripla</text>
+  </g>
+</Cena>

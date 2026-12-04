@@ -1,0 +1,98 @@
+{
+  "aula": "1-serie/aula-23",
+  "titulo": "Propriedades dos compostos",
+  "questoes": [
+    {
+      "id": "praticar-condutividade",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Uma substância sólida, branca, não conduz corrente elétrica. Derretida, passa a conduzir. Ela é, muito provavelmente,</p>",
+      "alternativas": ["metálica.", "iônica.", "molecular, como o açúcar.", "um gás nobre."],
+      "correta": 1,
+      "explicacao": "No sólido iônico os íons estão presos; derretido, ficam livres para andar e conduzem. Um metal conduziria já no sólido; um composto molecular não conduziria nem derretido."
+    },
+    {
+      "id": "enem-2017-102",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Partículas microscópicas existentes na atmosfera funcionam como núcleos de condensação de vapor de água que, sob condições adequadas de temperatura e pressão, propiciam a formação das nuvens e consequentemente das chuvas. No ar atmosférico, tais partículas são formadas pela reação de ácidos (HX) com a base NH₃, de forma natural ou antropogênica, dando origem a sais de amônio (NH₄X), de acordo com a equação química genérica:</p><p>HX (g) + NH₃ (g) → NH₄X (s)</p><p>FELIX, E. P.; CARDOSO, A. A. Fatores ambientais que afetam a precipitação úmida. <b>Química Nova na Escola</b>, n. 21, maio 2005 (adaptado).</p><p>A fixação de moléculas de vapor de água pelos núcleos de condensação ocorre por</p>",
+      "alternativas": ["ligações iônicas.", "interações dipolo-dipolo.", "interações dipolo-dipolo induzido.", "interações íon-dipolo.", "ligações covalentes."],
+      "correta": 3,
+      "explicacao": "Os núcleos de condensação são sais de amônio: compostos iônicos, com íons NH₄⁺ e X⁻. A água é uma molécula polar, com um lado levemente negativo e outro levemente positivo. A atração entre os íons do sal e as moléculas polares da água é a interação íon-dipolo — a mesma que dissolve o sal de cozinha.",
+      "fonte": "ENEM 2017 · 2º dia · caderno azul · questão 102"
+    },
+    {
+      "id": "av-acucar",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Água com açúcar não acende a lâmpada no teste de condutividade, e água com sal acende. A explicação é que</p>",
+      "alternativas": [
+        "o açúcar não se dissolve na água.",
+        "o açúcar se espalha na água como moléculas sem carga, e o sal libera íons livres.",
+        "o sal derrete na água e o açúcar não.",
+        "o açúcar é um metal e o sal é um ametal."
+      ],
+      "correta": 1,
+      "explicacao": "O açúcar é molecular: dissolve, mas suas moléculas não têm carga. O sal é iônico: na água, os íons Na⁺ e Cl⁻ se separam e carregam a corrente.",
+      "pontos": 1
+    },
+    {
+      "id": "av-quebradico",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um cristal de sal racha quando recebe uma martelada, mas uma placa de alumínio apenas amassa. Isso acontece porque, no sal,</p>",
+      "alternativas": [
+        "o deslocamento de uma camada coloca íons de mesma carga frente a frente, e eles se repelem.",
+        "os elétrons livres escapam com a pancada.",
+        "as moléculas de NaCl são mais fracas que as de alumínio.",
+        "a temperatura de fusão é baixa."
+      ],
+      "correta": 0,
+      "explicacao": "No retículo iônico, o deslize põe cargas iguais lado a lado: a repulsão racha o cristal. No metal, o mar de elétrons continua segurando os cátions depois do deslize.",
+      "pontos": 1
+    },
+    {
+      "id": "av-material",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Para o cabo de uma panela, o material mais adequado é aquele que</p>",
+      "alternativas": [
+        "conduz bem o calor, como o cobre.",
+        "conduz mal o calor e aguenta alguma temperatura, como certos plásticos resistentes ou a madeira.",
+        "derrete a baixa temperatura, como a parafina.",
+        "dissolve na água, como o sal."
+      ],
+      "correta": 1,
+      "explicacao": "O cabo precisa proteger a mão: tem que conduzir mal o calor (substâncias sem elétrons livres) e não derreter com o calor da panela.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que os compostos iônicos têm temperatura de fusão alta?</p>",
+      "resposta": "Porque, para derretê-los, é preciso separar íons presos por forte atração elétrica em todas as direções do retículo."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quando a água ferve, as ligações O–H se rompem? Explique.</p>",
+      "resposta": "Não. Na fervura as moléculas de água só se afastam umas das outras; cada molécula continua H₂O, com as ligações O–H inteiras."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre dissolver e derreter? Dê um exemplo de cada com o sal.</p>",
+      "resposta": "Dissolver é se espalhar em outra substância (o sal na água, em temperatura ambiente). Derreter é passar de sólido a líquido pelo calor (o sal puro, a 801 °C)."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que o fio elétrico é de cobre e a capa dele é de plástico?</p>",
+      "resposta": "O cobre é metálico: tem elétrons livres e conduz a corrente. O plástico é molecular, sem cargas livres: não conduz e isola o fio."
+    }
+  ]
+}

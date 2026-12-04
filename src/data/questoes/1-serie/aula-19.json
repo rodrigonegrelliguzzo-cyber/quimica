@@ -1,0 +1,82 @@
+{
+  "aula": "1-serie/aula-19",
+  "titulo": "Regra do octeto",
+  "questoes": [
+    {
+      "id": "praticar-enxofre",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>O enxofre está no grupo 16. Diante de um metal, como o sódio, a tendência do enxofre é</p>",
+      "alternativas": ["perder 6 elétrons e formar S⁶⁺.", "ganhar 2 elétrons e formar S²⁻.", "ganhar 6 elétrons e formar S⁶⁻.", "perder 2 elétrons e formar S²⁺."],
+      "correta": 1,
+      "explicacao": "Grupo 16 = 6 elétrons de valência. Faltam 2 para o octeto: o enxofre ganha 2 e vira o ânion sulfeto, S²⁻."
+    },
+    {
+      "id": "desafio-sf6",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O hexafluoreto de enxofre (SF₆) é um gás usado como isolante em equipamentos elétricos de alta tensão. Na molécula, o enxofre faz uma ligação simples com cada um dos seis átomos de flúor.</p><p>Qual das moléculas abaixo tem um átomo com <b>mais</b> de oito elétrons na camada de valência?</p>",
+      "alternativas": ["H₂O", "NH₃", "CH₄", "SF₆", "BF₃"],
+      "correta": 3,
+      "explicacao": "Seis ligações simples são seis pares: 12 elétrons em volta do enxofre — octeto expandido, possível porque o enxofre é do 3º período. No BF₃ acontece o contrário: o boro fica com só 6 (octeto incompleto). Em H₂O, NH₃ e CH₄ o átomo central tem exatamente 8."
+    },
+    {
+      "id": "av-fosforo",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Quantos elétrons de valência tem o fósforo (Z = 15), e quantas ligações covalentes ele costuma fazer para completar o octeto?</p>",
+      "alternativas": ["3 elétrons; 5 ligações.", "5 elétrons; 3 ligações.", "15 elétrons; 3 ligações.", "5 elétrons; 5 ligações."],
+      "correta": 1,
+      "explicacao": "K = 2, L = 8, M = 5: são 5 de valência (grupo 15). Faltam 3 para 8, então ele faz 3 ligações, como no PH₃. O PCl₅, com 5 ligações, é uma exceção (octeto expandido).",
+      "pontos": 1
+    },
+    {
+      "id": "av-calcio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O cálcio (grupo 2) forma, nos compostos, o íon</p>",
+      "alternativas": ["Ca⁺", "Ca²⁺", "Ca²⁻", "Ca⁶⁻"],
+      "correta": 1,
+      "explicacao": "Com 2 elétrons de valência, o cálcio perde os dois e fica com a camada de baixo completa: Ca²⁺.",
+      "pontos": 1
+    },
+    {
+      "id": "av-incompleto",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>No trifluoreto de boro (BF₃), o boro faz três ligações simples, uma com cada flúor. Em relação à regra do octeto, o boro fica</p>",
+      "alternativas": ["com 8 elétrons, seguindo a regra.", "com 6 elétrons: octeto incompleto.", "com 10 elétrons: octeto expandido.", "com 3 elétrons, como no átomo isolado."],
+      "correta": 1,
+      "explicacao": "Três pares compartilhados = 6 elétrons em volta do boro. Faltam 2 para o octeto: é o octeto incompleto.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que os gases nobres aparecem na natureza como átomos isolados?</p>",
+      "resposta": "Porque já têm a camada de valência completa (8 elétrons, ou 2 no hélio). Formar ligações não os deixaria mais estáveis."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Desenhe o símbolo de Lewis do nitrogênio (grupo 15) e do flúor (grupo 17).</p>",
+      "resposta": "Nitrogênio: N com 5 pontos (um par e três pontos isolados). Flúor: F com 7 pontos (três pares e um ponto isolado)."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O magnésio (grupo 2) e o oxigênio (grupo 16) se encontram. Quem perde e quem ganha elétrons, e quantos?</p>",
+      "resposta": "O magnésio perde 2 elétrons (Mg²⁺) e o oxigênio ganha esses 2 (O²⁻). Os dois ficam com a camada de valência completa."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Dê um exemplo de cada exceção à regra do octeto: octeto incompleto, octeto expandido e número ímpar de elétrons.</p>",
+      "resposta": "Incompleto: BF₃ ou BeH₂. Expandido: PCl₅, SF₆ ou XeF₂. Ímpar: NO₂ (ou NO)."
+    }
+  ]
+}

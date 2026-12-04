@@ -71,8 +71,26 @@ export const series: Serie[] = [
           { numero: 18, titulo: 'Eletronegatividade', resumo: 'Quem puxa mais os elétrons, e o mapa das propriedades periódicas' },
         ],
       },
-      { id: 'ligacoes', trimestre: 2, titulo: 'Ligações químicas', paginas: [17, 18] },
-      { id: 'transformacoes', trimestre: 2, titulo: 'Transformações químicas', paginas: [19, 20] },
+      {
+        id: 'ligacoes', trimestre: 2, titulo: 'Ligações químicas', paginas: [17, 18],
+        aulas: [
+          { numero: 19, titulo: 'Regra do octeto', resumo: 'Por que os átomos se ligam; símbolos de Lewis e exceções' },
+          { numero: 20, titulo: 'Ligação iônica', resumo: 'Transferência de elétrons, retículo cristalino e fórmulas' },
+          { numero: 21, titulo: 'Ligação covalente', resumo: 'Pares compartilhados; ligações simples, duplas e triplas' },
+          { numero: 22, titulo: 'Ligação metálica', resumo: 'O mar de elétrons, as propriedades dos metais e as ligas' },
+          { numero: 23, titulo: 'Propriedades dos compostos', resumo: 'Iônicos, moleculares e metálicos: fusão, condução e dissolução' },
+        ],
+      },
+      {
+        id: 'transformacoes', trimestre: 2, titulo: 'Transformações químicas', paginas: [19, 20],
+        aulas: [
+          { numero: 24, titulo: 'Evidências de transformação', resumo: 'Físico ou químico, e os sinais de que surgiu substância nova' },
+          { numero: 25, titulo: 'Equações químicas', resumo: 'Reagentes, produtos, estados físicos e balanceamento' },
+          { numero: 26, titulo: 'Leis de Lavoisier e de Proust', resumo: 'Conservação da massa e proporções definidas' },
+          { numero: 27, titulo: 'Síntese e decomposição', resumo: 'Reações que juntam e reações que separam' },
+          { numero: 28, titulo: 'Simples troca e dupla troca', resumo: 'Deslocamento, precipitação e neutralização' },
+        ],
+      },
       { id: 'funcoes-inorganicas', trimestre: 3, titulo: 'Funções inorgânicas', paginas: [21, 22] },
       { id: 'estequiometria', trimestre: 3, titulo: 'Cálculo estequiométrico', paginas: [23, 24] },
     ],

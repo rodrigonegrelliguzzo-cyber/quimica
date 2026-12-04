@@ -1,0 +1,28 @@
+---
+// Íons Na⁺ (pequenos) e Cl⁻ (grandes) chegam de todos os lados e se arrumam em fileiras alternadas:
+// um retículo cristalino, em que cada cátion fica cercado de ânions e vice-versa.
+import Cena from '../components/Cena.astro';
+const COLS = 7, LINS = 4, PASSO = 46, X0 = 162, Y0 = 36;
+const ions = [] as { x: number; y: number; na: boolean; x0: number; y0: number }[];
+for (let l = 0; l < LINS; l++) for (let c = 0; c < COLS; c++) {
+  const k = l * COLS + c;
+  const ang = k * 2.39996;
+  ions.push({ x: X0 + c * PASSO, y: Y0 + l * PASSO, na: (c + l) % 2 === 0,
+    x0: 300 + Math.cos(ang) * (230 + (k % 3) * 25), y0: 105 + Math.sin(ang) * (150 + (k % 4) * 15) });
+}
+---
+<Cena nome="rede" viewBox="0 0 600 220" duracao={5600}
+  rotulo="Íons de sódio, positivos e pequenos, e íons cloreto, negativos e maiores, chegam de vários lados e se arrumam alternados em fileiras, formando um retículo cristalino."
+  legenda="Cada + fica cercado de −, e cada − de +: o retículo cristalino.">
+  {ions.map((n, k) => (
+    <g data-el={`i${k}`} data-x0={n.x0.toFixed(1)} data-y0={n.y0.toFixed(1)} data-x1={n.x} data-y1={n.y} transform={`translate(${n.x},${n.y})`}>
+      <circle r={n.na ? 13 : 20} fill={n.na ? '#cfeea0' : '#ffc3dc'} stroke="#16324f" stroke-width="2" />
+      <text y={n.na ? 6 : 7} text-anchor="middle" font-size={n.na ? 15 : 19} font-weight="700" fill="#16324f">{n.na ? '+' : '−'}</text>
+    </g>
+  ))}
+  <g data-el="legenda" opacity="0">
+    <circle cx="40" cy="60" r="13" fill="#cfeea0" stroke="#16324f" stroke-width="2" /><text x="60" y="67" class="txt" font-size="20">Na⁺</text>
+    <circle cx="40" cy="112" r="20" fill="#ffc3dc" stroke="#16324f" stroke-width="2" /><text x="68" y="119" class="txt" font-size="20">Cl⁻</text>
+  </g>
+  <text data-el="r-reticulo" x="300" y="214" text-anchor="middle" class="txt halo" font-size="21" opacity="0">retículo cristalino do sal de cozinha</text>
+</Cena>

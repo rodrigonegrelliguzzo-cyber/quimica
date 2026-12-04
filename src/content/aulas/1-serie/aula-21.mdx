@@ -1,0 +1,123 @@
+---
+titulo: Ligação covalente
+numero: 21
+serie: 1-serie
+tema: ligacoes
+habilidade: EM13CNT101QUIb/ES
+duracao: 50
+resumo: O par de elétrons compartilhado, as ligações simples, duplas e triplas, e as fórmulas de Lewis e estrutural.
+gancho: O ar tem 78% de nitrogênio e 21% de oxigênio. Por que só o oxigênio alimenta o fogo?
+proxima:
+  pergunta: Ouro 18 quilates não é ouro puro. Por que o joalheiro mistura outros metais ao ouro de propósito?
+  tema: Ligação metálica
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Compartilha from '../../../cenas/Compartilha.astro';
+
+<p class="lead">Quando nenhum dos dois átomos aceita perder elétrons, eles dividem. Hoje você aprende a desenhar quem divide o quê — e descobre que dividir mais prende mais.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar a ligação covalente como um par de elétrons compartilhado
+- Diferenciar ligações simples, duplas e triplas
+- Escrever as fórmulas molecular, de Lewis e estrutural de moléculas simples
+</Caixa>
+
+## O gancho
+
+Quase 4 de cada 5 moléculas do ar são de **nitrogênio**, N₂. O oxigênio, O₂, é só 1 em cada 5. Mesmo assim, é o oxigênio que mantém a vela acesa, enferruja o portão e faz o fogão funcionar.
+
+O nitrogênio está ali, em maior quantidade, e quase não participa de nada.
+
+<Nota>Se o fogo usasse nitrogênio, o planeta inteiro seria um fósforo aceso. Ainda bem que o N₂ é preguiçoso. Mas por quê?</Nota>
+
+## Dividir em vez de dar
+
+Entre dois ametais, ninguém perde elétron com facilidade: os dois puxam com força (Aula 18). A saída é dividir.
+
+<Compartilha />
+
+<Caixa tipo="definicao">
+A <mark class="verde">**ligação covalente**</mark> é um par de elétrons compartilhado entre dois átomos. O par conta para a camada de valência dos dois ao mesmo tempo.
+</Caixa>
+
+No H₂, cada hidrogênio entra com 1 elétron. O par fica entre os dois núcleos, e cada átomo passa a "ver" 2 elétrons — o arranjo do hélio.
+
+<Caixa tipo="definicao">
+Uma <mark>**molécula**</mark> é um grupo definido de átomos unidos por ligações covalentes: H₂, O₂, H₂O, CO₂.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Iônica ou covalente?">
+Metal com ametal → iônica (Aula 20). Ametal com ametal, incluindo o hidrogênio → covalente. Na prova, olhe a tabela antes de qualquer coisa.
+</Caixa>
+
+## Simples, dupla, tripla
+
+Às vezes um par não basta para completar o octeto. Aí os átomos dividem dois ou três:
+
+<div class="tw">
+
+| Ligação | Pares divididos | Exemplo | Como cada átomo chega a 8 |
+| --- | --- | --- | --- |
+| **Simples** (–) | 1 | Cl–Cl | 7 + 1 do vizinho |
+| **Dupla** (=) | 2 | O=O | 6 + 2 do vizinho |
+| **Tripla** (≡) | 3 | N≡N | 5 + 3 do vizinho |
+
+</div>
+
+Quanto mais pares entre os mesmos dois átomos, **mais forte e mais curta** é a ligação.
+
+<Quiz aula="1-serie/aula-21" id="praticar-co2" />
+
+## Três jeitos de escrever
+
+<div class="tw">
+
+| Fórmula | O que mostra | Água |
+| --- | --- | --- |
+| **Molecular** | quais átomos e quantos | H₂O |
+| **De Lewis** | todos os elétrons de valência, como pontos | o O no meio, com um par compartilhado com cada H e mais dois pares só dele |
+| **Estrutural** | cada par compartilhado vira um traço | H–O–H |
+
+</div>
+
+Os pares que não participam de ligação se chamam **pares não ligantes**. Eles não aparecem na estrutural, mas continuam lá: a água tem dois no oxigênio.
+
+<Revela
+  titulo="Monte a estrutural"
+  dica="Lembre do HONC 1-2-3-4 (Aula 19) e confira quantos traços saem de cada átomo."
+  itens={[
+    { nome: 'Amônia, NH₃', resposta: 'N com três H', detalhe: 'Três traços N–H e um par não ligante no nitrogênio.', cor: 'verde' },
+    { nome: 'Metano, CH₄', resposta: 'C com quatro H', detalhe: 'Quatro traços C–H. É o gás do biodigestor.', cor: 'verde' },
+    { nome: 'Gás carbônico, CO₂', resposta: 'O=C=O', detalhe: 'Duas duplas: o carbono faz 4 ligações e cada oxigênio, 2.', cor: 'verde' },
+    { nome: 'Gás cianídrico, HCN', resposta: 'H–C≡N', detalhe: 'Carbono com 4 traços (1 + 3), nitrogênio com 3.', cor: 'verde' },
+  ]}
+/>
+
+## Moléculas e redes
+
+Nem toda substância covalente é feita de moléculas separadas. No **diamante**, cada carbono se liga a outros quatro, e a rede não para: o cristal inteiro é uma única estrutura. No **quartzo** (SiO₂), silício e oxigênio formam uma rede parecida.
+
+<Caixa tipo="dia" rotulo="No granito capixaba">
+O quartzo é um dos minerais do granito, ao lado do feldspato e da mica. Na escala de Mohs (Aula 1) ele tem dureza 7 e risca o vidro. A dureza vem dessa rede: para riscar o quartzo, é preciso romper ligações covalentes, uma atrás da outra.
+</Caixa>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que só o oxigênio alimenta o fogo?">
+Para reagir, as moléculas precisam romper suas ligações. No O₂, os átomos estão presos por uma ligação **dupla**. No N₂, por uma **tripla** — uma das ligações mais fortes que existem.
+
+Separar os dois átomos de uma molécula de N₂ custa quase o dobro da energia necessária para separar os de uma molécula de O₂. Nas temperaturas de uma chama comum, o oxigênio reage e o nitrogênio quase todo passa intacto.
+</Caixa>
+
+<Caixa tipo="dia" rotulo="Quem consegue quebrar o N≡N">
+Os raios e os motores de carro, muito quentes, quebram um pouco de N₂ e formam óxidos de nitrogênio — parte da poluição das cidades. E bactérias que vivem nas raízes do feijão e de outras leguminosas quebram o N≡N com uma enzima e entregam o nitrogênio à planta como adubo natural.
+</Caixa>
+
+<Verificacao aula="1-serie/aula-21" />
+
+<Quiz aula="1-serie/aula-21" id="desafio-acetileno" rotulo="Desafio final" />

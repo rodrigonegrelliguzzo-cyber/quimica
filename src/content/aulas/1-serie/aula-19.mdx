@@ -1,0 +1,158 @@
+---
+titulo: Regra do octeto
+numero: 19
+serie: 1-serie
+tema: ligacoes
+habilidade: EM13CNT101QUIb/ES
+duracao: 50
+resumo: Por que os átomos se ligam, os símbolos de Lewis, a regra do octeto e as exceções a ela.
+gancho: Quase nada na natureza existe como átomo solto. Por que os gases nobres, sim?
+proxima:
+  pergunta: O sódio reage violentamente com a água e o cloro é um gás tóxico. Como o sal, feito dos dois, vai para a comida?
+  tema: Ligação iônica
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import OctetoLewis from '../../../cenas/OctetoLewis.astro';
+
+<p class="lead">Átomos quase nunca ficam sozinhos. Hoje você descobre o que eles ganham quando se juntam — e por que uns poucos preferem ficar sós.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar por que os átomos formam ligações químicas
+- Representar os elétrons de valência com os símbolos de Lewis
+- Usar a regra do octeto para prever se um átomo tende a perder, ganhar ou compartilhar elétrons, e reconhecer as exceções
+</Caixa>
+
+## O gancho
+
+Olhe em volta. O ar tem moléculas de nitrogênio (N₂) e de oxigênio (O₂), sempre em pares. A água é H₂O. O granito da pia é um emaranhado de silício, oxigênio, alumínio e outros elementos, todos presos uns aos outros.
+
+Átomo solto, sozinho, quase não se acha. A exceção está no próprio ar: quase 1% dele é **argônio**, um gás nobre, e cada átomo de argônio anda por conta própria.
+
+<Nota>Na Aula 14 você viu que os gases nobres quase não reagem. Hoje a pergunta é ao contrário: por que todo o resto reage?</Nota>
+
+## Elétrons de valência
+
+<Caixa tipo="definicao">
+Os <mark>**elétrons de valência**</mark> são os elétrons da última camada do átomo. São eles que participam das ligações químicas.
+</Caixa>
+
+Você já sabe achá-los (Aulas 12 e 16). Nos elementos dos grupos 1, 2 e 13 a 18, a tabela entrega de graça:
+
+<div class="tw">
+
+| Grupo | 1 | 2 | 13 | 14 | 15 | 16 | 17 | 18 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Elétrons de valência** | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 (hélio: 2) |
+
+</div>
+
+## Símbolos de Lewis
+
+<Caixa tipo="definicao">
+No <mark>**símbolo de Lewis**</mark>, o símbolo do elemento fica no centro e cada elétron de valência vira um ponto em volta. Os quatro primeiros pontos vão um em cada lado; do quinto em diante, eles formam pares.
+</Caixa>
+
+<OctetoLewis />
+
+<Caixa tipo="dia" rotulo="De onde veio a ideia">
+Em 1916, dois químicos, cada um no seu país, chegaram a ideias parecidas. O americano Gilbert Lewis propôs que dois átomos podem dividir um par de elétrons. O alemão Walther Kossel explicou o sal de cozinha com átomos que perdem e ganham elétrons.
+
+Os dois partiram da mesma observação: os gases nobres, com a camada de valência cheia, quase não reagem.
+</Caixa>
+
+## A regra do octeto
+
+<Caixa tipo="definicao">
+A <mark>**regra do octeto**</mark> diz que muitos átomos ficam mais estáveis quando terminam com 8 elétrons na camada de valência — o mesmo arranjo de um gás nobre. O hidrogênio fica estável com 2, como o hélio.
+</Caixa>
+
+Para chegar lá, um átomo tem três caminhos:
+
+- **perder** os poucos elétrons que tem a mais (os metais);
+- **ganhar** os poucos que faltam (os ametais, diante de um metal);
+- **compartilhar** elétrons com outro átomo (ametais entre si).
+
+<Revela
+  titulo="Perde, ganha ou compartilha?"
+  dica="Conte os elétrons de valência pelo grupo antes de abrir."
+  itens={[
+    { nome: 'Sódio (grupo 1)', resposta: 'Perde 1 → Na⁺', detalhe: 'Fica com a camada de baixo, que já tem 8.', cor: 'azul' },
+    { nome: 'Magnésio (grupo 2)', resposta: 'Perde 2 → Mg²⁺', detalhe: 'Dois elétrons a mais que o neônio.', cor: 'azul' },
+    { nome: 'Alumínio (grupo 13)', resposta: 'Perde 3 → Al³⁺', detalhe: 'Perder três ainda é mais fácil que ganhar cinco.', cor: 'azul' },
+    { nome: 'Cloro (grupo 17)', resposta: 'Ganha 1 → Cl⁻', detalhe: 'Ou compartilha 1, se o parceiro for outro ametal.', cor: 'verde' },
+    { nome: 'Oxigênio (grupo 16)', resposta: 'Ganha 2 → O²⁻', detalhe: 'Ou compartilha 2, como na água.', cor: 'verde' },
+    { nome: 'Carbono (grupo 14)', resposta: 'Compartilha 4', detalhe: 'Perder ou ganhar quatro custa caro demais.', cor: 'verde' },
+  ]}
+/>
+
+<Caixa tipo="cuidado" rotulo="Átomo não tem vontade">
+É comum ouvir que o átomo "quer" oito elétrons. É só um jeito de falar: átomo não tem vontade. O arranjo com a camada cheia tem **menos energia**, e sistemas com menos energia são mais estáveis — como uma bola que rola morro abaixo e para no fundo.
+</Caixa>
+
+<Quiz aula="1-serie/aula-19" id="praticar-enxofre" />
+
+## Quantas ligações
+
+Quem compartilha forma um par para cada elétron que falta. Por isso o número de ligações de um ametal costuma ser **8 menos os elétrons de valência**:
+
+<div class="tw">
+
+| Átomo | Elétrons de valência | Faltam | Ligações | Exemplo |
+| --- | --- | --- | --- | --- |
+| **H** | 1 | 1 (para 2) | 1 | H₂ |
+| **O** | 6 | 2 | 2 | H₂O |
+| **N** | 5 | 3 | 3 | NH₃ |
+| **C** | 4 | 4 | 4 | CH₄ |
+
+</div>
+
+<Nota>H, O, N, C: uma, duas, três, quatro ligações. Decore como "HONC 1-2-3-4" e metade da Química Orgânica da 3ª série já fica mais leve.</Nota>
+
+## As exceções
+
+A regra do octeto é uma **regra**, não uma lei. Ela funciona muito bem para carbono, nitrogênio, oxigênio e flúor, e falha em três situações:
+
+<div class="tw">
+
+| Exceção | O que acontece | Exemplo |
+| --- | --- | --- |
+| **Octeto incompleto** | o átomo central fica com menos de 8 | boro no BF₃ (6 elétrons) e berílio no BeH₂ (4) |
+| **Octeto expandido** | o átomo central fica com mais de 8; só do 3º período para baixo | fósforo no PCl₅ (10), enxofre no SF₆ (12), xenônio no XeF₂ (10) |
+| **Número ímpar de elétrons** | não dá para parear todos | NO₂, o gás marrom da poluição dos carros |
+
+</div>
+
+<Caixa tipo="cuidado" rotulo="O XeF₂ da Aula 12">
+Lembra do desafio do ENEM com o difluoreto de xenônio? Os dois flúor ficam com 8 elétrons cada, mas o xenônio fica com 10. Foi justamente com compostos assim que os químicos aprenderam a não usar o octeto às cegas.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Caminho | Quem faz | Ligação | Aula |
+| --- | --- | --- | --- |
+| perder e ganhar elétrons | metal + ametal | <mark class="laranja">**iônica**</mark> | 20 |
+| compartilhar pares | ametal + ametal (ou hidrogênio) | <mark class="verde">**covalente**</mark> | 21 |
+| elétrons soltos, de todos | metal + metal | <mark class="azul">**metálica**</mark> | 22 |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que os gases nobres ficam sozinhos?">
+Porque já têm a camada de valência completa: 8 elétrons, ou 2 no hélio. Ligar-se a outro átomo não deixaria o gás nobre mais estável, então ele fica sozinho.
+
+Os outros elementos chegam a esse arranjo perdendo, ganhando ou compartilhando elétrons — e é por isso que quase tudo à sua volta é feito de átomos ligados.
+</Caixa>
+
+<Nota>Os gases nobres são os únicos que já nascem com a lição feita. O resto da tabela precisa de parceiro.</Nota>
+
+<Verificacao aula="1-serie/aula-19" />
+
+<Quiz aula="1-serie/aula-19" id="desafio-sf6" rotulo="Desafio final" />

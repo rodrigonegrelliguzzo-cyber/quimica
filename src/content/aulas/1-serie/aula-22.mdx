@@ -1,0 +1,135 @@
+---
+titulo: Ligação metálica
+numero: 22
+serie: 1-serie
+tema: ligacoes
+habilidade: EM13CNT101QUIb/ES
+duracao: 50
+resumo: O modelo do mar de elétrons, as propriedades que ele explica e as ligas metálicas.
+gancho: Ouro 18 quilates não é ouro puro. Por que o joalheiro mistura outros metais ao ouro de propósito?
+proxima:
+  pergunta: Por que o sal de cozinha é um cristal duro, que só derrete a 801 °C, e a água já é líquida na temperatura ambiente?
+  tema: Propriedades dos compostos
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import MarEletrons from '../../../cenas/MarEletrons.astro';
+
+<p class="lead">Nos metais, os elétrons de valência não pertencem a ninguém — e isso explica de uma vez o brilho, a condução e o martelo que amassa sem quebrar.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Descrever a ligação metálica pelo modelo do mar de elétrons
+- Explicar com ele as propriedades dos metais
+- Reconhecer ligas metálicas do dia a dia e por que elas são feitas
+</Caixa>
+
+## O gancho
+
+Ouro **24 quilates** é ouro puro. O anel de **18 quilates** tem 18 partes de ouro em 24: 75% de ouro e 25% de outros metais, em geral prata e cobre.
+
+E não é para enganar ninguém: é o próprio joalheiro quem escolhe misturar.
+
+<Nota>Se o ouro puro é o mais valioso, por que ninguém faz aliança de 24 quilates para usar todo dia? Guarde a pergunta.</Nota>
+
+## O mar de elétrons
+
+Os metais têm poucos elétrons de valência e os perdem com facilidade (Aula 17). Num pedaço de metal, cada átomo solta esses elétrons, e eles passam a circular por todo o material.
+
+<MarEletrons />
+
+<Caixa tipo="definicao">
+Na <mark class="azul">**ligação metálica**</mark>, cátions do metal ficam arrumados num retículo, mergulhados num "mar" de elétrons livres que não pertencem a nenhum átomo em particular. A atração entre os cátions e esse mar mantém o metal unido.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Não é iônica">
+Nos metais há cátions, mas não há ânions. Quem segura os cátions é o mar de elétrons, não íons de carga oposta. Por isso o metal não é um composto iônico.
+</Caixa>
+
+## O que o modelo explica
+
+<div class="tw">
+
+| Propriedade | Por quê |
+| --- | --- |
+| **Condutividade elétrica** | os elétrons livres andam quando o metal é ligado a uma pilha ou tomada |
+| **Condutividade térmica** | os elétrons livres levam a energia de uma ponta a outra; por isso a colher de metal esquenta rápido |
+| **Brilho** | os elétrons livres refletem a luz |
+| <mark class="verde">**Maleabilidade**</mark> e <mark class="laranja">**ductilidade**</mark> | as camadas de cátions deslizam umas sobre as outras e o mar de elétrons continua segurando todas |
+| **Temperatura de fusão alta, quase sempre** | a atração entre cátions e elétrons é forte; a exceção famosa é o mercúrio, líquido acima de −39 °C |
+
+</div>
+
+<Nota>Lembra da Aula 1? O ouro vira lâmina e o cobre vira fio. A cena acima mostra por quê: a camada desliza, mas o metal não racha.</Nota>
+
+<Quiz aula="1-serie/aula-22" id="praticar-fio" />
+
+## Ligas metálicas
+
+<Caixa tipo="definicao">
+Uma <mark>**liga metálica**</mark> é uma mistura de um metal com outros elementos — quase sempre outros metais, às vezes um ametal, como o carbono no aço. Ela é feita com os materiais derretidos, que depois se solidificam juntos.
+</Caixa>
+
+<div class="tw">
+
+| Liga | Composição principal | Onde aparece |
+| --- | --- | --- |
+| **Aço** | ferro + carbono (até cerca de 2%) | vigas, carros, vergalhões |
+| **Aço inox** | ferro + cromo (pelo menos 10,5%) + níquel | panelas, talheres, pias |
+| **Bronze** | cobre + estanho | sinos, medalhas, estátuas |
+| **Latão** | cobre + zinco | chaves, torneiras, instrumentos de sopro |
+| **Ouro 18 quilates** | ouro + prata + cobre | joias |
+| **Solda** | estanho + outros metais | placas de circuito (a solda eutética da Aula 5) |
+| **Amálgama** | mercúrio + prata + estanho + cobre | obturações antigas |
+
+</div>
+
+Por que a liga costuma ser mais dura que o metal puro? Os átomos do metal acrescentado têm **outro tamanho**. Eles atrapalham o deslizamento das camadas, como uma pedra no meio de uma pilha de folhas.
+
+<Revela
+  titulo="Metal puro ou liga?"
+  dica="Pense na propriedade que o objeto precisa ter."
+  itens={[
+    { nome: 'Fio da instalação elétrica', resposta: 'Cobre quase puro', detalhe: 'Impurezas atrapalham o caminho dos elétrons: quanto mais puro, melhor conduz.', cor: 'azul' },
+    { nome: 'Talher que não enferruja', resposta: 'Liga: aço inox', detalhe: 'O cromo forma uma película fina que protege o ferro.', cor: 'azul' },
+    { nome: 'Papel-alumínio', resposta: 'Alumínio quase puro', detalhe: 'Precisa ser muito maleável para virar folha fina.', cor: 'azul' },
+    { nome: 'Sino de igreja', resposta: 'Liga: bronze', detalhe: 'Duro, resistente e com som que dura.', cor: 'azul' },
+  ]}
+/>
+
+<Caixa tipo="dia" rotulo="Aço no Espírito Santo">
+O minério de ferro de Minas Gerais chega à Grande Vitória pela ferrovia. Parte dele segue de navio para outros países; parte vira aço numa grande siderúrgica na Serra, onde o ferro recebe carbono e outros elementos na medida certa para cada uso.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Liga é mistura">
+A liga metálica é uma **mistura** (em geral homogênea, Aula 4), não uma substância nova: a composição pode variar. Ouro 18 e ouro 14 quilates são a mesma liga com proporções diferentes.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| | <mark class="laranja">**Iônica**</mark> | <mark class="verde">**Covalente**</mark> | <mark class="azul">**Metálica**</mark> |
+| --- | --- | --- | --- |
+| **Quem participa** | metal + ametal | ametal + ametal | metal + metal |
+| **O que fazem os elétrons** | passam de um átomo a outro | ficam em pares divididos | circulam livres |
+| **Exemplo** | NaCl | H₂O, CO₂ | cobre, ferro |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que misturar outros metais ao ouro?">
+Porque o ouro puro é mole demais. As camadas de átomos de ouro deslizam com facilidade: uma aliança de 24 quilates amassa, risca e perde a forma com o uso.
+
+Os átomos de prata e de cobre, de tamanhos diferentes, travam esse deslizamento. A liga fica mais dura e dura mais — e ainda muda de cor: mais cobre deixa o ouro avermelhado, o chamado ouro rosé.
+</Caixa>
+
+<Nota>Há uns 5 mil anos, alguém misturou estanho ao cobre e fez bronze, mais duro que os dois. Deu nome a uma era: a Idade do Bronze. Liga metálica é tecnologia antiga.</Nota>
+
+<Verificacao aula="1-serie/aula-22" />
+
+<Quiz aula="1-serie/aula-22" id="enem-2022-ppl-93" rotulo="Agora uma do ENEM" />

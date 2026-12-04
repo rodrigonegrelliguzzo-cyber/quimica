@@ -1,0 +1,38 @@
+---
+// Teste de condutividade: lâmpada com dois eletrodos em três copos. Sal sólido: apagada (os íons estão
+// presos). Água com sal: acesa (íons livres). Água com açúcar: apagada (moléculas, sem carga).
+import Cena from '../components/Cena.astro';
+const copos = [
+  { x: 100, t: 'sal sólido', liq: false },
+  { x: 300, t: 'água com sal', liq: true },
+  { x: 500, t: 'água com açúcar', liq: true },
+];
+---
+<Cena nome="condutora" viewBox="0 0 600 240" duracao={5200}
+  rotulo="Três copos, cada um com dois fios ligados a uma lâmpada. No copo com sal sólido a lâmpada fica apagada; no copo com água e sal ela acende; no copo com água e açúcar fica apagada."
+  legenda="Só acende onde há íons livres para andar.">
+  {copos.map((c, k) => (
+    <g>
+      <circle data-el={`luz${k}`} cx={c.x} cy="34" r="30" fill="#ffe94a" opacity="0" />
+      <circle cx={c.x} cy="34" r="18" fill="#fffdf4" class="inkf" style="stroke-width:2.5" />
+      <path d={`M ${c.x - 8} 40 q 4 -14 8 0 q 4 -14 8 0`} stroke="#6b7883" stroke-width="2" fill="none" />
+      <path d={`M ${c.x - 10} 50 L ${c.x - 24} 70 L ${c.x - 24} 170 M ${c.x + 10} 50 L ${c.x + 24} 70 L ${c.x + 24} 170`} class="ink" style="stroke-width:2.5" fill="none" />
+      {c.liq && <rect x={c.x - 56} y="110" width="112" height="78" fill="#5bc8f5" fill-opacity=".3" />}
+      <path d={`M ${c.x - 60} 92 L ${c.x - 56} 186 Q ${c.x - 56} 192 ${c.x - 50} 192 L ${c.x + 50} 192 Q ${c.x + 56} 192 ${c.x + 56} 186 L ${c.x + 60} 92`} class="ink" style="stroke-width:3" fill="none" />
+      <text x={c.x} y="226" text-anchor="middle" class="txt" font-size="20">{c.t}</text>
+    </g>
+  ))}
+  {Array.from({ length: 9 }, (_, j) => <rect x={64 + (j % 5) * 15} y={170 - Math.floor(j / 5) * 13} width="12" height="12" fill="#f4f4f4" stroke="#16324f" stroke-width="1.3" />)}
+  {Array.from({ length: 8 }, (_, j) => (
+    <g data-el={`ion${j}`} data-x={262 + (j % 4) * 26} data-y={128 + Math.floor(j / 4) * 30} transform={`translate(${262 + (j % 4) * 26},${128 + Math.floor(j / 4) * 30})`}>
+      <circle cx="0" cy="0" r="8" fill={j % 2 ? '#ffc3dc' : '#cfeea0'} stroke="#16324f" stroke-width="1.3" />
+      <text y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#16324f">{j % 2 ? '−' : '+'}</text>
+    </g>
+  ))}
+  {Array.from({ length: 5 }, (_, j) => (
+    <g data-el={`mol${j}`} data-x={466 + (j % 3) * 30} data-y={132 + Math.floor(j / 3) * 30} transform={`translate(${466 + (j % 3) * 30},${132 + Math.floor(j / 3) * 30})`}>
+      <ellipse rx="11" ry="7" fill="#f3efe2" stroke="#16324f" stroke-width="1.3" />
+    </g>
+  ))}
+  <text data-el="r-acende" x="338" y="42" text-anchor="start" class="txt-ok halo" font-size="19" opacity="0">acendeu</text>
+</Cena>

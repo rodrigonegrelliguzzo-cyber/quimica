@@ -490,6 +490,86 @@ const CENAS: Record<string, Render> = {
     }
     op(el('r-fim'), seg(p, 0.44, 0.5));
   },
+
+  // Aula 19: os elétrons de valência aparecem em volta dos símbolos de Lewis, de Li (1) a Ne (8).
+  octeto(p, el) {
+    for (let i = 0; i < 8; i++) {
+      for (let j = 0; j <= i; j++) {
+        const t = 0.03 + i * 0.045 + j * 0.006;
+        op(el(`p${i}-${j}`), seg(p, t, t + 0.02));
+      }
+    }
+    op(el('ne-halo'), 0.8 * seg(p, 0.4, 0.46));
+    op(el('r-completo'), seg(p, 0.42, 0.48));
+  },
+
+  // Aula 20: os íons chegam de todos os lados e se arrumam no retículo.
+  rede(p, el) {
+    for (let k = 0; k < 28; k++) {
+      const g = el(`i${k}`) as SVGElement | null;
+      if (!g) continue;
+      const f = easeOut(seg(p, 0.03 + k * 0.006, 0.24 + k * 0.006));
+      const x0 = Number(g.dataset.x0), y0 = Number(g.dataset.y0), x1 = Number(g.dataset.x1), y1 = Number(g.dataset.y1);
+      xf(g, x0 + (x1 - x0) * f, y0 + (y1 - y0) * f);
+    }
+    op(el('legenda'), seg(p, 0.4, 0.46));
+    op(el('r-reticulo'), seg(p, 0.42, 0.48));
+  },
+
+  // Aula 21: dois H se aproximam e o par de elétrons fica entre os núcleos.
+  compartilha(p, el) {
+    const TAU = Math.PI * 2;
+    const f = easeOut(seg(p, 0.04, 0.28));
+    const xa = 150 + 112 * f, xb = 450 - 112 * f;
+    xf(el('ha'), xa, 70); xf(el('hb'), xb, 70);
+    const g = easeOut(seg(p, 0.28, 0.38));
+    const a = TAU * 2 * p;
+    // antes: cada elétron gira no seu átomo; depois: os dois ficam entre os núcleos
+    const oa = [xa + 34 * Math.cos(a), 70 + 34 * Math.sin(a)];
+    const ob = [xb + 34 * Math.cos(a + Math.PI), 70 + 34 * Math.sin(a + Math.PI)];
+    const balanca = 3 * Math.sin(TAU * 3 * p);
+    const da = [300 + balanca, 58], db = [300 - balanca, 82];
+    at(el('ea'), 'cx', (oa[0] + (da[0] - oa[0]) * g).toFixed(1)); at(el('ea'), 'cy', (oa[1] + (da[1] - oa[1]) * g).toFixed(1));
+    at(el('eb'), 'cx', (ob[0] + (db[0] - ob[0]) * g).toFixed(1)); at(el('eb'), 'cy', (ob[1] + (db[1] - ob[1]) * g).toFixed(1));
+    op(el('r-par'), seg(p, 0.36, 0.42));
+    op(el('formulas'), seg(p, 0.42, 0.5));
+  },
+
+  // Aula 22: elétrons livres passeando entre os cátions; a camada de cima desliza.
+  mar(p, el) {
+    const TAU = Math.PI * 2;
+    for (let j = 0; j < 16; j++) {
+      const a = 1 + (j % 3), b = 1 + ((j + 1) % 2), fa = j * 2.1, fb = j * 1.3;
+      at(el(`e${j}`), 'cx', (320 + 232 * Math.sin(TAU * a * p + fa)).toFixed(1));
+      at(el(`e${j}`), 'cy', (110 + 84 * Math.sin(TAU * b * p + fb)).toFixed(1));
+    }
+    const d = 72 * easeOut(seg(p, 0.22, 0.4));
+    for (let k = 0; k < 18; k++) {
+      const g = el(`c${k}`) as SVGElement | null;
+      if (!g) continue;
+      const x = Number(g.dataset.x), y = Number(g.dataset.y);
+      xf(g, x + (g.dataset.l === '0' ? d : 0), y);
+    }
+    op(el('r-desliza'), seg(p, 0.4, 0.46));
+  },
+
+  // Aula 23: só a lâmpada do copo com água e sal acende; os íons livres se mexem.
+  condutora(p, el) {
+    const TAU = Math.PI * 2;
+    for (let j = 0; j < 8; j++) {
+      const g = el(`ion${j}`) as SVGElement | null;
+      if (!g) continue;
+      xf(g, Number(g.dataset.x) + 9 * Math.sin(TAU * (2 + (j % 3)) * p + j), Number(g.dataset.y) + 7 * Math.cos(TAU * (1 + (j % 2)) * p + j * 1.7));
+    }
+    for (let j = 0; j < 5; j++) {
+      const g = el(`mol${j}`) as SVGElement | null;
+      if (!g) continue;
+      xf(g, Number(g.dataset.x) + 8 * Math.sin(TAU * (1 + (j % 2)) * p + j * 2), Number(g.dataset.y) + 6 * Math.cos(TAU * 2 * p + j));
+    }
+    const luz = seg(p, 0.16, 0.26);
+    op(el('luz1'), 0.85 * luz * (0.9 + 0.1 * Math.sin(TAU * 6 * p)));
+    op(el('r-acende'), seg(p, 0.24, 0.3));
+  },
 };
 
 // Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.

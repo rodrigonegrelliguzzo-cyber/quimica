@@ -1,0 +1,22 @@
+---
+// Ligação metálica: cátions em fileiras e elétrons livres passeando entre eles ("mar de elétrons").
+// Depois, as duas fileiras de cima deslizam (batida de martelo) e o metal continua inteiro.
+import Cena from '../components/Cena.astro';
+const cations = [] as { x: number; y: number; l: number }[];
+for (let l = 0; l < 3; l++) for (let c = 0; c < 6; c++) cations.push({ x: 110 + c * 72, y: 50 + l * 62, l });
+const N = 16;
+---
+<Cena nome="mar" viewBox="0 0 600 240" duracao={6000}
+  rotulo="Cátions metálicos arrumados em três fileiras, com elétrons livres passeando entre eles. Depois, as fileiras de cima deslizam para o lado e o metal continua inteiro."
+  legenda="Cátions num mar de elétrons: por isso o metal conduz e não quebra quando é martelado.">
+  <rect x="60" y="16" width="520" height="188" rx="10" fill="#bfdcf7" fill-opacity=".28" />
+  {cations.map((c, k) => (
+    <g data-el={`c${k}`} data-l={c.l} data-x={c.x} data-y={c.y} transform={`translate(${c.x},${c.y})`}>
+      <circle r="20" fill="#9aa7b4" stroke="#16324f" stroke-width="2" />
+      <text y="7" text-anchor="middle" font-size="19" font-weight="700" fill="#16324f">+</text>
+    </g>
+  ))}
+  {Array.from({ length: N }, (_, j) => <circle data-el={`e${j}`} cx="320" cy="110" r="5.5" fill="#2f86c9" stroke="#16324f" stroke-width="1.2" />)}
+  <text x="64" y="230" class="txt" font-size="20">mar de elétrons</text>
+  <text data-el="r-desliza" x="576" y="230" text-anchor="end" class="txt-ok" font-size="20" opacity="0">deslizou e não quebrou</text>
+</Cena>

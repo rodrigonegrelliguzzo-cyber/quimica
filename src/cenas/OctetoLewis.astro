@@ -1,0 +1,22 @@
+---
+// Símbolos de Lewis do 2º período: os elétrons de valência aparecem um a um, de Li (1) a Ne (8).
+// O neônio fica completo: é a camada que os outros "querem" ter.
+import Cena from '../components/Cena.astro';
+const els = ['Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne'];
+// posições dos 8 pontos em volta do símbolo (cima, direita, baixo, esquerda; dois por lado)
+const PONTOS = [[-6, -24], [24, -6], [-6, 24], [-24, -6], [6, -24], [24, 6], [6, 24], [-24, 6]];
+---
+<Cena nome="octeto" viewBox="0 0 600 190" duracao={6000}
+  rotulo="Os símbolos de Lewis do lítio ao neônio: cada um recebe um ponto a mais em volta do símbolo, de um até oito. O neônio fica com oito pontos, a camada completa."
+  legenda="Cada ponto é um elétron de valência; o neônio já tem os oito.">
+  {els.map((s, i) => (
+    <g transform={`translate(${42 + i * 73},86)`}>
+      {s === 'Ne' && <circle data-el="ne-halo" r="40" fill="#b79dd9" fill-opacity=".45" opacity="0" />}
+      <text y="10" text-anchor="middle" class="txt" font-size="28" font-weight="700">{s}</text>
+      {PONTOS.slice(0, i + 1).map(([x, y], j) => <circle data-el={`p${i}-${j}`} cx={x} cy={y} r="5" fill="#2f86c9" opacity="0" />)}
+      <text y="66" text-anchor="middle" class="txt-soft" font-size="20">{i + 1}</text>
+    </g>
+  ))}
+  <text data-el="r-completo" x="553" y="22" text-anchor="middle" class="txt-ok" font-size="22" opacity="0">completo</text>
+  <text x="8" y="180" class="txt-soft" font-size="19">elétrons de valência</text>
+</Cena>

@@ -1,0 +1,98 @@
+{
+  "aula": "1-serie/aula-22",
+  "titulo": "Ligação metálica",
+  "questoes": [
+    {
+      "id": "praticar-fio",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>O cobre conduz corrente elétrica no estado sólido porque</p>",
+      "alternativas": [
+        "seus íons Cu²⁺ e seus ânions se movem pelo fio.",
+        "tem elétrons livres que circulam entre os cátions.",
+        "seus átomos compartilham pares fixos de elétrons.",
+        "é um ametal com muitos elétrons de valência."
+      ],
+      "correta": 1,
+      "explicacao": "No metal, os elétrons de valência ficam livres no mar de elétrons. Ligado a uma pilha, esse mar se movimenta: é a corrente elétrica. Os cátions ficam no lugar."
+    },
+    {
+      "id": "enem-2022-ppl-93",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Um dos materiais mais antigos e ainda utilizados na restauração dos dentes são as amálgamas, um produto da combinação de mercúrio (Hg) com prata (Ag) e estanho (Sn), como apresenta a equação química:</p><p>24 Ag(s) + 8 Sn(s) + 37 Hg(l) → 12 Ag₂Hg₃(s) + Sn₈Hg(s)</p><p>Os materiais formados pelos elementos citados são caracterizados como</p>",
+      "alternativas": ["precipitados.", "ligas metálicas.", "compostos iônicos.", "produtos de oxidação.", "compostos covalentes."],
+      "correta": 1,
+      "explicacao": "Prata, estanho e mercúrio são metais. Juntos, formam ligas metálicas — a liga que contém mercúrio se chama amálgama. Não há ametal para formar íons negativos nem pares compartilhados: é ligação metálica. As fórmulas com números (Ag₂Hg₃, Sn₈Hg) indicam fases de proporção definida dentro da liga, não moléculas.",
+      "fonte": "ENEM 2022 · PPL · 2º dia · caderno azul · questão 93"
+    },
+    {
+      "id": "av-maleavel",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um ferreiro martela uma barra de ferro aquecida e ela muda de forma sem rachar. Pelo modelo do mar de elétrons, isso acontece porque</p>",
+      "alternativas": [
+        "os elétrons livres se perdem no ar durante as marteladas.",
+        "as camadas de cátions deslizam e os elétrons livres continuam mantendo o metal unido.",
+        "os cátions se transformam em ânions com o calor.",
+        "as ligações covalentes entre os átomos de ferro se rompem e se refazem."
+      ],
+      "correta": 1,
+      "explicacao": "Quando as camadas deslizam, cada cátion continua cercado pelo mar de elétrons. Nada de cargas iguais frente a frente, como aconteceria num cristal iônico.",
+      "pontos": 1
+    },
+    {
+      "id": "av-ligas",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Associe corretamente a liga à sua composição principal: bronze, latão e aço.</p>",
+      "alternativas": [
+        "bronze: cobre + zinco; latão: cobre + estanho; aço: ferro + carbono.",
+        "bronze: cobre + estanho; latão: cobre + zinco; aço: ferro + carbono.",
+        "bronze: ferro + carbono; latão: cobre + estanho; aço: cobre + zinco.",
+        "bronze: cobre + estanho; latão: ferro + zinco; aço: ferro + cromo."
+      ],
+      "correta": 1,
+      "explicacao": "Bronze é cobre com estanho; latão é cobre com zinco; aço é ferro com um pouco de carbono.",
+      "pontos": 1
+    },
+    {
+      "id": "av-quilates",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma corrente de ouro 18 quilates tem massa de 8 g. Quantos gramas de ouro ela contém?</p>",
+      "alternativas": ["2 g", "4,5 g", "6 g", "8 g"],
+      "correta": 2,
+      "explicacao": "18 quilates = 18 partes de ouro em 24 = 75%. 75% de 8 g = 6 g.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Descreva, com suas palavras, o modelo do mar de elétrons.</p>",
+      "resposta": "Os átomos do metal perdem os elétrons de valência e viram cátions arrumados num retículo. Os elétrons ficam livres, circulando entre todos os cátions e mantendo o conjunto unido."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a panela de metal esquenta rápido e o cabo de plástico não?</p>",
+      "resposta": "No metal, os elétrons livres transportam a energia rapidamente (boa condutividade térmica). O plástico não tem elétrons livres e conduz mal o calor."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que uma liga costuma ser mais dura que o metal puro?</p>",
+      "resposta": "Os átomos acrescentados têm outro tamanho e atrapalham o deslizamento das camadas de cátions."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O aço inox é uma substância ou uma mistura? Justifique.</p>",
+      "resposta": "Uma mistura (liga metálica): ferro, cromo e níquel em proporções que podem variar."
+    }
+  ]
+}
