@@ -29,5 +29,14 @@ export function questao(aula: string, id: string): Questao {
   if (!q) throw new Error(`Questão ${id} não existe em ${aula}`);
   return q;
 }
+// Versão em texto do enunciado, para o Google Forms: parágrafos, quebras e linhas de tabela viram
+// quebras de linha; células da mesma linha ficam separadas por " | ".
 export const textoPuro = (html: string) =>
-  html.replace(/<\/p>\s*<p>/g, '\n').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+  html
+    .replace(/<br\s*\/?>/g, '\n')
+    .replace(/<\/t[dh]>\s*(?=<t[dh])/g, ' | ')
+    .replace(/<\/(p|tr|table|thead|tbody)>\s*/g, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .replace(/\n{2,}/g, '\n')
+    .trim();

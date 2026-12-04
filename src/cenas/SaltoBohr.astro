@@ -1,0 +1,23 @@
+---
+// Modelo de Bohr: o elétron recebe energia (da chama), salta para um nível mais externo e, ao
+// voltar, devolve a energia como luz — um fóton de cor característica do elemento.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="salto" viewBox="0 0 560 260" duracao={6200}
+  rotulo="Átomo com núcleo e três níveis de energia. Uma chama dá energia ao elétron, que salta do primeiro para o terceiro nível; ao voltar, ele emite uma onda de luz amarela."
+  legenda="Sobe absorvendo energia; volta emitindo luz.">
+  <g fill="none" class="thin" style="stroke-width:2.5">
+    <circle cx="170" cy="130" r="45" /><circle cx="170" cy="130" r="75" /><circle cx="170" cy="130" r="105" />
+  </g>
+  <text x="290" y="248" class="txt-soft" font-size="19">níveis de energia</text>
+  <circle cx="170" cy="130" r="14" fill="#e8743b" stroke="#16324f" stroke-width="2" />
+  <text x="170" y="136" text-anchor="middle" class="txt" font-size="16" style="fill:#fff">+</text>
+  <g data-el="chama" opacity="0">
+    <path d="M 40 238 C 24 214 44 200 40 180 C 58 196 66 214 58 238 Z" fill="#f59a3a" stroke="#c4561c" stroke-width="2" />
+    <path data-el="energia" d="M 62 200 Q 90 180 120 168" stroke="#f59a3a" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="6 7" />
+  </g>
+  <text data-el="r-sobe" x="552" y="62" text-anchor="end" class="txt halo" font-size="21" opacity="0">absorve energia: sobe de nível</text>
+  <path data-el="foton" d="M 290 130 q 10 -16 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0" pathLength="100" stroke="#f2b705" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" />
+  <text data-el="r-luz" x="552" y="182" text-anchor="end" class="txt halo" font-size="21" opacity="0">volta e emite luz (fóton)</text>
+  <circle data-el="eletron" cx="215" cy="130" r="8" fill="#2f86c9" stroke="#16324f" stroke-width="2" />
+</Cena>

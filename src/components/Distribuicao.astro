@@ -1,0 +1,61 @@
+---
+// Distribuidor eletrônico: o aluno escolhe o número atômico e vê a distribuição em subníveis,
+// na ordem do diagrama de Pauling, e por camadas (K, L, M…). Vai até Z = 56 (bário).
+// Não trata as exceções (cromo, cobre…): o aviso aparece quando o elemento é uma delas.
+const simbolos = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba'.split(' ');
+---
+<figure class="distribuicao" data-distribuicao data-simbolos={simbolos.join(' ')}>
+  <div class="dist-cab">
+    <span class="lbl">Distribuidor eletrônico</span>
+    <div class="dist-z">
+      <button type="button" data-z="-1" aria-label="Diminuir o número atômico">−</button>
+      <label>Z = <input type="number" min="1" max="56" value="26" inputmode="numeric" aria-label="Número atômico" /></label>
+      <button type="button" data-z="1" aria-label="Aumentar o número atômico">+</button>
+      <span class="dist-el" aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="dist-corpo" aria-live="polite">
+    <p><span class="dist-rot">Pauling, em ordem de energia</span><span class="dist-sub"></span></p>
+    <p><span class="dist-rot">Por camadas</span><span class="dist-cam"></span></p>
+    <p><span class="dist-rot">Camada de valência</span><span class="dist-val"></span></p>
+    <p class="dist-aviso" hidden>Este elemento é uma das exceções: na prática, elétrons do subnível s passam para o d e a distribuição real fica um pouco diferente. O distribuidor mostra a regra geral.</p>
+  </div>
+</figure>
+<script>
+  const ORDEM = ['1s', '2s', '2p', '3s', '3p', '4s', '3d', '4p', '5s', '4d', '5p', '6s', '4f', '5d', '6p', '7s', '5f', '6d', '7p'];
+  const CAP: Record<string, number> = { s: 2, p: 6, d: 10, f: 14 };
+  const CAMADAS = 'KLMNOPQ';
+  const EXCECOES = new Set([24, 29, 41, 42, 44, 45, 46, 47]);
+  const sup = (n: number) => String(n).split('').map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]).join('');
+
+  document.querySelectorAll<HTMLElement>('[data-distribuicao]').forEach((fig) => {
+    const simbolos = (fig.dataset.simbolos ?? '').split(' ');
+    const input = fig.querySelector<HTMLInputElement>('input')!;
+    const mostra = () => {
+      const z = Math.max(1, Math.min(56, Math.round(Number(input.value) || 1)));
+      input.value = String(z);
+      let resta = z;
+      const partes: [string, number][] = [];
+      for (const s of ORDEM) {
+        if (resta <= 0) break;
+        const n = Math.min(resta, CAP[s[1]]);
+        partes.push([s, n]); resta -= n;
+      }
+      const porCamada = new Array(7).fill(0);
+      partes.forEach(([s, n]) => { porCamada[Number(s[0]) - 1] += n; });
+      let ultima = 0;
+      porCamada.forEach((n, i) => { if (n > 0) ultima = i; });
+      const valencia = partes.filter(([s]) => Number(s[0]) === ultima + 1);
+      fig.querySelector('.dist-el')!.textContent = simbolos[z - 1];
+      fig.querySelector('.dist-sub')!.textContent = partes.map(([s, n]) => s + sup(n)).join(' ');
+      fig.querySelector('.dist-cam')!.textContent = porCamada.slice(0, ultima + 1).map((n, i) => `${CAMADAS[i]} = ${n}`).join(' · ');
+      fig.querySelector('.dist-val')!.textContent =
+        `${CAMADAS[ultima]} (camada ${ultima + 1}): ${valencia.map(([s, n]) => s + sup(n)).join(' ')} → ${porCamada[ultima]} elétron${porCamada[ultima] > 1 ? 's' : ''}`;
+      (fig.querySelector('.dist-aviso') as HTMLElement).hidden = !EXCECOES.has(z);
+    };
+    input.addEventListener('input', mostra);
+    fig.querySelectorAll<HTMLButtonElement>('[data-z]').forEach((b) =>
+      b.addEventListener('click', () => { input.value = String(Number(input.value) + Number(b.dataset.z)); mostra(); }));
+    mostra();
+  });
+</script>

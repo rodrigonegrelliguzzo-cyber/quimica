@@ -1,0 +1,124 @@
+{
+  "aula": "1-serie/aula-09",
+  "titulo": "Rutherford e Bohr",
+  "questoes": [
+    {
+      "id": "praticar-vazio",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>No experimento de Rutherford, a maioria das partículas alfa atravessou a folha de ouro sem desviar.</p><p>Essa observação indica que</p>",
+      "alternativas": [
+        "o átomo é uma esfera maciça.",
+        "o átomo é formado, em sua maior parte, por espaço vazio.",
+        "o núcleo do átomo é negativo.",
+        "os elétrons ficam no núcleo."
+      ],
+      "correta": 1,
+      "explicacao": "Se quase todas passam sem encontrar nada no caminho, quase todo o átomo é espaço vazio. O núcleo, que desvia e rebate algumas, é minúsculo."
+    },
+    {
+      "id": "enem-2017-97",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Um fato corriqueiro ao se cozinhar arroz é o derramamento de parte da água de cozimento sobre a chama azul do fogo, mudando-a para uma chama amarela. Essa mudança de cor pode suscitar interpretações diversas, relacionadas às substâncias presentes na água de cozimento. Além do sal de cozinha (NaCl), nela se encontram carboidratos, proteínas e sais minerais.</p><p>Cientificamente, sabe-se que essa mudança de cor da chama ocorre pela</p>",
+      "alternativas": [
+        "reação do gás de cozinha com o sal, volatilizando gás cloro.",
+        "emissão de fótons pelo sódio, excitado por causa da chama.",
+        "produção de derivado amarelo, pela reação com o carboidrato.",
+        "reação do gás de cozinha com a água, formando gás hidrogênio.",
+        "excitação das moléculas de proteínas, com formação de luz amarela."
+      ],
+      "correta": 1,
+      "explicacao": "É o modelo de Bohr: o calor da chama faz os elétrons do sódio saltarem para níveis mais externos. Ao voltar, eles emitem luz amarela, a cor característica do sódio.",
+      "fonte": "ENEM 2017 · 2º dia · caderno azul · questão 97"
+    },
+    {
+      "id": "av-rutherford",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O modelo atômico de Rutherford propõe que o átomo</p>",
+      "alternativas": [
+        "é uma esfera maciça e indivisível.",
+        "tem um núcleo pequeno, denso e positivo, e uma eletrosfera onde ficam os elétrons.",
+        "é uma esfera positiva com os elétrons espalhados nela.",
+        "não tem carga positiva."
+      ],
+      "correta": 1,
+      "explicacao": "Núcleo pequeno e positivo, com quase toda a massa, e uma eletrosfera grande e quase vazia: o modelo de Rutherford.",
+      "pontos": 1
+    },
+    {
+      "id": "av-volta",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>No experimento da folha de ouro, muito poucas partículas alfa voltaram para trás.</p><p>A conclusão tirada dessa observação foi que</p>",
+      "alternativas": [
+        "o átomo é oco.",
+        "existe no átomo uma região muito pequena, densa e positiva: o núcleo.",
+        "os elétrons são mais pesados que as partículas alfa.",
+        "a folha de ouro era grossa demais."
+      ],
+      "correta": 1,
+      "explicacao": "Para rebater uma partícula alfa, positiva e rápida, é preciso algo positivo e muito denso. Como isso quase nunca acontece, esse algo é minúsculo: o núcleo.",
+      "pontos": 1
+    },
+    {
+      "id": "av-luz",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Segundo o modelo de Bohr, um elétron emite luz quando</p>",
+      "alternativas": [
+        "salta para um nível de energia mais externo.",
+        "volta de um nível mais externo para um mais interno.",
+        "sai do núcleo.",
+        "fica parado no mesmo nível."
+      ],
+      "correta": 1,
+      "explicacao": "Para subir de nível, o elétron absorve energia. Ao voltar, libera essa energia como luz (um fóton).",
+      "pontos": 1
+    },
+    {
+      "id": "av-fogos",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>As cores dos fogos de artifício vêm</p>",
+      "alternativas": [
+        "de tintas coloridas misturadas à pólvora.",
+        "de elétrons de cada elemento que, excitados pelo calor, voltam de nível e emitem luz de cor característica.",
+        "do reflexo da luz da Lua na fumaça.",
+        "da queima do papel que embrulha os fogos."
+      ],
+      "correta": 1,
+      "explicacao": "É o mesmo fenômeno do teste de chama: cada elemento tem seus saltos de elétrons, e cada salto dá uma cor.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a maioria das partículas alfa atravessou a folha de ouro?</p>",
+      "resposta": "Porque o átomo é quase todo espaço vazio: o núcleo é minúsculo e os elétrons são muito leves para desviar as partículas alfa."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Que problema do modelo de Rutherford o modelo de Bohr resolveu?</p>",
+      "resposta": "Pela física da época, o elétron girando perderia energia e cairia no núcleo. Bohr propôs que o elétron fica em níveis de energia fixos e, neles, não perde energia."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Use o modelo de Bohr para explicar por que a chama do fogão fica amarela quando cai nela água com sal.</p>",
+      "resposta": "O calor da chama faz os elétrons do sódio do sal absorverem energia e saltarem para níveis mais externos. Ao voltarem, eles liberam essa energia como luz amarela, a cor característica do sódio."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Onde fica a carga positiva do átomo no modelo de Thomson? E no de Rutherford?</p>",
+      "resposta": "Em Thomson, espalhada pela esfera inteira do átomo. Em Rutherford, concentrada num núcleo pequeno no centro."
+    }
+  ]
+}

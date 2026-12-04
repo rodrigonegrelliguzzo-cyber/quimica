@@ -1,0 +1,36 @@
+---
+// Cartões para o aluno pensar antes de ver a resposta: cada cartão mostra um item (um material,
+// uma mistura, um átomo...) e um "?" que revela a resposta e um detalhe curto. Mesmo jeito do
+// diagrama das mudanças de estado. As respostas estão no HTML desde o início.
+//
+// <Revela titulo="Classifique" itens={[{ nome: 'Água mineral', resposta: 'Mistura homogênea', detalhe: '…', cor: 'azul' }]} />
+// cor (opcional): amarelo, verde, rosa, azul, laranja ou roxo — a mesma paleta do marca-texto.
+interface Item { nome: string; resposta: string; detalhe?: string; cor?: string }
+interface Props { titulo: string; itens: Item[]; dica?: string }
+const { titulo, itens, dica = 'Pense na resposta antes de clicar no ?' } = Astro.props;
+---
+<section class="revela" data-cartoes aria-label={titulo}>
+  <div class="rev-cab">
+    <span class="lbl">{titulo}</span>
+    <span class="rev-dica">{dica}</span>
+  </div>
+  <ul class="rev-lista">
+    {itens.map((it) => (
+      <li class="rev-item">
+        <span class="rev-nome" set:html={it.nome} />
+        <button type="button" class="rev-botao" aria-expanded="false" aria-label={`Revelar a resposta: ${it.nome.replace(/<[^>]+>/g, '')}`}>?</button>
+        <div class="rev-resp" hidden>
+          <mark class={it.cor ?? ''} set:html={it.resposta} />
+          {it.detalhe && <span class="rev-det" set:html={it.detalhe} />}
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div class="mud-botoes">
+    <button type="button" data-rev-todas>Mostrar todas</button>
+    <button type="button" data-rev-esconder>Esconder todas</button>
+  </div>
+</section>
+<script>
+  import '../scripts/revela';
+</script>

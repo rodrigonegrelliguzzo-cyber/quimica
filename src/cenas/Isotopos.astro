@@ -1,0 +1,32 @@
+---
+// Os três isótopos do hidrogênio: mesmo número de prótons (1), número de nêutrons diferente.
+import Cena from '../components/Cena.astro';
+const atomos = [
+  { x: 105, nome: 'hidrogênio-1', apelido: 'prótio', n: 0 },
+  { x: 300, nome: 'hidrogênio-2', apelido: 'deutério', n: 1 },
+  { x: 495, nome: 'hidrogênio-3', apelido: 'trítio', n: 2 },
+];
+---
+<Cena nome="isotopos" viewBox="0 0 600 264" duracao={5000}
+  rotulo="Três átomos de hidrogênio lado a lado, cada um com um próton e um elétron; o primeiro não tem nêutron, o segundo tem um e o terceiro tem dois."
+  legenda="Mesmo número de prótons, nêutrons diferentes.">
+  {atomos.map((a, k) => (
+    <g>
+      <text x={a.x} y="24" text-anchor="middle" class="txt" font-size="23">{a.nome}</text>
+      <text x={a.x} y="48" text-anchor="middle" class="txt-soft" font-size="19">{a.apelido}</text>
+      <circle cx={a.x} cy="140" r="62" fill="none" class="thin" style="stroke-width:2" />
+      <g data-el={`p${k}`} transform={`translate(${a.x - (a.n ? 9 : 0)},140)`}>
+        <circle r="11" fill="#e05d5d" stroke="#16324f" stroke-width="1.8" />
+        <text y="5" text-anchor="middle" font-size="14" class="txt" style="fill:#fff">+</text>
+      </g>
+      {Array.from({ length: a.n }, (_, j) => (
+        <g data-el={`n${k}${j}`} transform={`translate(${a.x + 9},${140 + (a.n === 2 ? (j ? 10 : -10) : 0)})`} opacity="0">
+          <circle r="11" fill="#9aa7b4" stroke="#16324f" stroke-width="1.8" />
+        </g>
+      ))}
+      <circle data-el={`e${k}`} cx={a.x + 62} cy="140" r="7" fill="#2f86c9" stroke="#16324f" stroke-width="1.8" />
+      <text x={a.x} y="230" text-anchor="middle" class="txt-soft" font-size="18">1 próton · 1 elétron</text>
+      <text data-el={`r-n${k}`} x={a.x} y="256" text-anchor="middle" class="txt" font-size="21">{a.n === 0 ? 'nenhum nêutron' : a.n === 1 ? '1 nêutron' : '2 nêutrons'}</text>
+    </g>
+  ))}
+</Cena>

@@ -1,0 +1,144 @@
+---
+titulo: Gráficos de solubilidade
+numero: 6
+serie: 1-serie
+tema: propriedades
+habilidade: EM13CNT302
+duracao: 50
+resumo: Quanto de uma substância cabe dissolvido na água, como a temperatura e a pressão mudam isso, e como ler o gráfico que mostra tudo.
+gancho: Por que o refrigerante quente perde o gás mais rápido que o gelado?
+proxima:
+  pergunta: Como a estação de tratamento transforma a água barrenta do rio em água de beber?
+  tema: Técnicas de separação
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import CurvaSolubilidade from '../../../cenas/CurvaSolubilidade.astro';
+
+<p class="lead">Quanto sal cabe num copo de água? Tem um limite — e esse limite muda com a temperatura. Hoje você aprende a ler o gráfico que mostra isso.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar o que é solubilidade e classificar uma solução em insaturada, saturada ou supersaturada
+- Ler um gráfico de solubilidade e prever quanto de sólido cristaliza quando a solução esfria
+- Explicar como a temperatura e a pressão mudam a solubilidade de um gás
+</Caixa>
+
+## O gancho
+
+Pegue duas latas do mesmo refrigerante: uma tirada da geladeira e outra esquecida no carro, ao sol. Abra as duas.
+
+A quente espirra, faz espuma e perde o gás rapidinho. A gelada solta um "tss" educado e segura o gás por muito mais tempo.
+
+O gás é o mesmo (gás carbônico), a água é a mesma, o açúcar é o mesmo. O que mudou?
+
+<Nota>Abra a lata quente longe da cara de alguém. O motivo científico do banho de refrigerante chega no fim da aula.</Nota>
+
+## Solubilidade
+
+<Caixa tipo="definicao">
+A <mark>**solubilidade**</mark> é a quantidade máxima de uma substância (o **soluto**) que se dissolve numa quantidade fixa de outra (o **solvente**), numa certa temperatura.
+</Caixa>
+
+<Caixa tipo="dia">
+A 20 °C, cabem cerca de **36 g** de sal de cozinha em 100 g de água. Colocou 40 g? Os 4 g que sobram ficam no fundo do copo, por mais que você mexa.
+
+O açúcar é bem mais solúvel: a 20 °C, quase 2 kg se dissolvem num litro de água. É por isso que dá para fazer uma calda tão grossa.
+</Caixa>
+
+## Até onde cabe
+
+<Caixa tipo="definicao">
+A solução <mark class="azul">**insaturada**</mark> tem menos soluto do que o máximo: ainda cabe mais.
+
+A solução <mark class="verde">**saturada**</mark> tem exatamente o máximo. O que passar disso fica no fundo, como **corpo de fundo**.
+</Caixa>
+
+<Caixa tipo="cuidado">
+Existe ainda a solução **supersaturada**: tem mais soluto dissolvido do que o máximo. Ela se forma, por exemplo, quando uma solução saturada quente esfria devagar, sem nenhuma perturbação. É instável: um grãozinho ou uma batida no copo e o excesso cristaliza na hora.
+</Caixa>
+
+<Nota>Solução supersaturada é tipo ônibus lotado com mais gente do que cabe: segura até a primeira freada. Aí sobra gente para fora.</Nota>
+
+## O gráfico
+
+<Caixa tipo="definicao">
+A <mark>**curva de solubilidade**</mark> mostra a solubilidade de uma substância em cada temperatura.
+
+Ponto **sobre** a curva: solução saturada. Ponto **abaixo**: insaturada. Ponto **acima**: supersaturada — ou saturada com o excesso no fundo.
+</Caixa>
+
+<CurvaSolubilidade />
+
+<Caixa tipo="dia" rotulo="Lendo o gráfico">
+O **nitrato de potássio**, usado como fertilizante, dissolve 31,6 g em 100 g de água a 20 °C e 110 g a 60 °C: quase quatro vezes mais.
+
+O **sal de cozinha** quase não muda: 36,0 g a 20 °C e 37,3 g a 60 °C. A curva dele é quase deitada.
+</Caixa>
+
+<Quiz aula="1-serie/aula-06" id="praticar-ponto" />
+
+## Cristalização
+
+<Caixa tipo="definicao">
+Quando uma solução saturada esfria e a solubilidade cai, o soluto que passou do limite sai da solução na forma de cristais. É a <mark>**cristalização**</mark>.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Faça a conta">
+Uma solução saturada de nitrato de potássio a 60 °C tem 110 g dissolvidos em 100 g de água. Ela esfria até 20 °C, onde só cabem 31,6 g. Quanto nitrato de potássio cristaliza?
+
+<details>
+<summary>Ver resposta</summary>
+
+110 g − 31,6 g = **78,4 g** de cristais. É o que a cena mostra no fim.
+
+</details>
+</Caixa>
+
+<Caixa tipo="dia">
+A indústria de remédios usa a cristalização para purificar: dissolve o material no quente e deixa esfriar. A substância desejada cristaliza, e boa parte das impurezas fica dissolvida.
+
+Com o sal de cozinha, esfriar adianta pouco — a curva é quase deitada. Por isso, nas salinas, o caminho é outro: o Sol evapora a água, e o sal cristaliza.
+</Caixa>
+
+## E os gases?
+
+<Caixa tipo="cuidado">
+Com gás dissolvido em água, a temperatura age ao contrário: quanto **mais quente**, **menos** gás se dissolve.
+
+E a pressão também conta: quanto **maior a pressão** do gás sobre o líquido, **mais** gás se dissolve.
+</Caixa>
+
+<Caixa tipo="dia">
+Os peixes respiram o gás oxigênio dissolvido na água. Quando uma indústria despeja água quente num rio, a água esquenta, dissolve menos oxigênio — e os peixes sofrem.
+</Caixa>
+
+## O mapa da aula
+
+<div class="tw">
+
+| Situação | O que quer dizer | No gráfico |
+| --- | --- | --- |
+| **Insaturada** | menos soluto que o máximo | abaixo da curva |
+| **Saturada** | exatamente o máximo | sobre a curva |
+| **Supersaturada** | mais que o máximo, dissolvido (instável) | acima da curva |
+| **Sólido em água** | em geral, dissolve mais no quente | curva subindo |
+| **Gás em água** | dissolve menos no quente e mais sob pressão | curva descendo |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que o refrigerante quente perde o gás?">
+O refrigerante é uma solução de gás carbônico em água, engarrafada sob pressão. Quando a lata abre, a pressão cai e o gás começa a sair.
+
+Na lata quente, a solubilidade do gás é ainda menor: sobra muito mais gás do que a água consegue segurar, e ele escapa de uma vez — espuma e banho. Na gelada, mais gás continua dissolvido, e ele sai aos poucos.
+</Caixa>
+
+<Nota>Agora você sabe por que refrigerante aberto e quente vira aquele xarope sem graça. Dica de quem estudou solubilidade: tampa bem fechada e geladeira.</Nota>
+
+<Verificacao aula="1-serie/aula-06" />
+
+<Quiz aula="1-serie/aula-06" id="unicamp-2021-30" rotulo="Agora uma da Unicamp" />

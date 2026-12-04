@@ -1,0 +1,155 @@
+---
+titulo: Substância pura e mistura
+numero: 4
+serie: 1-serie
+tema: propriedades
+habilidade: EM13CNT302
+duracao: 50
+resumo: Substância simples e composta, mistura homogênea e heterogênea — e como dizer de que é feito o que está no copo.
+gancho: Água mineral é uma substância pura?
+proxima:
+  pergunta: Se o álcool ferve a 78 °C e a água a 100 °C, por que a destilação não separa os dois por completo?
+  tema: Misturas eutéticas e azeotrópicas
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Substancias from '../../../cenas/Substancias.astro';
+
+<p class="lead">Água, ar, granito, ouro de anel: tudo é matéria, mas nem tudo é uma coisa só. Hoje você aprende a olhar para um material e dizer de que tipo ele é.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Diferenciar substância pura de mistura pelo tipo de partícula
+- Classificar uma substância em simples ou composta
+- Classificar uma mistura em homogênea ou heterogênea e contar as fases
+</Caixa>
+
+## O gancho
+
+Pegue uma garrafa de água mineral e leia o rótulo. Lá tem uma tabela chamada **composição química**: bicarbonato, cálcio, magnésio, sódio, potássio — cada um com um número em miligramas por litro.
+
+E, na frente da garrafa, às vezes aparece a palavra "pura".
+
+<Nota>Então a água mineral é pura ou não é? Se você respondeu rápido, desconfie: a Química usa essa palavra de um jeito próprio. A resposta fecha a aula.</Nota>
+
+## Substância
+
+<Caixa tipo="definicao">
+Uma <mark>**substância**</mark> (ou substância pura) é um material formado por um único tipo de partícula, todas iguais entre si.
+
+Por isso ela tem propriedades fixas: a água pura, ao nível do mar, sempre ferve a 100 °C e congela a 0 °C.
+</Caixa>
+
+## Mistura
+
+<Caixa tipo="definicao">
+Uma <mark>**mistura**</mark> é um material formado por dois ou mais tipos de partícula — duas ou mais substâncias juntas, cada uma com suas próprias propriedades.
+</Caixa>
+
+<Substancias />
+
+<Caixa tipo="dia">
+Quase tudo à sua volta é mistura: o ar, a água do mar, o café, o granito, o suor. Substância pura de verdade aparece mais no laboratório: água destilada, gás oxigênio do cilindro do hospital, açúcar refinado.
+</Caixa>
+
+## Simples ou composta
+
+<Caixa tipo="definicao">
+A <mark class="verde">**substância simples**</mark> é formada por um único elemento químico: gás oxigênio (O₂), ozônio (O₃), ferro (Fe), diamante (C).
+
+Já a <mark class="laranja">**substância composta**</mark> é formada por dois ou mais elementos: água (H₂O), gás carbônico (CO₂), sal de cozinha (NaCl), açúcar (C₁₂H₂₂O₁₁).
+</Caixa>
+
+<Caixa tipo="cuidado">
+Substância composta não é mistura. Na água, o hidrogênio e o oxigênio estão **ligados** numa partícula só, o H₂O — e ela tem propriedades novas: o gás hidrogênio queima, o gás oxigênio alimenta o fogo, e a água apaga o fogo.
+
+Numa mistura, cada componente continua sendo ele mesmo.
+</Caixa>
+
+<Nota>O gás oxigênio (O₂) e o ozônio (O₃) são feitos do mesmo elemento e são substâncias diferentes. Um a gente respira; o outro, lá no alto, filtra o ultravioleta do Sol.</Nota>
+
+<Quiz aula="1-serie/aula-04" id="praticar-composta" />
+
+## Homogênea ou heterogênea
+
+<Caixa tipo="definicao">
+Na <mark class="azul">**mistura homogênea**</mark> não dá para distinguir os componentes, nem com uma lupa: o aspecto é um só. Ela também se chama **solução**. Exemplos: água mineral, ar filtrado, álcool 70%, ouro 18 quilates.
+
+Na <mark class="rosa">**mistura heterogênea**</mark> dá para ver as partes. Exemplos: água e óleo, areia e água, granito.
+</Caixa>
+
+<Caixa tipo="definicao" rotulo="Fase">
+Cada parte de um sistema com o mesmo aspecto em toda a sua extensão é uma **fase**. Mistura homogênea tem uma fase só; a heterogênea tem duas ou mais.
+</Caixa>
+
+<Caixa tipo="dia">
+O granito que o Espírito Santo exporta é uma mistura heterogênea que dá para ver a olho nu: grãos claros e transparentes de **quartzo**, grãos brancos ou rosados de **feldspato** e plaquinhas escuras e brilhantes de **mica**. São três fases numa bancada de cozinha.
+</Caixa>
+
+<Caixa tipo="cuidado">
+Leite e sangue parecem homogêneos, mas no microscópio aparecem gotinhas de gordura (no leite) e células (no sangue). São misturas heterogêneas.
+
+E água com gelo tem duas fases, mas é uma substância só, o H₂O. É um sistema heterogêneo — e não é mistura.
+</Caixa>
+
+<Nota>Ouro 18 quilates não é ouro puro: são 18 partes de ouro em 24, e o resto é cobre e prata. A liga fica mais dura que o ouro puro — lembra da dureza da Aula 1?</Nota>
+
+<Quiz aula="1-serie/aula-04" id="praticar-fases" />
+
+## Classificando
+
+<Revela
+  titulo="Substância ou mistura?"
+  itens={[
+    { nome: 'Água destilada', resposta: 'Substância composta', detalhe: 'Só moléculas de H₂O.', cor: 'laranja' },
+    { nome: 'Gás oxigênio do cilindro do hospital', resposta: 'Substância simples', detalhe: 'Só moléculas de O₂, de um elemento.', cor: 'verde' },
+    { nome: 'Água mineral', resposta: 'Mistura homogênea', detalhe: 'Água com sais dissolvidos, numa fase só.', cor: 'azul' },
+    { nome: 'Granito', resposta: 'Mistura heterogênea', detalhe: 'Quartzo, feldspato e mica, visíveis a olho nu.', cor: 'rosa' },
+    { nome: 'Ar filtrado', resposta: 'Mistura homogênea', detalhe: 'Nitrogênio, oxigênio, argônio, gás carbônico…', cor: 'azul' },
+    { nome: 'Água com gelo', resposta: 'Substância composta', detalhe: 'Duas fases, mas só H₂O.', cor: 'laranja' },
+    { nome: 'Diamante', resposta: 'Substância simples', detalhe: 'Só átomos de carbono.', cor: 'verde' },
+    { nome: 'Água e óleo', resposta: 'Mistura heterogênea', detalhe: 'Duas fases: o óleo fica por cima.', cor: 'rosa' },
+  ]}
+/>
+
+## Como reconhecer
+
+<Caixa tipo="definicao">
+Uma substância pura funde e ferve a uma temperatura **constante**: na curva de aquecimento aparecem os patamares da Aula 2.
+
+Uma mistura comum funde e ferve numa **faixa** de temperatura: a temperatura continua subindo enquanto ela muda de estado.
+</Caixa>
+
+<Nota>Tem mistura que engana e faz patamar como se fosse pura. Essa é a conversa da próxima aula.</Nota>
+
+## O mapa da aula
+
+<div class="tw">
+
+| Tipo | O que é | Exemplos |
+| --- | --- | --- |
+| **Substância simples** | um tipo de partícula, um elemento | O₂, O₃, Fe, diamante |
+| **Substância composta** | um tipo de partícula, dois ou mais elementos | H₂O, CO₂, NaCl |
+| **Mistura homogênea** | dois ou mais componentes, uma fase | água mineral, ar filtrado, ouro 18 quilates |
+| **Mistura heterogênea** | dois ou mais componentes, duas ou mais fases | granito, água e óleo, leite |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Água mineral é uma substância pura?">
+Não. É uma **mistura homogênea**: água com sais dissolvidos — justamente os que aparecem na tabela do rótulo. Como tem uma fase só, parece uma coisa só. Mas são várias.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo='E o "pura" do rótulo?'>
+No rótulo, "pura" quer dizer limpa, sem contaminação, boa para beber. É uma qualidade importante — só não é o "pura" da Química.
+</Caixa>
+
+<Nota>Água pura de verdade, a destilada, vai para o laboratório, a bateria do carro e o ferro de passar. Para beber, a gente prefere a mineral, com os sais.</Nota>
+
+<Verificacao aula="1-serie/aula-04" />
+
+<Quiz aula="1-serie/aula-04" id="fuvest-2020-1" rotulo="Agora uma da Fuvest" />

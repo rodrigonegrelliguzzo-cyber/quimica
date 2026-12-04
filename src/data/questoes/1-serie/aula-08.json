@@ -1,0 +1,119 @@
+{
+  "aula": "1-serie/aula-08",
+  "titulo": "Dalton e Thomson",
+  "questoes": [
+    {
+      "id": "praticar-dalton",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Segundo o modelo de Dalton, numa reação química</p>",
+      "alternativas": [
+        "os átomos se transformam em átomos de outros elementos.",
+        "os átomos se rearranjam, sem ser criados nem destruídos.",
+        "os elétrons passam de um átomo para outro.",
+        "a massa total diminui."
+      ],
+      "correta": 1,
+      "explicacao": "Para Dalton, os átomos são indivisíveis e não mudam: numa reação, eles só trocam de parceiros. Elétrons ainda não faziam parte do modelo."
+    },
+    {
+      "id": "enem-2016-67",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Primeiro, em relação àquilo a que chamamos água, quando congela, parece-nos estar a olhar para algo que se tornou pedra ou terra, mas quando derrete e se dispersa, esta torna-se bafo e ar; o ar, quando é queimado, torna-se fogo; e, inversamente, o fogo, quando se contrai e se extingue, regressa à forma do ar; o ar, novamente concentrado e contraído, torna-se nuvem e nevoeiro, mas, a partir destes estados, se for ainda mais comprimido, torna-se água corrente, e de água torna-se novamente terra e pedras; e deste modo, como nos parece, dão geração uns aos outros de forma cíclica.</p><p>PLATÃO. <b>Timeu-Crítias</b>. Coimbra: CECH, 2011.</p><p>Do ponto de vista da ciência moderna, os “quatro elementos” descritos por Platão correspondem, na verdade, às fases sólida, líquida, gasosa e plasma da matéria. As transições entre elas são hoje entendidas como consequências macroscópicas de transformações sofridas pela matéria em escala microscópica.</p><p>Excetuando-se a fase de plasma, essas transformações sofridas pela matéria, em nível microscópico, estão associadas a uma</p>",
+      "alternativas": [
+        "troca de átomos entre as diferentes moléculas do material.",
+        "transmutação nuclear dos elementos químicos do material.",
+        "redistribuição de prótons entre os diferentes átomos do material.",
+        "mudança na estrutura espacial formada pelos diferentes constituintes do material.",
+        "alteração nas proporções dos diferentes isótopos de cada elemento presente no material."
+      ],
+      "correta": 3,
+      "explicacao": "Congelar, derreter e evaporar são mudanças de estado: as partículas só mudam a forma de se arrumar e se mover (Aula 2). Os átomos continuam os mesmos — nem trocam de molécula, nem viram outros elementos, como Dalton já diria.",
+      "fonte": "ENEM 2016 · 1º dia · caderno azul · questão 67"
+    },
+    {
+      "id": "av-indivisivel",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A palavra \"átomo\", de origem grega, significa</p>",
+      "alternativas": ["pequeno.", "indivisível.", "partícula negativa.", "elemento."],
+      "correta": 1,
+      "explicacao": "Átomo quer dizer \"indivisível\": para Leucipo e Demócrito, era a menor parte da matéria, que não se dividia mais.",
+      "pontos": 1
+    },
+    {
+      "id": "av-raios",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Os experimentos com raios catódicos levaram Thomson a concluir que</p>",
+      "alternativas": [
+        "o átomo tem um núcleo pequeno e positivo.",
+        "todo átomo tem partículas negativas, os elétrons.",
+        "os átomos são esferas maciças e indivisíveis.",
+        "os elétrons ficam em níveis de energia."
+      ],
+      "correta": 1,
+      "explicacao": "O feixe era desviado para a placa positiva e era o mesmo para qualquer metal: partículas negativas presentes em todos os átomos.",
+      "pontos": 1
+    },
+    {
+      "id": "av-troca",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O modelo de Dalton foi substituído pelo de Thomson porque</p>",
+      "alternativas": [
+        "Dalton tinha errado as massas dos elementos.",
+        "o modelo de Dalton não explicava a existência de partículas com carga elétrica dentro do átomo.",
+        "Thomson conseguiu ver o átomo no microscópio.",
+        "Dalton não acreditava na existência de átomos."
+      ],
+      "correta": 1,
+      "explicacao": "Para Dalton, o átomo não tinha partes. A descoberta do elétron mostrou que ele tinha — e o modelo precisou mudar.",
+      "pontos": 1
+    },
+    {
+      "id": "av-pudim",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>No modelo de Thomson, a carga positiva do átomo</p>",
+      "alternativas": [
+        "fica concentrada num núcleo pequeno, no centro.",
+        "está espalhada por toda a esfera do átomo.",
+        "não existe.",
+        "gira em volta dos elétrons."
+      ],
+      "correta": 1,
+      "explicacao": "É o \"pudim de passas\": uma esfera positiva com os elétrons espalhados nela. O núcleo só aparece com Rutherford.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que é um modelo científico, e por que ele pode mudar?</p>",
+      "resposta": "É uma representação simplificada que explica as observações e permite previsões. Muda quando aparece uma observação que ele não consegue explicar."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Cite duas ideias do modelo atômico de Dalton.</p>",
+      "resposta": "Por exemplo: a matéria é formada por átomos maciços e indivisíveis; átomos de um mesmo elemento são iguais; numa reação, os átomos só se rearranjam."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Que observação mostrou que os raios catódicos têm carga negativa?</p>",
+      "resposta": "O feixe se desviava em direção à placa positiva (e se afastava da negativa). Cargas opostas se atraem."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que, no modelo de Thomson, o átomo precisava ter também uma parte positiva?</p>",
+      "resposta": "Porque o átomo tem elétrons, que são negativos, mas a matéria é eletricamente neutra. Alguma carga positiva precisava equilibrar a negativa."
+    }
+  ]
+}

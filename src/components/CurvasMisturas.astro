@@ -1,0 +1,48 @@
+---
+// Quatro curvas de aquecimento para o aluno descobrir qual é a substância pura, a mistura comum,
+// a eutética e a azeotrópica. Patamar = temperatura constante durante a mudança de estado.
+// Usa o mesmo comportamento dos cartões <Revela> (data-cartoes; data-revela é da Verificacao).
+const T = { ini: 105, fus: 80, ebu: 40 };
+const graficos = [
+  { letra: 'A', d: 'M20 105 L45 86 L80 73 L105 50 L160 31 L185 14', nome: 'Mistura comum', cor: 'roxo',
+    detalhe: 'Fusão e ebulição acontecem numa <b>faixa</b> de temperatura: nenhum patamar.' },
+  { letra: 'B', d: `M20 ${T.ini} L45 ${T.fus} L80 ${T.fus} L105 ${T.ebu} L160 ${T.ebu} L185 20`, nome: 'Substância pura', cor: '',
+    detalhe: 'Dois patamares: ponto de fusão e ponto de ebulição <b>constantes</b>.' },
+  { letra: 'C', d: `M20 105 L45 86 L80 73 L105 ${T.ebu} L160 ${T.ebu} L185 20`, nome: 'Mistura azeotrópica', cor: 'azul',
+    detalhe: 'Funde numa faixa, mas <b>ferve</b> a temperatura constante, como se fosse pura.' },
+  { letra: 'D', d: `M20 105 L45 ${T.fus} L80 ${T.fus} L105 50 L160 31 L185 14`, nome: 'Mistura eutética', cor: 'laranja',
+    detalhe: '<b>Funde</b> a temperatura constante, como se fosse pura, mas ferve numa faixa.' },
+];
+---
+<section class="revela curvas-misturas" data-cartoes aria-label="Qual é o material de cada curva de aquecimento?">
+  <div class="rev-cab">
+    <span class="lbl">Quem é quem?</span>
+    <span class="rev-dica">Procure os patamares antes de clicar no ?</span>
+  </div>
+  <ul class="rev-lista">
+    {graficos.map((g) => (
+      <li class="rev-item">
+        <span class="rev-nome">Gráfico {g.letra}</span>
+        <svg viewBox="0 0 200 130" class="cm-graf" role="img" aria-label={`Curva de aquecimento ${g.letra}`}>
+          <path d="M20 8 L20 115 L196 115" class="thin" style="stroke-width:2" />
+          <path d="M16 16 L20 8 L24 16 M188 111 L196 115 L188 119" class="thin" style="stroke-width:2" />
+          <text x="25" y="14" class="cm-eixo">T</text>
+          <text x="194" y="128" text-anchor="end" class="cm-eixo">tempo</text>
+          <path d={g.d} fill="none" stroke="#e8743b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <button type="button" class="rev-botao" aria-expanded="false" aria-label={`Revelar o material do gráfico ${g.letra}`}>?</button>
+        <div class="rev-resp" hidden>
+          <mark class={g.cor} set:html={`<b>${g.nome}</b>`} />
+          <span class="rev-det" set:html={g.detalhe} />
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div class="mud-botoes">
+    <button type="button" data-rev-todas>Mostrar todas</button>
+    <button type="button" data-rev-esconder>Esconder todas</button>
+  </div>
+</section>
+<script>
+  import '../scripts/revela';
+</script>

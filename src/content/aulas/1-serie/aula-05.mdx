@@ -1,0 +1,121 @@
+---
+titulo: Misturas eutéticas e azeotrópicas
+numero: 5
+serie: 1-serie
+tema: propriedades
+habilidade: EM13CNT302
+duracao: 50
+resumo: Como ler uma curva de aquecimento e reconhecer as misturas que fundem ou fervem como se fossem substâncias puras.
+gancho: Se o álcool ferve a 78 °C e a água a 100 °C, por que a destilação não separa os dois por completo?
+proxima:
+  pergunta: Por que o refrigerante quente perde o gás mais rápido que o gelado?
+  tema: Gráficos de solubilidade
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import CurvasMisturas from '../../../components/CurvasMisturas.astro';
+import CurvaAquecimento from '../../../cenas/CurvaAquecimento.astro';
+
+<p class="lead">Na aula passada: substância pura faz patamar, mistura não faz. Hoje você conhece as misturas que quebram essa regra pela metade — e por que isso atrapalha a vida de quem fabrica álcool.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Ler uma curva de aquecimento e dizer se o material é substância pura ou mistura
+- Reconhecer uma mistura eutética e uma mistura azeotrópica pelo patamar
+- Explicar por que a destilação não leva o álcool a 100%
+</Caixa>
+
+## O gancho
+
+O álcool etílico ferve a cerca de 78 °C. A água ferve a 100 °C. São 22 graus de diferença.
+
+Parece fácil: aquece a mistura, o álcool ferve primeiro, sai como vapor, você condensa esse vapor do outro lado e pronto — álcool puro. As usinas de cana fazem exatamente isso, a **destilação**.
+
+Só que o álcool que sai da destilação não passa de uns 96%. Por mais que se destile de novo, não sobe disso.
+
+<Nota>Falta capricho na usina? Não. Falta Química. Segura a pergunta.</Nota>
+
+## Lendo a curva
+
+<Caixa tipo="definicao">
+Na curva de aquecimento, o <mark>**patamar**</mark> é o trecho em que a temperatura fica parada: o material está mudando de estado, e toda a energia recebida vai para essa mudança.
+</Caixa>
+
+<CurvaAquecimento />
+
+<Caixa tipo="definicao" rotulo="Pura ou mistura?">
+A **substância pura** faz dois patamares: um na fusão e outro na ebulição. É o caso da água na cena acima.
+
+A **mistura comum** não faz patamar: funde e ferve numa faixa de temperatura, que continua subindo enquanto ela muda de estado.
+</Caixa>
+
+<Caixa tipo="dia">
+Ponha água do mar para ferver e meça a temperatura: ela começa a ferver um pouco acima de 100 °C e vai subindo enquanto ferve. A água sai como vapor, o sal fica, e a mistura que resta está cada vez mais salgada.
+</Caixa>
+
+## A que funde como pura
+
+<Caixa tipo="definicao">
+A <mark class="laranja">**mistura eutética**</mark> funde (e solidifica) a temperatura constante, como uma substância pura. Mas ferve numa faixa de temperatura.
+</Caixa>
+
+<Caixa tipo="dia">
+A solda usada em placas de eletrônicos foi, por muito tempo, uma liga de **63% de estanho e 37% de chumbo**. Essa mistura é eutética: derrete inteirinha a **183 °C** — abaixo do estanho puro (232 °C) e do chumbo puro (327 °C).
+
+Derrete toda de uma vez e endurece toda de uma vez: a ligação fica firme e os componentes não esquentam demais. Hoje, por causa da toxicidade do chumbo, muitas soldas são feitas sem ele.
+</Caixa>
+
+<Nota>Eutética vem do grego e quer dizer "que funde com facilidade". Faz sentido: a mistura funde abaixo dos dois metais que a formam.</Nota>
+
+## A que ferve como pura
+
+<Caixa tipo="definicao">
+A <mark class="azul">**mistura azeotrópica**</mark> ferve a temperatura constante, como uma substância pura. Mas funde numa faixa de temperatura.
+</Caixa>
+
+<Caixa tipo="dia">
+Álcool e água formam uma mistura azeotrópica: com **95,6% de álcool e 4,4% de água** (em massa), ela ferve a **78,2 °C** sem mudar de composição. O vapor que sai tem a mesma proporção de álcool e água do líquido que ficou.
+</Caixa>
+
+<Caixa tipo="cuidado">
+Não troque as duas. A <mark class="laranja">eutética</mark> tem patamar na **fusão**. A <mark class="azul">azeotrópica</mark> tem patamar na **ebulição**.
+</Caixa>
+
+## Quem é quem?
+
+<CurvasMisturas />
+
+<Quiz aula="1-serie/aula-05" id="praticar-curva" />
+
+## O mapa da aula
+
+<div class="tw">
+
+| Material | Na fusão | Na ebulição | Exemplo |
+| --- | --- | --- | --- |
+| **Substância pura** | patamar | patamar | água destilada |
+| **Mistura comum** | faixa | faixa | água do mar |
+| **Mistura eutética** | patamar | faixa | solda de estanho e chumbo 63/37 |
+| **Mistura azeotrópica** | faixa | patamar | álcool 95,6% e água |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que a destilação não chega a 100%?">
+Porque álcool e água formam uma mistura azeotrópica. Quando a mistura chega a 95,6% de álcool, ela passa a ferver a temperatura constante, como se fosse uma substância só — e o vapor sai com a mesma composição do líquido.
+
+A destilação separa pela diferença de temperatura de ebulição. No ponto azeotrópico, essa diferença deixa de existir. Destilar de novo não muda nada.
+</Caixa>
+
+<Caixa tipo="dia">
+Para tirar o resto da água, a indústria precisa de outros recursos — por exemplo, cal virgem, que reage com a água, ou materiais que prendem as moléculas de água. O resultado é o **álcool anidro** (sem água), o que vai misturado na gasolina.
+</Caixa>
+
+<Nota>A destilação é uma ótima ferramenta, mas tem limite. Na Aula 7 você vai ver outras técnicas — e saber escolher a certa para cada mistura.</Nota>
+
+<Verificacao aula="1-serie/aula-05" />
+
+<Quiz aula="1-serie/aula-05" id="desafio-solda" rotulo="Desafio final" />

@@ -448,6 +448,66 @@ button:hover { background: var(--ink); color: var(--paper); }
 }
 @keyframes mud-abre { from { opacity: 0; } }
 
+/* ---------- cartões que revelam a resposta (Revela, CurvasMisturas) ---------- */
+.revela { border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface);
+  padding: .8rem .9rem .9rem; display: flex; flex-direction: column; gap: .75rem; }
+.rev-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; }
+.rev-cab .lbl { color: var(--pen); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+.rev-dica { font-size: .84rem; color: var(--ink-soft); }
+.rev-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .6rem; }
+.rev-item { position: relative; display: flex; flex-direction: column; gap: .35rem; padding: .6rem .7rem .65rem;
+  border: 1.5px dashed var(--line); border-radius: 6px; background: var(--paper); min-height: 4.2rem; }
+.rev-item.aberto { border-style: solid; }
+.rev-nome { font-weight: 700; line-height: 1.25; padding-right: 2.6rem; }
+.revela .rev-botao { position: absolute; top: .45rem; right: .5rem; min-width: 2.1rem; min-height: 1.9rem; padding: .1rem .5rem;
+  border-radius: 999px; border: 2px dashed var(--pen); background: var(--surface); color: var(--pen);
+  font-family: var(--display); font-size: 1rem; letter-spacing: 0; text-transform: none; cursor: pointer; }
+.revela .rev-botao:hover { background: var(--surface-2); color: var(--ink); }
+.revela .rev-botao:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+.rev-resp { display: flex; flex-direction: column; gap: .25rem; font-size: .92rem; line-height: 1.35; }
+.rev-resp mark { align-self: flex-start; font-weight: 700; margin: 0; }
+.rev-det { color: var(--ink-soft); }
+@media (prefers-reduced-motion: no-preference) { .rev-item.aberto .rev-resp { animation: mud-abre .25s ease-out; } }
+.curvas-misturas .rev-lista { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); }
+.cm-graf { width: 100%; max-width: 220px; height: auto; display: block; }
+.cm-eixo { font-family: var(--body); font-size: 12px; fill: var(--ink-soft); }
+
+/* ---------- linha do tempo dos modelos atômicos ---------- */
+.modelos { margin: 0; }
+.mod-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+.mod-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .15rem;
+  padding: .5rem .3rem .6rem; border: 1.5px solid var(--line); border-radius: 6px; background: var(--surface); }
+.mod-item svg { width: 100%; max-width: 96px; height: auto; }
+.mod-nome { font-family: var(--display); font-weight: 600; font-size: 1rem; letter-spacing: .02em; }
+.mod-ano { font-size: .78rem; line-height: 1.25; color: var(--ink-soft); }
+.mod-futuro { border-style: dashed; opacity: .75; }
+.mod-q { font-family: var(--hand); font-weight: 700; font-size: 44px; fill: var(--ink-soft); }
+.mod-mais { font-family: var(--display); font-weight: 600; font-size: 16px; fill: #b5165a; }
+@media (max-width: 520px) { .mod-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- distribuidor eletrônico ---------- */
+.distribuicao { margin: 0; border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); }
+.dist-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem;
+  padding: .6rem .85rem; border-bottom: 1.5px solid var(--line); background: var(--surface-2); }
+.dist-cab .lbl { color: var(--pen); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+.dist-z { display: flex; align-items: center; gap: .45rem; }
+.dist-z label { font-family: var(--display); font-weight: 600; }
+.dist-z input { width: 3.6rem; font: inherit; font-family: var(--display); font-size: 1.05rem; text-align: center;
+  padding: .2rem .3rem; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink); }
+.dist-z button { min-width: 2.2rem; }
+.dist-el { font-family: var(--display); font-weight: 600; font-size: 1.5rem; min-width: 2.2rem; text-align: center; color: var(--pen); }
+.dist-corpo { padding: .7rem .85rem .85rem; display: flex; flex-direction: column; gap: .5rem; }
+.dist-corpo p { margin: 0; display: flex; flex-direction: column; gap: .1rem; }
+.dist-rot { font-size: .8rem; color: var(--ink-soft); }
+.dist-sub, .dist-cam, .dist-val { font-size: 1.12rem; font-weight: 600; letter-spacing: .01em; overflow-wrap: anywhere; }
+.dist-aviso { font-size: .86rem; color: var(--ink-soft); font-style: italic; }
+
+/* ---------- nuclídeo: A em cima, Z embaixo ---------- */
+.nuc { white-space: nowrap; font-weight: 600; }
+.nuc-n { display: inline-flex; flex-direction: column; align-items: flex-end; font-size: .68em; line-height: 1; vertical-align: .5em; margin-right: .08em; font-weight: 500; }
+/* tabela dentro de questão (dados do enunciado): sem caixa-alta, para não estragar unidades como mg mL⁻¹ */
+.quiz th { text-transform: none; letter-spacing: 0; font-family: var(--body); font-weight: 700; font-size: .92rem; }
+
 /* ---------- curiosidade ----------
    Palavra com lampadinha abre um cartão por cima da aula (<dialog>). */
 .ver-curio {

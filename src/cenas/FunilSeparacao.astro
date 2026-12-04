@@ -1,0 +1,29 @@
+---
+// Funil de separação com água e óleo. A torneira abre, a água (mais densa, embaixo) escorre para
+// o béquer e a torneira fecha quando a divisa chega nela: o óleo fica no funil.
+import Cena from '../components/Cena.astro';
+const corpo = 'M 182 58 L 182 70 C 120 100 104 168 150 214 C 168 232 182 240 192 252 L 208 252 C 218 240 232 232 250 214 C 296 168 280 100 218 70 L 218 58 Z';
+---
+<Cena nome="funil" viewBox="92 0 318 382" duracao={6000}
+  rotulo="Funil de separação com óleo amarelo em cima e água azul embaixo. A torneira abre, a água escorre para o béquer e a torneira fecha quando só resta o óleo no funil."
+  legenda="A mais densa sai primeiro, por baixo.">
+  <defs>
+    <clipPath id="cena-funil-dentro"><path d={corpo} /></clipPath>
+  </defs>
+  <g clip-path="url(#cena-funil-dentro)">
+    <rect data-el="oleo" x="100" y="100" width="200" height="40" fill="#f2c94c" fill-opacity=".85" />
+    <rect data-el="agua" x="100" y="140" width="200" height="120" fill="#5bc8f5" fill-opacity=".75" />
+  </g>
+  <path d={corpo} class="ink" style="stroke-width:4" />
+  <rect x="186" y="40" width="28" height="20" rx="3" fill="#9aa7b4" class="inkf" style="stroke-width:3" />
+  <path d="M 192 252 L 192 300 M 208 252 L 208 300" class="ink" style="stroke-width:4" />
+  <rect x="176" y="262" width="48" height="12" rx="3" fill="#c3c8ce" class="inkf" style="stroke-width:3" />
+  <g data-el="torneira" transform="translate(200,268)"><rect x="-4" y="-14" width="8" height="28" rx="3" fill="#6b7883" /></g>
+  <g data-el="gotas" fill="#2f86c9" opacity="0">
+    <circle data-el="g0" cx="200" cy="300" r="4" /><circle data-el="g1" cx="200" cy="315" r="4" /><circle data-el="g2" cx="200" cy="330" r="4" />
+  </g>
+  <rect data-el="bequer-agua" x="152" y="366" width="96" height="0" fill="#5bc8f5" fill-opacity=".75" />
+  <path d="M 148 318 L 152 366 Q 152 372 158 372 L 242 372 Q 248 372 248 366 L 252 318" class="ink" style="stroke-width:4" />
+  <g data-el="r-oleo"><text x="290" y="120" class="txt halo" font-size="25">óleo</text><text x="290" y="142" class="txt-soft halo" font-size="19">menos denso</text></g>
+  <g data-el="r-agua"><text x="290" y="186" class="txt halo" font-size="25">água</text><text x="290" y="208" class="txt-soft halo" font-size="19">mais densa</text></g>
+</Cena>

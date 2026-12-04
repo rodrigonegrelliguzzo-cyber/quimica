@@ -279,6 +279,143 @@ const CENAS: Record<string, Render> = {
     at(inf, 'stroke-dashoffset', (-p * 160).toFixed(1));
     op(el('t-inf'), seg(p, 0.6, 0.66));
   },
+
+  // Aula 4: partículas tremendo nas quatro caixas (substância simples, composta, misturas).
+  substancias(p, el) {
+    const TAU = Math.PI * 2;
+    const treme = (k: string, n: number, amp: number, gira: boolean) => {
+      for (let i = 0; i < n; i++) {
+        const g = el(`${k}${i}`) as SVGElement | null;
+        if (!g) continue;
+        const x = Number(g.dataset.x), y = Number(g.dataset.y);
+        const dx = amp * Math.sin(TAU * (2 + (i % 3)) * p + i * 1.7);
+        const dy = amp * Math.sin(TAU * (3 + (i % 2)) * p + i * 2.3);
+        xf(g, x + dx, y + dy, gira ? i * 41 + 25 * Math.sin(TAU * p + i) : 0);
+      }
+    };
+    treme('a', 7, 5, true); treme('b', 6, 5, true); treme('c', 8, 6, true);
+    treme('d', 5, 2.5, false); treme('e', 5, 2.5, true);
+  },
+
+  // Aula 6: curvas de solubilidade e uma solução saturada de KNO₃ esfriando de 60 °C a 20 °C.
+  'solubilidade-curva'(p, el) {
+    const X = (T: number) => 80 + T * 4.8, Y = (S: number) => 290 - S;
+    const kno3: [number, number][] = [[0, 13.3], [10, 20.9], [20, 31.6], [30, 45.8], [40, 63.9], [50, 85.5], [60, 110]];
+    at(el('kno3'), 'stroke-dashoffset', (100 - 100 * easeOut(seg(p, 0.02, 0.3))).toFixed(1));
+    at(el('nacl'), 'stroke-dashoffset', (100 - 100 * easeOut(seg(p, 0.1, 0.34))).toFixed(1));
+    op(el('r-kno3'), seg(p, 0.26, 0.32)); op(el('r-nacl'), seg(p, 0.3, 0.36)); op(el('r-ins'), seg(p, 0.34, 0.4));
+    // ponto: aparece em 60 °C e desce pela curva até 20 °C
+    const f = easeOut(seg(p, 0.5, 0.72));
+    const T = 60 - 40 * f;
+    let S = 110;
+    for (let i = 1; i < kno3.length; i++) {
+      const [t0, s0] = kno3[i - 1], [t1, s1] = kno3[i];
+      if (T >= t0 && T <= t1) { S = s0 + (s1 - s0) * (T - t0) / (t1 - t0); break; }
+    }
+    const pt = el('ponto');
+    op(pt, seg(p, 0.4, 0.45));
+    at(pt, 'cx', X(T).toFixed(1)); at(pt, 'cy', Y(S).toFixed(1));
+    op(el('r-sat'), seg(p, 0.42, 0.47) * (1 - seg(p, 0.5, 0.55)));
+    op(el('nivel'), 0.7 * seg(p, 0.72, 0.76)); op(el('queda'), 0.9 * seg(p, 0.74, 0.8));
+    op(el('r-crist'), seg(p, 0.78, 0.84));
+  },
+
+  // Aula 7: funil de separação — a água (embaixo) escorre, o óleo fica.
+  funil(p, el) {
+    const abre = seg(p, 0.06, 0.12), fecha = seg(p, 0.6, 0.66);
+    const aberta = abre * (1 - fecha);
+    xf(el('torneira'), 200, 268, 90 * aberta);
+    const esc = easeOut(seg(p, 0.12, 0.6));
+    const topoAgua = 140 + esc * 112, topoOleo = 100 + esc * 112 * 0.55;
+    at(el('oleo'), 'y', topoOleo.toFixed(1)); at(el('oleo'), 'height', Math.max(0, topoAgua - topoOleo).toFixed(1));
+    at(el('agua'), 'y', topoAgua.toFixed(1)); at(el('agua'), 'height', Math.max(0, 260 - topoAgua).toFixed(1));
+    op(el('gotas'), aberta > 0.5 && esc < 0.99 ? 1 : 0);
+    for (let i = 0; i < 3; i++) {
+      const f = (p * 9 + i / 3) % 1;
+      at(el(`g${i}`), 'cy', (300 + f * 60).toFixed(1));
+    }
+    const nivel = 50 * esc;
+    at(el('bequer-agua'), 'y', (370 - nivel).toFixed(1)); at(el('bequer-agua'), 'height', nivel.toFixed(1));
+    xf(el('r-oleo'), 0, (topoOleo - 100) + 30 * esc); xf(el('r-agua'), 0, esc * 150);
+  },
+
+  // Aula 8: feixe de raios catódicos entortando para a placa positiva.
+  raios(p, el) {
+    const liga = easeOut(seg(p, 0.3, 0.45));
+    op(el('placa-sup'), 0.35 + 0.65 * liga); op(el('placa-inf'), 0.35 + 0.65 * liga);
+    op(el('sinal-sup'), 0.35 + 0.65 * liga); op(el('sinal-inf'), 0.35 + 0.65 * liga);
+    const yFim = 136 - 58 * liga, yMeio = 136 - 18 * liga;
+    at(el('feixe'), 'd', `M 72 136 L 270 136 Q 340 ${136 - 4 * liga} 390 ${yMeio.toFixed(1)} L 548 ${yFim.toFixed(1)}`);
+    at(el('feixe'), 'stroke-dashoffset', (-p * 440).toFixed(1));
+    at(el('brilho'), 'cy', yFim.toFixed(1));
+    op(el('r-conclui'), seg(p, 0.5, 0.58));
+  },
+
+  // Aula 9: partículas alfa contra a folha de ouro.
+  'folha-ouro'(p, el) {
+    for (let i = 0; i < 8; i++) {
+      const ini = 0.03 + i * 0.05, dur = 0.16;
+      const f = seg(p, ini, ini + dur);
+      at(el(`rastro${i}`), 'stroke-dashoffset', (100 - 100 * f).toFixed(1));
+      const r = el(`rastro${i}`) as SVGPathElement | null;
+      const a = el(`alfa${i}`);
+      if (r && a && f > 0 && f < 1) {
+        const pt = r.getPointAtLength(r.getTotalLength() * f);
+        at(a, 'cx', pt.x.toFixed(1)); at(a, 'cy', pt.y.toFixed(1)); op(a, 1);
+      } else op(a, 0);
+    }
+    op(el('r-maioria'), seg(p, 0.3, 0.36)); op(el('r-desvia'), seg(p, 0.4, 0.46)); op(el('r-volta'), seg(p, 0.52, 0.58));
+  },
+
+  // Aula 9: o elétron sobe de nível com energia e volta emitindo um fóton.
+  salto(p, el) {
+    const sobe = easeOut(seg(p, 0.2, 0.3)), desce = easeIn(seg(p, 0.42, 0.5));
+    const r = 45 + 60 * sobe - 60 * desce;
+    at(el('eletron'), 'cx', (170 + r).toFixed(1));
+    op(el('chama'), seg(p, 0.04, 0.1) * (1 - seg(p, 0.3, 0.36)));
+    at(el('energia'), 'stroke-dashoffset', (-p * 300).toFixed(1));
+    op(el('r-sobe'), seg(p, 0.22, 0.28));
+    at(el('foton'), 'stroke-dashoffset', (100 - 100 * seg(p, 0.48, 0.66)).toFixed(1));
+    op(el('r-luz'), seg(p, 0.6, 0.66));
+  },
+
+  // Aula 10: nêutrons aparecem nos isótopos do hidrogênio; os elétrons giram sem parar.
+  isotopos(p, el) {
+    const TAU = Math.PI * 2, xs = [105, 300, 495];
+    op(el('n10'), seg(p, 0.12, 0.2)); op(el('n20'), seg(p, 0.22, 0.3)); op(el('n21'), seg(p, 0.3, 0.38));
+    xs.forEach((x, k) => {
+      const a = TAU * p * (k + 1) + k * 2;
+      at(el(`e${k}`), 'cx', (x + 62 * Math.cos(a)).toFixed(1)); at(el(`e${k}`), 'cy', (140 + 62 * Math.sin(a)).toFixed(1));
+    });
+  },
+
+  // Aula 11: o elétron da última camada do sódio passa para o cloro.
+  ions(p, el) {
+    const f = easeOut(seg(p, 0.14, 0.42));
+    // arco por cima, do sódio (222,130) ao cloro (378,130)
+    const x = 222 + 156 * f, y = 130 - Math.sin(Math.PI * f) * 60;
+    at(el('viajante'), 'cx', x.toFixed(1)); at(el('viajante'), 'cy', y.toFixed(1));
+    const vira = seg(p, 0.44, 0.52);
+    op(el('na-ultima'), 1 - 0.8 * vira);
+    for (const k of ['na', 'cl']) {
+      op(el(`t-${k}`), 1 - vira); op(el(`t-${k}-ion`), vira);
+      op(el(`c-${k}`), 1 - vira); op(el(`c-${k}-ion`), vira);
+    }
+    op(el('q-na'), seg(p, 0.52, 0.58)); op(el('q-cl'), seg(p, 0.56, 0.62));
+  },
+
+  // Aula 12: diagrama de Pauling — setas e sequência aparecem em ordem.
+  pauling(p, el) {
+    const nSetas = 8, nOrdem = 19;
+    for (let i = 0; i < nSetas; i++) op(el(`seta${i}`), seg(p, 0.03 + i * 0.065, 0.08 + i * 0.065));
+    // em que diagonal cada subnível está, na ordem
+    const diag = [0, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7];
+    const dentro = [0, 0, 0, 1, 0, 1, 0, 1, 2, 0, 1, 2, 0, 1, 2, 3, 0, 1, 2];
+    for (let i = 0; i < nOrdem; i++) {
+      const t = 0.06 + diag[i] * 0.065 + dentro[i] * 0.012;
+      op(el(`o${i}`), seg(p, t, t + 0.02));
+    }
+  },
 };
 
 // Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.

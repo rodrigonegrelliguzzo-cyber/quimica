@@ -1,0 +1,130 @@
+---
+titulo: Rutherford e Bohr
+numero: 9
+serie: 1-serie
+tema: modelos-atomicos
+habilidade: EM13CNT201QUI/ES
+duracao: 50
+resumo: A folha de ouro que revelou o núcleo e o átomo quase vazio, e os níveis de energia de Bohr que explicam a cor das chamas.
+gancho: Se o átomo é uma esfera maciça, por que uma folha de ouro deixa passar quase tudo?
+proxima:
+  pergunta: Se todo átomo de carbono tem 6 prótons, por que existem o carbono-12 e o carbono-14?
+  tema: Prótons, nêutrons e elétrons
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Modelos from '../../../components/Modelos.astro';
+import FolhaOuro from '../../../cenas/FolhaOuro.astro';
+import SaltoBohr from '../../../cenas/SaltoBohr.astro';
+
+<p class="lead">Um experimento com uma folha de ouro mostrou que você, a cadeira e a parede são feitos, quase todos, de espaço vazio. Hoje você descobre como — e por que o fogo do fogão fica amarelo quando a panela derrama.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Interpretar o experimento de Rutherford e o que ele revelou sobre o átomo
+- Descrever o modelo de Bohr, com os elétrons em níveis de energia
+- Explicar por que cada elemento dá uma cor diferente à chama
+</Caixa>
+
+## O gancho
+
+Na Aula 8, o átomo era uma esfera maciça — primeiro com Dalton, depois com Thomson. Uma folha de ouro é feita de átomos de ouro encostados uns nos outros, em centenas de camadas.
+
+Agora imagine atirar nessa folha partículas minúsculas e muito rápidas. Se os átomos são maciços, o esperado é que elas batam e percam o caminho.
+
+Em 1909, no laboratório de Ernest Rutherford, alguém fez esse experimento. E quase tudo passou direto.
+
+<Nota>Como pode uma parede de átomos deixar quase tudo passar? Guarda a pergunta: a resposta mudou o desenho do átomo para sempre.</Nota>
+
+## A folha de ouro
+
+<Caixa tipo="definicao">
+Hans Geiger e Ernest Marsden, trabalhando com Rutherford, bombardearam uma folha finíssima de ouro com <mark>**partículas alfa**</mark> — partículas positivas que saem de materiais radioativos. Uma tela em volta da folha brilhava onde cada partícula batia.
+</Caixa>
+
+<FolhaOuro />
+
+<Caixa tipo="dia" rotulo="O que se viu">
+A maioria das partículas atravessou a folha em linha reta. Algumas desviaram. E muito poucas — uma em cada vários milhares — voltaram para trás.
+</Caixa>
+
+<Nota>Rutherford comparou a surpresa a atirar uma bala de canhão numa folha de papel de seda e ver a bala voltar.</Nota>
+
+## O núcleo
+
+<Caixa tipo="definicao">
+O <mark>**modelo de Rutherford**</mark> (1911): o átomo tem um **núcleo** pequeno, denso e positivo, onde está quase toda a massa. Em volta, numa região enorme e quase vazia — a **eletrosfera** —, giram os elétrons.
+</Caixa>
+
+<div class="tw">
+
+| O que se viu | O que quer dizer |
+| --- | --- |
+| a maioria passou reto | o átomo é quase todo vazio |
+| algumas desviaram | passaram perto de algo positivo, que as repeliu |
+| muito poucas voltaram | bateram de frente em algo pequeno e muito denso: o núcleo |
+
+</div>
+
+<Nota>Se o átomo fosse do tamanho do estádio Kleber Andrade, em Cariacica, o núcleo seria uma cabeça de alfinete no meio do campo. Todo o resto, até a arquibancada, seria praticamente vazio — com os elétrons por ali.</Nota>
+
+<Quiz aula="1-serie/aula-09" id="praticar-vazio" />
+
+<Caixa tipo="cuidado" rotulo="O problema de Rutherford">
+Pela física da época, um elétron girando em volta do núcleo perderia energia e cairia nele em uma fração de segundo. Mas os átomos não desabam. Faltava alguma coisa no modelo.
+</Caixa>
+
+## Bohr: níveis de energia
+
+<Caixa tipo="definicao">
+Em 1913, o dinamarquês Niels Bohr propôs que o elétron só pode ocupar certas órbitas, os <mark>**níveis de energia**</mark> (ou camadas). Em cada nível, o elétron tem uma energia fixa e não perde energia enquanto gira.
+</Caixa>
+
+<SaltoBohr />
+
+<Caixa tipo="definicao" rotulo="O salto do elétron">
+Quando o elétron <mark class="laranja">**absorve energia**</mark> — de uma chama, de uma descarga elétrica —, ele salta para um nível mais externo.
+
+Quando volta, ele <mark class="azul">**libera energia**</mark> em forma de luz: um **fóton**. A cor depende do tamanho do salto, e cada elemento tem os seus saltos.
+</Caixa>
+
+## Cores na chama
+
+<Caixa tipo="dia">
+No **teste de chama**, um pouco de sal de um elemento vai ao fogo, e a cor denuncia o elemento: sódio dá amarelo; cobre, verde-azulado; estrôncio, vermelho; potássio, lilás.
+
+Os fogos de artifício usam exatamente isso: cada cor vem de um elemento diferente na mistura.
+</Caixa>
+
+<Caixa tipo="dia">
+As lâmpadas amarelo-alaranjadas de vapor de sódio, que ainda iluminam algumas ruas, brilham pelo mesmo motivo: elétrons do sódio voltando de nível.
+</Caixa>
+
+## O mapa dos modelos
+
+<Modelos ate={4} />
+
+<div class="tw">
+
+| Modelo | Ano | Como é o átomo | Evidência |
+| --- | --- | --- | --- |
+| **Dalton** | 1808 | esfera maciça e indivisível | massas nas reações químicas |
+| **Thomson** | 1904 | esfera positiva com elétrons espalhados | raios catódicos |
+| **Rutherford** | 1911 | núcleo pequeno e positivo, eletrosfera quase vazia | folha de ouro |
+| **Bohr** | 1913 | elétrons em níveis de energia fixos | luz de cores definidas emitida por cada elemento |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que a folha deixa passar quase tudo?">
+Porque o átomo não é maciço. Quase toda a massa está num núcleo minúsculo, e o resto é a eletrosfera, quase vazia. As partículas alfa atravessam o vazio. Só as raríssimas que passam muito perto de um núcleo desviam — e as que acertam de frente voltam.
+</Caixa>
+
+<Nota>Se você é feito de átomos, você também é quase todo vazio. E por que não atravessa a parede? Porque os elétrons dos seus átomos e os da parede se repelem. É essa repulsão que você sente como "parede dura".</Nota>
+
+<Verificacao aula="1-serie/aula-09" />
+
+<Quiz aula="1-serie/aula-09" id="enem-2017-97" rotulo="Agora uma do ENEM" />

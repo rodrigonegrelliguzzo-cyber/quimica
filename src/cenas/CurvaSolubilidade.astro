@@ -1,0 +1,35 @@
+---
+// Curvas de solubilidade em água (g por 100 g de água) do nitrato de potássio e do cloreto de sódio.
+// Depois das curvas, uma solução saturada de KNO₃ a 60 °C (110 g) esfria até 20 °C: segue a curva
+// e o que passa do limite (≈ 78 g) sai como cristal. Dados de tabela de solubilidade (CRC).
+import Cena from '../components/Cena.astro';
+const X = (T: number) => 80 + T * 4.8;
+const Y = (S: number) => 290 - S;
+const kno3 = [[0, 13.3], [10, 20.9], [20, 31.6], [30, 45.8], [40, 63.9], [50, 85.5], [60, 110], [70, 138], [80, 169], [90, 202], [100, 246]];
+const nacl = [[0, 35.7], [20, 36], [40, 36.6], [60, 37.3], [80, 38.4], [100, 39.8]];
+const d = (pts: number[][]) => 'M ' + pts.map(([t, s]) => `${X(t).toFixed(1)} ${Y(s).toFixed(1)}`).join(' L ');
+---
+<Cena nome="solubilidade-curva" viewBox="0 0 600 346" duracao={7000}
+  rotulo="Gráfico de solubilidade em água pela temperatura: a curva do nitrato de potássio sobe muito com a temperatura e a do cloreto de sódio quase não muda. Uma solução saturada de nitrato de potássio a 60 graus esfria até 20 graus e cerca de 78 gramas saem como cristais."
+  legenda="Esfriou a solução saturada: o que passa da curva cristaliza.">
+  <g class="thin" opacity=".35" stroke-dasharray="5 7">
+    {[50, 100, 150, 200].map((s) => <path d={`M 80 ${Y(s)} L 560 ${Y(s)}`} />)}
+  </g>
+  <path d="M 80 34 L 80 290 L 566 290" class="ink" style="stroke-width:4" />
+  {[0, 20, 40, 60, 80, 100].map((t) => <text x={X(t)} y="314" text-anchor="middle" class="txt-soft" font-size="20">{t}</text>)}
+  {[0, 50, 100, 150, 200, 250].map((s) => <text x="70" y={Y(s) + 6} text-anchor="end" class="txt-soft" font-size="20">{s}</text>)}
+  <text x="566" y="338" text-anchor="end" class="txt-soft" font-size="20">temperatura (°C)</text>
+  <text x="90" y="26" class="txt-soft" font-size="20">g em 100 g de água</text>
+
+  <path data-el="kno3" d={d(kno3)} pathLength="100" stroke="#e8743b" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" />
+  <path data-el="nacl" d={d(nacl)} pathLength="100" stroke="#2f86c9" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" />
+  <text data-el="r-kno3" x={X(68)} y={Y(162)} text-anchor="end" class="txt halo" font-size="22" opacity="0">nitrato de potássio</text>
+  <text data-el="r-nacl" x="592" y={Y(50)} text-anchor="end" class="txt halo" font-size="22" opacity="0">cloreto de sódio</text>
+  <g data-el="r-ins" opacity="0"><text x="566" y="168" text-anchor="end" class="txt-soft halo" font-size="19">abaixo da curva:</text><text x="566" y="192" text-anchor="end" class="txt-soft halo" font-size="19">insaturada</text></g>
+
+  <path data-el="queda" d={`M ${X(20)} ${Y(110)} L ${X(20)} ${Y(31.6)}`} stroke="#16324f" class="thin" stroke-dasharray="6 6" opacity="0" />
+  <path data-el="nivel" d={`M ${X(20)} ${Y(110)} L ${X(60)} ${Y(110)}`} class="thin" stroke-dasharray="6 6" opacity="0" />
+  <circle data-el="ponto" cx={X(60)} cy={Y(110)} r="9" fill="#e8743b" class="inkf" style="stroke-width:2.5" opacity="0" />
+  <text data-el="r-sat" x={X(60) - 14} y={Y(110) - 14} text-anchor="end" class="txt halo" font-size="21" opacity="0">saturada a 60 °C</text>
+  <text data-el="r-crist" x="96" y={Y(110) - 10} class="txt halo" font-size="21" opacity="0">≈ 78 g cristalizam</text>
+</Cena>

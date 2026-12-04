@@ -1,0 +1,98 @@
+{
+  "aula": "1-serie/aula-10",
+  "titulo": "Prótons, nêutrons e elétrons",
+  "questoes": [
+    {
+      "id": "praticar-neutrons",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Um átomo de cloro tem Z = 17 e A = 35.</p><p>Quantos nêutrons ele tem?</p>",
+      "alternativas": ["17", "18", "35", "52"],
+      "correta": 1,
+      "explicacao": "N = A − Z = 35 − 17 = 18 nêutrons."
+    },
+    {
+      "id": "enem-2022-97",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O urânio é empregado como fonte de energia em reatores nucleares. Para tanto, o seu mineral deve ser refinado, convertido a hexafluoreto de urânio e posteriormente enriquecido, para aumentar de 0,7% a 3% a abundância de um isótopo específico — o urânio-235. Uma das formas de enriquecimento utiliza a pequena diferença de massa entre os hexafluoretos de urânio-235 e de urânio-238 para separá-los por efusão, precedida pela vaporização. Esses vapores devem efundir repetidamente milhares de vezes através de barreiras porosas formadas por telas com grande número de pequenos orifícios. No entanto, devido à complexidade e à grande quantidade de energia envolvida, cientistas e engenheiros continuam a pesquisar procedimentos alternativos de enriquecimento.</p><p>ATKINS, P.; JONES, L. <b>Princípios de química</b>: questionando a vida moderna e o meio ambiente. Porto Alegre: Bookman, 2006 (adaptado).</p><p>Considerando a diferença de massa mencionada entre os dois isótopos, que tipo de procedimento alternativo ao da efusão pode ser empregado para tal finalidade?</p>",
+      "alternativas": ["Peneiração.", "Centrifugação.", "Extração por solvente.", "Destilação fracionada.", "Separação magnética."],
+      "correta": 1,
+      "explicacao": "Urânio-235 e urânio-238 são isótopos: mesmo número de prótons e de elétrons, comportamento químico quase igual. A diferença está nos 3 nêutrons a mais do urânio-238 — ou seja, na massa. A centrifugação separa justamente por diferença de massa e densidade (Aula 7). O Brasil enriquece urânio em ultracentrífugas.",
+      "fonte": "ENEM 2022 · 2º dia · caderno azul · questão 97"
+    },
+    {
+      "id": "av-identidade",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O que define a qual elemento químico um átomo pertence?</p>",
+      "alternativas": ["O número de nêutrons.", "O número de prótons.", "O número de massa.", "O número de elétrons."],
+      "correta": 1,
+      "explicacao": "O número de prótons (Z) é a identidade do elemento. Nêutrons e elétrons podem variar sem mudar o elemento.",
+      "pontos": 1
+    },
+    {
+      "id": "av-aluminio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um átomo neutro de alumínio tem Z = 13 e A = 27.</p><p>Ele tem</p>",
+      "alternativas": [
+        "13 prótons, 14 nêutrons e 13 elétrons.",
+        "13 prótons, 27 nêutrons e 13 elétrons.",
+        "14 prótons, 13 nêutrons e 14 elétrons.",
+        "27 prótons, 13 nêutrons e 27 elétrons."
+      ],
+      "correta": 0,
+      "explicacao": "Prótons = Z = 13. Nêutrons = A − Z = 14. Átomo neutro: elétrons = prótons = 13.",
+      "pontos": 1
+    },
+    {
+      "id": "av-isobaros",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Átomos de elementos diferentes que têm o mesmo número de massa são chamados de</p>",
+      "alternativas": ["isótopos.", "isóbaros.", "isótonos.", "isoeletrônicos."],
+      "correta": 1,
+      "explicacao": "Mesmo A, elementos diferentes: isóbaros.",
+      "pontos": 1
+    },
+    {
+      "id": "av-isotono",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O ferro-56 (Z = 26) tem 30 nêutrons.</p><p>Ele é isótono de qual destes átomos?</p>",
+      "alternativas": ["Cobalto-59 (Z = 27).", "Níquel-58 (Z = 28).", "Ferro-54 (Z = 26).", "Manganês-56 (Z = 25)."],
+      "correta": 1,
+      "explicacao": "Níquel-58: 58 − 28 = 30 nêutrons, como o ferro-56. Cobalto-59 tem 32, ferro-54 tem 28 e manganês-56 tem 31.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Onde ficam prótons, nêutrons e elétrons, e qual a carga de cada um?</p>",
+      "resposta": "Prótons (+1) e nêutrons (sem carga) ficam no núcleo. Elétrons (−1) ficam na eletrosfera."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Um átomo neutro tem 20 prótons e 20 nêutrons. Quais são o Z, o A e o número de elétrons dele?</p>",
+      "resposta": "Z = 20, A = 20 + 20 = 40 e 20 elétrons. É o cálcio-40."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que isótopos do mesmo elemento se comportam de forma quase igual nas reações químicas?</p>",
+      "resposta": "Porque têm o mesmo número de prótons e, neutros, o mesmo número de elétrons. As reações envolvem os elétrons; os isótopos só diferem no número de nêutrons."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre isótopos e isóbaros?</p>",
+      "resposta": "Isótopos têm o mesmo número de prótons (são o mesmo elemento) e massas diferentes. Isóbaros têm o mesmo número de massa e são de elementos diferentes."
+    }
+  ]
+}

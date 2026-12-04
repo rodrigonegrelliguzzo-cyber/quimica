@@ -1,0 +1,123 @@
+{
+  "aula": "1-serie/aula-04",
+  "titulo": "Substância pura e mistura",
+  "questoes": [
+    {
+      "id": "praticar-composta",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual destas é uma substância composta?</p>",
+      "alternativas": ["Gás hidrogênio (H₂).", "Gás nitrogênio (N₂).", "Gás carbônico (CO₂).", "Ferro (Fe)."],
+      "correta": 2,
+      "explicacao": "O gás carbônico é formado por dois elementos, carbono e oxigênio. H₂, N₂ e Fe têm um elemento só: são substâncias simples."
+    },
+    {
+      "id": "praticar-fases",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Num copo há água, óleo, areia e cubos de gelo.</p><p>Quantas fases tem esse sistema?</p>",
+      "alternativas": ["2", "3", "4", "5"],
+      "correta": 2,
+      "explicacao": "Água líquida, óleo, areia e gelo: quatro partes com aspectos diferentes, quatro fases. O gelo é uma fase separada, mesmo sendo água."
+    },
+    {
+      "id": "fuvest-2020-1",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p><b>Note e adote:</b> Temperatura de fusão da sacarose à pressão ambiente = 186 °C; Solubilidade da sacarose a 20 °C = 1,97 kg/L de água.</p><p>Em Xangai, uma loja especializada em café oferece uma opção diferente para adoçar a bebida. A chamada <i>sweet little rain</i> consiste em uma xícara de café sobre a qual é pendurado um algodão-doce, material rico em sacarose, o que passa a impressão de existir uma nuvem pairando sobre o café, conforme ilustrado na imagem. [Na prova, uma foto mostra o algodão-doce pendurado sobre a xícara.]</p><p>Disponível em https://www.boredpanda.com/.</p><p>O café quente é então adicionado na xícara e, passado um tempo, gotículas começam a pingar sobre a bebida, simulando uma chuva doce e reconfortante. A adição de café quente inicia o processo descrito, pois</p>",
+      "alternativas": [
+        "a temperatura do café é suficiente para liquefazer a sacarose do algodão-doce, fazendo com que este goteje na forma de sacarose líquida.",
+        "o vapor de água que sai do café quente irá condensar na superfície do algodão-doce, gotejando na forma de água pura.",
+        "a sacarose que evapora do café quente condensa na superfície do algodão-doce e goteja na forma de uma solução de sacarose em água.",
+        "o vapor de água encontra o algodão-doce e solubiliza a sacarose, que goteja na forma de uma solução de sacarose em água.",
+        "o vapor de água encontra o algodão-doce e vaporiza a sacarose, que goteja na forma de uma solução de sacarose em água."
+      ],
+      "correta": 3,
+      "explicacao": "O café quente está muito abaixo de 186 °C: a sacarose não derrete. O vapor de água sobe, condensa no algodão-doce e dissolve a sacarose, que é muito solúvel. O que pinga é uma solução — uma mistura homogênea de açúcar e água, não água pura. A sacarose não evapora.",
+      "fonte": "Fuvest 2020 · 1ª fase · prova V · questão 1 (sem a foto)"
+    },
+    {
+      "id": "av-simples",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Todas são substâncias simples em</p>",
+      "alternativas": ["O₂, O₃ e Fe.", "H₂O, O₂ e N₂.", "CO₂, NaCl e Fe.", "H₂, H₂O e H₂O₂."],
+      "correta": 0,
+      "explicacao": "O₂ e O₃ têm só oxigênio; Fe, só ferro. Nas outras alternativas aparece pelo menos uma substância com dois elementos.",
+      "pontos": 1
+    },
+    {
+      "id": "av-granito",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma bancada de granito mostra grãos de quartzo, de feldspato e de mica.</p><p>Quantas fases tem esse granito?</p>",
+      "alternativas": ["1", "2", "3", "4"],
+      "correta": 2,
+      "explicacao": "Três minerais diferentes, visíveis a olho nu: três fases. O granito é uma mistura heterogênea.",
+      "pontos": 1
+    },
+    {
+      "id": "av-agua-gelo",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um copo com água destilada e cubos de gelo é</p>",
+      "alternativas": [
+        "uma mistura homogênea.",
+        "uma mistura heterogênea.",
+        "uma substância pura num sistema de duas fases.",
+        "uma substância simples."
+      ],
+      "correta": 2,
+      "explicacao": "Gelo e água líquida são a mesma substância, H₂O, em dois estados. Há duas fases, mas uma substância só — e ela é composta, não simples.",
+      "pontos": 1
+    },
+    {
+      "id": "av-ouro",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O ouro 18 quilates das joias é formado por ouro, cobre e prata, sem que se possa distinguir os metais, nem com lupa.</p><p>Ele é</p>",
+      "alternativas": ["uma substância simples.", "uma substância composta.", "uma mistura homogênea.", "uma mistura heterogênea."],
+      "correta": 2,
+      "explicacao": "São três substâncias (ouro, cobre e prata) numa fase só: mistura homogênea, também chamada liga metálica.",
+      "pontos": 1
+    },
+    {
+      "id": "av-fusao",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma amostra sólida, aquecida, começa a derreter a 60 °C e só termina de derreter a 68 °C.</p><p>Esse comportamento indica que a amostra</p>",
+      "alternativas": ["é uma substância pura.", "é uma mistura.", "é uma substância simples.", "é uma substância composta."],
+      "correta": 1,
+      "explicacao": "Substância pura funde a temperatura constante. Fundir numa faixa de temperatura é sinal de mistura.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre substância simples e substância composta? Dê um exemplo de cada.</p>",
+      "resposta": "A simples é formada por um só elemento químico (O₂, Fe); a composta, por dois ou mais elementos (H₂O, CO₂)."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a água (H₂O) é uma substância composta e não uma mistura de hidrogênio com oxigênio?</p>",
+      "resposta": "Porque o hidrogênio e o oxigênio estão ligados numa partícula só, a molécula de água, que tem propriedades próprias: a água apaga o fogo, enquanto o hidrogênio queima e o oxigênio alimenta a chama. Numa mistura, cada componente mantém suas propriedades."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O leite parece homogêneo. Por que ele é classificado como mistura heterogênea?</p>",
+      "resposta": "Porque, no microscópio, aparecem gotinhas de gordura espalhadas no líquido: há mais de uma fase."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O rótulo de uma água mineral diz \"pura\". Na Química, ela é uma substância pura? Explique.</p>",
+      "resposta": "Não. É uma mistura homogênea de água com sais dissolvidos (os da tabela do rótulo). No rótulo, \"pura\" quer dizer limpa e própria para beber."
+    }
+  ]
+}

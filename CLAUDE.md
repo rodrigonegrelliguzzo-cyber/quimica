@@ -94,10 +94,21 @@ Firmado com o professor na Aula 1. Toda aula nova segue:
 | `<Estados />`, `<CurvaAquecimento />` | Aula 2: partículas nos três estados; curva de aquecimento da água com os patamares |
 | `<MudancasEstado />` | diagrama das seis mudanças de estado (setas laranja = absorve, azuis = libera); cada nome aparece ao clicar no "?", com o exemplo embaixo — pedido do professor no lugar da tabela |
 | `<CicloAgua />` | Aula 3: paisagem com evaporação, transpiração, condensação, precipitação, escoamento e infiltração |
+| `<Revela titulo="..." itens={[{ nome, resposta, detalhe?, cor? }]} dica="..." />` | cartões para o aluno pensar antes de ver a resposta: cada um tem um "?" que revela; botões "Mostrar todas" e "Esconder todas". Usa `data-cartoes` (o `data-revela` é da `<Verificacao>` — não reaproveitar) |
+| `<CurvasMisturas />` | Aula 5: quatro curvas de aquecimento (pura, mistura comum, eutética, azeotrópica) para o aluno descobrir quem é quem, no mesmo esquema do `<Revela>` |
+| `<Modelos ate={1..4} />` | linha do tempo Dalton → Thomson → Rutherford → Bohr; os modelos depois de `ate` aparecem como "?" |
+| `<Distribuicao />` | distribuidor eletrônico: o aluno escolhe Z (1 a 56) e vê a distribuição de Pauling, as camadas e a camada de valência; avisa nas exceções (Cr, Cu…) |
+| `<Nuclideo a={23} z={11} s="Na" />` | símbolo com o número de massa em cima e o número atômico embaixo |
+| `<Substancias />` | Aula 4: partículas de substância simples, composta, mistura homogênea e heterogênea |
+| `<CurvaSolubilidade />` | Aula 6: curvas do nitrato de potássio e do cloreto de sódio; solução saturada esfriando e cristalizando |
+| `<FunilSeparacao />` | Aula 7: água escorrendo do funil de separação, óleo ficando |
+| `<RaiosCatodicos />` | Aula 8: feixe entortando para a placa positiva |
+| `<FolhaOuro />`, `<SaltoBohr />` | Aula 9: partículas alfa na folha de ouro; elétron subindo de nível e voltando com um fóton |
+| `<Isotopos />`, `<FormacaoIons />`, `<Pauling />` | Aulas 10, 11 e 12: isótopos do hidrogênio; Na → Na⁺ e Cl → Cl⁻; diagrama de Pauling com as setas em ordem |
 
 Curiosidade é para aprofundar, não para conteúdo que cai na prova: a aula tem que funcionar sem abrir o cartão. Cada uma tem dois gatilhos — um onde o termo aparece (ex.: a linha da tabela) e um explícito numa caixa ("Abra a curiosidade…"). Resposta escondida dentro dela usa `<details><summary>Ver resposta</summary>…</details>`.
 
-**Marca-texto nas palavras-chave:** `<mark>**Termo**</mark>` grifa em amarelo; `<mark class="verde|rosa|azul|laranja|roxo">` troca a cor. Amarelo vai no termo que está sendo definido. Dois conceitos que se opõem ganham duas cores e mantêm essas cores sempre que voltarem: dureza rosa × tenacidade azul e maleabilidade verde × ductilidade laranja (Aula 1); transformação física verde × química roxo e **absorve energia laranja × libera energia azul** (Aula 2 em diante — as mesmas cores das setas "aquecer" e "resfriar" da cena dos estados). Não grifar frase inteira nem mais de um ou dois termos por caixa. Uma linha que **começa** com `<mark>` dentro de uma caixa vira bloco e o grifo ocupa a largura toda — comece a linha com texto.
+**Marca-texto nas palavras-chave:** `<mark>**Termo**</mark>` grifa em amarelo; `<mark class="verde|rosa|azul|laranja|roxo">` troca a cor. Amarelo vai no termo que está sendo definido. Dois conceitos que se opõem ganham duas cores e mantêm essas cores sempre que voltarem: dureza rosa × tenacidade azul e maleabilidade verde × ductilidade laranja (Aula 1); transformação física verde × química roxo e **absorve energia laranja × libera energia azul** (Aula 2 em diante — as mesmas cores das setas "aquecer" e "resfriar" da cena dos estados; volta na Aula 9, no salto do elétron); substância simples verde × composta laranja e **mistura homogênea azul × heterogênea rosa** (Aula 4; a Aula 7 usa o mesmo par para dividir as técnicas); eutética laranja × azeotrópica azul (Aula 5); insaturada azul × saturada verde (Aula 6); isótopos azul, isóbaros laranja e isótonos roxo (Aula 10); cátion verde × ânion rosa (Aula 11). Não grifar frase inteira nem mais de um ou dois termos por caixa. Uma linha que **começa** com `<mark>` dentro de uma caixa vira bloco e o grifo ocupa a largura toda — comece a linha com texto.
 
 **Títulos de seção** (`##` da aula) saem em lettering: letra de caneta com contorno de marca-texto, cor girando entre verde, roxo, azul e rosa. É automático, pelo CSS; não precisa marcar nada no MDX.
 
@@ -110,7 +121,7 @@ Cada cena tem duas partes:
 1. **O desenho**, em `src/cenas/Nome.astro`, dentro de `<Cena nome="..." viewBox="..." rotulo="..." legenda="...">`. Todo elemento que se move leva `data-el="chave"`.
 2. **O movimento**, em `src/scripts/cenas.ts`: uma função `nome(p, el)` no objeto `CENAS`, com `p` indo de 0 a 1. Ela posiciona os elementos por quadro, sem animação CSS.
 
-Cada volta dura 3,4 s; cena com várias etapas pede mais (`<Cena duracao={8000}>`). A cena repete enquanto está na tela, então movimento contínuo (partículas, chuva) usa frequências inteiras de `p` para a volta emendar sem pulo. Rótulo escrito sobre desenho colorido leva a classe `halo`.
+Cada volta dura 3,4 s; cena com várias etapas pede mais (`<Cena duracao={8000}>`). A cena repete enquanto está na tela, então movimento contínuo (partículas, chuva) usa frequências inteiras de `p` para a volta emendar sem pulo. Rótulo escrito sobre desenho colorido leva a classe `halo`. Como a cena encolhe no celular (uns 320 px de largura), texto numa cena de `viewBox` com 600 de largura precisa de `font-size` 19 ou mais — abaixo disso fica ilegível.
 
 Tamanho: a cena é uma ilustração no meio do texto, não um pôster. O desenho tem no máximo 220 px de altura e o cartão no máximo 460 px de largura (340 px quando o `viewBox` é mais alto que largo). Pedido do professor: não aumentar.
 
@@ -147,4 +158,5 @@ O site publica cada banco em `/quimica/questoes/<serie>/aula-NN.json`. O script 
 
 - Fase 0 (testes num Chromebook de aluno): página em `/quimica/teste/`.
 - Site organizado por série e trimestre, com o currículo inteiro das três séries mapeado em temas.
-- Aulas 1, 2 e 3 da 1ª série publicadas (tema Propriedades dos materiais, 1º trimestre). Aulas 4 a 7 do mesmo tema planejadas em `src/data/curso.ts`; os demais temas ainda sem aulas planejadas.
+- 1ª série, 1º trimestre: Aulas 1 a 7 (Propriedades dos materiais e substâncias) e 8 a 12 (Estrutura da matéria e modelos atômicos) publicadas. Próximo tema: Tabela periódica, ainda sem aulas planejadas.
+- A Aula 5 (eutéticas e azeotrópicas) fecha com um desafio escrito por nós: não se achou questão de vestibular sobre o tema conferida em duas fontes.

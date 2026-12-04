@@ -1,0 +1,113 @@
+{
+  "aula": "1-serie/aula-06",
+  "titulo": "Gráficos de solubilidade",
+  "questoes": [
+    {
+      "id": "praticar-ponto",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Pelo gráfico, a solubilidade do nitrato de potássio a 40 °C é de cerca de 64 g em 100 g de água.</p><p>Uma solução com 50 g de nitrato de potássio dissolvidos em 100 g de água, a 40 °C, é</p>",
+      "alternativas": ["insaturada.", "saturada.", "supersaturada.", "saturada com corpo de fundo."],
+      "correta": 0,
+      "explicacao": "50 g é menos que o máximo (64 g): ainda cabem uns 14 g. O ponto fica abaixo da curva — solução insaturada."
+    },
+    {
+      "id": "unicamp-2021-30",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>A forma cristalina de um fármaco é fundamental para seu uso como medicamento. Assim, a indústria farmacêutica, após a síntese de determinado fármaco, deve verificar se ele se apresenta como uma única forma cristalina ou se é uma mistura polimórfica. Uma das formas de purificar um fármaco nessas condições é utilizar um processo de recristalização: dissolução do material sintetizado, seguida da cristalização da substância desejada. Observe na tabela abaixo os dados de solubilidade em água de uma dada forma de insulina.</p><table><thead><tr><th>Temperatura (ºC)</th><th>Solubilidade (mg mL<sup>-1</sup>)</th></tr></thead><tbody><tr><td>15</td><td>0,30</td></tr><tr><td>25</td><td>0,63</td></tr><tr><td>35</td><td>0,92</td></tr></tbody></table><p>A partir dessas informações, caso se queira purificar uma amostra dessa insulina, seria recomendado dissolver essa amostra em quantidade suficiente de água</p>",
+      "alternativas": [
+        "a 35 ºC e resfriar lentamente a solução até 15 ºC, promover uma filtração a 15 ºC e recuperar o sólido; toda a insulina seria recuperada.",
+        "a 15 ºC e aquecer lentamente a solução até 35 ºC, promover uma filtração a 35 ºC e recuperar o sólido; uma parte da insulina permaneceria em solução.",
+        "a 35 ºC e resfriar lentamente a solução até 15 ºC, promover uma filtração a 15 ºC e recuperar o sólido; uma parte da insulina permaneceria em solução.",
+        "a 15 ºC e aquecer lentamente a solução até 35 ºC, promover uma filtração a 35 ºC e recuperar o sólido; toda a insulina seria recuperada."
+      ],
+      "correta": 2,
+      "explicacao": "A solubilidade da insulina aumenta com a temperatura. Dissolve-se no quente (35 ºC) e esfria-se devagar: o excesso cristaliza e é separado por filtração. Mas a 15 ºC ainda ficam 0,30 mg dissolvidos em cada mL — parte da insulina continua na solução.",
+      "fonte": "Unicamp 2021 · 1ª fase, 2º dia · provas Q e Z · questão 30"
+    },
+    {
+      "id": "av-solub-def",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Solubilidade é</p>",
+      "alternativas": [
+        "a velocidade com que um sólido se dissolve.",
+        "a quantidade máxima de soluto que se dissolve numa quantidade fixa de solvente, numa certa temperatura.",
+        "a quantidade de solvente numa solução.",
+        "a temperatura em que o soluto derrete."
+      ],
+      "correta": 1,
+      "explicacao": "Solubilidade é um limite: o máximo de soluto que cabe dissolvido numa quantidade de solvente, numa temperatura.",
+      "pontos": 1
+    },
+    {
+      "id": "av-nacl",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A 20 °C, a solubilidade do sal de cozinha é de 36 g em 100 g de água. Colocam-se 50 g de sal em 100 g de água a 20 °C e agita-se bem.</p><p>O resultado é que</p>",
+      "alternativas": [
+        "todo o sal se dissolve.",
+        "36 g se dissolvem e 14 g ficam no fundo.",
+        "14 g se dissolvem e 36 g ficam no fundo.",
+        "nada se dissolve."
+      ],
+      "correta": 1,
+      "explicacao": "Só cabem 36 g. Os 14 g restantes ficam como corpo de fundo, e a solução fica saturada.",
+      "pontos": 1
+    },
+    {
+      "id": "av-esfria",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma solução saturada de nitrato de potássio a 50 °C tem 85,5 g dissolvidos em 100 g de água. Ela esfria até 30 °C, onde a solubilidade é de 45,8 g em 100 g de água.</p><p>A massa de nitrato de potássio que cristaliza é de cerca de</p>",
+      "alternativas": ["39,7 g.", "45,8 g.", "85,5 g.", "131,3 g."],
+      "correta": 0,
+      "explicacao": "85,5 g − 45,8 g = 39,7 g. É o que passou do limite a 30 °C.",
+      "pontos": 1
+    },
+    {
+      "id": "av-gas",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Por que a água quente despejada por uma indústria num rio pode prejudicar os peixes?</p>",
+      "alternativas": [
+        "Porque a água quente dissolve mais gás oxigênio.",
+        "Porque a água quente dissolve menos gás oxigênio.",
+        "Porque o calor aumenta a quantidade de sal do rio.",
+        "Porque os peixes não usam o oxigênio dissolvido na água."
+      ],
+      "correta": 1,
+      "explicacao": "A solubilidade dos gases na água diminui quando a temperatura sobe. Água mais quente, menos oxigênio dissolvido para os peixes.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre uma solução saturada e uma insaturada?</p>",
+      "resposta": "A saturada tem a quantidade máxima de soluto dissolvido naquela temperatura; a insaturada tem menos que o máximo e ainda dissolve mais."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Olhando as curvas, por que é fácil obter cristais de nitrato de potássio esfriando uma solução, mas não de sal de cozinha?</p>",
+      "resposta": "A solubilidade do nitrato de potássio cai muito quando a temperatura baixa, e o excesso cristaliza. A do sal de cozinha quase não muda com a temperatura: esfriar tira pouco sal da solução. Para o sal, o jeito é evaporar a água, como nas salinas."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Como a temperatura e a pressão mudam a solubilidade de um gás na água?</p>",
+      "resposta": "Quanto maior a temperatura, menor a solubilidade do gás. Quanto maior a pressão do gás sobre o líquido, maior a solubilidade."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que é uma solução supersaturada e por que ela é instável?</p>",
+      "resposta": "É uma solução com mais soluto dissolvido do que a solubilidade permite naquela temperatura. Qualquer perturbação — um cristalzinho, uma batida — faz o excesso cristalizar."
+    }
+  ]
+}

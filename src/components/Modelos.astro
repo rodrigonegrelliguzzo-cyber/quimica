@@ -1,0 +1,65 @@
+---
+// Linha do tempo dos quatro modelos atômicos do currículo, desenhados aqui.
+// `ate` mostra os modelos até aquele número; os seguintes ficam como "?" (o que vem depois).
+interface Props { ate?: 1 | 2 | 3 | 4 }
+const { ate = 4 } = Astro.props;
+const modelos = [
+  { nome: 'Dalton', ano: '1808', apelido: 'bola maciça' },
+  { nome: 'Thomson', ano: '1904', apelido: 'pudim de passas' },
+  { nome: 'Rutherford', ano: '1911', apelido: 'núcleo e eletrosfera' },
+  { nome: 'Bohr', ano: '1913', apelido: 'níveis de energia' },
+];
+const eletrons = [[-22, -14], [14, -22], [24, 8], [-6, 20], [-26, 12], [4, -2]];
+---
+<figure class="modelos" aria-label="Linha do tempo dos modelos atômicos">
+  <ol class="mod-lista">
+    {modelos.map((m, i) => (
+      <li class:list={['mod-item', { 'mod-futuro': i >= ate }]}>
+        <svg viewBox="-50 -50 100 100" aria-hidden="true">
+          {i >= ate && <text x="0" y="14" text-anchor="middle" class="mod-q">?</text>}
+          {i === 0 && i < ate && (
+            <g>
+              <circle r="34" fill="#9aa7b4" class="inkf" style="stroke-width:2.5" />
+              <ellipse cx="-11" cy="-12" rx="11" ry="7" fill="#fff" opacity=".55" />
+            </g>
+          )}
+          {i === 1 && i < ate && (
+            <g>
+              <circle r="36" fill="#f3b6c6" class="inkf" style="stroke-width:2.5" />
+              <text x="0" y="-26" text-anchor="middle" class="mod-mais">+</text>
+              <text x="-14" y="30" text-anchor="middle" class="mod-mais">+</text>
+              <text x="20" y="28" text-anchor="middle" class="mod-mais">+</text>
+              {eletrons.map(([x, y]) => <circle cx={x} cy={y} r="5.5" fill="#2f86c9" stroke="#16324f" stroke-width="1.5" />)}
+            </g>
+          )}
+          {i === 2 && i < ate && (
+            <g fill="none">
+              <ellipse rx="40" ry="15" class="thin" style="stroke-width:2" />
+              <ellipse rx="40" ry="15" transform="rotate(60)" class="thin" style="stroke-width:2" />
+              <ellipse rx="40" ry="15" transform="rotate(-60)" class="thin" style="stroke-width:2" />
+              <circle r="6" fill="#e8743b" stroke="#16324f" stroke-width="1.5" />
+              <circle cx="40" cy="0" r="4.5" fill="#2f86c9" stroke="#16324f" stroke-width="1.2" />
+              <circle cx="-20" cy="-34.6" r="4.5" fill="#2f86c9" stroke="#16324f" stroke-width="1.2" />
+              <circle cx="-20" cy="34.6" r="4.5" fill="#2f86c9" stroke="#16324f" stroke-width="1.2" />
+            </g>
+          )}
+          {i === 3 && i < ate && (
+            <g fill="none">
+              <circle r="18" class="thin" style="stroke-width:2" />
+              <circle r="30" class="thin" style="stroke-width:2" />
+              <circle r="42" class="thin" style="stroke-width:2" />
+              <circle r="7" fill="#e8743b" stroke="#16324f" stroke-width="1.5" />
+              <circle cx="18" cy="0" r="4.5" fill="#2f86c9" stroke="#16324f" stroke-width="1.2" />
+              <circle cx="-18" cy="0" r="4.5" fill="#2f86c9" stroke="#16324f" stroke-width="1.2" />
+              <circle cx="0" cy="-30" r="4.5" fill="#2f86c9" stroke="#16324f" stroke-width="1.2" />
+              <circle cx="21" cy="21" r="4.5" fill="#2f86c9" stroke="#16324f" stroke-width="1.2" />
+              <circle cx="-42" cy="0" r="4.5" fill="#2f86c9" stroke="#16324f" stroke-width="1.2" />
+            </g>
+          )}
+        </svg>
+        <span class="mod-nome">{i < ate ? m.nome : 'próximo'}</span>
+        <span class="mod-ano">{i < ate ? `${m.ano} · ${m.apelido}` : 'na próxima aula'}</span>
+      </li>
+    ))}
+  </ol>
+</figure>

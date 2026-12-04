@@ -1,0 +1,35 @@
+---
+// O sódio (2, 8, 1) entrega o elétron da última camada ao cloro (2, 8, 7). O sódio vira cátion Na⁺
+// (11 prótons, 10 elétrons) e o cloro vira ânion Cl⁻ (17 prótons, 18 elétrons). O núcleo não muda.
+import Cena from '../components/Cena.astro';
+const camadas = [30, 50, 72];
+// posições dos elétrons numa camada (ângulos igualmente espaçados)
+const pos = (cx: number, r: number, n: number, giro = 0) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2 + giro;
+    return [cx + Math.cos(a) * r, 130 + Math.sin(a) * r];
+  });
+const na = [...pos(150, 30, 2), ...pos(150, 50, 8, 0.2)];
+const cl = [...pos(450, 30, 2, 1.2), ...pos(450, 50, 8, 0.6), ...pos(450, 72, 7, 0)];
+---
+<Cena nome="ions" viewBox="0 0 600 284" duracao={6000}
+  rotulo="Átomo de sódio com um elétron na última camada e átomo de cloro com sete. O elétron do sódio passa para o cloro: o sódio fica com carga positiva e o cloro com carga negativa."
+  legenda="Perdeu elétron: cátion. Ganhou elétron: ânion.">
+  {[150, 450].map((cx) => camadas.map((r) => <circle cx={cx} cy="130" r={r} fill="none" class="thin" style="stroke-width:2" data-el={cx === 150 && r === 72 ? 'na-ultima' : undefined} />))}
+  <circle cx="150" cy="130" r="16" fill="#e8743b" stroke="#16324f" stroke-width="2" />
+  <text x="150" y="136" text-anchor="middle" font-size="15" class="txt" style="fill:#fff">11+</text>
+  <circle cx="450" cy="130" r="16" fill="#e8743b" stroke="#16324f" stroke-width="2" />
+  <text x="450" y="136" text-anchor="middle" font-size="15" class="txt" style="fill:#fff">17+</text>
+  {[...na, ...cl].map(([x, y]) => <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="5.5" fill="#2f86c9" stroke="#16324f" stroke-width="1.3" />)}
+  <circle data-el="viajante" cx="222" cy="130" r="6.5" fill="#f2b705" stroke="#16324f" stroke-width="1.6" />
+  <text data-el="t-na" x="150" y="22" text-anchor="middle" class="txt" font-size="24">Na</text>
+  <text data-el="t-na-ion" x="150" y="22" text-anchor="middle" class="txt" font-size="24" opacity="0">Na⁺</text>
+  <text data-el="t-cl" x="450" y="22" text-anchor="middle" class="txt" font-size="24">Cl</text>
+  <text data-el="t-cl-ion" x="450" y="22" text-anchor="middle" class="txt" font-size="24" opacity="0">Cl⁻</text>
+  <text data-el="c-na" x="150" y="238" text-anchor="middle" class="txt-soft" font-size="20">11 prótons · 11 elétrons</text>
+  <text data-el="c-na-ion" x="150" y="238" text-anchor="middle" class="txt" font-size="20" opacity="0">11 prótons · 10 elétrons</text>
+  <text data-el="c-cl" x="450" y="238" text-anchor="middle" class="txt-soft" font-size="20">17 prótons · 17 elétrons</text>
+  <text data-el="c-cl-ion" x="450" y="238" text-anchor="middle" class="txt" font-size="20" opacity="0">17 prótons · 18 elétrons</text>
+  <text data-el="q-na" x="150" y="270" text-anchor="middle" class="txt-ok" font-size="25" opacity="0">cátion (+)</text>
+  <text data-el="q-cl" x="450" y="270" text-anchor="middle" class="txt-no" font-size="25" opacity="0">ânion (−)</text>
+</Cena>

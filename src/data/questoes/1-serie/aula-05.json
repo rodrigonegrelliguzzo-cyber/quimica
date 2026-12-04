@@ -1,0 +1,112 @@
+{
+  "aula": "1-serie/aula-05",
+  "titulo": "Misturas eutéticas e azeotrópicas",
+  "questoes": [
+    {
+      "id": "praticar-curva",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Um material, aquecido, começa a derreter a 40 °C e termina a 52 °C. Mais tarde, ferve sempre a 78 °C, do começo ao fim da ebulição.</p><p>Esse material é</p>",
+      "alternativas": ["uma substância pura.", "uma mistura comum.", "uma mistura eutética.", "uma mistura azeotrópica."],
+      "correta": 3,
+      "explicacao": "Funde numa faixa (sem patamar) e ferve a temperatura constante (com patamar): é o comportamento de uma mistura azeotrópica."
+    },
+    {
+      "id": "desafio-solda",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Um técnico tem três fios de solda:</p><p>A: 63% de estanho e 37% de chumbo — derrete inteiro a 183 °C.<br>B: 50% de estanho e 50% de chumbo — começa a derreter a 183 °C e só termina a 216 °C.<br>C: estanho puro — derrete inteiro a 232 °C.</p><p>É correto afirmar que</p>",
+      "alternativas": [
+        "A e C são substâncias puras, porque derretem a temperatura constante.",
+        "A é uma mistura eutética, B é uma mistura comum e C é uma substância pura.",
+        "A é uma mistura azeotrópica, porque derrete a temperatura constante.",
+        "B é uma mistura eutética, porque começa a derreter na mesma temperatura que A."
+      ],
+      "correta": 1,
+      "explicacao": "A é mistura (estanho e chumbo), mas funde a temperatura constante: eutética. B funde numa faixa: mistura comum. C é um metal só: substância pura. Azeotrópica é a mistura com patamar na ebulição, não na fusão."
+    },
+    {
+      "id": "av-azeo",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma mistura que ferve a temperatura constante, mas funde numa faixa de temperatura, é chamada de</p>",
+      "alternativas": ["eutética.", "azeotrópica.", "heterogênea.", "substância composta."],
+      "correta": 1,
+      "explicacao": "Patamar na ebulição: mistura azeotrópica. Patamar na fusão seria eutética.",
+      "pontos": 1
+    },
+    {
+      "id": "av-patamar",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Na curva de aquecimento de uma substância pura, os patamares correspondem</p>",
+      "alternativas": [
+        "ao aquecimento do sólido.",
+        "às mudanças de estado, que acontecem a temperatura constante.",
+        "a reações químicas que liberam calor.",
+        "aos momentos em que o aquecimento foi desligado."
+      ],
+      "correta": 1,
+      "explicacao": "Durante a fusão e a ebulição de uma substância pura, a energia recebida vai toda para a mudança de estado, e a temperatura fica parada.",
+      "pontos": 1
+    },
+    {
+      "id": "av-mar",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Durante a ebulição da água do mar, ao nível do mar, a temperatura</p>",
+      "alternativas": [
+        "fica constante em 100 °C.",
+        "vai subindo aos poucos, porque a mistura fica cada vez mais concentrada.",
+        "vai caindo, porque o sal absorve calor.",
+        "fica constante abaixo de 100 °C."
+      ],
+      "correta": 1,
+      "explicacao": "A água do mar é uma mistura comum: a água sai como vapor, o sal fica, e a temperatura de ebulição vai subindo.",
+      "pontos": 1
+    },
+    {
+      "id": "av-destilacao",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Por que não se obtém álcool 100% apenas destilando uma mistura de álcool e água?</p>",
+      "alternativas": [
+        "Porque o álcool ferve a uma temperatura maior que a da água.",
+        "Porque, com cerca de 95,6% de álcool, a mistura é azeotrópica: ferve a temperatura constante e o vapor sai com a mesma composição do líquido.",
+        "Porque álcool e água reagem e formam uma substância composta.",
+        "Porque a mistura de álcool e água é eutética."
+      ],
+      "correta": 1,
+      "explicacao": "No ponto azeotrópico, o vapor tem a mesma composição do líquido. Sem diferença entre o que ferve e o que fica, a destilação não separa mais.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Como a curva de aquecimento mostra se um material é uma substância pura?</p>",
+      "resposta": "A substância pura tem dois patamares: a temperatura fica constante durante a fusão e durante a ebulição."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre uma mistura eutética e uma mistura azeotrópica?</p>",
+      "resposta": "A eutética funde a temperatura constante e ferve numa faixa. A azeotrópica ferve a temperatura constante e funde numa faixa."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>A solda de 63% de estanho e 37% de chumbo derrete a 183 °C, abaixo do estanho (232 °C) e do chumbo (327 °C). Por que essa solda é boa para eletrônicos?</p>",
+      "resposta": "Porque é eutética: derrete e endurece toda de uma vez, numa temperatura baixa. A ligação fica firme e os componentes da placa não esquentam demais."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Explique por que destilar de novo o álcool 95,6% não aumenta a porcentagem de álcool.</p>",
+      "resposta": "Porque nessa composição a mistura é azeotrópica: o vapor sai com a mesma proporção de álcool e água do líquido. O que é recolhido do outro lado tem a mesma composição do que entrou."
+    }
+  ]
+}

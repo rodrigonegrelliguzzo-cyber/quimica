@@ -1,0 +1,113 @@
+{
+  "aula": "1-serie/aula-07",
+  "titulo": "Técnicas de separação",
+  "questoes": [
+    {
+      "id": "enem-2022-126",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>A água bruta coletada de mananciais apresenta alto índice de sólidos suspensos, o que a deixa com um aspecto turvo. Para se obter uma água límpida e potável, ela deve passar por um processo de purificação numa estação de tratamento de água. Nesse processo, as principais etapas são, nesta ordem: coagulação, decantação, filtração, desinfecção e fluoretação.</p><p>Qual é a etapa de retirada de grande parte desses sólidos?</p>",
+      "alternativas": ["Coagulação.", "Decantação.", "Filtração.", "Desinfecção.", "Fluoretação."],
+      "correta": 1,
+      "explicacao": "A coagulação junta os sólidos em flocos, mas não os retira. Quem retira a maior parte é a decantação: os flocos, mais densos, assentam no fundo. A filtração segura o que sobrou.",
+      "fonte": "ENEM 2022 · 2º dia · caderno azul · questão 126"
+    },
+    {
+      "id": "enem-2015-51",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Um grupo de pesquisadores desenvolveu um método simples, barato e eficaz de remoção de petróleo contaminante na água, que utiliza um plástico produzido a partir do líquido da castanha-de-caju (LCC). A composição química do LCC é muito parecida com a do petróleo e suas moléculas, por suas características, interagem formando agregados com o petróleo. Para retirar os agregados da água, os pesquisadores misturam ao LCC nanopartículas magnéticas.</p><p>KIFFER, D. <b>Novo método para remoção de petróleo usa óleo de mamona e castanha-de-caju</b>. Disponível em: www.faperj.br. Acesso em: 31 jul. 2012 (adaptado).</p><p>Essa técnica considera dois processos de separação de misturas, sendo eles, respectivamente,</p>",
+      "alternativas": [
+        "flotação e decantação.",
+        "decomposição e centrifugação.",
+        "floculação e separação magnética.",
+        "destilação fracionada e peneiração.",
+        "dissolução fracionada e magnetização."
+      ],
+      "correta": 2,
+      "explicacao": "Primeiro, o LCC junta o petróleo em agregados — os flocos: floculação. Depois, as nanopartículas magnéticas permitem puxar esses agregados com um ímã: separação magnética.",
+      "fonte": "ENEM 2015 · 1º dia · caderno azul · questão 51"
+    },
+    {
+      "id": "enem-2013-81",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Entre as substâncias usadas para o tratamento de água está o sulfato de alumínio que, em meio alcalino, forma partículas em suspensão na água, às quais as impurezas presentes no meio se aderem.</p><p>O método de separação comumente usado para retirar o sulfato de alumínio com as impurezas aderidas é a</p>",
+      "alternativas": ["flotação.", "levigação.", "ventilação.", "peneiração.", "centrifugação."],
+      "correta": 0,
+      "explicacao": "Os flocos com as impurezas grudadas podem ser arrastados para a superfície por bolhas de ar e retirados de lá: é a flotação, usada em estações de tratamento. Peneiração e centrifugação não servem para grandes volumes de água com partículas tão finas.",
+      "fonte": "ENEM 2013 · 1º dia · caderno azul · questão 81",
+      "pontos": 1
+    },
+    {
+      "id": "enem-2017-115",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>As centrífugas são equipamentos utilizados em laboratórios, clínicas e indústrias. Seu funcionamento faz uso da aceleração centrífuga obtida pela rotação de um recipiente e que serve para a separação de sólidos em suspensão em líquidos ou de líquidos misturados entre si.</p><p>RODITI, I. <b>Dicionário Houaiss de física.</b> Rio de Janeiro: Objetiva, 2005 (adaptado).</p><p>Nesse aparelho, a separação das substâncias ocorre em função</p>",
+      "alternativas": [
+        "das diferentes densidades.",
+        "dos diferentes raios de rotação.",
+        "das diferentes velocidades angulares.",
+        "das diferentes quantidades de cada substância.",
+        "da diferente coesão molecular de cada substância."
+      ],
+      "correta": 0,
+      "explicacao": "A centrífuga é uma decantação acelerada: o giro faz o material mais denso ir para o fundo do tubo muito mais depressa.",
+      "fonte": "ENEM 2017 · 2º dia · caderno azul · questão 115",
+      "pontos": 1
+    },
+    {
+      "id": "av-ordem",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Para separar uma mistura de água, sal de cozinha e areia, recuperando os três, a sequência mais adequada é</p>",
+      "alternativas": [
+        "destilação simples e depois filtração.",
+        "filtração e depois destilação simples.",
+        "decantação e depois separação magnética.",
+        "centrifugação e depois catação."
+      ],
+      "correta": 1,
+      "explicacao": "A filtração retira a areia, que não se dissolve. A destilação simples do líquido que passou recolhe a água e deixa o sal no balão.",
+      "pontos": 1
+    },
+    {
+      "id": "av-petroleo",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Nas refinarias, o petróleo é separado em gasolina, querosene, diesel e outras frações aproveitando a diferença entre</p>",
+      "alternativas": ["as densidades.", "as temperaturas de ebulição.", "os tamanhos das partículas.", "o magnetismo dos componentes."],
+      "correta": 1,
+      "explicacao": "É uma destilação fracionada: cada fração ferve numa faixa de temperatura e é recolhida numa altura da torre.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Que propriedade dos componentes a filtração aproveita? E a destilação?</p>",
+      "resposta": "A filtração separa um sólido que não se dissolveu de um líquido (o sólido fica retido no filtro). A destilação aproveita a diferença de temperatura de ebulição."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a decantação não funciona para separar o sal dissolvido na água?</p>",
+      "resposta": "Porque a água com sal é uma mistura homogênea: o sal está dissolvido, não há fase sólida para assentar. É preciso evaporar ou destilar."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>No café coado acontecem duas técnicas de separação. Quais são, e o que cada uma separa?</p>",
+      "resposta": "Extração por solvente: a água quente dissolve as substâncias do sabor e da cor do pó. Filtração: o coador segura o pó que não se dissolveu."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Na estação de tratamento de água, quais etapas são técnicas de separação de misturas?</p>",
+      "resposta": "A decantação (os flocos assentam) e a filtração (areia e cascalho seguram o que sobrou). Coagulação, desinfecção e fluoretação usam produtos químicos para preparar ou tratar a água."
+    }
+  ]
+}

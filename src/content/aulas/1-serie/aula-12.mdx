@@ -1,0 +1,140 @@
+---
+titulo: Configuração eletrônica
+numero: 12
+serie: 1-serie
+tema: modelos-atomicos
+habilidade: EM13CNT201QUI/ES
+duracao: 50
+resumo: Como os elétrons se distribuem em camadas e subníveis, o diagrama de Pauling e a camada de valência — e como isso se compara ao modelo atômico atual.
+gancho: Por que o sódio e o potássio reagem com a água de um jeito tão parecido?
+proxima:
+  pergunta: Por que a tabela periódica tem esse formato, com um degrau no meio?
+  tema: Tabela periódica
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Distribuicao from '../../../components/Distribuicao.astro';
+import Pauling from '../../../cenas/Pauling.astro';
+
+<p class="lead">Os elétrons não ficam de qualquer jeito na eletrosfera: ocupam níveis e subníveis numa ordem que dá para prever. Quem sabe essa ordem consegue adivinhar como um átomo vai reagir.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Distribuir os elétrons de um átomo nas camadas K, L, M, N…
+- Usar o diagrama de Pauling para distribuir os elétrons em subníveis
+- Achar a camada de valência e relacioná-la com o comportamento do elemento
+</Caixa>
+
+## O gancho
+
+Sódio (Na) e potássio (K) são metais diferentes, com números atômicos 11 e 19. Mas jogue um pedacinho de cada um na água: os dois deslizam, chiam e soltam gás hidrogênio — o potássio com ainda mais violência.
+
+<Nota>Gêmeos de comportamento. O motivo está em como os elétrons de cada um se arrumam. E não: isso não se testa em casa.</Nota>
+
+## Camadas
+
+<Caixa tipo="definicao">
+Os elétrons ocupam os níveis de energia de Bohr, chamados <mark>**camadas**</mark>: K, L, M, N, O, P e Q, da mais perto do núcleo para a mais longe. Cada camada comporta um número máximo de elétrons.
+</Caixa>
+
+<div class="tw">
+
+| Camada | K | L | M | N | O | P | Q |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Nível** | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| **Máximo de elétrons** | 2 | 8 | 18 | 32 | 32 | 18 | 8 |
+
+</div>
+
+## Subníveis
+
+<Caixa tipo="definicao">
+Cada camada se divide em <mark>**subníveis**</mark>, chamados s, p, d e f. Cabem **2** elétrons no s, **6** no p, **10** no d e **14** no f.
+
+A camada K só tem o 1s. A L tem 2s e 2p. A M tem 3s, 3p e 3d. E assim por diante.
+</Caixa>
+
+## O diagrama de Pauling
+
+<Pauling />
+
+<Caixa tipo="definicao">
+O químico Linus Pauling organizou os subníveis num diagrama. Seguindo as setas diagonais, de cima para baixo, você tem a <mark>**ordem crescente de energia**</mark> — a ordem em que os elétrons vão ocupando os subníveis:
+
+1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p
+</Caixa>
+
+<Caixa tipo="cuidado">
+O **4s vem antes do 3d**. Parece estranho, mas o 4s tem menos energia que o 3d e enche primeiro. É a pegadinha número 1 de prova.
+</Caixa>
+
+<Caixa tipo="dia" rotulo="Passo a passo: o ferro (Z = 26)">
+Distribua 26 elétrons seguindo as setas, enchendo cada subnível antes de passar ao próximo:
+
+1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶ (2 + 2 + 6 + 2 + 6 + 2 + 6 = 26)
+
+Agora junte por camada: K = 2, L = 8, M = 14 (3s² 3p⁶ 3d⁶), N = 2 (4s²).
+</Caixa>
+
+<Distribuicao />
+
+<Nota>Mude o número atômico e veja a distribuição mudar. Alguns elementos, como o crômio e o cobre, fogem um pouquinho da regra — o distribuidor avisa quando aparece um deles.</Nota>
+
+<Quiz aula="1-serie/aula-12" id="praticar-calcio" />
+
+## Camada de valência
+
+<Caixa tipo="definicao">
+A <mark>**camada de valência**</mark> é a camada mais externa que tem elétrons. É ela que participa das transformações químicas — a "esfera superficial" de Oliver Sacks, na Aula 11.
+</Caixa>
+
+<Caixa tipo="cuidado">
+Camada de valência não é o último subnível escrito. No ferro, o último escrito é o 3d⁶, mas a camada mais externa é a N, com o 4s².
+
+Quando o ferro vira Fe²⁺, ele perde os dois elétrons do 4s — os da camada mais externa.
+</Caixa>
+
+## E o modelo de hoje?
+
+<Caixa tipo="dia" rotulo="O modelo atual">
+Bohr acertou nos níveis de energia, mas o elétron não gira numa órbita certinha como um planeta. No modelo atual, da **mecânica quântica** (anos 1920, com Erwin Schrödinger e outros), só dá para dizer em que região o elétron tem mais chance de estar: o **orbital**, uma espécie de nuvem em volta do núcleo.
+
+Os subníveis s, p, d e f vêm desse modelo. Cada um tem orbitais com formatos diferentes.
+</Caixa>
+
+<Nota>Modelo nenhum é o átomo "de verdade" — é o melhor mapa que temos até agora. O de Bohr continua ótimo para entender camadas e a cor das chamas; o quântico explica o resto.</Nota>
+
+## O mapa da aula
+
+<div class="tw">
+
+| Ideia | Resumo |
+| --- | --- |
+| **Camadas** | K, L, M, N, O, P, Q — no máximo 2, 8, 18, 32, 32, 18 e 8 elétrons |
+| **Subníveis** | s (2 elétrons), p (6), d (10), f (14) |
+| **Ordem de energia** | as diagonais de Pauling: 1s 2s 2p 3s 3p 4s 3d 4p… |
+| **Camada de valência** | a mais externa com elétrons; é a que participa das reações |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Sódio e potássio">
+Sódio (Z = 11): 1s² 2s² 2p⁶ 3s¹ — camadas K = 2, L = 8, M = 1.
+
+Potássio (Z = 19): 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ — camadas K = 2, L = 8, M = 8, N = 1.
+
+Os dois têm **um elétron só na camada de valência** e perdem esse elétron com muita facilidade. Mesma arrumação na última camada, comportamento parecido.
+</Caixa>
+
+<Caixa tipo="cuidado">
+Não confunda o símbolo do potássio, **K**, com a camada **K**. O potássio tem elétrons em quatro camadas, da K até a N.
+</Caixa>
+
+<Nota>E por que o potássio é ainda mais violento? O elétron de valência dele está numa camada mais longe do núcleo, preso com menos força — sai com mais facilidade. Essa conversa continua na tabela periódica.</Nota>
+
+<Verificacao aula="1-serie/aula-12" />
+
+<Quiz aula="1-serie/aula-12" id="enem-2019-108" rotulo="Desafio do ENEM" />

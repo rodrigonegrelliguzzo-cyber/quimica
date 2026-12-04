@@ -1,0 +1,127 @@
+---
+titulo: Dalton e Thomson
+numero: 8
+serie: 1-serie
+tema: modelos-atomicos
+habilidade: EM13CNT201QUI/ES
+duracao: 50
+resumo: Das ideias sobre o átomo na Grécia e na Índia antigas ao átomo maciço de Dalton e ao átomo com elétrons de Thomson.
+gancho: Do que é feito tudo o que existe — e como alguém descobriu isso sem conseguir ver um átomo?
+proxima:
+  pergunta: Se o átomo é uma esfera maciça, por que uma folha de ouro deixa passar quase tudo?
+  tema: Modelos atômicos de Rutherford e Bohr
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Modelos from '../../../components/Modelos.astro';
+import RaiosCatodicos from '../../../cenas/RaiosCatodicos.astro';
+
+<p class="lead">Ninguém nunca viu um átomo a olho nu. Mesmo assim, a gente sabe muita coisa sobre ele. Hoje você descobre como: com experimentos e muita imaginação bem controlada.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar o que é um modelo científico e por que ele muda
+- Descrever o modelo de Dalton e as evidências que o sustentavam
+- Explicar como os raios catódicos levaram Thomson ao elétron e a um novo modelo
+</Caixa>
+
+## O gancho
+
+Pegue um pedaço de giz e quebre ao meio. Quebre uma das metades de novo. E de novo. Uma hora vira pó.
+
+E o pó? Se desse para continuar dividindo para sempre, onde isso ia parar? Existe um pedacinho que não se divide mais?
+
+<Nota>Essa pergunta tem mais de 2 mil anos, e a resposta mudou várias vezes — que é exatamente o jeito de a ciência trabalhar. A pergunta da capa volta no fim.</Nota>
+
+## O que é um modelo
+
+<Caixa tipo="definicao">
+Um <mark>**modelo**</mark> científico é uma representação simplificada que explica o que se observa e permite fazer previsões. Quando aparece uma observação que ele não explica, o modelo é ajustado ou trocado.
+</Caixa>
+
+<Nota>O mapa das linhas de ônibus é um modelo da cidade: não mostra cada casa, mas te leva aonde você precisa. O modelo atômico é o mapa do átomo.</Nota>
+
+## Épocas e culturas
+
+<Caixa tipo="dia" rotulo="Muito antes do laboratório">
+Na Grécia antiga, por volta de 400 a.C., **Leucipo** e **Demócrito** imaginaram que a matéria era feita de partículas que não podiam ser divididas: os **átomos** — em grego, *átomos* quer dizer "indivisível".
+
+Na Índia antiga, há mais de 2 mil anos, o filósofo **Kanada** também propôs partículas mínimas e eternas, os *paramanu*, que se juntavam para formar todas as coisas.
+</Caixa>
+
+<Caixa tipo="cuidado">
+Essas ideias eram filosóficas: nasciam do raciocínio, não de experimentos. E não venceram de cara. Aristóteles defendia que tudo era feito de quatro elementos — terra, água, ar e fogo —, e essa ideia dominou por quase 2 mil anos.
+</Caixa>
+
+## Dalton: a esfera maciça
+
+<Caixa tipo="definicao">
+Em 1808, o inglês John Dalton propôs o primeiro <mark>**modelo atômico**</mark> baseado em experimentos:
+
+- toda matéria é formada por átomos, esferas maciças e indivisíveis;
+- os átomos de um mesmo elemento são iguais entre si, e os de elementos diferentes são diferentes;
+- numa reação química, os átomos não são criados nem destruídos: só se rearranjam.
+</Caixa>
+
+<Caixa tipo="dia" rotulo="As evidências de Dalton">
+Dalton se apoiou nas massas. Lavoisier tinha mostrado que, numa reação em recipiente fechado, a massa total não muda. Proust tinha mostrado que uma substância tem sempre a mesma proporção em massa dos seus elementos.
+
+Átomos que só trocam de lugar explicam as duas coisas.
+</Caixa>
+
+<Nota>A lenha queima e vira um punhadinho de cinza. Parece que a massa sumiu, mas não: virou gás carbônico e vapor d'água, que foram para o ar. Os átomos estão todos lá.</Nota>
+
+<Quiz aula="1-serie/aula-08" id="praticar-dalton" />
+
+## Thomson: o átomo tem partes
+
+No fim do século 19, cientistas estudavam tubos de vidro com quase todo o ar retirado e dois pedaços de metal ligados a uma alta tensão elétrica. Do polo negativo, o **cátodo**, saía um feixe que fazia o vidro brilhar: os **raios catódicos**.
+
+<RaiosCatodicos />
+
+<Caixa tipo="definicao">
+Em 1897, o inglês J. J. Thomson mostrou que os raios catódicos são feitos de partículas com <mark>**carga negativa**</mark>, muito mais leves que um átomo e iguais qualquer que fosse o metal do cátodo. Eram os **elétrons**: todo átomo tem elétrons.
+</Caixa>
+
+<Caixa tipo="definicao" rotulo="O modelo de Thomson">
+Se o átomo tem partes negativas e a matéria é neutra, ele precisa ter uma parte positiva também. Em 1904, Thomson propôs: o átomo é uma <mark>**esfera de carga positiva**</mark> com os elétrons espalhados nela, como passas num pudim. O átomo deixou de ser indivisível.
+</Caixa>
+
+<Nota>Se pudim de passas não é a sua sobremesa, pense numa melancia: a polpa vermelha é a carga positiva, e as sementes são os elétrons.</Nota>
+
+<Caixa tipo="dia">
+A televisão antiga, de tubo, funcionava com raios catódicos: um feixe de elétrons varria a tela e acendia os pontinhos da imagem.
+</Caixa>
+
+<Caixa tipo="cuidado">
+Thomson não descobriu o próton nem o núcleo. No modelo dele, a carga positiva está espalhada pelo átomo inteiro.
+</Caixa>
+
+## O mapa até aqui
+
+<Modelos ate={2} />
+
+<div class="tw">
+
+| Modelo | Ano | Como é o átomo | Evidência |
+| --- | --- | --- | --- |
+| **Dalton** | 1808 | esfera maciça e indivisível | massas nas reações químicas |
+| **Thomson** | 1904 | esfera positiva com elétrons espalhados | raios catódicos: partículas negativas em todo átomo |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Como descobrir sem ver?">
+Tudo o que existe é feito de átomos. E a gente sabe disso porque os átomos deixam pistas em experimentos: as massas que não mudam nas reações (Dalton), o feixe que entorta para o lado da placa positiva (Thomson).
+
+Cada modelo explica as pistas da sua época — e é trocado quando aparece uma pista que ele não explica.
+</Caixa>
+
+<Nota>Na próxima aula, um experimento com uma folha de ouro derruba o pudim. Spoiler: o átomo é quase todo vazio.</Nota>
+
+<Verificacao aula="1-serie/aula-08" />
+
+<Quiz aula="1-serie/aula-08" id="enem-2016-67" rotulo="Agora uma do ENEM" />

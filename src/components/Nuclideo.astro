@@ -1,0 +1,7 @@
+---
+// Símbolo de um nuclídeo com o número de massa (A) em cima e o número atômico (Z) embaixo, à esquerda.
+// <Nuclideo a={23} z={11} s="Na" />  →  ²³₁₁Na, com os números empilhados.
+interface Props { a: number; z: number; s: string }
+const { a, z, s } = Astro.props;
+---
+<span class="nuc" aria-label={`${s}, número de massa ${a}, número atômico ${z}`}><span class="nuc-n" aria-hidden="true"><span>{a}</span><span>{z}</span></span><span aria-hidden="true">{s}</span></span>

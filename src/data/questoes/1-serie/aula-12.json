@@ -1,0 +1,103 @@
+{
+  "aula": "1-serie/aula-12",
+  "titulo": "Configuração eletrônica",
+  "questoes": [
+    {
+      "id": "praticar-calcio",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>A distribuição eletrônica do cálcio (Z = 20) em subníveis é</p>",
+      "alternativas": [
+        "1s² 2s² 2p⁶ 3s² 3p⁶ 3d².",
+        "1s² 2s² 2p⁶ 3s² 3p⁶ 4s².",
+        "1s² 2s² 2p⁶ 3s² 3p⁸.",
+        "1s² 2s² 2p⁶ 3s² 3p⁴ 4s⁴."
+      ],
+      "correta": 1,
+      "explicacao": "Depois do 3p⁶ vem o 4s, não o 3d. O p comporta no máximo 6 elétrons, e o s, no máximo 2."
+    },
+    {
+      "id": "enem-2019-108",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Por terem camada de valência completa, alta energia de ionização e afinidade eletrônica praticamente nula, considerou-se por muito tempo que os gases nobres não formariam compostos químicos. Porém, em 1962, foi realizada com sucesso a reação entre o xenônio (camada de valência 5s<sup>2</sup>5p<sup>6</sup>) e o hexafluoreto de platina e, desde então, mais compostos novos de gases nobres vêm sendo sintetizados. Tais compostos demonstram que não se pode aceitar acriticamente a regra do octeto, na qual se considera que, numa ligação química, os átomos tendem a adquirir estabilidade assumindo a configuração eletrônica de gás nobre. Dentre os compostos conhecidos, um dos mais estáveis é o difluoreto de xenônio, no qual dois átomos do halogênio flúor (camada de valência 2s<sup>2</sup>2p<sup>5</sup>) se ligam covalentemente ao átomo de gás nobre para ficarem com oito elétrons de valência.</p><p>Ao se escrever a fórmula de Lewis do composto de xenônio citado, quantos elétrons na camada de valência haverá no átomo do gás nobre?</p>",
+      "alternativas": ["6", "8", "10", "12", "14"],
+      "correta": 2,
+      "explicacao": "O xenônio tem 8 elétrons na camada de valência (5s² 5p⁶). Cada flúor, com 7 (2s² 2p⁵), precisa de mais um: compartilha um par de elétrons com o xenônio. São duas ligações, cada uma com um elétron do flúor. O xenônio fica com os 8 dele + 2 = 10 elétrons na camada de valência. Ligações químicas são o próximo grande assunto.",
+      "fonte": "ENEM 2019 · 2º dia · caderno azul · questão 108"
+    },
+    {
+      "id": "av-cloro",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Os elétrons do cloro (Z = 17) estão distribuídos nas camadas</p>",
+      "alternativas": ["K = 2, L = 8, M = 7.", "K = 2, L = 7, M = 8.", "K = 2, L = 8, M = 8.", "K = 8, L = 8, M = 1."],
+      "correta": 0,
+      "explicacao": "1s² 2s² 2p⁶ 3s² 3p⁵: K = 2, L = 8 e M = 7, somando 17.",
+      "pontos": 1
+    },
+    {
+      "id": "av-valencia",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A distribuição do ferro (Z = 26) é 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶.</p><p>A camada de valência do ferro é</p>",
+      "alternativas": [
+        "a camada M, com 14 elétrons.",
+        "a camada N, com 2 elétrons.",
+        "o subnível 3d, com 6 elétrons.",
+        "a camada L, com 8 elétrons."
+      ],
+      "correta": 1,
+      "explicacao": "A camada de valência é a mais externa com elétrons: a N (nível 4), com o 4s². O 3d⁶ é o último subnível escrito, mas fica na camada M.",
+      "pontos": 1
+    },
+    {
+      "id": "av-subnivel-d",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O número máximo de elétrons num subnível d é</p>",
+      "alternativas": ["2", "6", "10", "14"],
+      "correta": 2,
+      "explicacao": "s comporta 2, p comporta 6, d comporta 10 e f comporta 14.",
+      "pontos": 1
+    },
+    {
+      "id": "av-ordem",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Pelo diagrama de Pauling, qual subnível é preenchido logo depois do 4s?</p>",
+      "alternativas": ["4p", "3d", "5s", "4d"],
+      "correta": 1,
+      "explicacao": "A ordem é … 3p 4s 3d 4p …: o 3d tem um pouco mais de energia que o 4s e enche logo depois dele.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Faça a distribuição eletrônica do enxofre (Z = 16) em subníveis e em camadas.</p>",
+      "resposta": "1s² 2s² 2p⁶ 3s² 3p⁴. Camadas: K = 2, L = 8, M = 6."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>No diagrama de Pauling, o 4s aparece antes do 3d. Por quê?</p>",
+      "resposta": "Porque o diagrama segue a ordem crescente de energia, e o subnível 4s tem menos energia que o 3d."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que é a camada de valência e por que ela é importante?</p>",
+      "resposta": "É a camada mais externa que tem elétrons. É ela que participa das transformações químicas: os elétrons dela são os que o átomo perde, ganha ou compartilha."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O lítio (Z = 3) também reage com a água de forma parecida com o sódio. Explique usando a configuração eletrônica.</p>",
+      "resposta": "Lítio: 1s² 2s¹ (K = 2, L = 1). Como o sódio (3s¹), ele tem um elétron só na camada de valência, que perde com facilidade."
+    }
+  ]
+}

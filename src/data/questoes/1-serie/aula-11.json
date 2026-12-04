@@ -1,0 +1,114 @@
+{
+  "aula": "1-serie/aula-11",
+  "titulo": "Íons",
+  "questoes": [
+    {
+      "id": "praticar-magnesio",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>O íon Mg²⁺ (Z = 12) tem</p>",
+      "alternativas": [
+        "12 prótons e 12 elétrons.",
+        "12 prótons e 10 elétrons.",
+        "10 prótons e 12 elétrons.",
+        "14 prótons e 12 elétrons."
+      ],
+      "correta": 1,
+      "explicacao": "Os prótons não mudam: 12. Carga 2+ quer dizer que perdeu 2 elétrons: 12 − 2 = 10."
+    },
+    {
+      "id": "fuvest-2018-23",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Neste texto, o autor descreve o fascínio que as descobertas em Química exerciam sobre ele, durante sua infância.</p><p>Eu adorava Química em parte por ela ser uma ciência de transformações, de inúmeros compostos baseados em algumas dúzias de elementos, eles próprios fixos, invariáveis e eternos. A noção de estabilidade e de invariabilidade dos elementos era psicologicamente crucial para mim, pois eu os via como pontos fixos, como âncoras em um mundo instável. Mas agora, com a radioatividade, chegavam transformações das mais incríveis. (...)</p><p>A radioatividade não alterava as realidades da Química ou a noção de elementos; não abalava a ideia de sua estabilidade e identidade. O que ela fazia era aludir a duas esferas no átomo – uma esfera relativamente superficial e acessível, que governava a reatividade e a combinação química, e uma esfera mais profunda, inacessível a todos os agentes químicos e físicos usuais e suas energias relativamente pequenas, onde qualquer mudança produzia uma alteração fundamental de identidade.</p><p>Oliver Sacks, <i>Tio Tungstênio: Memórias de uma infância química</i>.</p><p>De acordo com o autor,</p>",
+      "alternativas": [
+        "o trecho \"eles próprios fixos, invariáveis e eternos\" remete à dificuldade para a quebra de ligações químicas, que são muito estáveis.",
+        "\"esfera relativamente superficial\" e \"esfera mais profunda\" dizem respeito, respectivamente, à eletrosfera e ao núcleo dos átomos.",
+        "\"esfera relativamente superficial\" e \"esfera mais profunda\" referem-se, respectivamente, aos elétrons da camada de valência, envolvidos nas reações químicas, e aos elétrons das camadas internas dos átomos, que não estão envolvidos nas reações químicas.",
+        "as energias envolvidas nos processos de transformação de um átomo em outro, como ocorre com materiais radioativos, são \"relativamente pequenas\".",
+        "a expressão \"uma alteração fundamental de identidade\" relaciona-se à capacidade que um mesmo átomo tem de fazer ligações químicas diferentes, formando compostos com propriedades distintas das dos átomos isolados."
+      ],
+      "correta": 1,
+      "explicacao": "A parte superficial, que governa a reatividade, é a eletrosfera: nas reações, os átomos ganham, perdem ou compartilham elétrons — é assim que se formam os íons. A parte profunda, onde qualquer mudança troca a identidade do elemento, é o núcleo: mudou o número de prótons, mudou o elemento. Oliver Sacks é o autor de Tio Tungstênio — o tungstênio da lâmpada da Aula 1.",
+      "fonte": "Fuvest 2018 · 1ª fase · questão 23 (sem a numeração das linhas)"
+    },
+    {
+      "id": "av-perde2",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um átomo neutro perde 2 elétrons. Ele se torna</p>",
+      "alternativas": ["um ânion de carga 2−.", "um cátion de carga 2+.", "um átomo de outro elemento.", "um isótopo do átomo original."],
+      "correta": 1,
+      "explicacao": "Perdeu 2 negativos: sobram 2 cargas positivas a mais. Cátion 2+. O número de prótons não mudou, então o elemento é o mesmo.",
+      "pontos": 1
+    },
+    {
+      "id": "av-enxofre",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O íon S²⁻ (Z = 16) tem</p>",
+      "alternativas": [
+        "16 prótons e 16 elétrons.",
+        "16 prótons e 18 elétrons.",
+        "18 prótons e 16 elétrons.",
+        "14 prótons e 16 elétrons."
+      ],
+      "correta": 1,
+      "explicacao": "Prótons: 16, sempre. Carga 2−: ganhou 2 elétrons, 16 + 2 = 18.",
+      "pontos": 1
+    },
+    {
+      "id": "av-isoel",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual dos pares é formado por espécies isoeletrônicas? (Z: O = 8, F = 9, Na = 11, Cl = 17, K = 19, Ca = 20)</p>",
+      "alternativas": ["Na⁺ e Cl⁻.", "Na⁺ e F⁻.", "Ca²⁺ e O²⁻.", "K⁺ e Na⁺."],
+      "correta": 1,
+      "explicacao": "Na⁺: 11 − 1 = 10 elétrons. F⁻: 9 + 1 = 10 elétrons. Nos outros pares os números são diferentes (10 e 18).",
+      "pontos": 1
+    },
+    {
+      "id": "av-sodio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O sódio presente na água mineral não reage com a água como o sódio metálico porque</p>",
+      "alternativas": [
+        "está em quantidade muito pequena.",
+        "está na forma de íon Na⁺, que já perdeu o elétron da última camada.",
+        "a água mineral fica na geladeira.",
+        "perdeu prótons ao se dissolver."
+      ],
+      "correta": 1,
+      "explicacao": "O metal reage para perder o elétron da última camada. O íon Na⁺ já perdeu esse elétron e não tem essa reação com a água — mesmo em grande quantidade, como no sal de cozinha.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre cátion e ânion?</p>",
+      "resposta": "Cátion é o íon positivo, que perdeu elétrons. Ânion é o íon negativo, que ganhou elétrons."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quantos prótons e quantos elétrons tem o íon Al³⁺ (Z = 13)?</p>",
+      "resposta": "13 prótons e 13 − 3 = 10 elétrons."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quando um átomo vira íon, por que o número de prótons não muda?</p>",
+      "resposta": "Porque os íons se formam pela troca de elétrons, que ficam na eletrosfera. Os prótons estão no núcleo, que não participa das transformações químicas. Se os prótons mudassem, seria outro elemento."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Cite três íons isoeletrônicos do neônio (Z = 10).</p>",
+      "resposta": "Por exemplo: O²⁻, F⁻, Na⁺, Mg²⁺ e Al³⁺ — todos com 10 elétrons."
+    }
+  ]
+}

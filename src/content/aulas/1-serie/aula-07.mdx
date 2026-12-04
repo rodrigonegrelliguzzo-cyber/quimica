@@ -1,0 +1,171 @@
+---
+titulo: Técnicas de separação
+numero: 7
+serie: 1-serie
+tema: propriedades
+habilidade: EM13CNT205QUIa/ES
+duracao: 50
+resumo: Filtração, decantação, destilação, cromatografia e outras — e como escolher a técnica certa olhando para a diferença entre os componentes.
+gancho: Como a estação de tratamento transforma a água barrenta do rio em água de beber?
+proxima:
+  pergunta: Do que é feito tudo o que existe — e como alguém descobriu isso sem conseguir ver um átomo?
+  tema: Modelos atômicos de Dalton e Thomson
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import FunilSeparacao from '../../../cenas/FunilSeparacao.astro';
+
+<p class="lead">Toda separação aproveita uma diferença: de tamanho, de densidade, de temperatura de ebulição, de solubilidade. Hoje você aprende a escolher a técnica certa olhando para essa diferença.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Escolher uma técnica de separação a partir da propriedade que muda entre os componentes
+- Diferenciar técnicas para misturas heterogêneas e para misturas homogêneas
+- Prever o resultado de uma separação numa situação nova
+</Caixa>
+
+## O gancho
+
+A água que chega à estação de tratamento vem direto do rio: barrenta, com folhas, areia, terra fina e micróbios. Na Grande Vitória, vem dos rios Santa Maria da Vitória e Jucu — os mesmos da Aula 3.
+
+Algumas horas depois, essa água sai limpa e transparente pela torneira da sua casa.
+
+<Nota>Não tem mágica: é uma sequência de técnicas de separação, cada uma tirando um pedaço da sujeira. No fim da aula, você monta a sequência.</Nota>
+
+## A regra de ouro
+
+<Caixa tipo="definicao">
+Para separar uma mistura, procure uma <mark>**propriedade diferente**</mark> entre os componentes — tamanho das partículas, densidade, temperatura de ebulição, solubilidade, magnetismo. Cada técnica explora uma dessas diferenças.
+</Caixa>
+
+<Caixa tipo="cuidado">
+As técnicas de separação são processos **físicos**: as substâncias saem do jeito que entraram. A areia que fica no filtro é a mesma areia; a água que passa é a mesma água.
+</Caixa>
+
+## Misturas heterogêneas
+
+Numa <mark class="rosa">mistura heterogênea</mark>, as fases já estão separadas — é só tirar uma de perto da outra.
+
+<div class="tw">
+
+| Técnica | Diferença usada | Exemplo |
+| --- | --- | --- |
+| **Catação** | aparência; separa com a mão ou pinça | escolher o feijão |
+| **Peneiração** | tamanho dos grãos | areia fina e pedrinhas na construção |
+| **Filtração** | sólido não dissolvido fica no filtro | pó de café no coador |
+| **Decantação** | densidade: o mais denso desce no repouso | barro assentando no fundo do balde |
+| **Funil de separação** | densidade de líquidos que não se misturam | água e óleo |
+| **Centrifugação** | densidade, com o giro acelerando a decantação | separar o plasma do sangue no laboratório |
+| **Flotação** | bolhas de ar arrastam partículas para a superfície | tratamento de água e de minérios |
+| **Separação magnética** | um ímã atrai o ferro | limalha de ferro misturada com areia |
+
+</div>
+
+<FunilSeparacao />
+
+<Caixa tipo="dia">
+O café coado junta duas técnicas. Primeiro, a água quente dissolve as substâncias do sabor e da cor que estão no pó: é uma **extração por solvente**. Depois, o coador segura o pó, que não se dissolveu: **filtração**.
+
+O Espírito Santo é o maior produtor de café conilon do Brasil — muita filtração acontece por aqui todo dia de manhã.
+</Caixa>
+
+<Quiz aula="1-serie/aula-07" id="enem-2022-126" rotulo="Vamos praticar com o ENEM" />
+
+## Misturas homogêneas
+
+Numa <mark class="azul">mistura homogênea</mark> não dá para ver as partes. É preciso fazer um dos componentes mudar de estado, ou aproveitar uma diferença de solubilidade.
+
+<div class="tw">
+
+| Técnica | Diferença usada | Exemplo |
+| --- | --- | --- |
+| **Evaporação e cristalização** | o líquido evapora, o sólido fica | sal nas salinas |
+| **Destilação simples** | o líquido ferve e é recolhido; o sólido fica | água destilada a partir de água com sal |
+| **Destilação fracionada** | líquidos com temperaturas de ebulição diferentes | petróleo em gasolina, diesel e outras frações |
+| **Cromatografia** | cada componente avança numa velocidade no papel | corantes da tinta de caneta |
+| **Extração por solvente** | um solvente dissolve só um dos componentes | café, chá, óleo de sementes |
+
+</div>
+
+<Caixa tipo="praticar" rotulo="Mão na massa: cromatografia">
+Recorte uma tira de filtro de café. A 2 cm de uma ponta, faça um ponto bem forte com caneta hidrográfica preta ou marrom.
+
+Mergulhe essa ponta num copo com um dedo de água — o ponto tem que ficar **acima** da água. Espere uns 10 minutos.
+
+A água sobe pelo papel e arrasta os corantes. Cada um anda numa velocidade, e a tinta "preta" se abre em várias cores.
+</Caixa>
+
+## Escolhendo a técnica
+
+<Revela
+  titulo="Qual técnica?"
+  itens={[
+    { nome: 'Areia e água', resposta: 'Decantação e filtração', detalhe: 'A areia é mais densa e não se dissolve.', cor: 'rosa' },
+    { nome: 'Água e óleo', resposta: 'Funil de separação', detalhe: 'Líquidos que não se misturam, com densidades diferentes.', cor: 'rosa' },
+    { nome: 'Sal dissolvido na água', resposta: 'Evaporação ou destilação simples', detalhe: 'A evaporação fica só com o sal; a destilação recupera também a água.', cor: 'azul' },
+    { nome: 'Limalha de ferro e areia', resposta: 'Separação magnética', detalhe: 'O ímã atrai o ferro e deixa a areia.', cor: 'rosa' },
+    { nome: 'Componentes do petróleo', resposta: 'Destilação fracionada', detalhe: 'Cada fração ferve numa faixa de temperatura.', cor: 'azul' },
+    { nome: 'Corantes da tinta de uma caneta', resposta: 'Cromatografia', detalhe: 'Cada corante avança no papel numa velocidade.', cor: 'azul' },
+    { nome: 'Plasma e células do sangue', resposta: 'Centrifugação', detalhe: 'O giro acelera a separação por densidade.', cor: 'rosa' },
+  ]}
+/>
+
+<Caixa tipo="praticar" rotulo="E se…?">
+Você recebe um copo com água, sal e areia. Em que ordem separaria os três, e o que sobra em cada etapa?
+
+<details>
+<summary>Ver resposta</summary>
+
+Primeiro, **filtração**: a areia fica no filtro, e passam a água e o sal dissolvido. Depois, **destilação simples** do que passou: a água ferve, condensa e é recolhida do outro lado; o sal fica no fundo do balão. (Com evaporação, você recupera o sal, mas perde a água.)
+
+</details>
+</Caixa>
+
+<Nota>Repare no truque: primeiro separei o que estava em outra fase, depois o que estava dissolvido. Mistura heterogênea primeiro, homogênea depois.</Nota>
+
+## O mapa da aula
+
+<div class="tw">
+
+| Técnica | Tipo de mistura | Diferença usada |
+| --- | --- | --- |
+| Filtração | heterogênea | sólido não dissolvido |
+| Decantação e funil | heterogênea | densidade |
+| Centrifugação | heterogênea | densidade, acelerada pelo giro |
+| Separação magnética | heterogênea | magnetismo |
+| Evaporação e cristalização | homogênea | o sólido não evapora |
+| Destilação simples | homogênea | temperatura de ebulição (sólido e líquido) |
+| Destilação fracionada | homogênea | temperatura de ebulição (líquidos) |
+| Cromatografia | homogênea | velocidade de cada componente no papel |
+| Extração por solvente | homogênea ou heterogênea | solubilidade |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Do rio à torneira">
+A estação de tratamento faz uma sequência de etapas:
+
+1. **Coagulação e floculação**: um produto, como o sulfato de alumínio, faz a sujeira fina se juntar em flocos.
+2. **Decantação**: os flocos, pesados, assentam no fundo dos tanques.
+3. **Filtração**: camadas de areia e cascalho seguram o que ainda sobrou.
+4. **Desinfecção**: o cloro elimina os micróbios.
+5. **Fluoretação**: o flúor ajuda a proteger os dentes.
+</Caixa>
+
+<Caixa tipo="cuidado">
+Nem toda etapa é separação. A decantação e a filtração separam; a coagulação, a desinfecção e a fluoretação usam produtos químicos para preparar ou tratar a água.
+</Caixa>
+
+<Caixa tipo="dia">
+Na Grande Vitória, quem trata a água é a Cesan, a companhia de saneamento do estado. Ao abrir a torneira, você está usando o resultado de horas de separação de misturas.
+</Caixa>
+
+<Nota>E a água que chega limpinha ainda é mistura: homogênea, com sais e um pouco de cloro. Lembra da água mineral da Aula 4?</Nota>
+
+<Verificacao aula="1-serie/aula-07" />
+
+<Quiz aula="1-serie/aula-07" id="enem-2015-51" rotulo="Agora uma do ENEM" />
