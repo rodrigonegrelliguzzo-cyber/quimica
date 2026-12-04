@@ -1,0 +1,115 @@
+---
+titulo: Raio atômico e energia de ionização
+numero: 17
+serie: 1-serie
+tema: tabela-periodica
+habilidade: EM13CNT307
+duracao: 50
+resumo: Como o tamanho do átomo e a energia para arrancar o elétron mais externo variam nos grupos e nos períodos — e o que isso diz sobre a reatividade.
+gancho: Por que o potássio reage com a água com mais violência que o sódio?
+proxima:
+  pergunta: Se os gases nobres quase não reagem, como alguém conseguiu fazer o xenônio reagir?
+  tema: Eletronegatividade
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import TabelaPeriodica from '../../../components/TabelaPeriodica.astro';
+import RaioAtomico from '../../../cenas/RaioAtomico.astro';
+
+<p class="lead">Dois números contam muito sobre um átomo: o tamanho dele e a força que ele faz para segurar o último elétron. Os dois mudam de um jeito previsível na tabela — e é por isso que ela se chama periódica.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar como o raio atômico varia nos grupos e nos períodos
+- Definir energia de ionização e prever como ela varia
+- Usar as duas propriedades para comparar a reatividade de metais
+</Caixa>
+
+## O gancho
+
+Na Aula 15, o lítio, o sódio e o potássio reagiram com a água do mesmo jeito: são parentes, todos com 1 elétron de valência. Mas não com a mesma força. O sódio chia e corre pela água. O potássio chega a pegar fogo, com chama lilás.
+
+<Nota>Se os dois têm 1 elétron de valência, o que faz o potássio ser mais "nervoso"? A resposta está no tamanho. Fica com a pergunta.</Nota>
+
+## Raio atômico
+
+<Caixa tipo="definicao">
+O <mark class="laranja">**raio atômico**</mark> é uma medida do tamanho do átomo: a distância do núcleo até a camada mais externa. Mede-se em picômetros (pm) — 1 pm é um trilionésimo de metro.
+</Caixa>
+
+<RaioAtomico />
+
+<Caixa tipo="dia" rotulo="Como ele varia">
+**Descendo um grupo, o raio aumenta**: cada período acrescenta uma camada. Lítio, 167 pm; sódio, 190 pm; potássio, 243 pm.
+
+**Andando para a direita num período, o raio diminui**: a camada é a mesma, mas o núcleo tem cada vez mais prótons e puxa os elétrons com mais força. Do sódio (190 pm) ao cloro (79 pm), o átomo encolhe para menos da metade.
+</Caixa>
+
+<Caixa tipo="cuidado">
+Mais prótons, no mesmo período, **não** deixa o átomo maior: deixa menor. O que aumenta o tamanho é ganhar camada, e isso só acontece de um período para o outro.
+</Caixa>
+
+<Nota>Pense num ímã segurando clipes. Com um ímã mais forte (mais prótons) e os clipes à mesma distância (mesma camada), tudo fica mais apertado. Agora ponha os clipes mais longe (camada nova): o ímã segura com menos força.</Nota>
+
+<Caixa tipo="dia" rotulo="E os íons?">
+O cátion é menor que o átomo de origem: o Na⁺ perdeu a única camada M. O ânion é maior: o Cl⁻ ganhou um elétron, e os elétrons se repelem e se espalham mais.
+</Caixa>
+
+## Energia de ionização
+
+<Caixa tipo="definicao">
+A <mark class="azul">**energia de ionização**</mark> é a energia necessária para arrancar o elétron mais externo de um átomo isolado, no estado gasoso. Quanto maior, mais difícil formar o cátion.
+</Caixa>
+
+<Caixa tipo="dia" rotulo="Como ela varia">
+É o contrário do raio. Quanto maior o átomo, mais longe do núcleo está o elétron de fora — e mais fácil é tirá-lo. Por isso, a energia de ionização **diminui descendo o grupo** e **aumenta para a direita** no período.
+
+Os gases nobres têm as maiores (hélio: 2 372 kJ/mol). Os metais alcalinos, as menores (sódio: 496; potássio: 419 kJ/mol).
+</Caixa>
+
+<TabelaPeriodica modo="raio" modos={['raio', 'ionizacao']} titulo="Compare as duas propriedades" z={19} />
+
+<Nota>Troque o modo da tabela entre "Raio atômico" e "Energia de ionização": onde um escurece, o outro clareia. São quase uma o negativo da outra.</Nota>
+
+<Quiz aula="1-serie/aula-17" id="praticar-k" />
+
+<Revela
+  titulo="Quem é maior?"
+  dica="Pense em camadas e em prótons antes de abrir."
+  itens={[
+    { nome: 'Na ou Cl', resposta: 'Na', detalhe: 'Mesmo período; o Cl tem mais prótons puxando a mesma camada.', cor: 'laranja' },
+    { nome: 'Li ou Cs', resposta: 'Cs', detalhe: 'Mesmo grupo; o Cs tem muito mais camadas.', cor: 'laranja' },
+    { nome: 'F ou I', resposta: 'I', detalhe: 'Mesmo grupo; o I está três períodos abaixo.', cor: 'laranja' },
+    { nome: 'Mg ou Ca', resposta: 'Ca', detalhe: 'O Ca tem uma camada a mais.', cor: 'laranja' },
+    { nome: 'Na ou Na⁺', resposta: 'Na', detalhe: 'O cátion perdeu a camada mais externa.', cor: 'laranja' },
+    { nome: 'Cl ou Cl⁻', resposta: 'Cl⁻', detalhe: 'O ânion ganhou um elétron e se espalha mais.', cor: 'laranja' },
+  ]}
+/>
+
+## O mapa da aula
+
+<div class="tw">
+
+| Propriedade | Descendo o grupo | Para a direita no período | Por quê |
+| --- | --- | --- | --- |
+| **Raio atômico** | aumenta | diminui | mais camadas; mais prótons na mesma camada |
+| **Energia de ionização** | diminui | aumenta | elétron mais longe sai fácil; mais perto, preso com força |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que o potássio é mais violento?">
+O potássio tem uma camada a mais que o sódio (4 contra 3). O elétron de valência dele fica mais longe do núcleo, e as camadas de dentro atrapalham a atração. Resultado: a energia de ionização é menor (419 contra 496 kJ/mol).
+
+Na água, os dois reagem perdendo esse elétron. Quem perde com mais facilidade reage mais depressa — e o potássio pega fogo.
+</Caixa>
+
+<Nota>Descendo o grupo 1, a violência só aumenta. O césio, bem mais embaixo, explode em contato com a água. Por isso nenhum deles fica na prateleira da sala.</Nota>
+
+<Verificacao aula="1-serie/aula-17" />
+
+<Quiz aula="1-serie/aula-17" id="fuvest-2020-3" rotulo="Agora uma da Fuvest" />

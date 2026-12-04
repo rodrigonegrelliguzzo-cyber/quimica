@@ -1,0 +1,35 @@
+---
+// Os 18 primeiros elementos, em fila pela ordem do número atômico, dobram-se em linhas (períodos).
+// Quem cai na mesma coluna (grupo) se comporta parecido: Li e Na, F e Cl, He, Ne e Ar.
+import Cena from '../components/Cena.astro';
+const els = ['H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar'];
+// coluna (1 a 8) e linha (1 a 3) de cada um na forma "curta", só com os grupos 1, 2 e 13 a 18
+const destino = (i: number) => i === 0 ? [1, 1] : i === 1 ? [8, 1] : [((i - 2) % 8) + 1, Math.floor((i - 2) / 8) + 2];
+const cor = (s: string) => ['Li', 'Na'].includes(s) ? '#ffd2a1' : ['F', 'Cl'].includes(s) ? '#ffc3dc' : ['He', 'Ne', 'Ar'].includes(s) ? '#ddccfa' : '#f3efe2';
+---
+<Cena nome="periodicidade" viewBox="0 0 600 262" duracao={6400}
+  rotulo="Os dezoito primeiros elementos, em fila pela ordem do número atômico, se dobram em três linhas. Lítio e sódio caem na mesma coluna, flúor e cloro também, e os gases nobres hélio, neônio e argônio ficam na última."
+  legenda="Linha é período; coluna é grupo — e o grupo se parece.">
+  {els.map((s, i) => {
+    const [c, l] = destino(i);
+    return (
+      <g data-el={`t${i}`} data-x0={6 + i * 33} data-y0="14" data-x1={108 + (c - 1) * 48} data-y1={52 + (l - 1) * 48} transform={`translate(${108 + (c - 1) * 48},${52 + (l - 1) * 48})`}>
+        <rect width="42" height="42" rx="4" fill={cor(s)} stroke="#16324f" stroke-width="2" />
+        <text x="21" y="29" text-anchor="middle" font-size="21" font-weight="700" fill="#16324f">{s}</text>
+        <text x="4" y="12" font-size="10" fill="#16324f">{i + 1}</text>
+      </g>
+    );
+  })}
+  <g data-el="rotulos" opacity="1">
+    <text x="98" y="80" text-anchor="end" class="txt-soft" font-size="19">1º</text>
+    <text x="98" y="128" text-anchor="end" class="txt-soft" font-size="19">2º</text>
+    <text x="98" y="176" text-anchor="end" class="txt-soft" font-size="19">3º</text>
+    <text x="98" y="44" text-anchor="end" class="txt-soft" font-size="19">período</text>
+  </g>
+  <g data-el="grupos" opacity="1">
+    <text x="129" y="232" text-anchor="middle" class="txt" font-size="19">alcalinos</text>
+    <text x="417" y="232" text-anchor="middle" class="txt" font-size="19">halogênios</text>
+    <text x="465" y="254" text-anchor="middle" class="txt" font-size="19">gases nobres</text>
+    <path d="M 129 202 L 129 214 M 417 202 L 417 214 M 465 202 L 465 236" class="thin" stroke-width="2" />
+  </g>
+</Cena>

@@ -1,0 +1,129 @@
+---
+titulo: Metais, ametais e gases nobres
+numero: 14
+serie: 1-serie
+tema: tabela-periodica
+habilidade: EM13CNT307
+duracao: 50
+resumo: As propriedades de cada classe de elementos, onde elas ficam na tabela e como escolher o material certo — e seguro — para cada uso.
+gancho: Por que o balão de festa que sobe é cheio de hélio, e não de hidrogênio, que é ainda mais leve?
+proxima:
+  pergunta: Flúor na pasta de dente, cloro na água, iodo no sal — o que esses três têm em comum?
+  tema: As famílias da tabela
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import TabelaPeriodica from '../../../components/TabelaPeriodica.astro';
+import Circuito from '../../../cenas/Circuito.astro';
+
+<p class="lead">Fio de cobre, lata de alumínio, gás de letreiro: cada material está onde está por causa das propriedades do elemento. Hoje você aprende a ler essas propriedades na tabela — e a escolher o material certo.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Classificar os elementos em metais, ametais e gases nobres, pela posição e pelas propriedades
+- Relacionar as propriedades de um elemento ao uso que se faz dele
+- Reconhecer riscos de alguns metais e escolhas mais seguras de descarte
+</Caixa>
+
+## O gancho
+
+O gás **hidrogênio** é o mais leve que existe. Um balão cheio dele sobe que é uma beleza. Mesmo assim, o balão da festa e os dirigíveis de hoje usam **hélio**, que pesa o dobro.
+
+Em 1937, o dirigível alemão Hindenburg, cheio de hidrogênio, pegou fogo durante o pouso nos Estados Unidos e foi consumido pelas chamas em menos de um minuto.
+
+<Nota>Os dois gases são leves, incolores e sem cheiro. A diferença está em outro lugar da tabela. Guarda essa.</Nota>
+
+## Metais
+
+<Caixa tipo="definicao">
+Os <mark class="azul">**metais**</mark> têm brilho, conduzem bem calor e corrente elétrica e são maleáveis e dúcteis (Aula 1). Quase todos são sólidos à temperatura ambiente — o mercúrio é a exceção líquida.
+
+Nas reações, tendem a **perder** elétrons e formar cátions (Aula 11). São a grande maioria dos elementos: ocupam a esquerda e o meio da tabela.
+</Caixa>
+
+<Circuito />
+
+<Caixa tipo="dia">
+O ferro do minério que passa pelo Complexo de Tubarão, em Vitória, vira pelotas e depois aço — inclusive na usina da ArcelorMittal, na Serra. Aço é ferro com um pouco de carbono: forte, barato e fácil de moldar. Está em pontes, prédios, carros e geladeiras.
+</Caixa>
+
+## Ametais
+
+<Caixa tipo="definicao">
+Os <mark class="verde">**ametais**</mark> não têm brilho metálico (em geral), conduzem mal calor e eletricidade e, quando sólidos, são quebradiços — o enxofre esfarela, não vira lâmina.
+
+Nas reações, tendem a **ganhar** elétrons e formar ânions. Ficam à direita da tabela: carbono, nitrogênio, oxigênio, enxofre, cloro, iodo e outros.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="E os semimetais?">
+Livros mais antigos falam em **semimetais** (boro, silício, germânio, arsênio, antimônio, telúrio e polônio). Desde 2001, a Sociedade Brasileira de Química não usa mais essa classe: boro, silício, arsênio e telúrio passaram a ametais; germânio, antimônio e polônio, a metais. É essa a divisão da tabela abaixo.
+</Caixa>
+
+<Nota>O grafite, que é carbono, conduz eletricidade — é a exceção que faz a ponta do lápis acender um led num circuito de pilha. Regra de Química tem sempre um "em geral".</Nota>
+
+## Gases nobres
+
+<Caixa tipo="definicao">
+Os <mark class="roxo">**gases nobres**</mark> ficam no grupo 18: hélio, neônio, argônio, kriptônio, xenônio e radônio. São gases e quase não reagem com nada, porque a camada de valência deles já está completa — 8 elétrons, ou 2 no hélio (Aula 12).
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="E o hidrogênio?">
+O hidrogênio fica no alto do grupo 1, mas **não é metal**: é um gás, que se liga a outros átomos de um jeito parecido com o dos ametais. Ele é classificado à parte.
+</Caixa>
+
+<TabelaPeriodica modo="classes" titulo="Metais, ametais e gases nobres" />
+
+<Quiz aula="1-serie/aula-14" id="praticar-classe" />
+
+## O material certo
+
+Escolher um material é olhar para as propriedades do elemento. Pense antes de abrir cada cartão.
+
+<Revela
+  titulo="Por que esse material?"
+  itens={[
+    { nome: 'Fio elétrico', resposta: 'Cobre', detalhe: 'Metal: ótimo condutor e dúctil, vira fio fino.', cor: 'azul' },
+    { nome: 'Lata de refrigerante', resposta: 'Alumínio', detalhe: 'Metal leve, maleável, não enferruja e é reciclável.', cor: 'azul' },
+    { nome: 'Estrutura de ponte', resposta: 'Aço (ferro com carbono)', detalhe: 'Resistente, barato e fácil de moldar.', cor: 'azul' },
+    { nome: 'Contatos de chip de celular', resposta: 'Ouro', detalhe: 'Conduz bem e não escurece com o tempo.', cor: 'azul' },
+    { nome: 'Dentro da lâmpada incandescente', resposta: 'Argônio', detalhe: 'Gás nobre: não reage com o filamento quente de tungstênio.', cor: 'roxo' },
+    { nome: 'Letreiro vermelho-alaranjado', resposta: 'Neônio', detalhe: 'Gás nobre que brilha com a descarga elétrica.', cor: 'roxo' },
+    { nome: 'Ponta do lápis', resposta: 'Grafite (carbono)', detalhe: 'Ametal que, como exceção, conduz eletricidade.', cor: 'verde' },
+  ]}
+/>
+
+<Caixa tipo="cuidado" rotulo="Escolha segura">
+Alguns metais são tóxicos mesmo em pouca quantidade: **chumbo**, **mercúrio** e **cádmio**, os chamados metais pesados. Eles aparecem em pilhas, baterias, lâmpadas fluorescentes e tintas antigas.
+
+Por isso, pilha e bateria usadas não vão para o lixo comum: vão para os pontos de coleta, que encaminham o material para reciclagem ou descarte seguro.
+</Caixa>
+
+## O mapa da aula
+
+<div class="tw">
+
+| Classe | Onde fica | Propriedades | Nas reações |
+| --- | --- | --- | --- |
+| **Metais** | esquerda e meio | brilho, conduzem, maleáveis e dúcteis | perdem elétrons (cátions) |
+| **Ametais** | direita | sem brilho, conduzem mal, quebradiços | ganham elétrons (ânions) |
+| **Gases nobres** | grupo 18 | gases, quase não reagem | camada de valência completa |
+| **Hidrogênio** | no alto do grupo 1 | gás; não é metal | classificado à parte |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que hélio e não hidrogênio?">
+Porque o hidrogênio reage com o oxigênio do ar — e a reação libera muita energia: ele pega fogo. O hélio é um gás nobre: com a camada de valência completa, não reage, não queima.
+
+O hélio é um pouco mais pesado, mas ainda bem mais leve que o ar. Sobe do mesmo jeito — e com segurança.
+</Caixa>
+
+<Nota>Escolher o material certo é ler a tabela. O balão de hélio da festa é uma decisão de Química, mesmo que ninguém na festa saiba disso.</Nota>
+
+<Verificacao aula="1-serie/aula-14" />
+
+<Quiz aula="1-serie/aula-14" id="enem-2020-132" rotulo="Agora uma do ENEM" />

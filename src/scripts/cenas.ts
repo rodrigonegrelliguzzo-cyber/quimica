@@ -416,6 +416,80 @@ const CENAS: Record<string, Render> = {
       op(el(`o${i}`), seg(p, t, t + 0.02));
     }
   },
+
+  // Aula 13: os 18 primeiros elementos saem da fila e se dobram em períodos.
+  periodicidade(p, el) {
+    for (let i = 0; i < 18; i++) {
+      const g = el(`t${i}`) as SVGElement | null;
+      if (!g) continue;
+      const f = easeOut(seg(p, 0.08 + i * 0.012, 0.3 + i * 0.012));
+      const x0 = Number(g.dataset.x0), y0 = Number(g.dataset.y0), x1 = Number(g.dataset.x1), y1 = Number(g.dataset.y1);
+      const esc = 0.72 + 0.28 * f;
+      xf(g, x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, 0, esc, esc);
+    }
+    op(el('rotulos'), seg(p, 0.42, 0.48));
+    op(el('grupos'), seg(p, 0.48, 0.56));
+  },
+
+  // Aula 14: cobre fecha o circuito e a lâmpada acende; enxofre fecha e ela continua apagada.
+  circuito(p, el) {
+    const c = easeOut(seg(p, 0.05, 0.2)), e = easeOut(seg(p, 0.12, 0.27));
+    xf(el('cobre'), 0, -120 * (1 - c));
+    xf(el('enxofre'), 0, -120 * (1 - e));
+    const luz = seg(p, 0.24, 0.32);
+    op(el('brilho0'), 0.85 * luz * (0.9 + 0.1 * Math.sin(Math.PI * 2 * 6 * p)));
+    op(el('r-acende'), seg(p, 0.3, 0.36));
+    op(el('r-apagada'), seg(p, 0.36, 0.42));
+  },
+
+  // Aula 15: Li, Na e K na água — bolhas cada vez mais intensas; o K pega fogo.
+  alcalinos(p, el) {
+    const TAU = Math.PI * 2;
+    const n = [3, 7, 12], vel = [2, 4, 6], amp = [2, 8, 16];
+    for (let k = 0; k < 3; k++) {
+      const pedaco = el(`pedaco${k}`);
+      xf(pedaco, amp[k] * Math.sin(TAU * vel[k] * p), 0);
+      for (let j = 0; j < n[k]; j++) {
+        const b = el(`b${k}-${j}`);
+        const f = (p * vel[k] + j / n[k]) % 1;
+        at(b, 'cy', (118 + 80 * f).toFixed(1));
+        op(b, f < 0.05 ? f / 0.05 : 1 - f);
+      }
+    }
+    op(el('chama'), 0.6 + 0.4 * Math.abs(Math.sin(TAU * 4 * p)));
+  },
+
+  // Aula 16: os blocos s, p, d e f montam o formato da tabela.
+  blocos(p, el) {
+    op(el('bl-s'), seg(p, 0.04, 0.1)); op(el('r-s'), seg(p, 0.06, 0.12));
+    op(el('bl-p'), seg(p, 0.12, 0.18)); op(el('r-p'), seg(p, 0.14, 0.2));
+    op(el('bl-d'), seg(p, 0.22, 0.28)); op(el('r-d'), seg(p, 0.24, 0.3));
+    op(el('r-degrau'), seg(p, 0.3, 0.34)); op(el('r-degrau-t'), seg(p, 0.3, 0.36));
+    const f = easeOut(seg(p, 0.38, 0.46));
+    op(el('bl-f'), seg(p, 0.38, 0.42));
+    xf(el('bl-f'), 0, -40 * (1 - f));
+    op(el('r-f'), seg(p, 0.44, 0.5));
+  },
+
+  // Aula 17: átomos do grupo 1 aparecendo e crescendo; os do 3º período encolhendo.
+  raio(p, el) {
+    for (let i = 0; i < 3; i++) op(el(`c${i}`), seg(p, 0.04 + i * 0.07, 0.1 + i * 0.07));
+    op(el('seta-desce'), seg(p, 0.24, 0.28)); op(el('t-desce'), seg(p, 0.26, 0.3));
+    for (let i = 0; i < 7; i++) op(el(`l${i}`), seg(p, 0.3 + i * 0.03, 0.34 + i * 0.03));
+    op(el('seta-anda'), seg(p, 0.52, 0.56)); op(el('t-anda'), seg(p, 0.54, 0.58));
+  },
+
+  // Aula 18: o par de elétrons escorrega para o átomo mais eletronegativo.
+  cabo(p, el) {
+    for (let i = 0; i < 3; i++) {
+      const g = el(`par${i}`) as SVGElement | null;
+      if (!g) continue;
+      const d = Number(g.dataset.d);
+      const f = easeOut(seg(p, 0.1 + i * 0.1, 0.3 + i * 0.1));
+      xf(g, d * f + (i === 0 ? 2 * Math.sin(Math.PI * 2 * 3 * p) : 0), 0);
+    }
+    op(el('r-fim'), seg(p, 0.44, 0.5));
+  },
 };
 
 // Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.

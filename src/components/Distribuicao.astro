@@ -2,14 +2,17 @@
 // Distribuidor eletrônico: o aluno escolhe o número atômico e vê a distribuição em subníveis,
 // na ordem do diagrama de Pauling, e por camadas (K, L, M…). Vai até Z = 56 (bário).
 // Não trata as exceções (cromo, cobre…): o aviso aparece quando o elemento é uma delas.
+// Com `posicao`, mostra também período, grupo e bloco deduzidos da distribuição (Aula 16).
+interface Props { posicao?: boolean; z?: number }
+const { posicao = false, z = 26 } = Astro.props;
 const simbolos = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba'.split(' ');
 ---
-<figure class="distribuicao" data-distribuicao data-simbolos={simbolos.join(' ')}>
+<figure class="distribuicao" data-distribuicao data-simbolos={simbolos.join(' ')} data-posicao={posicao ? '' : undefined}>
   <div class="dist-cab">
     <span class="lbl">Distribuidor eletrônico</span>
     <div class="dist-z">
       <button type="button" data-z="-1" aria-label="Diminuir o número atômico">−</button>
-      <label>Z = <input type="number" min="1" max="56" value="26" inputmode="numeric" aria-label="Número atômico" /></label>
+      <label>Z = <input type="number" min="1" max="56" value={z} inputmode="numeric" aria-label="Número atômico" /></label>
       <button type="button" data-z="1" aria-label="Aumentar o número atômico">+</button>
       <span class="dist-el" aria-live="polite"></span>
     </div>
@@ -18,6 +21,7 @@ const simbolos = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr 
     <p><span class="dist-rot">Pauling, em ordem de energia</span><span class="dist-sub"></span></p>
     <p><span class="dist-rot">Por camadas</span><span class="dist-cam"></span></p>
     <p><span class="dist-rot">Camada de valência</span><span class="dist-val"></span></p>
+    {posicao && <p><span class="dist-rot">Lugar na tabela</span><span class="dist-pos"></span></p>}
     <p class="dist-aviso" hidden>Este elemento é uma das exceções: na prática, elétrons do subnível s passam para o d e a distribuição real fica um pouco diferente. O distribuidor mostra a regra geral.</p>
   </div>
 </figure>
@@ -52,6 +56,15 @@ const simbolos = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr 
       fig.querySelector('.dist-val')!.textContent =
         `${CAMADAS[ultima]} (camada ${ultima + 1}): ${valencia.map(([s, n]) => s + sup(n)).join(' ')} → ${porCamada[ultima]} elétron${porCamada[ultima] > 1 ? 's' : ''}`;
       (fig.querySelector('.dist-aviso') as HTMLElement).hidden = !EXCECOES.has(z);
+      const pos = fig.querySelector('.dist-pos');
+      if (pos) {
+        // regra da aula: período = número de camadas; bloco = subnível de maior energia (o último);
+        // grupo: s → 1 ou 2; p → 12 + elétrons do p (13 a 18); d → 2 + elétrons do d (3 a 12)
+        const [ult, nUlt] = partes[partes.length - 1];
+        const bloco = ult[1];
+        const grupo = z === 2 ? 18 : bloco === 's' ? nUlt : bloco === 'p' ? 12 + nUlt : bloco === 'd' ? 2 + nUlt : null;
+        pos.textContent = `período ${ultima + 1} · ${grupo ? 'grupo ' + grupo : 'série f'} · bloco ${bloco}`;
+      }
     };
     input.addEventListener('input', mostra);
     fig.querySelectorAll<HTMLButtonElement>('[data-z]').forEach((b) =>

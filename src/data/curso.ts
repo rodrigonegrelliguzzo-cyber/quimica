@@ -60,7 +60,17 @@ export const series: Serie[] = [
           { numero: 12, titulo: 'Configuração eletrônica', resumo: 'Níveis, subníveis e o diagrama de Pauling' },
         ],
       },
-      { id: 'tabela-periodica', trimestre: 1, titulo: 'Tabela periódica', paginas: [16] },
+      {
+        id: 'tabela-periodica', trimestre: 1, titulo: 'Tabela periódica', paginas: [16],
+        aulas: [
+          { numero: 13, titulo: 'Como a tabela se organiza', resumo: 'Mendeleev, número atômico, períodos e grupos' },
+          { numero: 14, titulo: 'Metais, ametais e gases nobres', resumo: 'Propriedades de cada classe e o uso certo de cada material' },
+          { numero: 15, titulo: 'As famílias da tabela', resumo: 'Alcalinos, alcalinoterrosos, calcogênios, halogênios e gases nobres' },
+          { numero: 16, titulo: 'Configuração eletrônica e posição', resumo: 'Blocos s, p, d e f; elementos representativos e de transição' },
+          { numero: 17, titulo: 'Raio atômico e energia de ionização', resumo: 'Como o tamanho do átomo e a força sobre o elétron variam na tabela' },
+          { numero: 18, titulo: 'Eletronegatividade', resumo: 'Quem puxa mais os elétrons, e o mapa das propriedades periódicas' },
+        ],
+      },
       { id: 'ligacoes', trimestre: 2, titulo: 'Ligações químicas', paginas: [17, 18] },
       { id: 'transformacoes', trimestre: 2, titulo: 'Transformações químicas', paginas: [19, 20] },
       { id: 'funcoes-inorganicas', trimestre: 3, titulo: 'Funções inorgânicas', paginas: [21, 22] },

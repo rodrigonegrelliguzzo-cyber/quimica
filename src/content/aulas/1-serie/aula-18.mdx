@@ -1,0 +1,104 @@
+---
+titulo: Eletronegatividade
+numero: 18
+serie: 1-serie
+tema: tabela-periodica
+habilidade: EM13CNT307
+duracao: 50
+resumo: Quem puxa mais os elétrons numa ligação, o caráter metálico, a afinidade eletrônica e o mapa geral das propriedades periódicas.
+gancho: Se os gases nobres quase não reagem, como alguém conseguiu fazer o xenônio reagir?
+proxima:
+  pergunta: Por que o sal de cozinha é um cristal duro, que só derrete a 801 °C, e a água é um líquido?
+  tema: Ligações químicas
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import TabelaPeriodica from '../../../components/TabelaPeriodica.astro';
+import CaboGuerra from '../../../cenas/CaboGuerra.astro';
+
+<p class="lead">Numa ligação, dois átomos dividem elétrons — mas quase nunca de forma justa. Hoje você aprende a prever quem puxa mais, só olhando a tabela.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Definir eletronegatividade e prever como ela varia na tabela
+- Prever para que lado vão os elétrons numa ligação entre dois elementos
+- Reunir num só mapa as propriedades periódicas
+</Caixa>
+
+## O gancho
+
+Durante décadas, os livros diziam: gases nobres não reagem com nada. Até que, em 1962, o químico Neil Bartlett, no Canadá, fez o **xenônio** reagir. O parceiro escolhido foi um composto de **flúor**.
+
+Logo depois, outros químicos fizeram o xenônio se combinar diretamente com o flúor — é o XeF₂ do desafio da Aula 12.
+
+<Nota>Por que justo o flúor? Não foi sorte: foi a tabela periódica. No fim da aula você vai saber explicar.</Nota>
+
+## Eletronegatividade
+
+<Caixa tipo="definicao">
+A <mark>**eletronegatividade**</mark> é a tendência de um átomo atrair para si os elétrons de uma ligação.
+</Caixa>
+
+<CaboGuerra />
+
+<Caixa tipo="dia" rotulo="A escala de Pauling">
+A escala mais usada é a de Linus Pauling — o mesmo do diagrama da Aula 12. O mais eletronegativo é o **flúor** (3,98), seguido do oxigênio (3,44) e do cloro (3,16). Na outra ponta ficam os metais alcalinos: o césio tem 0,79.
+</Caixa>
+
+<Caixa tipo="dia" rotulo="Como ela varia">
+A eletronegatividade **aumenta para a direita** no período e **aumenta para cima** no grupo: átomos pequenos, com o núcleo perto da camada de valência, puxam mais.
+
+Hélio, neônio e argônio ficam sem valor: quase não formam ligações, então não há o que medir.
+</Caixa>
+
+<TabelaPeriodica modo="eletronegatividade" titulo="Quem puxa mais" z={9} />
+
+<Quiz aula="1-serie/aula-18" id="praticar-oxigenio" />
+
+## Caráter metálico
+
+<Caixa tipo="definicao">
+O <mark class="azul">**caráter metálico**</mark> (ou eletropositividade) é a tendência de **perder** elétrons — o comportamento típico dos metais. Ele varia ao contrário da eletronegatividade: aumenta para a esquerda e para baixo. Césio e frâncio são os campeões.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Não confunda com afinidade eletrônica">
+A **afinidade eletrônica** é a energia liberada quando um átomo isolado, no estado gasoso, **ganha** um elétron. Em geral é maior nos halogênios e varia parecido com a eletronegatividade. A diferença: a eletronegatividade fala de elétrons numa **ligação**; a afinidade, de um átomo sozinho.
+</Caixa>
+
+## O mapa das propriedades
+
+<div class="tw">
+
+| Propriedade | Aumenta para… | Maior em… | Menor em… |
+| --- | --- | --- | --- |
+| **Raio atômico** | baixo e esquerda | césio, frâncio | hélio, flúor |
+| **Energia de ionização** | cima e direita | hélio | césio, frâncio |
+| **Eletronegatividade** | cima e direita (sem gases nobres) | flúor | césio, frâncio |
+| **Afinidade eletrônica** | cima e direita, em geral | halogênios | gases nobres |
+| **Caráter metálico** | baixo e esquerda | césio, frâncio | flúor |
+
+</div>
+
+<TabelaPeriodica modo="raio" modos={['raio', 'ionizacao', 'eletronegatividade']} titulo="Compare as três" />
+
+<Nota>Duas famílias de setas: tamanho e caráter metálico crescem para baixo e para a esquerda; energia de ionização, eletronegatividade e afinidade crescem para cima e para a direita. Decorou uma, deduz as outras.</Nota>
+
+<Caixa tipo="dia" rotulo="Para o próximo tema">
+Quando um elemento muito eletronegativo encontra um muito pouco eletronegativo — um halogênio e um metal alcalino, por exemplo —, o "cabo de guerra" é tão desigual que o elétron praticamente muda de dono: formam-se íons, como no sal de cozinha (Na⁺Cl⁻). É a porta de entrada das ligações químicas.
+</Caixa>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que o flúor fez o xenônio reagir?">
+Porque o flúor é o elemento mais eletronegativo da tabela: puxa elétrons com mais força que qualquer outro.
+
+E o xenônio é o gás nobre mais fácil de convencer: é grande (5 camadas), e o elétron de fora fica longe do núcleo — a energia de ionização dele (1 170 kJ/mol) é metade da do hélio (2 372 kJ/mol). O mais "puxador" encontrou o gás nobre que menos segura.
+</Caixa>
+
+<Nota>Hélio e neônio, pequenos e fechados, não formam compostos estáveis nas condições do dia a dia. Nobreza de verdade é para poucos.</Nota>
+
+<Verificacao aula="1-serie/aula-18" />
+
+<Quiz aula="1-serie/aula-18" id="enem-2017-126" rotulo="Agora uma do ENEM" />

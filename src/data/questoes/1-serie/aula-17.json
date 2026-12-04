@@ -1,0 +1,114 @@
+{
+  "aula": "1-serie/aula-17",
+  "titulo": "Raio atômico e energia de ionização",
+  "questoes": [
+    {
+      "id": "praticar-k",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Entre lítio, sódio e potássio, qual tem o maior raio atômico e a menor energia de ionização?</p>",
+      "alternativas": ["Lítio.", "Sódio.", "Potássio.", "Os três são iguais, porque são da mesma família."],
+      "correta": 2,
+      "explicacao": "O potássio está mais abaixo no grupo 1: tem mais camadas, é o maior e perde o elétron de valência com mais facilidade."
+    },
+    {
+      "id": "fuvest-2020-3",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>[Na prova, a questão traz uma tabela periódica. Use a tabela desta aula.]</p><p>Pesquisadores (...) conseguiram controlar reações químicas de um modo inovador. Usaram feixes de laser para promover um esbarrão entre dois átomos e uni-los, criando uma molécula. Utilizando pinças ópticas (feixes de laser altamente focados capazes de aprisionar objetos microscópicos), os pesquisadores empurraram um átomo do elemento químico césio (Cs) contra um átomo de sódio (Na) até que colidissem. Um terceiro laser foi lançado sobre ambos, fornecendo energia extra para criar a molécula NaCs. Na natureza, as moléculas formam-se a partir da interação de átomos por acaso. Por suas características químicas, césio e sódio jamais originariam uma molécula espontaneamente. (...)</p><p>Molécula criada em laboratório. Disponível em http://revistapesquisa.fapesp.br/. Adaptado.</p><p>Com base nas informações do texto e em seus conhecimentos, é correto afirmar que</p>",
+      "alternativas": [
+        "o Cs é um elemento químico radioativo e, devido a essa característica química, a molécula de NaCs não se formaria sem esse modo inovador, que estabiliza o decaimento.",
+        "o raio atômico do Na é maior que o do Cs, portanto, a sua energia de ionização também é maior. O esbarrão entre os átomos retira um elétron do Na, permitindo a ligação.",
+        "o terceiro laser usado no experimento serviu para retirar um nêutron do Cs, tornando-o um cátion e possibilitando a reação com o Na.",
+        "na natureza, com esses elementos se esbarrando por acaso, a tendência seria formar CsNa, e não NaCs, justificando o caráter inovador do experimento.",
+        "o Cs e o Na não formariam uma molécula espontaneamente, uma vez que ambos têm grande tendência a formarem cátions e ligações iônicas."
+      ],
+      "correta": 4,
+      "explicacao": "Césio e sódio são metais alcalinos: os dois têm energia de ionização baixa e tendem a perder elétrons e virar cátions. Nenhum quer ficar com o elétron do outro. A alternativa B erra: o Cs, muitos períodos abaixo, é bem maior que o Na. E um nêutron não tem carga — tirá-lo não forma cátion (C).",
+      "fonte": "Fuvest 2020 · 1ª fase · prova V · questão 3 (sem a numeração das linhas)"
+    },
+    {
+      "id": "av-raio-periodo",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>No 3º período, do sódio ao cloro, o raio atômico</p>",
+      "alternativas": [
+        "aumenta, porque aumenta o número de prótons.",
+        "diminui, porque o núcleo tem mais prótons e puxa com mais força os elétrons da mesma camada.",
+        "não muda, porque o número de camadas é o mesmo.",
+        "aumenta, porque aumenta o número de camadas."
+      ],
+      "correta": 1,
+      "explicacao": "No mesmo período, a camada mais externa é a mesma, e a carga do núcleo cresce: o átomo encolhe.",
+      "pontos": 1
+    },
+    {
+      "id": "av-ei-def",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Energia de ionização é a energia</p>",
+      "alternativas": [
+        "liberada quando um átomo ganha um elétron.",
+        "necessária para arrancar o elétron mais externo de um átomo isolado, no estado gasoso.",
+        "da ligação entre dois átomos.",
+        "que mantém prótons e nêutrons unidos no núcleo."
+      ],
+      "correta": 1,
+      "explicacao": "É o custo para formar o cátion a partir do átomo isolado.",
+      "pontos": 1
+    },
+    {
+      "id": "av-ei-maior",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual destes elementos tem a maior energia de ionização?</p>",
+      "alternativas": ["Potássio (K).", "Sódio (Na).", "Cloro (Cl).", "Argônio (Ar)."],
+      "correta": 3,
+      "explicacao": "A energia de ionização cresce para a direita e para cima. O argônio, gás nobre do 3º período, está à direita do cloro e acima do potássio: 1 521 kJ/mol.",
+      "pontos": 1
+    },
+    {
+      "id": "av-cloreto",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Comparando o átomo de cloro (Cl) com o íon cloreto (Cl⁻), é correto dizer que</p>",
+      "alternativas": [
+        "o íon cloreto é maior.",
+        "o íon cloreto é menor.",
+        "os dois têm o mesmo tamanho.",
+        "o íon cloreto tem menos prótons."
+      ],
+      "correta": 0,
+      "explicacao": "O ânion ganhou um elétron: mesma carga no núcleo, mais elétrons se repelindo. Ele fica maior.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que o raio atômico aumenta quando se desce um grupo?</p>",
+      "resposta": "Porque cada período acrescenta uma camada de elétrons: a camada mais externa fica mais longe do núcleo."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a energia de ionização diminui quando se desce um grupo?</p>",
+      "resposta": "Porque o elétron mais externo fica mais longe do núcleo, e as camadas internas atrapalham a atração: fica mais fácil arrancá-lo."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Coloque sódio, magnésio e alumínio em ordem decrescente de raio atômico e explique.</p>",
+      "resposta": "Na > Mg > Al. Os três estão no 3º período (mesma camada mais externa), e o número de prótons aumenta do sódio para o alumínio, puxando mais os elétrons."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Que relação existe entre energia de ionização baixa e reatividade de um metal?</p>",
+      "resposta": "Os metais reagem perdendo elétrons. Quanto menor a energia de ionização, mais fácil perder o elétron e, em geral, mais reativo é o metal — como os metais alcalinos."
+    }
+  ]
+}

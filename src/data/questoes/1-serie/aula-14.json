@@ -1,0 +1,114 @@
+{
+  "aula": "1-serie/aula-14",
+  "titulo": "Metais, ametais e gases nobres",
+  "questoes": [
+    {
+      "id": "praticar-classe",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Um elemento é sólido, brilhante, conduz bem a corrente elétrica e pode ser martelado até virar lâmina.</p><p>Ele provavelmente é</p>",
+      "alternativas": ["um metal.", "um ametal.", "um gás nobre.", "o hidrogênio."],
+      "correta": 0,
+      "explicacao": "Brilho, condutividade e maleabilidade são as marcas dos metais."
+    },
+    {
+      "id": "enem-2020-132",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Megaespetáculos com queima de grande quantidade de fogos de artifício em festas de final de ano são muito comuns no Brasil. Após a queima, grande quantidade de material particulado permanece suspensa no ar. Entre os resíduos, encontram-se compostos de sódio, potássio, bário, cálcio, chumbo, antimônio, cromo, além de percloratos e gases, como os dióxidos de nitrogênio e enxofre.</p><p>BRUNNING, A. <b>The Chemistry of Firework Pollution</b>. Disponível em: www.compoundchem.com. Acesso em: 1 dez. 2017 (adaptado).</p><p>Esses espetáculos promovem riscos ambientais, porque</p>",
+      "alternativas": [
+        "as substâncias resultantes da queima de fogos de artifício são inflamáveis.",
+        "os resíduos produzidos na queima de fogos de artifício ainda são explosivos.",
+        "o sódio e o potássio são os principais responsáveis pela toxicidade do produto da queima.",
+        "os produtos da queima contêm metais pesados e gases tóxicos que resultam em poluição atmosférica.",
+        "o material particulado gerado se deposita na superfície das folhas das plantas impedindo os processos de respiração celular."
+      ],
+      "correta": 3,
+      "explicacao": "Entre os resíduos estão compostos de metais pesados, como chumbo e cromo, e gases tóxicos, como os dióxidos de nitrogênio e de enxofre, que poluem o ar. As cores dos fogos vêm dos metais (Aula 9) — e alguns deles cobram um preço ambiental.",
+      "fonte": "ENEM 2020 · 2º dia · caderno azul · questão 132"
+    },
+    {
+      "id": "av-ametais",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>São todos ametais:</p>",
+      "alternativas": ["O, S e Cl.", "Na, Fe e Cu.", "He, Ne e Ar.", "Fe, O e He."],
+      "correta": 0,
+      "explicacao": "Oxigênio, enxofre e cloro ficam à direita da tabela e são ametais. Na, Fe e Cu são metais; He, Ne e Ar, gases nobres.",
+      "pontos": 1
+    },
+    {
+      "id": "av-nobres",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Os gases nobres quase não reagem porque</p>",
+      "alternativas": [
+        "são muito pesados.",
+        "têm a camada de valência completa.",
+        "não têm elétrons.",
+        "são metais."
+      ],
+      "correta": 1,
+      "explicacao": "Com 8 elétrons na camada de valência (2, no hélio), eles não têm tendência a ganhar, perder ou compartilhar elétrons.",
+      "pontos": 1
+    },
+    {
+      "id": "av-fio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Por que os fios elétricos são feitos de cobre, e não de enxofre?</p>",
+      "alternativas": [
+        "Porque o enxofre é mais caro.",
+        "Porque o cobre é um metal, que conduz bem a corrente e pode ser esticado em fios; o enxofre é um ametal, mau condutor e quebradiço.",
+        "Porque o enxofre é um gás à temperatura ambiente.",
+        "Porque o cobre é um gás nobre e não reage."
+      ],
+      "correta": 1,
+      "explicacao": "A escolha vem das propriedades: condutividade e ductilidade são dos metais.",
+      "pontos": 1
+    },
+    {
+      "id": "av-pilha",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Pilhas e baterias usadas devem ser levadas a pontos de coleta, e não jogadas no lixo comum, porque</p>",
+      "alternativas": [
+        "podem conter metais pesados tóxicos, como mercúrio, chumbo e cádmio.",
+        "são feitas de gases nobres que escapam.",
+        "pegam fogo em contato com o ar.",
+        "ocupam muito espaço no lixo."
+      ],
+      "correta": 0,
+      "explicacao": "Metais pesados contaminam solo e água e fazem mal à saúde mesmo em pouca quantidade.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Cite três propriedades dos metais.</p>",
+      "resposta": "Por exemplo: brilho, boa condução de calor e de corrente elétrica, maleabilidade e ductilidade; e, nas reações, a tendência a perder elétrons."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que se usa argônio dentro das lâmpadas incandescentes?</p>",
+      "resposta": "Porque o argônio é um gás nobre: não reage com o filamento de tungstênio, mesmo muito quente. Com oxigênio, o filamento queimaria."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O hidrogênio fica no grupo 1. Ele é um metal? Explique.</p>",
+      "resposta": "Não. É um gás e se liga a outros átomos de um jeito parecido com o dos ametais. Por isso é classificado à parte."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que o alumínio é uma boa escolha para latas de bebida?</p>",
+      "resposta": "Porque é um metal leve, maleável (vira chapa fina), não enferruja como o ferro e pode ser reciclado muitas vezes."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "aula": "1-serie/aula-18",
+  "titulo": "Eletronegatividade",
+  "questoes": [
+    {
+      "id": "praticar-oxigenio",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Numa ligação entre hidrogênio (2,20) e oxigênio (3,44), os elétrons compartilhados ficam mais perto</p>",
+      "alternativas": ["do hidrogênio.", "do oxigênio.", "exatamente no meio.", "do núcleo do hidrogênio, porque ele é menor."],
+      "correta": 1,
+      "explicacao": "O oxigênio é mais eletronegativo: puxa o par de elétrons para perto de si."
+    },
+    {
+      "id": "enem-2017-126",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>No ar que respiramos existem os chamados “gases inertes”. Trazem curiosos nomes gregos, que significam “o Novo”, “o Oculto”, “o Inativo”. E de fato são de tal modo inertes, tão satisfeitos em sua condição, que não interferem em nenhuma reação química, não se combinam com nenhum outro elemento e justamente por esse motivo ficaram sem ser observados durante séculos: só em 1962 um químico, depois de longos e engenhosos esforços, conseguiu forçar “o Estrangeiro” (o xenônio) a combinar-se fugazmente com o flúor ávido e vivaz, a façanha pareceu tão extraordinária que lhe foi conferido o Prêmio Nobel.</p><p>LEVI, P. <b>A tabela periódica</b>. Rio de Janeiro: Relume-Dumará, 1994 (adaptado).</p><p>Qual propriedade do flúor justifica sua escolha como reagente para o processo mencionado?</p>",
+      "alternativas": ["Densidade.", "Condutância.", "Eletronegatividade.", "Estabilidade nuclear.", "Temperatura de ebulição."],
+      "correta": 2,
+      "explicacao": "O flúor é o elemento mais eletronegativo: atrai elétrons com tanta força que consegue envolver até os elétrons de um gás nobre grande como o xenônio. Um detalhe para leitor atento: o texto é literário. Neil Bartlett, que fez a primeira reação do xenônio em 1962, recebeu muitos prêmios, mas nunca o Nobel.",
+      "fonte": "ENEM 2017 · 2º dia · caderno azul · questão 126"
+    },
+    {
+      "id": "enem-2023-121",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Os solos amazônicos, ricos em silicato, não são apropriados para o cultivo por serem incapazes de reter nutrientes. Contudo, descobertas arqueológicas têm demonstrado que os antigos habitantes da Amazônia dominavam a técnica de preparo de um insumo agrícola natural, denominado terra preta. Esse insumo era constituído principalmente de uma espécie de biocarvão (biochar) obtido da queima de matéria orgânica, como troncos de árvores, pedaços de ossos e esterco, capaz de manter um solo fértil por anos.</p><p>Admite-se que o efeito do biocarvão na fertilização do solo estava, em parte, relacionado à presença de grupos orgânicos do tipo carboxilato em sua superfície, carregados negativamente (—COO<sup>–</sup>). Esses grupos atraem íons positivos necessários como nutrientes, tais quais os provenientes do potássio (K), do cálcio (Ca) e do magnésio (Mg), além de micronutrientes, como zinco (Zn) e ferro (Fe). Essa ligação no solo fertilizado é predominantemente iônica, conforme ilustra a figura, em que M<sup>+</sup> representa os cátions metálicos. De acordo com a escala de Pauling, a eletronegatividade do elemento oxigênio é igual a 3,44.</p><p>[Na prova, a figura mostra o grupo carboxilato ligado a um cátion metálico M<sup>+</sup>.]</p><p>O quadro apresenta os valores de eletronegatividade desses cinco elementos metálicos.</p><table><thead><tr><th>Elemento</th><th>Eletronegatividade</th></tr></thead><tbody><tr><td>K</td><td>0,82</td></tr><tr><td>Ca</td><td>1,00</td></tr><tr><td>Mg</td><td>1,31</td></tr><tr><td>Zn</td><td>1,65</td></tr><tr><td>Fe</td><td>1,83</td></tr></tbody></table><p>MICHALOVIC, M. Ancient Soil Chemists of the Amazon. <b>ChemMatters</b>, fev. 2009 (adaptado).</p><p>O cátion que resultará em uma interação de maior caráter iônico com o ânion carboxilato será aquele proveniente do elemento</p>",
+      "alternativas": ["potássio.", "cálcio.", "magnésio.", "zinco.", "ferro."],
+      "correta": 0,
+      "explicacao": "Quanto maior a diferença de eletronegatividade entre os dois átomos ligados, mais a ligação se parece com uma ligação iônica. O oxigênio tem 3,44; o potássio, o menor valor da tabela (0,82): a diferença é a maior, 2,62.",
+      "fonte": "ENEM 2023 · 2º dia · caderno azul · questão 121",
+      "pontos": 1
+    },
+    {
+      "id": "av-en-def",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Eletronegatividade é</p>",
+      "alternativas": [
+        "a energia para arrancar o elétron mais externo de um átomo.",
+        "a tendência de um átomo atrair para si os elétrons de uma ligação.",
+        "o tamanho do átomo.",
+        "a carga elétrica do núcleo."
+      ],
+      "correta": 1,
+      "explicacao": "Eletronegatividade mede o \"puxão\" sobre os elétrons de uma ligação.",
+      "pontos": 1
+    },
+    {
+      "id": "av-en-tendencia",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Na tabela periódica, sem contar os gases nobres, a eletronegatividade em geral</p>",
+      "alternativas": [
+        "aumenta para a esquerda e para baixo.",
+        "aumenta para a direita e para cima.",
+        "é igual em todo o período.",
+        "aumenta só descendo o grupo."
+      ],
+      "correta": 1,
+      "explicacao": "Átomos menores, à direita e em cima, puxam mais os elétrons. O máximo é o flúor.",
+      "pontos": 1
+    },
+    {
+      "id": "av-metalico",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual destes elementos tem o maior caráter metálico?</p>",
+      "alternativas": ["Flúor (F).", "Oxigênio (O).", "Sódio (Na).", "Césio (Cs)."],
+      "correta": 3,
+      "explicacao": "O caráter metálico cresce para a esquerda e para baixo: o césio, no grupo 1 e no 6º período, perde elétrons com mais facilidade que o sódio.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que o flúor é o elemento mais eletronegativo?</p>",
+      "resposta": "Porque é um átomo pequeno (2º período), com a camada de valência quase completa (7 elétrons) e perto do núcleo: atrai os elétrons de uma ligação com muita força."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre eletronegatividade e afinidade eletrônica?</p>",
+      "resposta": "A eletronegatividade fala da atração sobre os elétrons de uma ligação entre dois átomos. A afinidade eletrônica é a energia liberada quando um átomo isolado, gasoso, ganha um elétron."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Numa ligação entre H e Cl, para que lado ficam os elétrons? Por quê?</p>",
+      "resposta": "Mais perto do cloro, que é mais eletronegativo (3,16) que o hidrogênio (2,20)."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Monte o mapa: para onde aumentam, na tabela, o raio atômico, a energia de ionização e a eletronegatividade?</p>",
+      "resposta": "Raio atômico: para baixo e para a esquerda. Energia de ionização e eletronegatividade: para cima e para a direita."
+    }
+  ]
+}

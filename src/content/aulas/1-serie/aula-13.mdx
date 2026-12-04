@@ -1,0 +1,135 @@
+---
+titulo: Como a tabela se organiza
+numero: 13
+serie: 1-serie
+tema: tabela-periodica
+habilidade: EM13CNT307
+duracao: 50
+resumo: A ideia de Mendeleev, a ordem pelo número atômico, os períodos e os grupos — e como ler a casa de um elemento.
+gancho: Como Mendeleev deixou lugares vazios na tabela — e acertou o que ia aparecer neles?
+proxima:
+  pergunta: Por que o balão de festa que sobe é cheio de hélio, e não de hidrogênio, que é ainda mais leve?
+  tema: Metais, ametais e gases nobres
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Elemento from '../../../components/Elemento.astro';
+import TabelaPeriodica from '../../../components/TabelaPeriodica.astro';
+import Periodicidade from '../../../cenas/Periodicidade.astro';
+
+<p class="lead">A tabela periódica parece um quadro para decorar. Não é: é um mapa. Quem sabe ler o mapa adivinha o comportamento de um elemento só pelo lugar que ele ocupa.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar como Mendeleev organizou os elementos e previu elementos ainda desconhecidos
+- Descrever a organização atual da tabela: número atômico, períodos e grupos
+- Localizar um elemento e ler as informações da casa dele
+</Caixa>
+
+## O gancho
+
+Em 1869, os químicos conheciam cerca de 60 elementos. O russo Dmitri Mendeleev arrumou todos numa tabela e fez uma coisa estranha: deixou casas **vazias**.
+
+E foi além. Disse como seriam os elementos que iam ocupar aquelas casas — a massa, a densidade, com quem reagiriam. Anos depois, eles apareceram. E batiam com a previsão.
+
+<Nota>Prever um elemento que ninguém nunca viu, só olhando para uma tabela? Parece truque de mágica. No fim da aula você vai saber fazer o mesmo raciocínio.</Nota>
+
+## O que se repete
+
+<Caixa tipo="definicao">
+Pondo os elementos em ordem, as propriedades voltam a aparecer em intervalos regulares. Essa repetição é a <mark>**periodicidade**</mark> — e é ela que dá nome à tabela.
+</Caixa>
+
+<Periodicidade />
+
+<Nota>É como o calendário: a cada sete dias, volta a segunda-feira. Na tabela, a cada período, volta um metal que reage com a água, um elemento que forma sal, um gás que não reage com nada.</Nota>
+
+## A aposta de Mendeleev
+
+<Caixa tipo="dia" rotulo="Como ele fez">
+Mendeleev pôs os elementos em ordem de **massa atômica** e colocou os que se pareciam na mesma coluna. Quando a sequência não fechava, ele preferiu deixar um buraco a forçar um elemento num lugar errado.
+
+Para cada buraco, ele previu as propriedades olhando os vizinhos de cima e de baixo. Chamou os desconhecidos de eka-alumínio, eka-boro e eka-silício ("eka" quer dizer "um", em sânscrito: um lugar abaixo).
+</Caixa>
+
+<div class="tw">
+
+| | Previsto por Mendeleev (eka-silício) | Medido no germânio, descoberto em 1886 |
+| --- | --- | --- |
+| Massa atômica | cerca de 72 | 72,3 |
+| Densidade | 5,5 g/cm³ | 5,47 g/cm³ |
+
+</div>
+
+<Caixa tipo="cuidado">
+Os outros dois também apareceram: o gálio em 1875 (era o eka-alumínio) e o escândio em 1879 (o eka-boro). Mendeleev viu as três previsões se confirmarem ainda em vida.
+</Caixa>
+
+## Número atômico
+
+<Caixa tipo="definicao">
+Em 1913, o inglês Henry Moseley, com experimentos de raios X, mostrou que a ordem certa é pelo <mark>**número atômico**</mark> (Z), o número de prótons da Aula 10. Hoje, a tabela segue a ordem crescente de Z.
+</Caixa>
+
+<Caixa tipo="cuidado">
+Massa e número atômico quase sempre crescem juntos — quase. O telúrio (Z = 52, massa 127,6) vem antes do iodo (Z = 53, massa 126,9). Mendeleev já tinha invertido os dois porque as propriedades pediam. Moseley mostrou que ele estava certo.
+</Caixa>
+
+## Períodos e grupos
+
+<Caixa tipo="definicao">
+O <mark class="azul">**período**</mark> é uma linha horizontal: são 7.
+
+O <mark class="verde">**grupo**</mark>, ou **família**, é uma coluna: são 18. Elementos do mesmo grupo têm propriedades químicas parecidas.
+</Caixa>
+
+<TabelaPeriodica modo="posicao" titulo="Ache o elemento" destaque={['Li', 'Na', 'K', 'Rb', 'Cs', 'Fr']} />
+
+<Caixa tipo="dia" rotulo="A numeração antiga">
+Muitos livros e provas ainda usam outra numeração: **1A, 2A, 3A até 8A** para os grupos 1, 2 e 13 a 18, e **B** para os grupos do meio (3 a 12). O grupo 17 é o 7A; o 18 é o 8A. Saber as duas evita susto na prova.
+</Caixa>
+
+<Quiz aula="1-serie/aula-13" id="praticar-enxofre" />
+
+## Lendo a casa
+
+<Caixa tipo="dia">
+Cada quadradinho traz, no mínimo, o **símbolo**, o **nome**, o **número atômico** e a **massa atômica** do elemento. Toque num elemento da tabela acima: aparece tudo isso e mais um pouco.
+</Caixa>
+
+<Elemento z={26} simbolo="Fe" nome="Ferro">
+- Número atômico: 26
+- Massa atômica: 55,85
+- 4º período, grupo 8
+- O metal do minério que chega de trem ao Porto de Tubarão, em Vitória
+</Elemento>
+
+<Nota>Massa atômica com vírgula? É uma média: o ferro da natureza é uma mistura de isótopos (Aula 10), e a média sai quebrada.</Nota>
+
+## O mapa da aula
+
+<div class="tw">
+
+| Ideia | O que quer dizer |
+| --- | --- |
+| **Periodicidade** | as propriedades se repetem quando os elementos estão em ordem |
+| **Mendeleev (1869)** | ordenou por massa, agrupou por semelhança e deixou buracos para o que faltava |
+| **Moseley (1913)** | a ordem certa é pelo número atômico |
+| **Período** | linha horizontal (7 períodos) |
+| **Grupo ou família** | coluna (18 grupos); mesmo grupo, propriedades parecidas |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Como Mendeleev previu o que não via?">
+Pela periodicidade. Se as propriedades se repetem em ordem, um buraco na tabela é um elemento que falta — e as propriedades dele ficam "entre" as dos vizinhos. O eka-silício tinha de ser parecido com o silício, em cima, e com o estanho, embaixo. Foi o que o germânio mostrou ser.
+</Caixa>
+
+<Nota>Uma boa teoria não só explica o que já se sabe: ela arrisca previsões que podem dar errado. A tabela de Mendeleev arriscou — e acertou.</Nota>
+
+<Verificacao aula="1-serie/aula-13" />
+
+<Quiz aula="1-serie/aula-13" id="fuvest-2022-14" rotulo="Agora uma da Fuvest" />

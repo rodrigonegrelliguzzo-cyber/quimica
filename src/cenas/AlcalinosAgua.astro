@@ -1,0 +1,29 @@
+---
+// Lítio, sódio e potássio (grupo 1) em água: os três reagem do mesmo jeito, soltando gás hidrogênio.
+// Descendo o grupo, a reação fica mais forte; o potássio chega a pegar fogo, com chama lilás.
+import Cena from '../components/Cena.astro';
+const copos = [{ x: 100, s: 'Li', n: 3 }, { x: 300, s: 'Na', n: 7 }, { x: 500, s: 'K', n: 12 }];
+---
+<Cena nome="alcalinos" viewBox="0 0 600 258" duracao={4000}
+  rotulo="Três copos com água. Um pedaço de lítio solta poucas bolhas, o sódio solta muitas e se move rápido, e o potássio solta ainda mais e pega fogo com chama lilás."
+  legenda="Mesma família, mesma reação — mais forte quanto mais embaixo.">
+  {copos.map((c, k) => (
+    <g>
+      <rect x={c.x - 70} y="120" width="140" height="90" fill="#5bc8f5" fill-opacity=".35" />
+      <path d={`M ${c.x - 74} 70 L ${c.x - 70} 206 Q ${c.x - 70} 214 ${c.x - 62} 214 L ${c.x + 62} 214 Q ${c.x + 70} 214 ${c.x + 70} 206 L ${c.x + 74} 70`} class="ink" style="stroke-width:3.5" fill="none" />
+      <g data-el={`pedaco${k}`} data-x={c.x}>
+        <rect x={c.x - 13} y="112" width="26" height="12" rx="3" fill="#c7ccd2" stroke="#16324f" stroke-width="2" />
+      </g>
+      {Array.from({ length: c.n }, (_, j) => (
+        <circle data-el={`b${k}-${j}`} cx={c.x - 20 + ((j * 37) % 40)} cy="118" r={2.5 + (j % 3)} fill="#fff" stroke="#16324f" stroke-width="1.2" opacity="0" />
+      ))}
+      <text x={c.x} y="246" text-anchor="middle" class="txt" font-size="24">{c.s}</text>
+    </g>
+  ))}
+  <g data-el="chama" opacity="0">
+    <path d="M 500 108 C 484 86 494 72 490 52 C 506 66 520 82 512 108 Z" fill="#c9a0ff" stroke="#7b4bd0" stroke-width="2" />
+  </g>
+  <text x="300" y="26" text-anchor="middle" class="txt" font-size="21">descendo o grupo 1: reação cada vez mais forte</text>
+  <path d="M 70 44 L 540 44" stroke="#e8743b" stroke-width="4" stroke-linecap="round" />
+  <path d="M 528 36 L 542 44 L 528 52" stroke="#e8743b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</Cena>

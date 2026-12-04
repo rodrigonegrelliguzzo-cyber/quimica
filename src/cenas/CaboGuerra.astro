@@ -1,0 +1,29 @@
+---
+// Eletronegatividade como cabo de guerra: o par de elétrons da ligação fica no meio entre dois H,
+// puxa um pouco para o Cl e bastante para o F (o mais eletronegativo).
+import Cena from '../components/Cena.astro';
+const pares = [
+  { a: 'H', b: 'H', y: 46, desloc: 0, en: '2,20 × 2,20' },
+  { a: 'H', b: 'Cl', y: 128, desloc: 22, en: '2,20 × 3,16' },
+  { a: 'H', b: 'F', y: 210, desloc: 44, en: '2,20 × 3,98' },
+];
+---
+<Cena nome="cabo" viewBox="0 0 600 252" duracao={5200}
+  rotulo="Três ligações: entre dois hidrogênios, o par de elétrons fica no meio; entre hidrogênio e cloro, o par vai um pouco para o cloro; entre hidrogênio e flúor, o par vai bem para perto do flúor."
+  legenda="Quem é mais eletronegativo puxa o par de elétrons para perto.">
+  {pares.map((p, i) => (
+    <g>
+      <circle cx="170" cy={p.y} r="30" fill="#f4f4f4" stroke="#16324f" stroke-width="2.5" />
+      <text x="170" y={p.y + 8} text-anchor="middle" font-size="24" font-weight="700" fill="#16324f">{p.a}</text>
+      <circle cx="330" cy={p.y} r={p.b === 'H' ? 30 : 36} fill={p.b === 'F' ? '#cfeea0' : p.b === 'Cl' ? '#cfeea0' : '#f4f4f4'} stroke="#16324f" stroke-width="2.5" />
+      <text x="330" y={p.y + 8} text-anchor="middle" font-size="24" font-weight="700" fill="#16324f">{p.b}</text>
+      <g data-el={`par${i}`} data-d={p.desloc} transform={`translate(${p.desloc},0)`}>
+        <circle cx="244" cy={p.y - 7} r="6" fill="#2f86c9" stroke="#16324f" stroke-width="1.5" />
+        <circle cx="256" cy={p.y + 7} r="6" fill="#2f86c9" stroke="#16324f" stroke-width="1.5" />
+      </g>
+      <text x="390" y={p.y + 7} class="txt-soft" font-size="19">{p.en}</text>
+    </g>
+  ))}
+  <text x="20" y="20" class="txt-soft" font-size="19">par de elétrons</text>
+  <text data-el="r-fim" x="580" y="244" text-anchor="end" class="txt-ok" font-size="22" opacity="0">o flúor puxa mais</text>
+</Cena>

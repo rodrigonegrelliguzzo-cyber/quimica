@@ -1,0 +1,31 @@
+---
+// Raio atômico: descendo o grupo 1 (Li, Na, K) o átomo cresce — ganha camadas. Atravessando o
+// 3º período (Na → Cl) ele encolhe — o núcleo tem mais prótons e puxa a mesma camada com mais força.
+// Tamanhos proporcionais ao raio atômico calculado (pm), escala 0,16 unidade por pm.
+import Cena from '../components/Cena.astro';
+const k = 0.16;
+const coluna = [{ s: 'Li', r: 167, y: 44 }, { s: 'Na', r: 190, y: 110 }, { s: 'K', r: 243, y: 191 }];
+const linha = [['Na', 190], ['Mg', 145], ['Al', 118], ['Si', 111], ['P', 98], ['S', 88], ['Cl', 79]] as const;
+---
+<Cena nome="raio" viewBox="0 0 600 262" duracao={6000}
+  rotulo="À esquerda, lítio, sódio e potássio, um embaixo do outro: o átomo fica maior a cada período. À direita, do sódio ao cloro, no mesmo período: o átomo fica menor da esquerda para a direita."
+  legenda="Desce o grupo: cresce. Anda para a direita no período: encolhe.">
+  <text x="70" y="24" text-anchor="middle" class="txt" font-size="20">grupo 1</text>
+  {coluna.map((a, i) => (
+    <g data-el={`c${i}`} opacity="0">
+      <circle cx="70" cy={a.y + 14} r={a.r * k} fill="#ffd2a1" fill-opacity=".7" stroke="#16324f" stroke-width="2" />
+      <text x="70" y={a.y + 21} text-anchor="middle" font-size="20" font-weight="700" fill="#16324f">{a.s}</text>
+    </g>
+  ))}
+  <path data-el="seta-desce" d="M 140 40 L 140 230 M 130 216 L 140 232 L 150 216" stroke="#e8743b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+  <text data-el="t-desce" x="150" y="140" class="txt halo" font-size="20" opacity="0">cresce</text>
+  <text x="400" y="24" text-anchor="middle" class="txt" font-size="20">3º período</text>
+  {linha.map(([s, r], i) => (
+    <g data-el={`l${i}`} opacity="0">
+      <circle cx={250 + i * 54} cy="110" r={r * k} fill="#bfdcf7" fill-opacity=".8" stroke="#16324f" stroke-width="2" />
+      <text x={250 + i * 54} y="117" text-anchor="middle" font-size="19" font-weight="700" fill="#16324f">{s}</text>
+    </g>
+  ))}
+  <path data-el="seta-anda" d="M 230 180 L 584 180 M 570 170 L 586 180 L 570 190" stroke="#2f86c9" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+  <text data-el="t-anda" x="415" y="214" text-anchor="middle" class="txt halo" font-size="20" opacity="0">encolhe: mais prótons puxando</text>
+</Cena>

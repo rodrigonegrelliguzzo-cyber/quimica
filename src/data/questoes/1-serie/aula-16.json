@@ -1,0 +1,108 @@
+{
+  "aula": "1-serie/aula-16",
+  "titulo": "Configuração eletrônica e posição",
+  "questoes": [
+    {
+      "id": "praticar-manganes",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Um átomo neutro tem a distribuição 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁵.</p><p>Ele está</p>",
+      "alternativas": [
+        "no 4º período, no grupo 7 e no bloco d.",
+        "no 3º período, no grupo 5 e no bloco d.",
+        "no 4º período, no grupo 2 e no bloco s.",
+        "no 5º período, no grupo 7 e no bloco p."
+      ],
+      "correta": 0,
+      "explicacao": "Quatro camadas: 4º período. O último elétron entrou no 3d: bloco d. Grupo = 2 + 5 = 7. São 25 elétrons: é o manganês."
+    },
+    {
+      "id": "fuvest-2018-16",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>[Na prova, a questão traz uma tabela periódica. Use a tabela desta aula.]</p><p>Analise a tabela periódica e as seguintes afirmações a respeito do elemento químico enxofre (S):</p><p>I. Tem massa atômica maior do que a do selênio (Se).<br>II. Pode formar com o hidrogênio um composto molecular de fórmula H<sub>2</sub>S.<br>III. A energia necessária para remover um elétron da camada mais externa do enxofre é maior do que para o sódio (Na).<br>IV. Pode formar com o sódio (Na) um composto iônico de fórmula Na<sub>3</sub>S.</p><p>São corretas apenas as afirmações</p>",
+      "alternativas": ["I e II.", "I e III.", "II e III.", "II e IV.", "III e IV."],
+      "correta": 2,
+      "explicacao": "I é falsa: o selênio fica logo abaixo do enxofre, no mesmo grupo, e é mais pesado. IV é falsa: o enxofre (grupo 16, 6 elétrons de valência) ganha 2 elétrons e vira S²⁻; o sódio perde 1 e vira Na⁺; são precisos dois Na⁺ para cada S²⁻: Na₂S. Só sobra a alternativa C. II é verdadeira (cada H contribui com um elétron para o S completar 8) e III também: arrancar um elétron do enxofre custa mais que do sódio — a energia de ionização, assunto da próxima aula.",
+      "fonte": "Fuvest 2018 · 1ª fase · questão 16"
+    },
+    {
+      "id": "av-arsenio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um átomo neutro tem os elétrons distribuídos assim: K = 2, L = 8, M = 18, N = 5. Ele está</p>",
+      "alternativas": [
+        "no 4º período e no grupo 15.",
+        "no 5º período e no grupo 4.",
+        "no 4º período e no grupo 5.",
+        "no 18º período e no grupo 4."
+      ],
+      "correta": 0,
+      "explicacao": "Quatro camadas: 4º período. Camada de valência com 5 elétrons (4s² 4p³): grupo 10 + 5 = 15. É o arsênio (Z = 33).",
+      "pontos": 1
+    },
+    {
+      "id": "av-transicao",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Os metais de transição, como ferro, cobre e zinco, são os elementos do bloco</p>",
+      "alternativas": ["s.", "p.", "d.", "f."],
+      "correta": 2,
+      "explicacao": "Grupos 3 a 12: o último elétron entra num subnível d.",
+      "pontos": 1
+    },
+    {
+      "id": "av-representativos",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>São todos elementos representativos:</p>",
+      "alternativas": ["Na, Cl e O.", "Fe, Cu e Zn.", "La, Ce e U.", "Fe, Na e U."],
+      "correta": 0,
+      "explicacao": "Sódio (bloco s), cloro e oxigênio (bloco p) são representativos. Fe, Cu e Zn são de transição; La, Ce e U, de transição interna.",
+      "pontos": 1
+    },
+    {
+      "id": "av-terras-raras",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>As terras-raras das areias monazíticas de Guarapari, como o cério e o neodímio, ficam na tabela</p>",
+      "alternativas": [
+        "no bloco f, na série dos lantanídeos.",
+        "no grupo 1, com os metais alcalinos.",
+        "no grupo 18, com os gases nobres.",
+        "no bloco p, com os halogênios."
+      ],
+      "correta": 0,
+      "explicacao": "Cério e neodímio são lantanídeos: transição interna, bloco f, numa das duas linhas de baixo.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual é a relação entre o período de um elemento e a distribuição dos elétrons dele?</p>",
+      "resposta": "O período é o número de camadas ocupadas pelos elétrons."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que o bloco d só aparece a partir do 4º período?</p>",
+      "resposta": "Porque, na ordem de energia, o primeiro subnível d (o 3d) só recebe elétrons depois do 4s. Os primeiros elementos que preenchem o 3d estão no 4º período."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Localize o cálcio (Z = 20) na tabela usando a distribuição eletrônica: período, grupo e bloco.</p>",
+      "resposta": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s²: quatro camadas (4º período), 2 elétrons de valência (grupo 2), último elétron no s (bloco s)."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que são lantanídeos e actinídeos, e onde eles ficam na tabela?</p>",
+      "resposta": "São os elementos de transição interna, do bloco f. Ficam nas duas linhas de baixo da tabela, que pertencem ao 6º período (lantanídeos) e ao 7º período (actinídeos)."
+    }
+  ]
+}

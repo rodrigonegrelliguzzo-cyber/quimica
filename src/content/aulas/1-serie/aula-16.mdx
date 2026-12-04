@@ -1,0 +1,134 @@
+---
+titulo: Configuração eletrônica e posição
+numero: 16
+serie: 1-serie
+tema: tabela-periodica
+habilidade: EM13CNT307
+duracao: 50
+resumo: Como a distribuição eletrônica dá o período, o grupo e o bloco de um elemento; elementos representativos, de transição e de transição interna.
+gancho: Por que a tabela tem esse formato, com um degrau no meio e duas linhas soltas embaixo?
+proxima:
+  pergunta: Por que o potássio reage com a água com mais violência que o sódio?
+  tema: Raio atômico e energia de ionização
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Distribuicao from '../../../components/Distribuicao.astro';
+import TabelaPeriodica from '../../../components/TabelaPeriodica.astro';
+import BlocosTabela from '../../../cenas/BlocosTabela.astro';
+
+<p class="lead">O formato da tabela não é capricho de quem desenhou: ele sai direto da distribuição eletrônica que você aprendeu na Aula 12. Quem sabe distribuir elétrons sabe achar qualquer elemento.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Achar o período e o grupo de um elemento a partir da distribuição eletrônica
+- Reconhecer os blocos s, p, d e f e onde ficam na tabela
+- Diferenciar elementos representativos, de transição e de transição interna
+</Caixa>
+
+## O gancho
+
+Olhe de novo para a tabela. Ela não é um retângulo. As duas primeiras colunas são altas; depois vem um **degrau**, e o miolo só começa no 4º período; à direita, seis colunas sobem de novo. E, embaixo de tudo, duas linhas soltas, como se tivessem sobrado.
+
+<Nota>Parece que alguém desenhou com pressa. Na verdade, cada pedaço desse desenho tem um motivo — e o motivo são os elétrons.</Nota>
+
+## Período e camadas
+
+<Caixa tipo="definicao">
+O <mark class="azul">**período**</mark> de um elemento é o número de camadas que os elétrons dele ocupam.
+</Caixa>
+
+<Caixa tipo="dia" rotulo="Exemplo">
+Sódio (Z = 11): 1s² 2s² 2p⁶ 3s¹ — camadas K, L e M. São três camadas: **3º período**.
+</Caixa>
+
+## Grupo e valência
+
+<Caixa tipo="definicao">
+Nos grupos 1, 2 e 13 a 18, o <mark class="verde">**grupo**</mark> sai dos elétrons da camada de valência: nos grupos 1 e 2, é o próprio número; nos grupos 13 a 18, é 10 mais esse número (Aula 15).
+</Caixa>
+
+<Caixa tipo="dia" rotulo="Exemplo">
+Cloro (Z = 17): 1s² 2s² 2p⁶ 3s² 3p⁵ — camada de valência M, com 2 + 5 = 7 elétrons. Grupo 10 + 7 = **17**, no 3º período.
+</Caixa>
+
+## Os blocos
+
+<Caixa tipo="definicao">
+O <mark>**bloco**</mark> de um elemento é o subnível que recebe o último elétron, na ordem do diagrama de Pauling: s, p, d ou f.
+</Caixa>
+
+<BlocosTabela />
+
+<Caixa tipo="dia" rotulo="Onde fica cada bloco">
+**Bloco s**: grupos 1 e 2, mais o hélio. **Bloco p**: grupos 13 a 18. **Bloco d**: grupos 3 a 12, no meio. **Bloco f**: as duas linhas de baixo, os lantanídeos e os actinídeos.
+
+No bloco d, o grupo também tem conta: 2 + os elétrons do subnível d. O ferro termina em 4s² 3d⁶: grupo 2 + 6 = **8**.
+</Caixa>
+
+<TabelaPeriodica modo="blocos" titulo="Os blocos da tabela" z={26} />
+
+## Representativos e de transição
+
+<Caixa tipo="definicao">
+Os <mark>**elementos representativos**</mark> são os dos blocos s e p (grupos 1, 2 e 13 a 18). Os **elementos de transição** são os do bloco d (grupos 3 a 12). Os de **transição interna** são os do bloco f: lantanídeos e actinídeos.
+</Caixa>
+
+<Distribuicao posicao z={17} />
+
+<Nota>Teste o distribuidor: escolha um número atômico, descubra o lugar dele na tabela e confira tocando no elemento na tabela de cima.</Nota>
+
+<Caixa tipo="praticar" rotulo="Ache o elemento">
+Um átomo neutro tem a distribuição 1s² 2s² 2p⁶ 3s² 3p⁴. Em que período, grupo e bloco ele está? Que elemento é?
+
+<details>
+<summary>Ver resposta</summary>
+
+Três camadas: **3º período**. Valência 3s² 3p⁴: 6 elétrons, grupo 10 + 6 = **16**. Último elétron no p: **bloco p**. São 16 elétrons, então Z = 16: é o **enxofre**.
+
+</details>
+</Caixa>
+
+<Quiz aula="1-serie/aula-16" id="praticar-manganes" />
+
+## Terras-raras no ES
+
+<Caixa tipo="dia">
+As areias escuras de Guarapari são areias **monazíticas**: têm monazita, um mineral com elementos do bloco f — as terras-raras, como cério e neodímio (lantanídeos), e o tório (actinídeo). Pesquisas da Ufes mediram terras-raras, tório e urânio nas areias da praia de Meaípe.
+
+A radioatividade natural que deu fama à "Cidade Saúde" vem de elementos do bloco f, como o tório.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Para que servem as terras-raras">
+O neodímio, por exemplo, entra nos ímãs permanentes mais fortes que se fabricam, usados em motores de carros elétricos, turbinas eólicas e fones de ouvido. Por isso as terras-raras viraram assunto de energia limpa — e de disputa entre países.
+</Caixa>
+
+## O mapa da aula
+
+<div class="tw">
+
+| Pergunta | Como responder pela distribuição |
+| --- | --- |
+| **Período?** | número de camadas ocupadas |
+| **Bloco?** | subnível do último elétron (s, p, d ou f) |
+| **Grupo (blocos s e p)?** | grupos 1 e 2: elétrons de valência; grupos 13 a 18: 10 + elétrons de valência |
+| **Grupo (bloco d)?** | 2 + elétrons do subnível d |
+| **Representativo?** | blocos s e p; transição: bloco d; transição interna: bloco f |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que a tabela tem esse formato?">
+Cada bloco tem tantas colunas quantos elétrons cabem no subnível: **2** no s, **6** no p, **10** no d, **14** no f.
+
+O degrau existe porque o subnível 3d só enche depois do 4s (Aula 12): o bloco d só aparece a partir do 4º período. E o bloco f, com 14 colunas, deixaria a tabela larga demais — por isso as duas linhas vão para baixo. Elas pertencem ao 6º e ao 7º período.
+</Caixa>
+
+<Nota>A tabela é a distribuição eletrônica desenhada. Quem decorou a ordem de Pauling acabou de ganhar um mapa de brinde.</Nota>
+
+<Verificacao aula="1-serie/aula-16" />
+
+<Quiz aula="1-serie/aula-16" id="fuvest-2018-16" rotulo="Agora uma da Fuvest" />

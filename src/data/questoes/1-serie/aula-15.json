@@ -1,0 +1,104 @@
+{
+  "aula": "1-serie/aula-15",
+  "titulo": "As famílias da tabela",
+  "questoes": [
+    {
+      "id": "praticar-sete",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Um elemento tem 7 elétrons na camada de valência. Ele pertence à família dos</p>",
+      "alternativas": ["metais alcalinos.", "calcogênios.", "halogênios.", "gases nobres."],
+      "correta": 2,
+      "explicacao": "7 elétrons de valência: grupo 17, os halogênios."
+    },
+    {
+      "id": "fuvest-2021-81",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O meme abaixo brinca com conceitos de química em um jogo popular, cujo objetivo é que os jogadores descubram o impostor entre os tripulantes de naves e estações espaciais. Nele um dos elementos é considerado o impostor por sua característica química diferente.</p><p>[Na prova, o meme mostra como tripulantes os elementos da coluna 1 da tabela periódica: H, Li, Na, K, Rb, Cs e Fr.]</p><p>Nesse contexto, é correto afirmar que o impostor seria o elemento:</p>",
+      "alternativas": [
+        "H, por ser um elemento com grande tendência a fazer ligação covalente em uma família com tendência a fazer ligação iônica.",
+        "Na, por ser o único que pode ser obtido em sua forma metálica, ao contrário dos demais membros da família, que formam apenas óxidos.",
+        "K, por ter raio atômico atipicamente grande, sendo maior do que os elementos abaixo dele na tabela periódica.",
+        "Cs, por pertencer à família 2 da tabela periódica, enquanto os demais pertencem à 1, formando cátions +2.",
+        "Fr, por reagir violentamente com a água, devido ao seu pequeno raio atômico, liberando muito calor, diferentemente dos demais elementos da família."
+      ],
+      "correta": 0,
+      "explicacao": "O hidrogênio está no grupo 1, mas não é metal alcalino: em vez de perder o elétron e virar cátion, como Li, Na e K, ele costuma compartilhar elétrons (ligação covalente, assunto do próximo tema). Os metais alcalinos tendem a perder o elétron e formar ligações iônicas.",
+      "fonte": "Fuvest 2021 · 1ª fase · questão 81 (sem a imagem do meme)"
+    },
+    {
+      "id": "av-sodio-potassio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O sódio e o potássio reagem de modo parecido com a água porque</p>",
+      "alternativas": [
+        "têm a mesma massa atômica.",
+        "pertencem à mesma família e têm 1 elétron na camada de valência.",
+        "são gases nobres.",
+        "têm o mesmo número de prótons."
+      ],
+      "correta": 1,
+      "explicacao": "Ambos são metais alcalinos (grupo 1): 1 elétron de valência, que perdem com facilidade.",
+      "pontos": 1
+    },
+    {
+      "id": "av-halogenio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Os halogênios tendem a formar íons de carga</p>",
+      "alternativas": ["1+.", "2+.", "1−.", "2−."],
+      "correta": 2,
+      "explicacao": "Com 7 elétrons de valência, ganham 1 elétron e ficam com carga 1−.",
+      "pontos": 1
+    },
+    {
+      "id": "av-calcio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O cálcio, presente no mármore e nos ossos, pertence à família dos</p>",
+      "alternativas": ["metais alcalinos.", "metais alcalinoterrosos.", "calcogênios.", "halogênios."],
+      "correta": 1,
+      "explicacao": "O cálcio está no grupo 2: metais alcalinoterrosos.",
+      "pontos": 1
+    },
+    {
+      "id": "av-oxigenio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O oxigênio tem 6 elétrons na camada de valência. Ele está no grupo</p>",
+      "alternativas": ["2.", "6.", "16.", "18."],
+      "correta": 2,
+      "explicacao": "Nos grupos 13 a 18, grupo = 10 + elétrons de valência: 10 + 6 = 16 (6A, calcogênios).",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que os elementos de uma mesma família se comportam de modo parecido?</p>",
+      "resposta": "Porque têm o mesmo número de elétrons na camada de valência, que é a camada que participa das reações."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Dê o nome das famílias dos grupos 1, 2, 16, 17 e 18.</p>",
+      "resposta": "Grupo 1: metais alcalinos; 2: metais alcalinoterrosos; 16: calcogênios; 17: halogênios; 18: gases nobres."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O hidrogênio está no grupo 1. Por que ele não é considerado metal alcalino?</p>",
+      "resposta": "Porque, apesar de ter 1 elétron de valência, ele é um gás e não se comporta como os metais alcalinos: costuma compartilhar elétrons em vez de perder o elétron e virar cátion."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que os halogênios são chamados de \"formadores de sal\"?</p>",
+      "resposta": "Porque, combinados com metais, formam sais — por exemplo, o cloro com o sódio forma o cloreto de sódio, o sal de cozinha."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "aula": "1-serie/aula-13",
+  "titulo": "Como a tabela se organiza",
+  "questoes": [
+    {
+      "id": "praticar-enxofre",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Use a tabela acima. O enxofre (S, Z = 16) está</p>",
+      "alternativas": ["no período 3 e no grupo 16.", "no período 16 e no grupo 3.", "no período 2 e no grupo 16.", "no período 3 e no grupo 6."],
+      "correta": 0,
+      "explicacao": "Linha 3, coluna 16. Período é a linha; grupo é a coluna. Na numeração antiga, o grupo 16 é o 6A."
+    },
+    {
+      "id": "fuvest-2022-14",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O quadrinho a seguir mostra uma paródia entre situações cotidianas e descobertas científicas.</p><p>[Na prova, aparece aqui o quadrinho, com três cenas do dia a dia que lembram os trabalhos desses cientistas.]</p><p>Quais feitos científicos de Mendeleev, de Watson e Crick e de Thomson estão relacionados com o quadrinho?</p>",
+      "alternativas": [
+        "Proposição de um modelo atômico, descoberta da estrutura dos polímeros, descoberta da radioatividade.",
+        "Organização dos elementos químicos em uma Tabela Periódica, descoberta da estrutura do DNA, proposição de um modelo atômico.",
+        "Compreensão da reatividade dos elementos químicos, representação simbólica dos elementos, descoberta das interações moleculares.",
+        "Definição de entalpia, representação simbólica dos elementos, caracterização e propriedades dos coloides.",
+        "Balanceamento de equações químicas, descoberta da pilha, organização dos elementos químicos em uma Tabela Periódica."
+      ],
+      "correta": 1,
+      "explicacao": "Mendeleev organizou os elementos na tabela periódica (esta aula). Watson e Crick descreveram a estrutura em dupla hélice do DNA. Thomson propôs o modelo atômico do pudim de passas (Aula 8).",
+      "fonte": "Fuvest 2022 · 1ª fase · prova V · questão 14 (sem o quadrinho)"
+    },
+    {
+      "id": "av-ordem",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Na tabela periódica atual, os elementos estão em ordem crescente de</p>",
+      "alternativas": ["massa atômica.", "número atômico.", "número de nêutrons.", "eletronegatividade."],
+      "correta": 1,
+      "explicacao": "Desde Moseley (1913), a ordem é pelo número atômico, o número de prótons. A massa quase sempre acompanha, mas há exceções, como telúrio e iodo.",
+      "pontos": 1
+    },
+    {
+      "id": "av-grupo",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Elementos de um mesmo grupo (família) da tabela periódica</p>",
+      "alternativas": [
+        "estão na mesma linha horizontal.",
+        "costumam ter propriedades químicas parecidas.",
+        "têm a mesma massa atômica.",
+        "têm o mesmo número de prótons."
+      ],
+      "correta": 1,
+      "explicacao": "Grupo é coluna, e a coluna junta elementos que se comportam de modo parecido. Cada um tem o seu número de prótons e a sua massa.",
+      "pontos": 1
+    },
+    {
+      "id": "av-calcio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O cálcio (Z = 20) está no 4º período e no grupo 2 da tabela periódica. Isso quer dizer que ele fica</p>",
+      "alternativas": [
+        "na 4ª coluna e na 2ª linha.",
+        "na 4ª linha e na 2ª coluna.",
+        "na 20ª coluna.",
+        "na 2ª linha e na 20ª coluna."
+      ],
+      "correta": 1,
+      "explicacao": "Período é linha (4ª); grupo é coluna (2ª).",
+      "pontos": 1
+    },
+    {
+      "id": "av-mendeleev",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O que tornou a tabela de Mendeleev tão convincente para os químicos da época?</p>",
+      "alternativas": [
+        "Ele ordenou os elementos pelo número atômico.",
+        "Ele deixou espaços vazios e previu as propriedades de elementos ainda desconhecidos, que depois foram descobertos.",
+        "Ele descobriu sozinho todos os elementos da tabela.",
+        "Ele usou o modelo atômico de Bohr para montar a tabela."
+      ],
+      "correta": 1,
+      "explicacao": "O gálio, o escândio e o germânio apareceram depois, com propriedades muito próximas das previstas. Mendeleev ordenava por massa: o número atômico só veio com Moseley, em 1913.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que é periodicidade?</p>",
+      "resposta": "É a repetição das propriedades dos elementos em intervalos regulares quando eles estão postos em ordem de número atômico."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre período e grupo?</p>",
+      "resposta": "Período é a linha horizontal (7 ao todo). Grupo, ou família, é a coluna (18 ao todo); elementos do mesmo grupo têm propriedades parecidas."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O telúrio tem massa atômica maior que a do iodo, mas vem antes dele na tabela. Por quê?</p>",
+      "resposta": "Porque a ordem é pelo número atômico: o telúrio tem Z = 52 e o iodo, Z = 53. Assim, o iodo fica na coluna dos elementos parecidos com ele (flúor, cloro, bromo)."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Use a tabela da aula: em que período e em que grupo está o alumínio (Z = 13)?</p>",
+      "resposta": "No 3º período e no grupo 13 (3A)."
+    }
+  ]
+}

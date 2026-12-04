@@ -1,0 +1,33 @@
+---
+// O formato da tabela sai dos subníveis: 2 colunas para o s, 6 para o p, 10 para o d (a partir do
+// 4º período, abrindo o "degrau") e 14 para o f, que fica em duas linhas soltas embaixo.
+import Cena from '../components/Cena.astro';
+const C = 26, X0 = 30, Y0 = 10; // tamanho da casa e origem
+const casa = (col: number, lin: number) => [X0 + (col - 1) * C, Y0 + (lin - 1) * C];
+// casas de cada bloco: [coluna, linha]
+const s: number[][] = []; const p: number[][] = []; const d: number[][] = []; const f: number[][] = [];
+for (let l = 1; l <= 7; l++) { s.push([1, l]); if (l > 1) s.push([2, l]); }
+s.push([18, 1]); // hélio: 1s², fica no grupo 18
+for (let l = 2; l <= 7; l++) for (let c = 13; c <= 18; c++) p.push([c, l]);
+for (let l = 4; l <= 7; l++) for (let c = 3; c <= 12; c++) d.push([c, l]);
+for (let l = 1; l <= 2; l++) for (let c = 4; c <= 17; c++) f.push([c, 7.6 + l]);
+const blocos = [
+  { k: 's', cor: '#ffc3dc', casas: s }, { k: 'p', cor: '#ffd2a1', casas: p },
+  { k: 'd', cor: '#bfdcf7', casas: d }, { k: 'f', cor: '#cfeea0', casas: f },
+];
+---
+<Cena nome="blocos" viewBox="0 0 540 290" duracao={7000}
+  rotulo="A tabela se monta por blocos: primeiro duas colunas do bloco s, depois seis colunas do bloco p, então dez colunas do bloco d a partir do quarto período, formando o degrau, e por fim as catorze colunas do bloco f, em duas linhas embaixo."
+  legenda="s tem 2 colunas, p tem 6, d tem 10, f tem 14 — como os elétrons de cada subnível.">
+  {blocos.map((b) => (
+    <g data-el={`bl-${b.k}`} opacity="0">
+      {b.casas.map(([c, l]) => { const [x, y] = casa(c, l); return <rect x={x} y={y} width={C - 3} height={C - 3} rx="2" fill={b.cor} stroke="#16324f" stroke-width="1.2" />; })}
+    </g>
+  ))}
+  <text data-el="r-s" x="56" y="226" text-anchor="middle" class="txt" font-size="24" opacity="0">s</text>
+  <text data-el="r-p" x="486" y="224" text-anchor="middle" class="txt" font-size="24" opacity="0">p</text>
+  <text data-el="r-d" x={X0 + 7 * C} y="72" text-anchor="middle" class="txt" font-size="26" opacity="0">d</text>
+  <text data-el="r-f" x="92" y="240" text-anchor="middle" class="txt" font-size="24" opacity="0">f</text>
+  <path data-el="r-degrau" d={`M ${X0 + 2 * C} ${Y0 + 3 * C - 1} L ${X0 + 12 * C - 3} ${Y0 + 3 * C - 1}`} stroke="#e8743b" stroke-width="3" stroke-dasharray="6 5" opacity="0" />
+  <text data-el="r-degrau-t" x="262" y="28" text-anchor="middle" class="txt-soft" font-size="19" opacity="0">degrau: o bloco d começa no 4º período</text>
+</Cena>

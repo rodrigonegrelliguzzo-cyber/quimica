@@ -1,0 +1,61 @@
+---
+// Tabela periódica interativa. Cada aula escolhe como ela vem pintada (`modo`) e, se quiser, deixa
+// o aluno trocar (`modos`). Tocar num elemento mostra os dados dele embaixo.
+// Dados em src/data/elementos.json (gerado da base do Materials Project/pymatgen; nomes da SBQ).
+// Modos: posicao (sem cor), classes, familias, blocos, raio, ionizacao, eletronegatividade.
+import ELEMENTOS from '../data/elementos.json';
+
+type Modo = 'posicao' | 'classes' | 'familias' | 'blocos' | 'raio' | 'ionizacao' | 'eletronegatividade';
+interface Props { modo?: Modo; modos?: Modo[]; titulo?: string; destaque?: string[]; z?: number }
+const { modo = 'posicao', modos = [], titulo = 'Tabela periódica', destaque = [], z: inicial } = Astro.props;
+
+const NOMES_MODO: Record<Modo, string> = {
+  posicao: 'Períodos e grupos', classes: 'Metais e ametais', familias: 'Famílias', blocos: 'Blocos',
+  raio: 'Raio atômico', ionizacao: 'Energia de ionização', eletronegatividade: 'Eletronegatividade',
+};
+// posição de cada elemento na grade: coluna 1 = números dos períodos; linha 1 = números dos grupos
+const lugar = (e: (typeof ELEMENTOS)[number]) => {
+  if (e.grupo === null) {
+    const base = e.z <= 71 ? 57 : 89;
+    return { col: 4 + (e.z - base), row: e.z <= 71 ? 10 : 11 };
+  }
+  return { col: e.grupo + 1, row: e.periodo + 1 };
+};
+const familiaCor = (e: (typeof ELEMENTOS)[number]) =>
+  e.s === 'H' ? 'h' : e.grupo === 1 ? 'alcalinos' : e.grupo === 2 ? 'alcalinoterrosos' : e.grupo === 16 ? 'calcogenios'
+    : e.grupo === 17 ? 'halogenios' : e.grupo === 18 ? 'nobres' : 'outros';
+const destaques = new Set(destaque);
+---
+<figure class="tp" data-tp data-modo={modo} data-inicial={inicial}>
+  <div class="tp-cab">
+    <span class="lbl">{titulo}</span>
+    {modos.length > 1 && (
+      <div class="tp-modos" role="group" aria-label="Como pintar a tabela">
+        {modos.map((m) => <button type="button" data-modo-btn={m} aria-pressed={m === modo ? 'true' : 'false'}>{NOMES_MODO[m]}</button>)}
+      </div>
+    )}
+  </div>
+  <div class="tp-grade" role="group" aria-label="Elementos da tabela periódica. Toque num elemento para ver os dados dele.">
+    {Array.from({ length: 18 }, (_, i) => <span class="tp-num tp-g" style={`grid-column:${i + 2};grid-row:1`}>{i + 1}</span>)}
+    {Array.from({ length: 7 }, (_, i) => <span class="tp-num tp-p" style={`grid-column:1;grid-row:${i + 2}`}>{i + 1}</span>)}
+    <span class="tp-ref" style="grid-column:4;grid-row:7" aria-hidden="true">57–71</span>
+    <span class="tp-ref" style="grid-column:4;grid-row:8" aria-hidden="true">89–103</span>
+    {ELEMENTOS.map((e) => {
+      const { col, row } = lugar(e);
+      return (
+        <button type="button" class:list={['tp-el', destaques.has(e.s) && 'tp-destaque']} style={`grid-column:${col};grid-row:${row}`}
+          data-z={e.z} data-classe={e.classe} data-bloco={e.bloco} data-familia={familiaCor(e)}
+          aria-label={`${e.nome}, ${e.s}, número atômico ${e.z}`}>
+          <span class="tp-z">{e.z}</span><span class="tp-s">{e.s}</span>
+        </button>
+      );
+    })}
+    <span class="tp-espaco" style="grid-column:1;grid-row:9" aria-hidden="true"></span>
+  </div>
+  <p class="tp-legenda" aria-live="polite"></p>
+  <div class="tp-info" aria-live="polite"><p class="tp-dica">Toque num elemento para ver os dados dele.</p></div>
+  <figcaption class="tp-fonte">Massas atômicas, eletronegatividade (escala de Pauling), 1ª energia de ionização e raio atômico calculado da base de dados do Materials Project. Nomes conforme a Sociedade Brasileira de Química.</figcaption>
+</figure>
+<script>
+  import '../scripts/tabela';
+</script>

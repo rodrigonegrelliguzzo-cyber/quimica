@@ -1,0 +1,143 @@
+---
+titulo: As famílias da tabela
+numero: 15
+serie: 1-serie
+tema: tabela-periodica
+habilidade: EM13CNT307
+duracao: 50
+resumo: Metais alcalinos, alcalinoterrosos, calcogênios, halogênios e gases nobres — por que os parentes de uma coluna se comportam do mesmo jeito.
+gancho: Flúor na pasta de dente, cloro na água, iodo no sal — o que esses três têm em comum?
+proxima:
+  pergunta: Por que a tabela tem esse formato, com um degrau no meio e duas linhas soltas embaixo?
+  tema: Configuração eletrônica e posição
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import TabelaPeriodica from '../../../components/TabelaPeriodica.astro';
+import AlcalinosAgua from '../../../cenas/AlcalinosAgua.astro';
+
+<p class="lead">Os elementos de uma mesma coluna são parentes: têm o mesmo número de elétrons na camada de valência e, por isso, um jeito parecido de reagir.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Reconhecer as principais famílias da tabela e onde elas ficam
+- Relacionar cada família ao número de elétrons na camada de valência
+- Encontrar elementos dessas famílias no seu dia a dia
+</Caixa>
+
+## O gancho
+
+Leia três rótulos: o da pasta de dente diz **flúor**; a conta de água fala em **cloro**; o pacote de sal de cozinha avisa que ele tem **iodo** — no Brasil, a lei manda pôr iodo no sal.
+
+Três elementos diferentes, em três produtos diferentes.
+
+<Nota>Será coincidência que os três sejam usados em coisas do dia a dia, e sempre em pouca quantidade? Não é. Eles são parentes. A prova está na tabela.</Nota>
+
+## Família e valência
+
+<Caixa tipo="definicao">
+Os elementos de uma mesma <mark>**família**</mark> (grupo) têm o mesmo número de elétrons na camada de valência — e é a camada de valência que participa das reações (Aula 12). Por isso, parentes reagem de modo parecido.
+</Caixa>
+
+<Caixa tipo="dia" rotulo="A conta dos grupos">
+Nos grupos 1 e 2, o número de elétrons de valência é o número do grupo: 1 e 2.
+
+Nos grupos 13 a 18, tire 10: o grupo 16 tem 6 elétrons de valência; o 17 tem 7; o 18 tem 8 (o hélio, só 2).
+</Caixa>
+
+## Metais alcalinos
+
+<Caixa tipo="definicao">
+Os <mark class="laranja">**metais alcalinos**</mark> formam o grupo 1: lítio, sódio, potássio, rubídio, césio e frâncio. Têm 1 elétron de valência e o perdem com muita facilidade, formando cátions 1+. Reagem com a água — tanto que são guardados mergulhados em querosene.
+</Caixa>
+
+<AlcalinosAgua />
+
+<Caixa tipo="dia">
+O potássio é um dos nutrientes que as plantas mais pedem: o cloreto de potássio é um dos adubos mais usados nas lavouras, inclusive nos cafezais capixabas.
+</Caixa>
+
+## Alcalinoterrosos
+
+<Caixa tipo="definicao">
+Os <mark class="azul">**metais alcalinoterrosos**</mark> formam o grupo 2: berílio, magnésio, cálcio, estrôncio, bário e rádio. Têm 2 elétrons de valência e formam cátions 2+.
+</Caixa>
+
+<Caixa tipo="dia">
+O cálcio está nos ossos, nos dentes, no calcário e no **mármore**, que é carbonato de cálcio. Cachoeiro de Itapemirim, no sul do Espírito Santo, é conhecida como a capital do mármore. E o magnésio fica bem no centro da clorofila, a molécula verde das folhas.
+</Caixa>
+
+## Calcogênios
+
+<Caixa tipo="definicao">
+Os <mark class="verde">**calcogênios**</mark> formam o grupo 16: oxigênio, enxofre, selênio, telúrio e polônio. Têm 6 elétrons de valência e tendem a ganhar 2, formando ânions 2−.
+</Caixa>
+
+<Nota>Calcogênio vem do grego e quer dizer "formador de minério": muitos minérios são combinações de metais com oxigênio ou enxofre. O minério de ferro que chega a Tubarão é um óxido de ferro.</Nota>
+
+## Halogênios
+
+<Caixa tipo="definicao">
+Os <mark class="rosa">**halogênios**</mark> formam o grupo 17: flúor, cloro, bromo, iodo e astato. Têm 7 elétrons de valência, tendem a ganhar 1 e formam ânions 1−. São muito reativos.
+</Caixa>
+
+<Caixa tipo="cuidado">
+Halogênio quer dizer "formador de sal": com os metais, eles formam sais, como o cloreto de sódio (NaCl). E atenção — os gases flúor (F₂) e cloro (Cl₂) puros são tóxicos. Na pasta, na água e no sal, eles aparecem combinados com outros elementos e em pequena quantidade.
+</Caixa>
+
+## Gases nobres
+
+<Caixa tipo="definicao">
+Os <mark class="roxo">**gases nobres**</mark> formam o grupo 18. Com a camada de valência completa, quase não reagem (Aula 14).
+</Caixa>
+
+<TabelaPeriodica modo="familias" titulo="As famílias" />
+
+<Caixa tipo="cuidado" rotulo="O impostor do grupo 1">
+O hidrogênio fica no alto do grupo 1 porque tem 1 elétron de valência. Mas ele **não é metal alcalino**: é um gás e não se comporta como o sódio ou o potássio.
+</Caixa>
+
+<Quiz aula="1-serie/aula-15" id="praticar-sete" />
+
+<Revela
+  titulo="De que família?"
+  itens={[
+    { nome: 'Sódio (Na)', resposta: 'Metais alcalinos', detalhe: 'Grupo 1: 1 elétron de valência.', cor: 'laranja' },
+    { nome: 'Cálcio (Ca)', resposta: 'Metais alcalinoterrosos', detalhe: 'Grupo 2: 2 elétrons de valência.', cor: 'azul' },
+    { nome: 'Oxigênio (O)', resposta: 'Calcogênios', detalhe: 'Grupo 16: 6 elétrons de valência.', cor: 'verde' },
+    { nome: 'Cloro (Cl)', resposta: 'Halogênios', detalhe: 'Grupo 17: 7 elétrons de valência.', cor: 'rosa' },
+    { nome: 'Neônio (Ne)', resposta: 'Gases nobres', detalhe: 'Grupo 18: 8 elétrons de valência.', cor: 'roxo' },
+    { nome: 'Potássio (K)', resposta: 'Metais alcalinos', detalhe: 'Grupo 1, um período abaixo do sódio.', cor: 'laranja' },
+    { nome: 'Iodo (I)', resposta: 'Halogênios', detalhe: 'Grupo 17, como o flúor e o cloro.', cor: 'rosa' },
+    { nome: 'Magnésio (Mg)', resposta: 'Metais alcalinoterrosos', detalhe: 'Grupo 2, logo acima do cálcio.', cor: 'azul' },
+  ]}
+/>
+
+## O mapa da aula
+
+<div class="tw">
+
+| Família | Grupo | Elétrons de valência | Tendência | Exemplos |
+| --- | --- | --- | --- | --- |
+| **Metais alcalinos** | 1 (1A) | 1 | perdem 1: cátion 1+ | Na, K |
+| **Alcalinoterrosos** | 2 (2A) | 2 | perdem 2: cátion 2+ | Mg, Ca |
+| **Calcogênios** | 16 (6A) | 6 | ganham 2: ânion 2− | O, S |
+| **Halogênios** | 17 (7A) | 7 | ganham 1: ânion 1− | F, Cl, I |
+| **Gases nobres** | 18 (8A) | 8 (He: 2) | quase não reagem | He, Ne, Ar |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="O que flúor, cloro e iodo têm em comum?">
+São da mesma família: os halogênios, do grupo 17. Os três têm 7 elétrons na camada de valência e tendem a ganhar 1, formando os íons fluoreto, cloreto e iodeto. Por isso reagem de modo parecido — e, puros, são perigosos. No dia a dia, aparecem combinados com outros elementos e em pouca quantidade.
+</Caixa>
+
+<Nota>Da próxima vez que escovar os dentes, lembre: tem um parente do cloro da piscina na sua boca. Em quantidade segura.</Nota>
+
+<Verificacao aula="1-serie/aula-15" />
+
+<Quiz aula="1-serie/aula-15" id="fuvest-2021-81" rotulo="Agora uma da Fuvest" />
