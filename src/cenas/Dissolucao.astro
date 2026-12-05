@@ -1,0 +1,38 @@
+---
+// 2ª série, Aula 4: um cristal de sal no fundo do copo se desfaz. Cada íon sai cercado de água
+// (contorno azul tracejado) e se espalha por igual: o soluto some no solvente e fica uma só fase.
+import Cena from '../components/Cena.astro';
+const ions = [] as { x0: number; y0: number; x1: number; y1: number; na: boolean }[];
+for (let l = 0; l < 2; l++) for (let c = 0; c < 5; c++) {
+  const k = l * 5 + c;
+  const ang = k * 2.39996;
+  ions.push({
+    x0: 240 + c * 30, y0: 186 - l * 30, na: (c + l) % 2 === 0,
+    x1: 300 + Math.cos(ang) * (40 + (k % 5) * 18), y1: 124 + Math.sin(ang) * (22 + (k % 4) * 12),
+  });
+}
+// os de cima saem primeiro
+const ordem = [5, 6, 7, 8, 9, 0, 1, 2, 3, 4];
+---
+<Cena nome="dissolucao" viewBox="0 0 600 220" duracao={5000}
+  rotulo="Um copo com água e, no fundo, um cristal de sal com íons de sódio e de cloreto alternados. Os íons se soltam um a um, cada um cercado de moléculas de água, e se espalham por toda a água. No fim não se vê mais o cristal: há uma só fase."
+  legenda="A água (solvente) separa os íons do sal (soluto) e espalha tudo por igual.">
+  <rect x="176" y="42" width="248" height="162" fill="#bfe1f6" fill-opacity=".55" />
+  <path d="M 172 18 L 176 26 L 176 196 Q 176 206 186 206 L 414 206 Q 424 206 424 196 L 424 22" class="ink" style="stroke-width:3.5" />
+  {ions.map((n, k) => (
+    <g data-el={`i${k}`} data-ordem={ordem.indexOf(k)} data-x0={n.x0} data-y0={n.y0} data-x1={n.x1.toFixed(1)} data-y1={n.y1.toFixed(1)} transform={`translate(${n.x1.toFixed(1)},${n.y1.toFixed(1)})`}>
+      <circle data-el={`h${k}`} r={n.na ? 17 : 21} fill="none" stroke="#2e86de" stroke-width="2" stroke-dasharray="3 4" />
+      <circle r={n.na ? 10 : 14} fill={n.na ? '#cfeea0' : '#ffc3dc'} stroke="#16324f" stroke-width="1.8" />
+      <text y={n.na ? 5 : 6} text-anchor="middle" font-size={n.na ? 13 : 17} font-weight="700" fill="#16324f">{n.na ? '+' : '−'}</text>
+    </g>
+  ))}
+  <text x="86" y="40" text-anchor="middle" class="txt" font-size="20">soluto</text>
+  <text x="86" y="64" text-anchor="middle" class="txt-soft" font-size="19">sal</text>
+  <circle cx="62" cy="104" r="10" fill="#cfeea0" stroke="#16324f" stroke-width="1.8" />
+  <text x="80" y="111" class="txt" font-size="19">Na⁺</text>
+  <circle cx="62" cy="146" r="14" fill="#ffc3dc" stroke="#16324f" stroke-width="1.8" />
+  <text x="84" y="153" class="txt" font-size="19">Cl⁻</text>
+  <text x="514" y="40" text-anchor="middle" class="txt" font-size="20">solvente</text>
+  <text x="514" y="64" text-anchor="middle" class="txt-soft" font-size="19">água</text>
+  <text data-el="fase" x="514" y="150" text-anchor="middle" class="txt-ok" font-size="22">uma só fase</text>
+</Cena>

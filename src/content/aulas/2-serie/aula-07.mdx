@@ -1,0 +1,127 @@
+---
+titulo: Título, ppm e ppb
+numero: 7
+serie: 2-serie
+tema: solucoes
+habilidade: EM13CNT204QUIb/ES
+duracao: 50
+resumo: Porcentagem em massa e em volume para o que aparece aos montes, partes por milhão e por bilhão para o que quase não se vê.
+gancho: No rótulo da água sanitária, 2,0% a 2,5% de cloro ativo. Na água da torneira, no máximo 1,5 mg/L de fluoreto. Por que tantas unidades para dizer "quanto tem"?
+proxima:
+  pergunta: Um suco concentrado manda misturar uma parte de suco com cinco de água. O que acontece com a concentração no copo?
+  tema: Preparo e diluição
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import TesteProveta from '../../../cenas/TesteProveta.astro';
+
+<p class="lead">Às vezes o soluto é um terço da mistura; às vezes, uma gota numa caixa-d'água. Hoje você conhece as unidades feitas para os dois extremos.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Calcular o título em massa e em volume, em porcentagem
+- Converter porcentagem em ppm e ppm em mg/L
+- Escolher a unidade de concentração que faz sentido para cada caso
+</Caixa>
+
+## O gancho
+
+Pegue a água sanitária da área de serviço: o rótulo fala em **2,0% a 2,5% de cloro ativo**. Agora pense na água da torneira: a regra do Ministério da Saúde permite no máximo **1,5 mg/L de fluoreto**. E a gasolina do posto leva uma porcentagem de etanol fixada pelo governo.
+
+<Nota>Três rótulos, três unidades. Ninguém fez isso para complicar a sua vida — no fim da aula você vai ver que cada uma tem o tamanho certo.</Nota>
+
+## Título em massa
+
+<Caixa tipo="definicao">
+O <mark>**título em massa**</mark> é a fração da massa da solução que é soluto:
+
+título = massa do soluto ÷ massa da solução
+
+Vezes 100, vira porcentagem em massa.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido: água sanitária">
+Água sanitária com 2,5% de cloro ativo em massa tem 2,5 g de cloro ativo em cada 100 g de produto. Num frasco com 1 kg, são 25 g.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Massa da solução = soluto + solvente">
+20 g de açúcar em 80 g de água: a solução tem 100 g, e o título é 20 ÷ 100 = 0,2, ou **20%**. Dividir por 80 dá 25% — e está errado. O título também não tem unidade: é massa dividida por massa.
+</Caixa>
+
+<Quiz aula="2-serie/aula-07" id="praticar-titulo" />
+
+## Título em volume
+
+<Caixa tipo="definicao">
+O <mark>**título em volume**</mark> compara volumes: volume do soluto ÷ volume da solução. Vezes 100, vira porcentagem em volume.
+</Caixa>
+
+Desde 1º de agosto de 2026, a gasolina comum vendida no Brasil leva **32% de etanol anidro em volume**, por uma decisão temporária do governo; antes eram 30%. Em cada litro, 320 mL são etanol.
+
+Para conferir, existe o **teste da proveta**: 50 mL de gasolina e 50 mL de água com sal numa proveta de 100 mL. Agita-se, espera-se, e o etanol passa da gasolina para a água.
+
+<TesteProveta />
+
+<Caixa tipo="dia">
+O teste da proveta é usado na fiscalização dos postos, e o posto deve fazê-lo quando o consumidor pede. A norma oficial aplica uma pequena correção na conta; a ideia é a da cena.
+</Caixa>
+
+<Nota>Essa porcentagem muda por decisão do governo. Antes de usar o número numa conta de verdade, confira o valor em vigor no site da ANP.</Nota>
+
+## ppm e ppb
+
+<Caixa tipo="definicao">
+Para quantidades muito pequenas, usa-se <mark>**ppm**</mark>, partes por milhão: 1 g de soluto em 1 000 000 g de solução, o mesmo que 1 mg por kg. E **ppb**, partes por bilhão: 1 µg por kg.
+</Caixa>
+
+Na água, 1 L tem massa de cerca de 1 kg. Por isso, em soluções aquosas diluídas, **1 ppm ≈ 1 mg/L** e **1 ppb ≈ 1 µg/L**. O limite de 1,5 mg/L de fluoreto é 1,5 ppm.
+
+<Caixa tipo="dia">
+O diesel S10 tem até 10 ppm de enxofre: 10 mg em cada quilo de combustível. Os números das análises de água, de alimentos e do ar costumam vir em ppm ou ppb.
+</Caixa>
+
+<Revela
+  titulo="Converta"
+  dica="1% = 1 parte em 100 = 10 000 ppm. Em água, 1 ppm ≈ 1 mg/L."
+  itens={[
+    { nome: '0,5% em ppm', resposta: '5 000 ppm', detalhe: '0,5 × 10 000.' },
+    { nome: '3 mg de fluoreto em 2 L de água', resposta: '1,5 ppm', detalhe: '3 mg ÷ 2 L = 1,5 mg/L.' },
+    { nome: '20 ppm em porcentagem', resposta: '0,002%', detalhe: '20 ÷ 10 000.' },
+  ]}
+/>
+
+<Nota>Para sentir o tamanho: 1 ppm é 1 segundo em 11 dias e meio. 1 ppb é 1 segundo em quase 32 anos.</Nota>
+
+## O mapa
+
+<div class="tw">
+
+| Unidade | O que compara | Exemplo |
+| --- | --- | --- |
+| **g/L** | massa de soluto ÷ volume de solução | soro caseiro: 3,5 g/L de sal |
+| **mol/L** | mol de soluto ÷ volume de solução | soro fisiológico: 0,15 mol/L |
+| **% em massa** | massa ÷ massa | água sanitária: 2,0% a 2,5% de cloro ativo |
+| **% em volume** | volume ÷ volume | gasolina: 32% de etanol |
+| **ppm** | 1 parte em 1 milhão | fluoreto na água: até 1,5 ppm |
+| **ppb** | 1 parte em 1 bilhão | traços de contaminantes |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que tantas unidades?">
+Cada unidade tem o tamanho certo para o que mede.
+
+O cloro ativo da água sanitária é **alguns por cento**: a porcentagem em massa dá um número fácil, 2,5%.
+
+O fluoreto na torneira é minúsculo: em porcentagem, 1,5 mg/L seria **0,00015%**. Em ppm, vira **1,5**. Mesmo valor, sem a fileira de zeros.
+</Caixa>
+
+<Nota>Unidade boa é a que deixa o número do tamanho da mão. Ninguém mede a distância até Vila Velha em milímetros.</Nota>
+
+<Verificacao aula="2-serie/aula-07" />
+
+<Quiz aula="2-serie/aula-07" id="enem-2014-56" rotulo="Agora uma do ENEM" />

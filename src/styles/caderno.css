@@ -566,6 +566,36 @@ button:hover { background: var(--ink); color: var(--paper); }
 .mm-res { margin: .5rem 0 .3rem; line-height: 1.6; }
 .massa-molar figcaption { padding: .2rem .85rem .75rem; font-size: .8rem; color: var(--ink-soft); }
 
+/* ---------- simulador de solução ---------- */
+.solucao { margin: 0; border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); }
+.sol-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem;
+  padding: .6rem .85rem; border-bottom: 1.5px solid var(--line); background: var(--surface-2); }
+.sol-cab .lbl { color: var(--pen); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+.sol-dica { font-size: .85rem; color: var(--ink-soft); }
+.sol-corpo { display: grid; grid-template-columns: minmax(120px, 170px) 1fr; gap: .8rem 1rem; align-items: center; padding: .8rem .85rem .3rem; }
+.sol-bequer { width: 100%; height: auto; max-height: 210px; }
+.sol-bequer text { fill: var(--ink-soft); font: 600 13px var(--body); }
+.sol-ctrl { display: flex; flex-direction: column; gap: .55rem; min-width: 0; }
+.sol-solutos { display: flex; flex-wrap: wrap; gap: .35rem; }
+.sol-solutos button { display: inline-flex; align-items: center; gap: .35rem; text-transform: none; letter-spacing: 0;
+  font: 600 .82rem/1.1 var(--body); padding: .38rem .6rem; border: 1.5px solid var(--line); border-radius: 999px;
+  background: var(--paper); color: var(--ink); }
+.sol-solutos button small { font-weight: 400; color: var(--ink-soft); }
+.sol-solutos button[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--pen); }
+.sol-bola { width: .7rem; height: .7rem; border-radius: 50%; border: 1.5px solid var(--ink); }
+.sol-campo { display: flex; flex-direction: column; gap: .15rem; font-weight: 600; font-size: .92rem; }
+.sol-campo output { font-family: var(--display); color: var(--pen); margin-left: .3rem; }
+.sol-campo input { width: 100%; accent-color: var(--pen); }
+.sol-agua { align-self: flex-start; text-transform: none; letter-spacing: 0; font: 600 .85rem/1.1 var(--body);
+  padding: .45rem .7rem; border: 2px solid var(--ink); border-radius: 3px; background: var(--paper); color: var(--ink); }
+.sol-agua:disabled { opacity: .45; }
+.sol-res { padding: .1rem .85rem .2rem; }
+.sol-res p { margin: .3rem 0; font-size: .95rem; }
+.sol-res b { color: var(--pen); white-space: nowrap; }
+.sol-dil { border-left: 4px solid #5bc8f5; padding-left: .5rem; }
+.solucao figcaption { padding: .3rem .85rem .75rem; font-size: .8rem; color: var(--ink-soft); }
+@media (max-width: 480px) { .sol-corpo { grid-template-columns: 110px 1fr; gap: .6rem; } }
+
 /* ---------- balanceador de equações ---------- */
 .balanceia { margin: 0; border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); }
 .bal-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem;

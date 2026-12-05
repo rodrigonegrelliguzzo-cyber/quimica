@@ -1,0 +1,145 @@
+---
+titulo: O que é uma solução
+numero: 4
+serie: 2-serie
+tema: solucoes
+habilidade: EM13CNT204QUIb/ES
+duracao: 50
+resumo: Soluto e solvente, soluções nos três estados físicos, soluções que conduzem corrente e o limite do quanto se dissolve.
+gancho: Água do mar, o ar que você respira e o aço de uma panela. O que os três têm em comum?
+proxima:
+  pergunta: O soro caseiro leva uma medida certa de sal e de açúcar para cada litro de água. Por que a medida importa tanto?
+  tema: Concentração comum e densidade
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Dissolucao from '../../../cenas/Dissolucao.astro';
+import SolucaoCondutora from '../../../cenas/SolucaoCondutora.astro';
+import CurvaSolubilidade from '../../../cenas/CurvaSolubilidade.astro';
+
+<p class="lead">Toda vez que alguma coisa some na água sem deixar rastro, nasce uma solução. Hoje você aprende a dar nome a quem dissolve e a quem é dissolvido — e descobre que solução não precisa ser líquida.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Identificar o soluto e o solvente de uma solução
+- Classificar soluções pelo estado físico e pela condução de corrente elétrica
+- Usar a solubilidade para dizer se uma solução está saturada
+</Caixa>
+
+## O gancho
+
+Da areia de Camburi, a água do mar parece só água. O ar parece nada. E a panela de aço parece só metal. Na verdade, os três são misturas — e do mesmo tipo.
+
+<Nota>Uma pista: na 1ª série você separou as misturas em homogêneas e heterogêneas. Os três estão do mesmo lado.</Nota>
+
+## Soluto e solvente
+
+<Caixa tipo="definicao">
+Uma <mark>**solução**</mark> é uma mistura homogênea: tem uma fase só e é igual em qualquer ponto.
+</Caixa>
+
+<Caixa tipo="definicao" rotulo="Quem é quem">
+O <mark class="laranja">**soluto**</mark> é o que se dissolve, em geral em menor quantidade.
+
+O <mark class="azul">**solvente**</mark> é quem dissolve, em geral em maior quantidade.
+</Caixa>
+
+<Dissolucao />
+
+Quando o sal se dissolve, ele não desaparece. Os íons se separam, cada um cercado de moléculas de água, e se espalham por todo o copo. São pequenos demais para ver, mas prove a água: o gosto salgado está lá.
+
+<Caixa tipo="cuidado" rotulo="A água não é o único solvente">
+A acetona tira esmalte, a gasolina tira graxa e o álcool dissolve o iodo da tintura antisséptica. A água ganhou o apelido de **solvente universal** porque dissolve muita coisa — mas não tudo: óleo e água continuam em duas fases.
+</Caixa>
+
+## Solução não é só líquida
+
+<div class="tw">
+
+| Solução | Estado | Solvente | Soluto |
+| --- | --- | --- | --- |
+| **Ar limpo e seco** | gasoso | nitrogênio (78%) | oxigênio, argônio, gás carbônico |
+| **Água do mar** | líquido | água | cloreto de sódio e outros sais |
+| **Vinagre** | líquido | água | ácido acético |
+| **Aço** | sólido | ferro | carbono |
+| **Ouro 18 quilates** | sólido | ouro (75%) | cobre e prata |
+
+</div>
+
+<Caixa tipo="dia">
+Liga metálica é solução sólida. O aço da Aula 3 é ferro com um pouco de carbono; o bronze dos sinos é cobre com estanho.
+</Caixa>
+
+<Quiz aula="2-serie/aula-04" id="praticar-solvente" />
+
+## Conduz ou não conduz
+
+Na Aula 23 da 1ª série, a lâmpada acendeu na água com sal e ficou apagada na água com açúcar.
+
+<SolucaoCondutora />
+
+<Caixa tipo="definicao">
+Uma <mark>**solução eletrolítica**</mark> tem íons livres e conduz corrente elétrica, como a água com sal. Uma solução **não eletrolítica** tem moléculas inteiras dissolvidas e não conduz, como a água com açúcar.
+</Caixa>
+
+<Nota>É por isso que não se mexe em tomada com a mão molhada: a água da pele e o suor carregam sais dissolvidos. Solução eletrolítica conduz.</Nota>
+
+## Quanto cabe
+
+<Caixa tipo="definicao">
+A <mark>**solubilidade**</mark> é a quantidade máxima de soluto que se dissolve numa quantidade de solvente, a uma dada temperatura. Exemplo: cerca de 36 g de sal de cozinha em 100 g de água, a 25 °C.
+</Caixa>
+
+<CurvaSolubilidade />
+
+<Caixa tipo="cuidado" rotulo="Abaixo, no limite ou além">
+Abaixo do limite, a solução é <mark class="azul">**insaturada**</mark>: ainda cabe soluto. No limite, é <mark class="verde">**saturada**</mark>. O que passar disso fica no fundo do recipiente, como **corpo de fundo**.
+</Caixa>
+
+<Revela
+  titulo="Classifique a 25 °C"
+  dica="Limite: cerca de 36 g de sal de cozinha em 100 g de água."
+  itens={[
+    { nome: '20 g de sal em 100 g de água', resposta: 'insaturada', detalhe: 'Ainda cabem uns 16 g.', cor: 'azul' },
+    { nome: '36 g de sal em 100 g de água', resposta: 'saturada', detalhe: 'Exatamente no limite, sem sobra.', cor: 'verde' },
+    { nome: '40 g de sal em 100 g de água', resposta: 'saturada, com corpo de fundo', detalhe: 'Dissolvem 36 g; uns 4 g ficam no fundo.', cor: 'verde' },
+  ]}
+/>
+
+<Nota>Mexer só faz o sal dissolver mais rápido. Passou de uns 36 g em 100 g de água, pode mexer até cansar: o resto fica no fundo.</Nota>
+
+## O mapa
+
+<div class="tw">
+
+| Termo | O que é | Exemplo |
+| --- | --- | --- |
+| **Solução** | mistura homogênea | água do mar |
+| **Soluto** | o que se dissolve | o sal |
+| **Solvente** | quem dissolve | a água |
+| **Eletrolítica** | tem íons livres, conduz | água com sal |
+| **Não eletrolítica** | moléculas inteiras, não conduz | água com açúcar |
+| **Saturada** | no limite da solubilidade | 36 g de sal em 100 g de água |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="O que a água do mar, o ar e o aço têm em comum?">
+Os três são **soluções**, cada um num estado físico.
+
+**Água do mar**, líquida: água (solvente) com sais (solutos).
+
+**Ar**, gasoso: nitrogênio (solvente) com oxigênio, argônio e gás carbônico (solutos).
+
+**Aço**, sólido: ferro (solvente) com carbono (soluto).
+</Caixa>
+
+<Nota>Da próxima vez que disserem que solução é coisa de laboratório, mostre a panela.</Nota>
+
+<Verificacao aula="2-serie/aula-04" />
+
+<Quiz aula="2-serie/aula-04" id="fuvest-2022-78" rotulo="Agora uma da Fuvest" />

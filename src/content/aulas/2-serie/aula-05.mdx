@@ -1,0 +1,116 @@
+---
+titulo: Concentração comum e densidade
+numero: 5
+serie: 2-serie
+tema: solucoes
+habilidade: EM13CNT204QUIb/ES
+duracao: 50
+resumo: Quanto soluto há em cada litro de solução, em g/L, e por que concentração e densidade são contas diferentes.
+gancho: O soro caseiro leva uma medida certa de sal e de açúcar para cada litro de água. Por que a medida importa tanto?
+proxima:
+  pergunta: Coloque 5 g de sal num copo e 5 g de açúcar noutro, cada um com 200 mL de solução. Em qual copo há mais partículas dissolvidas?
+  tema: Concentração em mol por litro
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Solucao from '../../../components/Solucao.astro';
+import LatasDensidade from '../../../cenas/LatasDensidade.astro';
+
+<p class="lead">Concentração é a resposta para "quanto tem disso aqui dentro?". Hoje você calcula a mais usada no dia a dia — e aprende a não confundir concentração com densidade.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Calcular a concentração comum de uma solução, em g/L
+- Calcular a massa de soluto para preparar uma concentração desejada
+- Diferenciar concentração de densidade
+</Caixa>
+
+## O gancho
+
+O soro caseiro ajuda a repor a água e os sais perdidos numa diarreia. A receita divulgada pelo Ministério da Saúde é simples: em **1 litro** de água filtrada ou fervida (e já fria), dissolva **3,5 g de sal** e **20 g de açúcar**.
+
+<Nota>Por que não "uma pitada de sal e um pouco de açúcar"? Segura a pergunta. E, se a desidratação for forte, o lugar é a unidade de saúde, não a cozinha.</Nota>
+
+## Concentração comum
+
+<Caixa tipo="definicao">
+A <mark class="laranja">**concentração comum**</mark> (C) é a massa de soluto em cada litro de solução:
+
+C = massa do soluto ÷ volume da solução, em g/L
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="O volume é da solução">
+Na conta entra o volume da **solução pronta**, não o da água colocada. Para soluções diluídas como o soro, os dois quase coincidem; para soluções concentradas, não.
+</Caixa>
+
+Experimente: escolha o soluto, ajuste a massa e o volume e veja a concentração mudar.
+
+<Solucao molar={false} massa={3.5} volume={1000} />
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido: o soro caseiro">
+Sal: C = 3,5 g ÷ 1 L = **3,5 g/L**. Açúcar: C = 20 g ÷ 1 L = **20 g/L**.
+
+Num copo de 200 mL (0,2 L) desse soro há 3,5 × 0,2 = **0,7 g de sal**. A concentração é a mesma no copo e na jarra: tirar um pouco não muda a proporção.
+</Caixa>
+
+<Quiz aula="2-serie/aula-05" id="praticar-massa" />
+
+<Revela
+  titulo="Calcule a concentração"
+  dica="C = m ÷ V, com o volume em litros."
+  itens={[
+    { nome: '4 g de soda cáustica (NaOH) em 250 mL de solução', resposta: '16 g/L', detalhe: '4 ÷ 0,25.', cor: 'laranja' },
+    { nome: 'Água do mar: cerca de 35 g de sais por litro', resposta: 'cerca de 35 g/L', detalhe: 'A massa já está por litro.', cor: 'laranja' },
+    { nome: '500 mL de solução a 40 g/L: quanto soluto?', resposta: '20 g', detalhe: 'm = C × V = 40 × 0,5.', cor: 'laranja' },
+  ]}
+/>
+
+## Densidade
+
+<Caixa tipo="definicao">
+A <mark class="roxo">**densidade**</mark> (d) da solução é a massa da **solução inteira** dividida pelo seu volume:
+
+d = massa da solução ÷ volume da solução, em g/mL ou g/cm³
+</Caixa>
+
+<LatasDensidade />
+
+As duas latas têm o mesmo tamanho. A comum carrega dezenas de gramas de açúcar dissolvido; a diet troca o açúcar por miligramas de adoçante. Por isso a comum é mais densa que a água e afunda, e a diet boia.
+
+<Caixa tipo="cuidado" rotulo="Concentração não é densidade">
+A <mark class="laranja">**concentração**</mark> conta só o **soluto**: 20 g/L de açúcar. A <mark class="roxo">**densidade**</mark> conta a **solução toda**, água incluída: 1 L de soro pesa pouco mais de 1 kg, e a densidade fica um pouco acima de 1 g/mL, a da água. As unidades se parecem; as contas, não.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido: densidade">
+100 mL de uma salmoura têm massa de 120 g. A densidade é d = 120 g ÷ 100 mL = **1,2 g/mL**. Um litro dela pesa 1,2 kg.
+</Caixa>
+
+<Nota>No Mar Morto a água é tão salgada e densa que a pessoa boia sem esforço. É a lata diet ao contrário: aqui é a água que ficou pesada.</Nota>
+
+## O mapa
+
+<div class="tw">
+
+| Grandeza | Conta | Unidade | Mede |
+| --- | --- | --- | --- |
+| **Concentração comum** | massa do soluto ÷ volume da solução | g/L | quanto soluto há |
+| **Densidade** | massa da solução ÷ volume da solução | g/mL | quanto pesa a solução inteira |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que a medida do soro importa?">
+O soro caseiro tem concentrações fixas: **3,5 g/L de sal** e **20 g/L de açúcar**. O açúcar ajuda o intestino a absorver o sódio, e a água vai junto.
+
+Com sal demais, a solução fica concentrada além da conta e pode fazer mal em vez de ajudar. Com sal de menos, não repõe o que se perdeu. A concentração certa é o remédio.
+</Caixa>
+
+<Nota>Química de cozinha também é química de verdade. A diferença é que, aqui, errar a conta não estraga um bolo: estraga a recuperação de alguém.</Nota>
+
+<Verificacao aula="2-serie/aula-05" />
+
+<Quiz aula="2-serie/aula-05" id="enem-2023-131" rotulo="Agora uma do ENEM" />

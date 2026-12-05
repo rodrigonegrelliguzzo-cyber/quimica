@@ -1,0 +1,83 @@
+{
+  "aula": "2-serie/aula-04",
+  "titulo": "O que é uma solução",
+  "questoes": [
+    {
+      "id": "praticar-solvente",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>O ouro 18 quilates tem 75% de ouro; o resto é cobre e prata. Nessa solução sólida, quem é o solvente?</p>",
+      "alternativas": ["O ouro", "O cobre", "A prata", "Não há solvente: é uma substância pura"],
+      "correta": 0,
+      "explicacao": "O solvente é o componente em maior quantidade: o ouro, com 75%. Cobre e prata são os solutos. A joia é uma mistura homogênea, não uma substância pura."
+    },
+    {
+      "id": "fuvest-2022-78",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O cátion Ba²⁺ pode apresentar toxicidade aos humanos, dependendo de sua concentração e forma química. Por exemplo, BaSO₄ é pouco tóxico, sendo usado como contraste radiológico, por ser insolúvel em solução aquosa, enquanto BaCO₃ e Ba(NO₃)₂ são muito tóxicos, pois liberam Ba²⁺ no organismo. Em um laboratório foram feitos dois testes de solubilidade para identificar o conteúdo de três frascos não rotulados que poderiam ser de Ba(NO₃)₂, BaCO₃ ou BaSO₄. Os resultados dos dois testes de solubilidade são apresentados a seguir.</p><table><thead><tr><th>Frasco</th><th>Teste 1: adição de H₂O destilada à temperatura ambiente</th><th>Teste 2: adição de HCl diluído à temperatura ambiente</th></tr></thead><tbody><tr><td>1</td><td>Insolúvel, não houve liberação de gás</td><td>Insolúvel, não houve liberação de gás</td></tr><tr><td>2</td><td>Insolúvel, não houve liberação de gás</td><td>Solúvel, houve liberação de gás incolor</td></tr><tr><td>3</td><td>Solúvel, não houve liberação de gás</td><td>Solúvel, não houve liberação de gás</td></tr></tbody></table><p>Considerando os ensaios realizados, indique quais são os compostos contidos nos frascos 1, 2 e 3, respectivamente.</p>",
+      "alternativas": ["1 – BaSO₄; 2 – BaCO₃; 3 – Ba(NO₃)₂", "1 – BaCO₃; 2 – BaSO₄; 3 – Ba(NO₃)₂", "1 – Ba(NO₃)₂; 2 – BaCO₃; 3 – BaSO₄", "1 – BaSO₄; 2 – Ba(NO₃)₂; 3 – BaCO₃", "1 – BaCO₃; 2 – Ba(NO₃)₂; 3 – BaSO₄"],
+      "correta": 0,
+      "explicacao": "O frasco 3 dissolve em água: é o nitrato, Ba(NO₃)₂ (nitratos são solúveis). O frasco 2 não dissolve em água, mas reage com o ácido e solta gás: é o carbonato, BaCO₃ (carbonato + ácido libera CO₂). O frasco 1 não dissolve em nada: é o BaSO₄, o insolúvel usado como contraste.",
+      "fonte": "Fuvest 2022 · 1ª fase · prova V · questão 78"
+    },
+    {
+      "id": "av-solucao",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual dos materiais abaixo é uma solução?</p>",
+      "alternativas": ["Água com areia", "Água com óleo", "Ar filtrado e seco", "Granito"],
+      "correta": 2,
+      "explicacao": "O ar filtrado é uma mistura homogênea de gases: uma solução gasosa. Água com areia, água com óleo e granito têm mais de uma fase: são misturas heterogêneas.",
+      "pontos": 1
+    },
+    {
+      "id": "av-eletrolitica",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Num teste de condutividade, a lâmpada acende numa solução aquosa e não acende noutra. O que melhor explica a diferença?</p>",
+      "alternativas": ["A primeira tem mais água", "A primeira tem íons livres; a segunda, moléculas inteiras dissolvidas", "A segunda está saturada", "A segunda tem um soluto sólido"],
+      "correta": 1,
+      "explicacao": "Corrente elétrica numa solução precisa de íons livres para se mover. Soluto molecular, como o açúcar, se dissolve sem formar íons e a solução não conduz.",
+      "pontos": 1
+    },
+    {
+      "id": "av-saturada",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A solubilidade de um sal é 30 g em 100 g de água, a 20 °C. Misturam-se 50 g desse sal com 100 g de água, a 20 °C. O que se observa?</p>",
+      "alternativas": ["Solução insaturada, sem sobra", "Solução saturada, com 20 g de corpo de fundo", "Solução saturada, com 50 g de corpo de fundo", "Todo o sal se dissolve, porque a água está em maior quantidade"],
+      "correta": 1,
+      "explicacao": "Só 30 g se dissolvem em 100 g de água a 20 °C. A solução fica saturada e os 20 g que sobram ficam no fundo.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>No soro fisiológico (água e cloreto de sódio), qual é o soluto e qual é o solvente?</p>",
+      "resposta": "Soluto: cloreto de sódio. Solvente: água, em maior quantidade."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Dê um exemplo de solução sólida e um de solução gasosa.</p>",
+      "resposta": "Sólida: aço (ferro e carbono), ouro 18 quilates ou bronze. Gasosa: o ar limpo e seco."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a água com sal conduz corrente elétrica e a água com açúcar não?</p>",
+      "resposta": "O sal se dissolve formando íons livres (Na⁺ e Cl⁻), que carregam a corrente. O açúcar se dissolve como moléculas inteiras, sem carga."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que é corpo de fundo? Quando ele aparece?</p>",
+      "resposta": "É o soluto que não se dissolve e fica no fundo. Aparece quando se coloca mais soluto do que a solubilidade permite: a solução fica saturada e o excesso sobra."
+    }
+  ]
+}

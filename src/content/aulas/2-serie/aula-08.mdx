@@ -1,0 +1,143 @@
+---
+titulo: Preparo e diluição
+numero: 8
+serie: 2-serie
+tema: solucoes
+habilidade: EM13CNT205QUIc/ES
+duracao: 50
+resumo: Como preparar uma solução de concentração conhecida, por que toda medida tem incerteza e como diluir com C₁ × V₁ = C₂ × V₂.
+gancho: Um suco concentrado manda misturar uma parte de suco com cinco de água. O que acontece com a concentração no copo?
+proxima:
+  pergunta: A bolsa de gelo instantâneo fica gelada quando você aperta, sem geladeira nenhuma. De onde vem o frio?
+  tema: Termoquímica (2º trimestre)
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Solucao from '../../../components/Solucao.astro';
+import Diluicao from '../../../cenas/Diluicao.astro';
+
+<p class="lead">Hoje a solução sai do papel. Você aprende a preparar uma no laboratório, a desconfiar das medidas do jeito certo e a diluir sem errar a conta.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Descrever as etapas do preparo de uma solução de concentração conhecida
+- Reconhecer a incerteza das medidas e por que se repete um experimento
+- Calcular diluições com C₁ × V₁ = C₂ × V₂
+</Caixa>
+
+## O gancho
+
+Garrafa de suco concentrado costuma trazer no rótulo uma instrução do tipo: misture **1 parte de suco com 5 partes de água**. Ninguém toma o suco do jeito que ele sai da garrafa.
+
+<Nota>Mais água, menos concentração: isso todo mundo sabe. A pergunta é quanto menos. Com conta, não no olho.</Nota>
+
+## Preparando uma solução
+
+<Caixa tipo="definicao">
+O <mark>**balão volumétrico**</mark> é a vidraria feita para conter um volume exato, indicado por um traço no gargalo. É nele que se prepara uma solução de concentração conhecida.
+</Caixa>
+
+1. **Calcule** a massa de soluto: m = C × V (em g/L) ou m = mol/L × V × M.
+2. **Pese** o soluto num recipiente limpo e seco.
+3. **Dissolva** num béquer com uma parte da água.
+4. **Transfira** para o balão, lavando o béquer com um pouco de água e juntando essa água no balão.
+5. **Complete** com água até o traço, com o fundo do menisco na linha e os olhos na altura dela.
+6. **Tampe e inverta** o balão algumas vezes, para a solução ficar homogênea.
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido">
+Para preparar 100 mL de NaCl 0,1 mol/L (NaCl = 58,5 g/mol):
+
+n = 0,1 mol/L × 0,1 L = 0,01 mol. m = 0,01 × 58,5 = **0,585 g**. Pesa-se, dissolve-se e completa-se o balão de 100 mL até o traço.
+</Caixa>
+
+<Quiz aula="2-serie/aula-08" id="praticar-vidraria" />
+
+## Toda medida tem incerteza
+
+<Caixa tipo="definicao">
+A <mark>**incerteza**</mark> de uma medida é a faixa em torno do valor lido onde o valor verdadeiro provavelmente está. Nenhum instrumento mede com perfeição.
+</Caixa>
+
+A balança comum de laboratório mostra centésimos de grama: ela lê 0,59 g, não 0,585 g. Um balão volumétrico de 100 mL erra, no máximo, uns décimos de mililitro; uma proveta de 100 mL pode errar até 1 mL. Por isso o balão é para concentração exata e a proveta, para medidas aproximadas.
+
+<Caixa tipo="praticar" rotulo="Cinco grupos, a mesma solução">
+Cinco grupos preparam NaCl 0,100 mol/L e conferem o resultado: 0,098; 0,101; 0,100; 0,099 e 0,102 mol/L.
+
+A média é **0,100 mol/L**. Ninguém errou: medidas repetidas se espalham em torno do valor verdadeiro, umas um pouco acima, outras um pouco abaixo. Repetir e tirar a média é o jeito de chegar mais perto dele.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Erro de procedimento não é incerteza">
+Ler a marca por cima, esquecer de lavar o béquer, passar do traço e tirar o excesso com conta-gotas: isso é erro de procedimento, e a média não conserta. Passou do traço? Comece de novo — o líquido que você tiraria leva soluto junto.
+</Caixa>
+
+<Nota>Ciência não é ter certeza absoluta. É saber o tamanho da própria dúvida.</Nota>
+
+## Diluição
+
+<Caixa tipo="definicao">
+Fazer uma <mark>**diluição**</mark> é acrescentar solvente a uma solução. O volume aumenta, a concentração diminui e a quantidade de soluto **não muda**:
+
+C₁ × V₁ = C₂ × V₂
+
+Vale com g/L, mol/L ou porcentagem em volume, desde que a unidade seja a mesma dos dois lados.
+</Caixa>
+
+<Diluicao />
+
+Teste no simulador: toque em "Acrescentar 100 mL de água" algumas vezes e acompanhe a conta.
+
+<Solucao soluto="CuSO4" massa={10} volume={200} />
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido">
+Quanta água acrescentar a 200 mL de uma solução 2 mol/L para que ela fique com 0,5 mol/L?
+
+2 × 200 = 0,5 × V₂ → V₂ = 800 mL. A água acrescentada é 800 − 200 = **600 mL**.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="V₂ é o volume final">
+Na fórmula, V₂ é o volume **final** da solução. A água acrescentada é V₂ − V₁. Trocar um pelo outro é o erro mais comum de diluição.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Ácido vai na água">
+Para diluir ácido concentrado, despeje o **ácido na água**, devagar, nunca a água no ácido. A diluição do ácido sulfúrico solta muito calor: a água jogada sobre ele pode ferver na hora e espirrar ácido.
+</Caixa>
+
+<Revela
+  titulo="Dilua de cabeça"
+  dica="C₁ × V₁ = C₂ × V₂, com V₂ sendo o volume final."
+  itens={[
+    { nome: '100 mL de 3 mol/L completados até 300 mL', resposta: '1 mol/L', detalhe: '3 × 100 = C₂ × 300.' },
+    { nome: '50 mL de 40 g/L completados até 200 mL', resposta: '10 g/L', detalhe: '40 × 50 = C₂ × 200.' },
+    { nome: 'Quero 500 mL de 0,2 mol/L, partindo de 1 mol/L', resposta: '100 mL da solução de partida + água até 500 mL', detalhe: '1 × V₁ = 0,2 × 500.' },
+  ]}
+/>
+
+## O mapa
+
+<div class="tw">
+
+| Situação | O que usar |
+| --- | --- |
+| **Concentração exata** | massa calculada + balão volumétrico |
+| **Volume aproximado** | proveta |
+| **Medidas repetidas** | média e espalhamento em torno dela |
+| **Diluição** | C₁ × V₁ = C₂ × V₂ |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="O que acontece com o suco no copo?">
+1 parte de suco + 5 de água = **6 partes** no copo. O soluto do suco continua o mesmo, agora espalhado num volume 6 vezes maior.
+
+Por exemplo, 50 mL de concentrado + 250 mL de água = 300 mL. C₂ = C₁ × 50 ÷ 300: a concentração no copo é **1/6** da do concentrado.
+</Caixa>
+
+<Nota>Se alguém disser que a concentração caiu para 1/5, você já sabe: esqueceu de contar o próprio suco no volume final.</Nota>
+
+<Verificacao aula="2-serie/aula-08" />
+
+<Quiz aula="2-serie/aula-08" id="enem-2019ppl-123" rotulo="Agora uma do ENEM" />

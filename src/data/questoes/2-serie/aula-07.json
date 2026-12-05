@@ -1,0 +1,83 @@
+{
+  "aula": "2-serie/aula-07",
+  "titulo": "Título, ppm e ppb",
+  "questoes": [
+    {
+      "id": "praticar-titulo",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Dissolvem-se 15 g de sal em 135 g de água. Qual é a porcentagem em massa de sal na solução?</p>",
+      "alternativas": ["10%", "11,1%", "15%", "90%"],
+      "correta": 0,
+      "explicacao": "Massa da solução: 15 + 135 = 150 g. Título: 15 ÷ 150 = 0,10 = 10%. Os 11,1% vêm de dividir pela massa da água, não da solução."
+    },
+    {
+      "id": "enem-2014-56",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Diesel é uma mistura de hidrocarbonetos que também apresenta enxofre em sua composição. Esse enxofre é um componente indesejável, pois o trióxido de enxofre gerado é um dos grandes causadores da chuva ácida. Nos anos 1980, não havia regulamentação e era utilizado óleo diesel com 13 000 ppm de enxofre. Em 2009, o diesel passou a ter 1 800 ppm de enxofre (S1800) e, em seguida, foi inserido no mercado o diesel S500 (500 ppm). Em 2012, foi difundido o diesel S50, com 50 ppm de enxofre em sua composição. Atualmente, é produzido um diesel com teores de enxofre ainda menores.</p><p>Os impactos da má qualidade do óleo diesel brasileiro. Disponível em: www.cnt.org.br. Acesso em: 20 dez. 2012 (adaptado).</p><p>A substituição do diesel usado nos anos 1980 por aquele difundido em 2012 permitiu uma redução percentual de emissão de SO₃ de</p>",
+      "alternativas": ["86,2%.", "96,2%.", "97,2%.", "99,6%.", "99,9%."],
+      "correta": 3,
+      "explicacao": "O enxofre caiu de 13 000 ppm para 50 ppm: uma redução de 12 950 ppm. Em porcentagem do valor inicial: 12 950 ÷ 13 000 ≈ 0,996 = 99,6%. Como todo enxofre vira óxido, a emissão cai na mesma proporção.",
+      "fonte": "ENEM 2014 · 1º dia · caderno azul · questão 56"
+    },
+    {
+      "id": "av-gasolina",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um tanque recebe 40 L de gasolina comum com 32% de etanol anidro em volume. Quantos litros de etanol entraram no tanque?</p>",
+      "alternativas": ["3,2 L", "8 L", "12,8 L", "32 L"],
+      "correta": 2,
+      "explicacao": "32% de 40 L = 0,32 × 40 = 12,8 L.",
+      "pontos": 1
+    },
+    {
+      "id": "av-ppm",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma amostra de 2 L de água tem 0,002 g de fluoreto. Qual é a concentração de fluoreto, em ppm? (Considere a densidade da água igual a 1 kg/L.)</p>",
+      "alternativas": ["0,001 ppm", "1 ppm", "2 ppm", "1 000 ppm"],
+      "correta": 1,
+      "explicacao": "0,002 g = 2 mg. 2 mg em 2 L (2 kg) = 1 mg/kg = 1 ppm.",
+      "pontos": 1
+    },
+    {
+      "id": "av-soro",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Quantos gramas de cloreto de sódio há em 500 g de uma solução com 0,9% de NaCl em massa?</p>",
+      "alternativas": ["0,45 g", "4,5 g", "9 g", "45 g"],
+      "correta": 1,
+      "explicacao": "0,9% de 500 g = 0,009 × 500 = 4,5 g.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Uma solução tem 30 g de soluto e 120 g de solvente. Qual é o título em massa, em porcentagem?</p>",
+      "resposta": "Massa da solução: 150 g. 30 ÷ 150 = 0,2 = 20%."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que, em soluções aquosas diluídas, 1 ppm equivale a cerca de 1 mg/L?</p>",
+      "resposta": "Porque 1 L de água tem massa de cerca de 1 kg, e 1 ppm é 1 mg de soluto por kg de solução."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Converta 0,02% em ppm.</p>",
+      "resposta": "1% = 10 000 ppm. 0,02 × 10 000 = 200 ppm."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>No teste da proveta, a camada de água com sal passou de 50 mL para 65 mL. Pela conta simples, qual a porcentagem de etanol nos 50 mL de gasolina?</p>",
+      "resposta": "O etanol era 65 − 50 = 15 mL. 15 ÷ 50 = 0,30 = 30%."
+    }
+  ]
+}

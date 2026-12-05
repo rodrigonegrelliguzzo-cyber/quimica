@@ -820,6 +820,95 @@ const CENAS: Record<string, Render> = {
       op(g, 0.7 * (1 - f));
     }
   },
+
+  // 2ª série, Aula 4: o cristal de sal se desfaz; cada íon sai cercado de água e se espalha.
+  dissolucao(p, el) {
+    for (let k = 0; k < 10; k++) {
+      const g = el(`i${k}`) as SVGElement | null;
+      if (!g) continue;
+      const t0 = 0.04 + Number(g.dataset.ordem) * 0.034, f = easeOut(seg(p, t0, t0 + 0.12));
+      const x0 = Number(g.dataset.x0), y0 = Number(g.dataset.y0), x1 = Number(g.dataset.x1), y1 = Number(g.dataset.y1);
+      const tremor = f * 2 * Math.sin(p * Math.PI * 6 + k);
+      xf(g, x0 + (x1 - x0) * f + tremor, y0 + (y1 - y0) * f - tremor * 0.6);
+      op(el(`h${k}`), seg(p, t0 + 0.02, t0 + 0.08));
+    }
+    op(el('fase'), seg(p, 0.42, 0.48));
+  },
+
+  // 2ª série, Aula 5: a lata comum afunda e a diet boia.
+  latas(p, el) {
+    let d = 'M 152 70 ', s = 'M 152 70 ';
+    for (let x = 152; x <= 452; x += 12) {
+      const xx = Math.min(x, 448);
+      const y = (70 + Math.sin(xx / 30 + p * Math.PI * 6) * 2 * seg(p, 0.1, 0.2)).toFixed(1);
+      d += `L ${xx} ${y} `; s += `L ${xx} ${y} `;
+    }
+    at(el('agua'), 'd', d + 'L 448 206 L 152 206 Z');
+    at(el('sup'), 'd', s);
+    const cai = easeIn(seg(p, 0, 0.14));
+    const yc = p < 0.14 ? -40 + 120 * cai : 80 + 90 * easeOut(seg(p, 0.14, 0.42));
+    xf(el('l-comum'), 250, yc);
+    const amort = seg(p, 0.14, 0.5);
+    const yd = p < 0.14 ? -40 + 120 * cai : 92 - 12 * Math.cos(amort * Math.PI * 3) * (1 - amort) + Math.sin(p * Math.PI * 4) * 1.5;
+    xf(el('l-diet'), 350, yd);
+    op(el('r-afunda'), seg(p, 0.4, 0.46));
+    op(el('r-boia'), seg(p, 0.4, 0.46));
+  },
+
+  // 2ª série, Aula 6: 1 mol de NaCl vai para o balão e a água sobe até a marca de 1 L.
+  balao(p, el) {
+    // sobe em arco até a boca do gargalo, encolhe e cai dentro do balão
+    const ida = easeOut(seg(p, 0.05, 0.13)), cai = easeIn(seg(p, 0.13, 0.19));
+    const sal = el('sal');
+    const x = 115 + (382 - 115) * ida;
+    const y = p < 0.13 ? 172 + (8 - 172) * ida - 60 * Math.sin(Math.PI * ida) : 8 + (186 - 8) * cai;
+    xf(sal, x, y, 0, 1 - 0.7 * ida);
+    op(sal, 1 - seg(p, 0.18, 0.2));
+    const visor = el('visor');
+    if (visor) visor.textContent = p < 0.06 ? '58,5 g' : '0,0 g';
+    const enche = easeOut(seg(p, 0.2, 0.42));
+    at(el('agua'), 'y', (214 - (214 - 50) * enche).toFixed(1));
+    for (let i = 0; i < 7; i++) op(el(`g${i}`), seg(p, 0.17, 0.2) * (1 - seg(p, 0.26 + i * 0.015, 0.34 + i * 0.015)));
+    op(el('r-final'), seg(p, 0.42, 0.48));
+  },
+
+  // 2ª série, Aula 7: teste da proveta — o etanol passa da gasolina para a água com sal.
+  proveta(p, el) {
+    const agita = seg(p, 0.06, 0.3);
+    xf(el('proveta'), 252, 200, 9 * Math.sin(agita * Math.PI * 6) * (agita > 0 && agita < 1 ? 1 : 0));
+    const f = easeOut(seg(p, 0.12, 0.42));
+    const yAgua = 200 - (50 + 16 * f) * 1.8;
+    at(el('agua'), 'y', yAgua.toFixed(1)); at(el('agua'), 'height', (200 - yAgua).toFixed(1));
+    at(el('gas'), 'height', (yAgua - 20).toFixed(1));
+    for (let i = 0; i < 12; i++) {
+      const e = el(`e${i}`) as SVGElement | null;
+      if (!e) continue;
+      const fi = easeOut(seg(p, 0.12 + i * 0.012, 0.3 + i * 0.012));
+      at(e, 'cx', (Number(e.dataset.x0) + (Number(e.dataset.x1) - Number(e.dataset.x0)) * fi).toFixed(1));
+      at(e, 'cy', (Number(e.dataset.y0) + (Number(e.dataset.y1) - Number(e.dataset.y0)) * fi).toFixed(1));
+    }
+    const fim = seg(p, 0.42, 0.48);
+    op(el('r-gas'), fim); op(el('r-agua'), fim); op(el('r-conta'), fim); op(el('r-pct'), seg(p, 0.45, 0.5));
+  },
+
+  // 2ª série, Aula 8: diluição — água entra, o volume vai de 50 para 300 mL e a cor clareia.
+  diluicao(p, el) {
+    const f = easeOut(seg(p, 0.08, 0.42));
+    const ml = 50 + 250 * f, topo = 204 - (ml / 300) * 164;
+    at(el('liq'), 'd', `M 222 ${topo.toFixed(1)} L 222 196 Q 222 204 230 204 L 370 204 Q 378 204 378 196 L 378 ${topo.toFixed(1)} Z`);
+    at(el('liq'), 'fill', misturaCor('#d9661f', '#ffc58f', f));
+    for (let i = 0; i < 12; i++) {
+      const c = el(`p${i}`) as SVGElement | null;
+      if (!c) continue;
+      const u = Number(c.dataset.u), w = Number(c.dataset.w);
+      at(c, 'cx', (226 + u * 148).toFixed(1));
+      at(c, 'cy', (200 - w * (200 - topo - 6)).toFixed(1));
+    }
+    op(el('jato'), seg(p, 0.04, 0.08) * (1 - seg(p, 0.4, 0.44)));
+    op(el('r-v1'), 1 - seg(p, 0.1, 0.16));
+    op(el('r-v2'), seg(p, 0.38, 0.44));
+    op(el('r-conta'), seg(p, 0.44, 0.5));
+  },
 };
 
 // Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.

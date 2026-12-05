@@ -1,0 +1,28 @@
+---
+// 2ª série, Aula 8: 50 mL de suco concentrado recebem 250 mL de água. O volume fica 6 vezes maior,
+// as partículas de soluto (as mesmas 12) se espalham e a cor clareia: C₁·V₁ = C₂·V₂.
+import Cena from '../components/Cena.astro';
+// 300 mL do fundo (y = 204) até y = 40
+const Y = (ml: number) => 204 - (ml / 300) * 164;
+// sequência R2 (razão de ouro em duas dimensões): pontos bem espalhados, sem alinhar
+const fr = (x: number) => x - Math.floor(x);
+const PART = Array.from({ length: 12 }, (_, i) => ({ u: 0.06 + 0.88 * fr(0.5 + 0.7548776662 * i), w: 0.06 + 0.88 * fr(0.5 + 0.5698402910 * i) }));
+---
+<Cena nome="diluicao" viewBox="0 0 600 220" duracao={5000}
+  rotulo="Um copo com 50 mililitros de suco concentrado, bem escuro, com doze partículas de soluto juntinhas no fundo. Uma jarra despeja 250 mililitros de água. O volume chega a 300 mililitros, as mesmas doze partículas se espalham e a cor fica bem mais clara."
+  legenda="Mesma quantidade de soluto em 6 vezes mais volume: a concentração fica 6 vezes menor.">
+  <path data-el="liq" d={`M 222 ${Y(50)} L 222 196 Q 222 204 230 204 L 370 204 Q 378 204 378 196 L 378 ${Y(50)} Z`} fill="#d9661f" fill-opacity=".85" />
+  {PART.map((p, i) => <circle data-el={`p${i}`} data-u={p.u.toFixed(3)} data-w={p.w.toFixed(3)} cx={226 + p.u * 148} cy={(204 - p.w * 160).toFixed(1)} r="4" fill="#8a3d0f" stroke="#16324f" stroke-width="1" />)}
+  <path d="M 216 30 L 220 36 L 220 196 Q 220 206 230 206 L 370 206 Q 380 206 380 196 L 380 32" class="ink" style="stroke-width:3.5" />
+  <path data-el="jato" d="M 444 46 Q 412 40 330 120" stroke="#5bc8f5" stroke-width="6" fill="none" stroke-linecap="round" opacity="0" />
+  <g transform="translate(472,44) rotate(-38)">
+    <path d="M -18 -26 L 18 -26 L 22 26 Q 22 30 18 30 L -18 30 Q -22 30 -22 26 Z" fill="#dff1fb" stroke="#16324f" stroke-width="2.5" />
+    <path d="M -18 -26 L -30 -34 L -14 -14" fill="#dff1fb" stroke="#16324f" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M 19 -16 Q 36 -10 21 10" fill="none" stroke="#16324f" stroke-width="2.5" />
+  </g>
+  <text x="520" y="110" text-anchor="middle" class="txt-soft" font-size="19">+ 250 mL</text>
+  <text x="520" y="134" text-anchor="middle" class="txt-soft" font-size="19">de água</text>
+  <text data-el="r-v1" x="110" y={Y(50) + 6} text-anchor="middle" class="txt" font-size="20" opacity="0">50 mL</text>
+  <text data-el="r-v2" x="110" y={Y(300) + 18} text-anchor="middle" class="txt" font-size="20">300 mL</text>
+  <text data-el="r-conta" x="110" y="150" text-anchor="middle" class="txt-ok" font-size="22">C₁·V₁ = C₂·V₂</text>
+</Cena>

@@ -1,0 +1,118 @@
+---
+titulo: Concentração em mol por litro
+numero: 6
+serie: 2-serie
+tema: solucoes
+habilidade: EM13CNT204QUIb/ES
+duracao: 50
+resumo: A concentração que conta partículas — quantidade de matéria por litro de solução — e as conversões entre g/L e mol/L.
+gancho: Coloque 5 g de sal num copo e 5 g de açúcar noutro, cada um com 200 mL de solução. Em qual copo há mais partículas dissolvidas?
+proxima:
+  pergunta: No rótulo da água sanitária, 2,0% a 2,5% de cloro ativo. Na água da torneira, no máximo 1,5 mg/L de fluoreto. Por que tantas unidades para dizer "quanto tem"?
+  tema: Título, ppm e ppb
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Solucao from '../../../components/Solucao.astro';
+import BalaoVolumetrico from '../../../cenas/BalaoVolumetrico.astro';
+
+<p class="lead">Gramas dizem quanto pesa. Mol diz quantas partículas há. Hoje você aprende a concentração que conta partículas — a preferida dos laboratórios.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Calcular a concentração em mol/L de uma solução
+- Converter concentração em g/L para mol/L e de volta
+- Calcular a massa de soluto para preparar uma solução em mol/L
+</Caixa>
+
+## O gancho
+
+Dois copos, mesma massa de soluto, mesmo volume. Pela concentração comum da Aula 5, empate: 25 g/L nos dois. Mas reação química não acontece entre gramas, acontece entre **partículas**.
+
+<Nota>Sal ou açúcar: quem tem mais partículas na água? Arrisque um palpite antes de seguir. A resposta surpreende muita gente.</Nota>
+
+## Mol por litro
+
+<Caixa tipo="definicao">
+A <mark>**concentração em quantidade de matéria**</mark> é o número de mols de soluto em cada litro de solução:
+
+concentração = n (mol de soluto) ÷ V (L de solução), em mol/L
+</Caixa>
+
+Ela também aparece com o nome de **concentração molar**, ou escrita entre colchetes: [NaCl] = 1 mol/L.
+
+<BalaoVolumetrico />
+
+<Caixa tipo="cuidado" rotulo="1 mol/L não é 1 mol em 1 L de água">
+O sal vai para o balão e a água é colocada **até a marca de 1 L**. O que dá 1 L é a solução pronta. Se você despejar 1 mol de sal em 1 L de água, o volume final passa de 1 L e a concentração fica um pouco abaixo de 1 mol/L.
+</Caixa>
+
+Brinque com o simulador: com a mesma massa, troque o sal pelo açúcar e veja o que acontece com o mol/L.
+
+<Solucao massa={5} volume={200} />
+
+<Quiz aula="2-serie/aula-06" id="praticar-molar" />
+
+## A ponte entre g/L e mol/L
+
+<Caixa tipo="definicao" rotulo="Uma conta liga as duas">
+concentração comum (g/L) = concentração (mol/L) × massa molar (g/mol)
+
+Para ir de g/L para mol/L, divida pela massa molar. Para voltar, multiplique.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido: soro fisiológico">
+O soro fisiológico tem 0,9% de cloreto de sódio: 9 g em cada litro, ou seja, 9 g/L. Qual é a concentração em mol/L? (NaCl = 58,5 g/mol)
+
+9 ÷ 58,5 ≈ **0,15 mol/L**.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido: preparar uma solução">
+Que massa de NaOH é preciso pesar para preparar 250 mL de solução 0,4 mol/L? (NaOH = 40 g/mol)
+
+n = 0,4 mol/L × 0,25 L = 0,1 mol. m = 0,1 × 40 = **4 g**.
+</Caixa>
+
+<Revela
+  titulo="Converta"
+  dica="g/L = mol/L × M. Massas molares: NaCl 58,5; glicose 180; NaOH 40 g/mol."
+  itens={[
+    { nome: '0,5 mol/L de NaOH em g/L', resposta: '20 g/L', detalhe: '0,5 × 40.' },
+    { nome: '18 g/L de glicose em mol/L', resposta: '0,1 mol/L', detalhe: '18 ÷ 180.' },
+    { nome: '2 L de NaCl 0,1 mol/L: quantos gramas de sal?', resposta: '11,7 g', detalhe: 'n = 0,1 × 2 = 0,2 mol; 0,2 × 58,5.' },
+  ]}
+/>
+
+<Nota>No laboratório, mol/L manda porque as equações químicas falam em mol. Com a concentração em mol/L, a conta da Aula 2 sai direto do volume.</Nota>
+
+## O mapa
+
+<div class="tw">
+
+| Grandeza | Conta | Unidade |
+| --- | --- | --- |
+| **Quantidade de soluto** | n = m ÷ M | mol |
+| **Concentração em quantidade de matéria** | n ÷ V | mol/L |
+| **Concentração comum** | m ÷ V | g/L |
+| **Ponte** | g/L = mol/L × M | — |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Sal ou açúcar: quem tem mais partículas?">
+**Sal** (NaCl, 58,5 g/mol): 5 ÷ 58,5 ≈ 0,085 mol em 0,2 L → cerca de **0,43 mol/L**.
+
+**Açúcar** (sacarose, 342 g/mol): 5 ÷ 342 ≈ 0,015 mol em 0,2 L → cerca de **0,073 mol/L**.
+
+O copo de sal tem quase 6 vezes mais NaCl, em mol, do que o de açúcar. E cada NaCl ainda se separa em dois íons, Na⁺ e Cl⁻: no fim, são umas **12 vezes mais partículas** no copo de sal.
+</Caixa>
+
+<Nota>Mesmo peso, mundos diferentes. A molécula de açúcar é grandalhona: em 5 g cabem poucas.</Nota>
+
+<Verificacao aula="2-serie/aula-06" />
+
+<Quiz aula="2-serie/aula-06" id="enem-2010-83" rotulo="Agora uma do ENEM" />

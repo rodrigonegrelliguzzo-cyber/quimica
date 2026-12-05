@@ -1,0 +1,83 @@
+{
+  "aula": "2-serie/aula-05",
+  "titulo": "Concentração comum e densidade",
+  "questoes": [
+    {
+      "id": "praticar-massa",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>O soro caseiro tem 20 g/L de açúcar. Quanto açúcar há num copo com 250 mL de soro?</p>",
+      "alternativas": ["0,08 g", "5 g", "20 g", "80 g"],
+      "correta": 1,
+      "explicacao": "m = C × V = 20 g/L × 0,25 L = 5 g. Lembre de passar o volume para litros."
+    },
+    {
+      "id": "enem-2023-131",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O consumo exagerado de refrigerantes é preocupante, pois contribui para o aumento de casos de obesidade e diabetes. Considere dois refrigerantes enlatados, um comum e um diet, e que ambos possuam a mesma quantidade de aditivos, exceto pela presença de açúcar. O refrigerante comum contém basicamente água carbonatada e grande quantidade de açúcar; já o refrigerante diet tem água carbonatada e adoçantes, cujas massas são muito pequenas.</p><p>CAVAGIS, A. D. M.; PEREIRA, E. A.; OLIVEIRA, L. C. Um método simples para avaliar o teor de sacarose e CO₂ em refrigerantes. Química Nova na Escola, n. 3, ago. 2014 (adaptado).</p><p>Entre as duas versões apresentadas, o refrigerante comum possui</p>",
+      "alternativas": ["maior densidade.", "menor viscosidade.", "maior volume de gás dissolvido.", "menor massa de solutos dissolvidos.", "maior temperatura de congelamento."],
+      "correta": 0,
+      "explicacao": "No mesmo volume, o refrigerante comum carrega muito mais massa de soluto (o açúcar) que o diet. Mais massa no mesmo volume é maior densidade — é por isso que a lata comum afunda e a diet boia. Mais soluto também deixa a solução mais viscosa e abaixa a temperatura de congelamento.",
+      "fonte": "ENEM 2023 · 2º dia · caderno azul · questão 131"
+    },
+    {
+      "id": "enem-2016-68",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Para cada litro de etanol produzido em uma indústria de cana-de-açúcar são gerados cerca de 18 L de vinhaça que é utilizada na irrigação das plantações de cana-de-açúcar, já que contém teores médios de nutrientes N, P e K iguais a 357 mg/L, 60 mg/L e 2 034 mg/L, respectivamente.</p><p>SILVA, M. A. S.; GRIEBELER, N. P.; BORGES, L. C. Uso de vinhaça e impactos nas propriedades do solo e lençol freático. Revista Brasileira de Engenharia Agrícola e Ambiental, n. 1, 2007 (adaptado).</p><p>Na produção de 27 000 L de etanol, a quantidade total de fósforo, em kg, disponível na vinhaça será mais próxima de</p>",
+      "alternativas": ["1.", "29.", "60.", "170.", "1 000."],
+      "correta": 1,
+      "explicacao": "Vinhaça: 27 000 × 18 = 486 000 L. Fósforo: 60 mg/L × 486 000 L = 29 160 000 mg ≈ 29 kg. É concentração comum usada ao contrário: m = C × V.",
+      "fonte": "ENEM 2016 · 1º dia · caderno azul · questão 68"
+    },
+    {
+      "id": "av-concentracao",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Dissolvem-se 30 g de sulfato de cobre em água até completar 600 mL de solução. Qual é a concentração comum?</p>",
+      "alternativas": ["0,05 g/L", "5 g/L", "18 g/L", "50 g/L"],
+      "correta": 3,
+      "explicacao": "C = 30 g ÷ 0,6 L = 50 g/L.",
+      "pontos": 1
+    },
+    {
+      "id": "av-densidade",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma solução tem densidade 1,1 g/mL e concentração comum de 110 g/L. Qual é a massa de 1 L dessa solução?</p>",
+      "alternativas": ["110 g", "1 000 g", "1 100 g", "1 210 g"],
+      "correta": 2,
+      "explicacao": "Densidade conta a solução inteira: 1,1 g/mL × 1 000 mL = 1 100 g. Os 110 g são só o soluto que está dentro dela.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Escreva a fórmula da concentração comum e diga a unidade mais usada.</p>",
+      "resposta": "C = massa do soluto ÷ volume da solução, em g/L."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quantos gramas de sal são necessários para preparar 2 L de uma solução com 9 g/L?</p>",
+      "resposta": "m = C × V = 9 × 2 = 18 g."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre concentração comum e densidade de uma solução?</p>",
+      "resposta": "A concentração considera só a massa do soluto por volume de solução. A densidade considera a massa da solução inteira (soluto e solvente) por volume."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que uma lata fechada de refrigerante comum afunda na água e uma de refrigerante diet boia?</p>",
+      "resposta": "A comum tem muito açúcar dissolvido: mais massa no mesmo volume, densidade maior que a da água. A diet tem adoçante em quantidade muito pequena e fica menos densa que a água."
+    }
+  ]
+}

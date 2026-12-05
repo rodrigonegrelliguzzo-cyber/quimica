@@ -1,0 +1,83 @@
+{
+  "aula": "2-serie/aula-06",
+  "titulo": "Concentração em mol por litro",
+  "questoes": [
+    {
+      "id": "praticar-molar",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Dissolvem-se 0,3 mol de glicose em água até completar 500 mL de solução. Qual é a concentração em mol/L?</p>",
+      "alternativas": ["0,15 mol/L", "0,3 mol/L", "0,6 mol/L", "150 mol/L"],
+      "correta": 2,
+      "explicacao": "0,3 mol ÷ 0,5 L = 0,6 mol/L. O volume entra em litros."
+    },
+    {
+      "id": "enem-2010-83",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Ao colocar um pouco de açúcar na água e mexer até a obtenção de uma só fase, prepara-se uma solução. O mesmo acontece ao se adicionar um pouquinho de sal à água e misturar bem. Uma substância capaz de dissolver o soluto é denominada solvente; por exemplo, a água é um solvente para o açúcar, para o sal e para várias outras substâncias. A figura a seguir ilustra essa citação.</p><p><small>A figura, só ilustrativa, foi omitida.</small></p><p>Suponha que uma pessoa, para adoçar seu cafezinho, tenha utilizado 3,42 g de sacarose (massa molar igual a 342 g/mol) para uma xícara de 50 mL do líquido. Qual é a concentração final em mol/L de sacarose nesse cafezinho?</p>",
+      "alternativas": ["0,02", "0,2", "2", "200", "2 000"],
+      "correta": 1,
+      "explicacao": "3,42 g ÷ 342 g/mol = 0,01 mol. Em 50 mL = 0,05 L: 0,01 ÷ 0,05 = 0,2 mol/L. Quem esquece de passar mL para L erra por um fator de mil.",
+      "fonte": "ENEM 2010 · 1º dia · caderno azul · questão 83 (sem a figura)"
+    },
+    {
+      "id": "av-massa-preparo",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Que massa de cloreto de sódio é necessária para preparar 500 mL de solução 0,2 mol/L? (NaCl = 58,5 g/mol)</p>",
+      "alternativas": ["2,9 g", "5,85 g", "11,7 g", "58,5 g"],
+      "correta": 1,
+      "explicacao": "n = 0,2 mol/L × 0,5 L = 0,1 mol. m = 0,1 × 58,5 = 5,85 g.",
+      "pontos": 1
+    },
+    {
+      "id": "av-conversao",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma solução de hidróxido de sódio tem 8 g/L. Qual é a concentração em mol/L? (NaOH = 40 g/mol)</p>",
+      "alternativas": ["0,2 mol/L", "0,5 mol/L", "5 mol/L", "320 mol/L"],
+      "correta": 0,
+      "explicacao": "Divida pela massa molar: 8 ÷ 40 = 0,2 mol/L.",
+      "pontos": 1
+    },
+    {
+      "id": "av-particulas",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Duas soluções têm a mesma concentração, 0,1 mol/L: uma de glicose (molecular) e outra de cloreto de sódio (iônico). O que se pode afirmar sobre o número de partículas dissolvidas em 1 L de cada uma?</p>",
+      "alternativas": ["É igual nas duas", "A de NaCl tem cerca do dobro, porque cada NaCl se separa em dois íons", "A de glicose tem mais, porque a molécula é maior", "Não dá para comparar sem as massas"],
+      "correta": 1,
+      "explicacao": "As duas têm 0,1 mol de soluto por litro. A glicose fica como molécula; cada NaCl vira Na⁺ e Cl⁻. A solução de sal tem cerca de 0,2 mol de partículas por litro.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que significa dizer que uma solução tem concentração de 2 mol/L?</p>",
+      "resposta": "Que cada litro da solução pronta contém 2 mol do soluto dissolvido."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que o preparo de uma solução 1 mol/L se faz completando o volume até a marca de um balão volumétrico, e não juntando o soluto a 1 L de água?</p>",
+      "resposta": "Porque a concentração é por litro de solução. Juntando o soluto a 1 L de água, o volume final fica maior que 1 L e a concentração, menor que a desejada."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Converta 0,5 mol/L de NaCl para g/L. (NaCl = 58,5 g/mol)</p>",
+      "resposta": "0,5 × 58,5 = 29,25 g/L."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quantos mols de soluto há em 300 mL de uma solução 0,2 mol/L?</p>",
+      "resposta": "n = 0,2 × 0,3 = 0,06 mol."
+    }
+  ]
+}

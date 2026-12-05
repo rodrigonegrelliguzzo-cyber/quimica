@@ -1,0 +1,35 @@
+---
+// 2ª série, Aula 7: o teste da proveta. 50 mL de gasolina sobre 50 mL de água com sal; agitando, o
+// etanol (bolinhas roxas) passa para a água. A camada de baixo vai a 66 mL: 16 mL de etanol em 50 mL.
+import Cena from '../components/Cena.astro';
+// 1 mL = 1,8 px; 0 mL em y = 200
+const Y = (ml: number) => 200 - ml * 1.8;
+const ETANOL = Array.from({ length: 12 }, (_, i) => ({
+  x0: 232 + (i * 13) % 40, y0: Y(56 + (i * 7) % 40),
+  x1: 232 + (i * 17) % 40, y1: Y(6 + (i * 11) % 56),
+}));
+---
+<Cena nome="proveta" viewBox="0 0 600 220" duracao={5600}
+  rotulo="Uma proveta de 100 mililitros tem 50 mililitros de água com sal embaixo e 50 mililitros de gasolina em cima. Bolinhas que representam o etanol estão na gasolina. A proveta é agitada e o etanol passa para a água. A camada de baixo sobe para 66 mililitros e a de gasolina cai para 34. São 16 mililitros de etanol em 50 de gasolina: 32 por cento."
+  legenda="O etanol prefere a água: a camada de baixo cresce exatamente o volume de etanol que havia na gasolina.">
+  <g data-el="proveta" transform="translate(252,200)">
+    <g transform="translate(-252,-200)">
+      <rect data-el="gas" x="226" y={Y(100)} width="52" height={Y(50) - Y(100)} fill="#f2c94c" fill-opacity=".85" />
+      <rect data-el="agua" x="226" y={Y(50)} width="52" height={200 - Y(50)} fill="#9fd0f0" />
+      {ETANOL.map((e, i) => <circle data-el={`e${i}`} data-x0={e.x0} data-y0={e.y0.toFixed(1)} data-x1={e.x1} data-y1={e.y1.toFixed(1)} cx={e.x1} cy={e.y1.toFixed(1)} r="3.6" fill="#8a4fb3" stroke="#16324f" stroke-width="1" />)}
+      <path d={`M 224 ${Y(104)} L 224 202 L 280 202 L 280 ${Y(104)}`} class="ink" style="stroke-width:3" />
+      <path d="M 206 206 L 298 206" class="ink" style="stroke-width:4" />
+      {[20, 40, 60, 80, 100].map((v) => <path d={`M 270 ${Y(v)} L 280 ${Y(v)}`} class="thin" style="stroke-width:1.6" />)}
+    </g>
+  </g>
+  <path data-el="marca" d={`M 216 ${Y(50)} L 290 ${Y(50)}`} stroke="#e0483e" stroke-width="2" stroke-dasharray="5 4" />
+  <text x="206" y={Y(50) + 6} text-anchor="end" class="txt-soft" font-size="19">50 mL</text>
+  <text x="302" y={Y(84)} class="txt" font-size="20">gasolina</text>
+  <text data-el="r-gas" x="302" y={Y(84) + 24} class="txt-soft" font-size="19">50 → 34 mL</text>
+  <text x="302" y={Y(28)} class="txt" font-size="20">água com sal</text>
+  <text data-el="r-agua" x="302" y={Y(28) + 24} class="txt-soft" font-size="19">50 → 66 mL</text>
+  <text data-el="r-conta" x="505" y="100" text-anchor="middle" class="txt-ok" font-size="22">etanol: 16 mL</text>
+  <text data-el="r-pct" x="505" y="128" text-anchor="middle" class="txt-ok" font-size="22">16 em 50 = 32%</text>
+  <circle cx="40" cy="30" r="5" fill="#8a4fb3" stroke="#16324f" stroke-width="1" />
+  <text x="52" y="37" class="txt-soft" font-size="19">etanol</text>
+</Cena>

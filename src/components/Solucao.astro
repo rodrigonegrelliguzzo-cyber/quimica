@@ -1,0 +1,148 @@
+---
+// Simulador de solução: o aluno escolhe o soluto, a massa e o volume da solução pronta e vê a
+// concentração comum (g/L) e, se `molar`, a quantidade de matéria e a concentração em mol/L.
+// O botão "Acrescentar 100 mL de água" dilui: a massa de soluto não muda e aparece C₁·V₁ = C₂·V₂.
+//
+// <Solucao />                      sal, açúcar e sulfato de cobre; g/L e mol/L
+// <Solucao molar={false} />        só g/L (Aula 5)
+// <Solucao soluto="CuSO4" massa={8} volume={200} />
+// As massas máximas ficam abaixo do limite de solubilidade a 25 °C, mesmo no menor volume (100 mL).
+interface Props { titulo?: string; molar?: boolean; soluto?: string; massa?: number; volume?: number }
+const SOLUTOS = [
+  { id: 'NaCl', nome: 'Sal de cozinha', formula: 'NaCl', M: 58.5, max: 30, ponto: '#f7f7f2', tinta: '' },
+  { id: 'sacarose', nome: 'Açúcar', formula: 'C₁₂H₂₂O₁₁', M: 342, max: 60, ponto: '#fff1c9', tinta: '' },
+  { id: 'CuSO4', nome: 'Sulfato de cobre', formula: 'CuSO₄', M: 159.5, max: 15, ponto: '#1f6fbf', tinta: '#1f78d1' },
+];
+const { titulo = 'Monte uma solução', molar = true, soluto = 'NaCl', massa = 10, volume = 500 } = Astro.props;
+const ini = SOLUTOS.find((s) => s.id === soluto) ?? SOLUTOS[0];
+// marcas do béquer: 1 000 mL na altura 30, fundo em 204
+const Y = (v: number) => 204 - (v / 1000) * 174;
+---
+<figure class="solucao" data-solucao data-solutos={JSON.stringify(SOLUTOS)} data-molar={molar ? '1' : '0'} data-ini={ini.id}>
+  <div class="sol-cab"><span class="lbl">{titulo}</span><span class="sol-dica">Escolha o soluto e arraste a massa e o volume.</span></div>
+  <div class="sol-corpo">
+    <svg class="sol-bequer" viewBox="0 0 200 214" role="img" aria-label="Béquer com a solução">
+      <path data-liq d="" fill="#bfe1f6" fill-opacity=".6" />
+      <g data-pts></g>
+      {[200, 400, 600, 800, 1000].map((v) => (
+        <g>
+          <path d={`M 140 ${Y(v)} L 162 ${Y(v)}`} class="thin" style="stroke-width:2" />
+          <text x="136" y={Y(v) + 4} text-anchor="end">{v}</text>
+        </g>
+      ))}
+      {[100, 300, 500, 700, 900].map((v) => <path d={`M 150 ${Y(v)} L 162 ${Y(v)}`} class="thin" style="stroke-width:1.5" />)}
+      <path d="M 30 14 L 36 22 L 36 196 Q 36 208 48 208 L 152 208 Q 164 208 164 196 L 164 18" class="ink" style="stroke-width:3.5" />
+      <text x="100" y="12" text-anchor="middle">mL</text>
+    </svg>
+    <div class="sol-ctrl">
+      <div class="sol-solutos" role="group" aria-label="Soluto">
+        {SOLUTOS.map((s) => (
+          <button type="button" data-s={s.id} aria-pressed={s.id === ini.id ? 'true' : 'false'}>
+            <span class="sol-bola" style={`background:${s.ponto}`}></span>{s.nome} <small>{s.formula}</small>
+          </button>
+        ))}
+      </div>
+      <label class="sol-campo">
+        <span>Massa de soluto <output data-o="m">{massa} g</output></span>
+        <input type="range" data-in="m" min="0" max={ini.max} step="0.5" value={massa} />
+      </label>
+      <label class="sol-campo">
+        <span>Volume da solução <output data-o="v">{volume} mL</output></span>
+        <input type="range" data-in="v" min="100" max="1000" step="50" value={volume} />
+      </label>
+      <button type="button" class="sol-agua" data-agua>Acrescentar 100 mL de água</button>
+    </div>
+  </div>
+  <div class="sol-res" aria-live="polite">
+    <p data-r="c"></p>
+    {molar && <p data-r="n"></p>}
+    {molar && <p data-r="mol"></p>}
+    <p data-r="dil" class="sol-dil" hidden></p>
+  </div>
+  <figcaption>O volume é sempre o da solução pronta, não o da água colocada. Massas molares: NaCl 58,5; sacarose 342; CuSO₄ 159,5 g/mol. As massas máximas ficam abaixo do limite de solubilidade a 25 °C.</figcaption>
+</figure>
+<script>
+  type Soluto = { id: string; nome: string; formula: string; M: number; max: number; ponto: string; tinta: string };
+  const fmt = (x: number, d: number) => x.toLocaleString('pt-BR', { maximumFractionDigits: d });
+  const mol = (x: number) => fmt(x, x < 0.1 ? 3 : 2);
+  const mistura = (a: string, b: string, k: number) => {
+    const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+    const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+    return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * k).toString(16).padStart(2, '0')).join('');
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  document.querySelectorAll<HTMLElement>('[data-solucao]').forEach((fig) => {
+    const solutos: Soluto[] = JSON.parse(fig.dataset.solutos!);
+    const molar = fig.dataset.molar === '1';
+    let s = solutos.find((x) => x.id === fig.dataset.ini) ?? solutos[0];
+    const mIn = fig.querySelector<HTMLInputElement>('[data-in="m"]')!;
+    const vIn = fig.querySelector<HTMLInputElement>('[data-in="v"]')!;
+    const mOut = fig.querySelector<HTMLOutputElement>('[data-o="m"]')!;
+    const vOut = fig.querySelector<HTMLOutputElement>('[data-o="v"]')!;
+    const liq = fig.querySelector<SVGPathElement>('[data-liq]')!;
+    const svg = fig.querySelector<SVGSVGElement>('svg')!;
+    const agua = fig.querySelector<HTMLButtonElement>('[data-agua]')!;
+    const r = (k: string) => fig.querySelector<HTMLElement>(`[data-r="${k}"]`);
+    // 40 partículas em posições fixas (0 a 1), espalhadas por um sorteio com semente
+    let semente = 7;
+    const sorteio = () => ((semente = (semente * 16807) % 2147483647) - 1) / 2147483646;
+    const N = 40;
+    const pos = Array.from({ length: N }, () => [sorteio(), sorteio()]);
+    const g = fig.querySelector('[data-pts]')!;
+    const pts = pos.map(() => {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', '3.6'); c.setAttribute('stroke', '#16324f'); c.setAttribute('stroke-width', '1');
+      g.appendChild(c); return c;
+    });
+    let antes: { c: number; v: number } | null = null;
+    const desenha = () => {
+      const m = Number(mIn.value), v = Number(vIn.value);
+      const L = v / 1000, C = m / L, n = m / s.M;
+      mOut.textContent = `${fmt(m, 1)} g`;
+      vOut.textContent = `${v} mL`;
+      const topo = 204 - (v / 1000) * 174;
+      liq.setAttribute('d', `M 37.5 ${topo.toFixed(1)} L 37.5 196 Q 37.5 206.5 48 206.5 L 152 206.5 Q 162.5 206.5 162.5 196 L 162.5 ${topo.toFixed(1)} Z`);
+      const k = s.tinta ? Math.min(1, C / 150) : 0;
+      liq.setAttribute('fill', s.tinta ? mistura('#bfe1f6', s.tinta, 0.15 + 0.85 * k) : '#bfe1f6');
+      liq.setAttribute('fill-opacity', s.tinta ? (0.55 + 0.35 * k).toFixed(2) : '0.6');
+      const vis = Math.round((m / s.max) * N);
+      pts.forEach((c, i) => {
+        const [u, w] = pos[i];
+        c.setAttribute('cx', (44 + u * 112).toFixed(1));
+        c.setAttribute('cy', (201 - w * (201 - topo - 7)).toFixed(1));
+        c.setAttribute('fill', s.ponto);
+        c.setAttribute('opacity', i < vis ? '1' : '0');
+      });
+      svg.setAttribute('aria-label', `Béquer com ${v} mL de solução e ${fmt(m, 1)} g de ${s.nome.toLowerCase()}`);
+      r('c')!.innerHTML = `Concentração comum: C = m ÷ V = ${fmt(m, 1)} g ÷ ${fmt(L, 2)} L = <b>${fmt(C, 1)} g/L</b>`;
+      if (molar) {
+        r('n')!.innerHTML = `Quantidade de soluto: n = m ÷ M = ${fmt(m, 1)} g ÷ ${fmt(s.M, 1)} g/mol = <b>${mol(n)} mol</b>`;
+        r('mol')!.innerHTML = `Concentração em mol/L: ${mol(n)} mol ÷ ${fmt(L, 2)} L = <b>${mol(n / L)} mol/L</b>`;
+      }
+      agua.disabled = v >= 1000;
+    };
+    const semDiluicao = () => { antes = null; const d = r('dil')!; d.hidden = true; d.textContent = ''; };
+    fig.querySelectorAll<HTMLButtonElement>('.sol-solutos button').forEach((b) =>
+      b.addEventListener('click', () => {
+        s = solutos.find((x) => x.id === b.dataset.s)!;
+        fig.querySelectorAll('.sol-solutos button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        mIn.max = String(s.max);
+        if (Number(mIn.value) > s.max) mIn.value = String(s.max);
+        semDiluicao(); desenha();
+      }));
+    mIn.addEventListener('input', () => { semDiluicao(); desenha(); });
+    vIn.addEventListener('input', () => { semDiluicao(); desenha(); });
+    agua.addEventListener('click', () => {
+      const m = Number(mIn.value), v1 = Number(vIn.value);
+      if (v1 >= 1000) return;
+      if (!antes) antes = { c: m / (v1 / 1000), v: v1 };
+      vIn.value = String(Math.min(1000, v1 + 100));
+      desenha();
+      const v2 = Number(vIn.value), c2 = m / (v2 / 1000);
+      const d = r('dil')!;
+      d.hidden = false;
+      d.innerHTML = `Diluição: C₁ × V₁ = ${fmt(antes.c, 1)} g/L × ${fmt(antes.v / 1000, 2)} L = <b>${fmt(m, 1)} g</b> = ${fmt(c2, 1)} g/L × ${fmt(v2 / 1000, 2)} L = C₂ × V₂. A massa de soluto não mudou.`;
+    });
+    desenha();
+  });
+</script>

@@ -1,0 +1,29 @@
+---
+// 2ª série, Aula 6: 58,5 g de NaCl (1 mol) saem da balança para um balão volumétrico de 1 L, e a
+// água é completada até a marca. Resultado: 1 mol de soluto em 1 L de solução = 1 mol/L.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="balao" viewBox="0 0 600 220" duracao={5400}
+  rotulo="À esquerda, uma balança com 58,5 gramas de sal, que é 1 mol de cloreto de sódio. O sal vai para dentro de um balão volumétrico de 1 litro. Depois, água é colocada até a marca no gargalo. O resultado é 1 mol de sal em 1 litro de solução: 1 mol por litro."
+  legenda="1 mol de NaCl, e água até a marca de 1 L: a solução fica com 1 mol/L.">
+  <defs>
+    <clipPath id="bv-dentro"><path d="M 372 22 L 372 112 A 50 50 0 1 0 392 112 L 392 22 Z" /></clipPath>
+  </defs>
+  <rect x="40" y="178" width="150" height="30" rx="5" fill="#dfe6ee" stroke="#16324f" stroke-width="2" />
+  <rect x="72" y="183" width="86" height="20" rx="3" fill="#16324f" />
+  <text data-el="visor" x="115" y="199" text-anchor="middle" font-size="17" font-weight="700" fill="#7CFC9A" font-family="monospace">0,0 g</text>
+  <path d="M 70 174 L 160 174" stroke="#16324f" stroke-width="3" />
+  <g data-el="sal" transform="translate(115,172)" opacity="0">
+    <path d="M -28 0 Q -14 -26 0 -28 Q 14 -26 28 0 Z" fill="#f7f7f2" stroke="#16324f" stroke-width="1.6" />
+  </g>
+  <text x="115" y="118" text-anchor="middle" class="txt" font-size="20">58,5 g de NaCl</text>
+  <text x="115" y="142" text-anchor="middle" class="txt-soft" font-size="19">= 1 mol</text>
+  <g clip-path="url(#bv-dentro)">
+    <rect data-el="agua" x="320" y="50" width="130" height="170" fill="#8ec8ee" fill-opacity=".85" />
+    {Array.from({ length: 7 }, (_, i) => <circle data-el={`g${i}`} cx={360 + (i * 11) % 46} cy={196 - (i % 3) * 6} r="3.4" fill="#f7f7f2" stroke="#16324f" stroke-width="1" opacity="0" />)}
+  </g>
+  <path d="M 372 22 L 372 112 A 50 50 0 1 0 392 112 L 392 22" class="ink" style="stroke-width:3.5" />
+  <path d="M 366 50 L 398 50" stroke="#e0483e" stroke-width="2.5" />
+  <text x="406" y="56" class="txt-soft" font-size="19">marca de 1 L</text>
+  <text data-el="r-final" x="520" y="150" text-anchor="middle" class="txt-ok" font-size="26">1 mol/L</text>
+</Cena>

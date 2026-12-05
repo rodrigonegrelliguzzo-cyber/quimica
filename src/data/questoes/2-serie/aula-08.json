@@ -1,0 +1,83 @@
+{
+  "aula": "2-serie/aula-08",
+  "titulo": "Preparo e diluição",
+  "questoes": [
+    {
+      "id": "praticar-vidraria",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Para preparar 250 mL de uma solução de concentração exata, em que vidraria se completa o volume final?</p>",
+      "alternativas": ["Balão volumétrico", "Béquer", "Proveta", "Erlenmeyer"],
+      "correta": 0,
+      "explicacao": "O balão volumétrico é feito para conter um volume exato, marcado no traço do gargalo. Béquer e erlenmeyer têm marcas só aproximadas; a proveta é menos precisa que o balão."
+    },
+    {
+      "id": "enem-2019ppl-123",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Nos municípios onde foi detectada a resistência do Aedes aegypti, o larvicida tradicional será substituído por outro com concentração de 10% (v/v) de um novo princípio ativo. A vantagem desse segundo larvicida é que uma pequena quantidade da emulsão apresenta alta capacidade de atuação, o que permitirá a condução de baixo volume de larvicida pelo agente de combate às endemias. Para evitar erros de manipulação, esse novo larvicida será fornecido em frascos plásticos e, para uso em campo, todo o seu conteúdo deve ser diluído em água até o volume final de um litro. O objetivo é obter uma concentração final de 2% em volume do princípio ativo.</p><p>Que volume de larvicida deve conter o frasco plástico?</p>",
+      "alternativas": ["10 mL", "50 mL", "100 mL", "200 mL", "500 mL"],
+      "correta": 3,
+      "explicacao": "Diluição: C₁ × V₁ = C₂ × V₂. 10% × V₁ = 2% × 1 000 mL, então V₁ = 200 mL. A concentração cai 5 vezes, então o volume aumenta 5 vezes: 200 mL viram 1 000 mL.",
+      "fonte": "ENEM 2019 · PPL · 2º dia · caderno azul · questão 123"
+    },
+    {
+      "id": "av-agua",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Quanta água deve ser acrescentada a 50 mL de uma solução 0,8 mol/L para que a concentração fique 0,2 mol/L?</p>",
+      "alternativas": ["50 mL", "100 mL", "150 mL", "200 mL"],
+      "correta": 2,
+      "explicacao": "0,8 × 50 = 0,2 × V₂ → V₂ = 200 mL de solução final. A água acrescentada é 200 − 50 = 150 mL. Os 200 mL são o volume final, não a água.",
+      "pontos": 1
+    },
+    {
+      "id": "av-preparo",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Que massa de sulfato de cobre, CuSO₄, é necessária para preparar 250 mL de solução 0,1 mol/L? (CuSO₄ = 159,5 g/mol)</p>",
+      "alternativas": ["1,6 g", "4,0 g", "16 g", "40 g"],
+      "correta": 1,
+      "explicacao": "n = 0,1 × 0,25 = 0,025 mol. m = 0,025 × 159,5 ≈ 4,0 g.",
+      "pontos": 1
+    },
+    {
+      "id": "av-incerteza",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Três grupos prepararam a mesma solução e mediram 0,49, 0,51 e 0,50 mol/L. O que melhor explica a diferença entre os resultados?</p>",
+      "alternativas": ["Dois grupos erraram a conta", "Toda medida tem incerteza: os valores se espalham em torno do verdadeiro", "A solução mudou de concentração com o tempo", "Só o valor 0,50 mol/L pode ser aceito"],
+      "correta": 1,
+      "explicacao": "Medidas repetidas variam um pouco por causa da incerteza dos instrumentos e das leituras. A média, 0,50 mol/L, é a melhor estimativa.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Cite, em ordem, as etapas do preparo de uma solução de concentração conhecida.</p>",
+      "resposta": "Calcular a massa de soluto, pesar, dissolver num béquer com parte da água, transferir para o balão volumétrico (lavando o béquer), completar até o traço e homogeneizar."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Na diluição, o que permanece igual e o que muda?</p>",
+      "resposta": "A quantidade de soluto permanece igual. O volume aumenta e a concentração diminui."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>200 mL de uma solução 60 g/L são diluídos até 600 mL. Qual é a nova concentração?</p>",
+      "resposta": "60 × 200 = C₂ × 600 → C₂ = 20 g/L."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que não se deve acrescentar água sobre ácido sulfúrico concentrado?</p>",
+      "resposta": "Porque a diluição solta muito calor. A água jogada sobre o ácido pode ferver na hora e espirrar ácido. O certo é despejar o ácido na água, devagar."
+    }
+  ]
+}

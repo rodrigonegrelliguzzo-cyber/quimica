@@ -1,0 +1,24 @@
+---
+// 2ª série, Aula 5: duas latas fechadas de refrigerante caem num aquário. A comum, cheia de açúcar
+// dissolvido, afunda; a diet, com adoçante em miligramas, boia. Diferença de densidade.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="latas" viewBox="0 0 600 220" duracao={4600}
+  rotulo="Um aquário com água. Duas latas fechadas de refrigerante, do mesmo tamanho, caem na água. A lata de refrigerante comum afunda até o fundo. A lata de refrigerante diet boia, com a tampa para fora da água."
+  legenda="A comum tem muito açúcar dissolvido: é mais densa que a água e afunda. A diet boia.">
+  <path data-el="agua" d="M 152 70 L 448 70 L 448 206 L 152 206 Z" fill="#bfe1f6" fill-opacity=".6" />
+  <path data-el="sup" d="M 152 70 L 448 70" class="thin" style="stroke:#2e86de;stroke-width:2" />
+  {[['comum', 250, '#e8743b'], ['diet', 350, '#9aa7b4']].map(([nome, x, cor]) => (
+    <g data-el={`l-${nome}`} transform={`translate(${x},${nome === 'comum' ? 170 : 92})`}>
+      <rect x="-20" y="-32" width="40" height="64" rx="6" fill="#dfe6ee" stroke="#16324f" stroke-width="2" />
+      <rect x="-20" y="-12" width="40" height="24" fill={String(cor)} />
+      <path d="M -20 -12 L 20 -12 M -20 12 L 20 12" stroke="#16324f" stroke-width="1.5" />
+      <path d="M -12 -32 L -12 -36 L 12 -36 L 12 -32" fill="none" stroke="#16324f" stroke-width="2" />
+    </g>
+  ))}
+  <path d="M 150 30 L 150 206 L 450 206 L 450 30" class="ink" style="stroke-width:3.5" />
+  <text x="76" y="166" text-anchor="middle" class="txt" font-size="20">comum</text>
+  <text data-el="r-afunda" x="76" y="190" text-anchor="middle" class="txt-soft" font-size="19">afunda</text>
+  <text x="524" y="82" text-anchor="middle" class="txt" font-size="20">diet</text>
+  <text data-el="r-boia" x="524" y="106" text-anchor="middle" class="txt-soft" font-size="19">boia</text>
+</Cena>
