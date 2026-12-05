@@ -1,0 +1,28 @@
+---
+// 10 fatias de pão e 3 de queijo: saem 3 sanduíches. O queijo acaba primeiro (limitante) e
+// sobram 4 fatias de pão (excesso).
+import Cena from '../components/Cena.astro';
+const PAO = Array.from({ length: 10 }, (_, i) => ({ x0: 26 + i * 34, y0: 40 }));
+// as 6 primeiras fatias vão para os sanduíches: base e tampa de cada um
+const DEST = [[150, 170], [150, 146], [300, 170], [300, 146], [450, 170], [450, 146]];
+const QUEIJO = [0, 1, 2].map((k) => ({ x0: 420 + k * 56, y0: 40, x1: 150 + k * 150, y1: 158 }));
+---
+<Cena nome="sanduiches" viewBox="0 0 600 226" duracao={6000}
+  rotulo="Dez fatias de pão e três de queijo. Montam-se três sanduíches, cada um com duas fatias de pão e uma de queijo. O queijo acaba e sobram quatro fatias de pão."
+  legenda="O queijo acaba primeiro: é o limitante. O pão que sobra é o excesso.">
+  {PAO.map((p, i) => (
+    <g data-el={`p${i}`} data-x0={p.x0} data-y0={p.y0} data-x1={i < 6 ? DEST[i][0] : p.x0} data-y1={i < 6 ? DEST[i][1] : p.y0} transform={`translate(${i < 6 ? DEST[i][0] : p.x0},${i < 6 ? DEST[i][1] : p.y0})`}>
+      <rect x="-15" y="-6" width="30" height="12" rx="5" fill="#e8c48a" stroke="#16324f" stroke-width="1.6" />
+    </g>
+  ))}
+  {QUEIJO.map((q, k) => (
+    <g data-el={`q${k}`} data-x0={q.x0} data-y0={q.y0} data-x1={q.x1} data-y1={q.y1} transform={`translate(${q.x1},${q.y1})`}>
+      <rect x="-17" y="-5" width="34" height="10" rx="2" fill="#ffd54a" stroke="#16324f" stroke-width="1.6" />
+    </g>
+  ))}
+  <text x="190" y="18" text-anchor="middle" class="txt-soft" font-size="19">pão</text>
+  <text x="476" y="18" text-anchor="middle" class="txt-soft" font-size="19">queijo</text>
+  <text data-el="r-sobra" x="292" y="78" text-anchor="middle" class="txt halo" font-size="19" opacity="0">sobram 4: excesso</text>
+  <text data-el="r-acabou" x="476" y="78" text-anchor="middle" class="txt halo" font-size="19" opacity="0">acabou: limitante</text>
+  <text data-el="r-total" x="300" y="212" text-anchor="middle" class="txt-ok" font-size="21" opacity="0">3 sanduíches</text>
+</Cena>

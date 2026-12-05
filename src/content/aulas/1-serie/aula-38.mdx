@@ -1,0 +1,122 @@
+---
+titulo: Cálculo estequiométrico
+numero: 38
+serie: 1-serie
+tema: estequiometria
+habilidade: EM13CNT204QUIa/ES
+duracao: 50
+resumo: Como prever, a partir da equação balanceada, quanto de cada reagente se gasta e quanto de cada produto se forma — em mol, massa, volume ou partículas.
+gancho: Um carro queima 1 litro de gasolina e solta mais de 2 kg de gás carbônico. Como pode sair mais massa do que entrou no tanque?
+proxima:
+  pergunta: Com 10 fatias de pão e 3 de queijo, quantos sanduíches você monta — e o que sobra?
+  tema: Excesso, pureza e rendimento
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Proporcao from '../../../cenas/Proporcao.astro';
+
+<p class="lead">A equação balanceada é uma receita, e a receita diz as proporções. Hoje você junta tudo o que aprendeu no trimestre para prever quantidades antes de a reação acontecer.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Ler os coeficientes de uma equação como proporção em mol
+- Calcular massas, volumes e quantidades de reagentes e produtos
+- Seguir um roteiro de quatro passos para qualquer problema
+</Caixa>
+
+## O gancho
+
+Um litro de gasolina pesa uns 740 gramas. Queimado no motor, ele solta mais de 2 kg de gás carbônico pelo escapamento.
+
+<Nota>Lavoisier garantiu na Aula 26 que nada se cria. Então de onde saiu o quilo e meio a mais?</Nota>
+
+## A receita da reação
+
+<Caixa tipo="definicao">
+O <mark>**cálculo estequiométrico**</mark> usa a proporção dada pelos coeficientes de uma equação balanceada para calcular quantidades de reagentes e produtos.
+</Caixa>
+
+<Proporcao />
+
+Os coeficientes dizem quantas **moléculas** — e, portanto, quantos **mols** — participam. Com a massa molar e o volume molar, a mesma proporção vira gramas e litros.
+
+## Os quatro passos
+
+1. **Escreva e balanceie** a equação (Aula 25).
+2. **Leia a proporção em mol** pelos coeficientes.
+3. **Converta** para o que o problema dá e pede: massa (× M), volume (× 22,4 L nas CNTP), partículas (× 6,02 × 10²³).
+4. **Monte a regra de três** e resolva.
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido: massa → massa">
+Quanto gás carbônico sai da queima de 32 g de metano?
+
+1\. CH₄ + 2 O₂ → CO₂ + 2 H₂O
+
+2\. 1 mol de CH₄ forma 1 mol de CO₂.
+
+3\. 1 mol de CH₄ = 16 g; 1 mol de CO₂ = 44 g.
+
+4\. 16 g de CH₄ — 44 g de CO₂; 32 g de CH₄ — x. Logo, **x = 88 g de CO₂**.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido: massa → volume">
+No forno de cal (Aula 27), que volume de CO₂, nas CNTP, sai de 200 g de calcário?
+
+1\. CaCO₃ → CaO + CO₂
+
+2\. 1 mol de CaCO₃ forma 1 mol de CO₂.
+
+3\. 1 mol de CaCO₃ = 100 g; 1 mol de CO₂ = 22,4 L.
+
+4\. 100 g — 22,4 L; 200 g — x. Logo, **x = 44,8 L**.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="A proporção é em mol, não em massa">
+Em 2 H₂ + O₂ → 2 H₂O, a proporção 2 : 1 : 2 é de **mols**. Em massa, a proporção é 4 g : 32 g : 36 g. Quem lê "2 g de hidrogênio para 1 g de oxigênio" erra a questão inteira.
+</Caixa>
+
+<Revela
+  titulo="Quanto se forma?"
+  dica="Siga os quatro passos. Massas: H = 1, C = 12, N = 14, O = 16."
+  itens={[
+    { nome: 'N₂ + 3 H₂ → 2 NH₃: 6 mol de H₂ formam…', resposta: '4 mol de NH₃', detalhe: 'Proporção 3 : 2.', cor: 'laranja' },
+    { nome: '2 H₂ + O₂ → 2 H₂O: 8 g de H₂ formam…', resposta: '72 g de água', detalhe: '8 g = 4 mol de H₂ → 4 mol de H₂O × 18 g.', cor: 'laranja' },
+    { nome: 'C + O₂ → CO₂: 24 g de carvão gastam…', resposta: '64 g de O₂', detalhe: '24 g = 2 mol de C → 2 mol de O₂ × 32 g.', cor: 'laranja' },
+  ]}
+/>
+
+<Quiz aula="1-serie/aula-38" id="praticar-amonia" />
+
+## O mapa
+
+<div class="tw">
+
+| Passo | O que fazer |
+| --- | --- |
+| **1** | equação balanceada |
+| **2** | proporção em mol (coeficientes) |
+| **3** | converter: × M (massa), × V<sub>m</sub> (volume), × 6,02 × 10²³ (partículas) |
+| **4** | regra de três |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="De onde vem a massa a mais do escapamento?">
+Considere a gasolina como octano, C₈H₁₈ (M = 114 g/mol):
+
+2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O
+
+Cada mol de octano forma 8 mol de CO₂: 114 g viram 8 × 44 = 352 g de gás carbônico. Para 740 g de gasolina: 740 × 352 ÷ 114 ≈ **2 300 g**, ou 2,3 kg.
+
+A massa a mais é do **oxigênio do ar**, que entra pelo motor e sai preso ao carbono. Lavoisier continua certo: só faltava pesar o ar.
+</Caixa>
+
+<Nota>Por isso as contas de "pegada de carbono" sempre dão números maiores que o combustível gasto. Cada carbono sai com dois oxigênios do ar.</Nota>
+
+<Verificacao aula="1-serie/aula-38" />
+
+<Quiz aula="1-serie/aula-38" id="enem-2012-59" rotulo="Agora uma do ENEM" />

@@ -1,0 +1,122 @@
+---
+titulo: Excesso, pureza e rendimento
+numero: 39
+serie: 1-serie
+tema: estequiometria
+habilidade: EM13CNT204QUIa/ES
+duracao: 50
+resumo: O reagente que limita a reação e o que sobra, o desconto da pureza de uma amostra e o rendimento real de um processo.
+gancho: Com 10 fatias de pão e 3 de queijo, quantos sanduíches você monta — e o que sobra?
+proxima:
+  pergunta: O soro caseiro leva uma medida certa de sal e de açúcar para cada litro de água. Por que a medida importa tanto?
+  tema: Soluções (2ª série)
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Sanduiches from '../../../cenas/Sanduiches.astro';
+
+<p class="lead">No papel, os reagentes chegam na proporção exata, puros e reagem inteiros. Na fábrica, não. Hoje você aprende as três correções que separam a conta ideal da conta real.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Identificar o reagente limitante e calcular o excesso
+- Descontar a pureza de uma amostra
+- Calcular e usar o rendimento de uma reação
+</Caixa>
+
+## O gancho
+
+Na lanchonete da escola, a receita é: duas fatias de pão e uma de queijo. Na bancada há 10 fatias de pão e 3 de queijo.
+
+<Nota>Dez pães dariam cinco sanduíches. Mas o queijo tem outra opinião.</Nota>
+
+## Quem acaba primeiro
+
+<Sanduiches />
+
+<Caixa tipo="definicao">
+O <mark class="rosa">**reagente limitante**</mark> é o que acaba primeiro e define quanto produto se forma. O <mark class="azul">**reagente em excesso**</mark> é o que sobra.
+</Caixa>
+
+Na Química, a receita é a equação balanceada. Para achar o limitante, calcule **quanto de um reagente o outro pediria** e compare com o que você tem.
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido">
+10 g de H₂ e 64 g de O₂ reagem: 2 H₂ + O₂ → 2 H₂O.
+
+Em mol: 10 g de H₂ = 5 mol; 64 g de O₂ = 2 mol.
+
+5 mol de H₂ pediriam 2,5 mol de O₂ — só há 2. O **oxigênio é o limitante**.
+
+2 mol de O₂ gastam 4 mol de H₂ (8 g): **sobram 2 g de H₂**, o excesso. Formam-se 4 mol de água: **72 g**.
+
+Lavoisier confere: 10 + 64 = 74 g = 72 g de água + 2 g que sobraram.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="O limitante não é o que tem menos massa">
+Para achar o limitante, compare em **mol**, usando a proporção da equação. Ter menos gramas não quer dizer acabar primeiro: o H₂ do exemplo tinha menos massa e sobrou.
+</Caixa>
+
+<Quiz aula="1-serie/aula-39" id="praticar-limitante" />
+
+## Pureza
+
+Minério, calcário, sal grosso: na natureza, quase nada vem puro. Só a parte pura reage.
+
+<Caixa tipo="definicao">
+A <mark>**pureza**</mark> é a porcentagem, em massa, da substância de interesse numa amostra. Ela se aplica ao **reagente**, antes da conta.
+</Caixa>
+
+**Exemplo:** 200 g de calcário com 80% de CaCO₃ têm 160 g de CaCO₃ = 1,6 mol. No forno, formam 1,6 mol de cal virgem: 1,6 × 56 = **89,6 g de CaO**.
+
+## Rendimento
+
+Mesmo com tudo puro, quase nenhuma reação dá 100% do produto: parte se perde, parte não reage, parte vira outra coisa.
+
+<Caixa tipo="definicao">
+O <mark>**rendimento**</mark> é a porcentagem do produto teórico que de fato se obtém: rendimento = massa real ÷ massa teórica × 100%. Ele se aplica ao **produto**, no fim da conta.
+</Caixa>
+
+**Exemplo:** pela conta, o forno daria 89,6 g de cal; saíram 80,6 g. Rendimento = 80,6 ÷ 89,6 × 100% ≈ **90%**.
+
+<Revela
+  titulo="Onde entra cada correção?"
+  dica="Pureza no começo, rendimento no fim."
+  itens={[
+    { nome: '100 kg de minério com 60% de óxido de ferro', resposta: 'Use 60 kg na conta', detalhe: 'A pureza corta o reagente antes de tudo.', cor: 'laranja' },
+    { nome: 'A conta deu 50 kg de ferro; o rendimento é 80%', resposta: 'Saem 40 kg', detalhe: 'O rendimento corta o produto no final.', cor: 'laranja' },
+    { nome: 'Esperava 20 g; obteve 15 g', resposta: 'Rendimento de 75%', detalhe: '15 ÷ 20 × 100%.', cor: 'laranja' },
+  ]}
+/>
+
+<Caixa tipo="dia" rotulo="Química de fábrica">
+Siderúrgicas, fábricas de cal e de fertilizantes fazem essas contas o tempo todo: quanto minério comprar, quanto produto vai sair, quanto resíduo vai sobrar. Um ponto a mais de rendimento, numa produção de milhões de toneladas, é muito dinheiro e muito menos resíduo.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Correção | Aplica-se a | Pergunta |
+| --- | --- | --- |
+| <mark class="rosa">**limitante**</mark> | reagentes | quem acaba primeiro? |
+| **pureza** | reagente | quanto da amostra é a substância? |
+| **rendimento** | produto | quanto do previsto saiu de fato? |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Quantos sanduíches?">
+Três. Cada sanduíche pede 1 queijo, e há 3: o **queijo é o limitante**. Os 3 sanduíches usam 6 fatias de pão, e **sobram 4**: o pão está em **excesso**.
+
+Ter mais pão não ajudou em nada. Na fábrica é igual: comprar mais do reagente em excesso só aumenta a sobra.
+</Caixa>
+
+<Nota>Fecha aqui a 1ª série: da identidade dos materiais à conta da fábrica. Na 2ª série, as soluções — e as contas — continuam.</Nota>
+
+<Verificacao aula="1-serie/aula-39" />
+
+<Quiz aula="1-serie/aula-39" id="enem-2015-76" rotulo="Agora uma do ENEM" />

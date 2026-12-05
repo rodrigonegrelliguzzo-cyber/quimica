@@ -722,6 +722,60 @@ const CENAS: Record<string, Render> = {
     op(el('mancha'), 0.85 * seg(p, 0.28, 0.45));
     op(el('r-ph'), seg(p, 0.3, 0.36));
   },
+
+  // Aula 35: três amostras de 1 mol — massas diferentes, mesmo número de partículas.
+  mesmonumero(p, el) {
+    for (let k = 0; k < 3; k++) {
+      const g = el(`a${k}`) as SVGElement | null;
+      const f = easeOut(seg(p, 0.05 + k * 0.08, 0.25 + k * 0.08));
+      if (g) xf(g, Number(g.dataset.x), 148, 0, Math.max(f, 0.001), Math.max(f, 0.001));
+      op(el(`m${k}`), seg(p, 0.1 + k * 0.08, 0.16 + k * 0.08));
+      op(el(`u${k}`), seg(p, 0.36, 0.42));
+    }
+    op(el('r-n'), seg(p, 0.4, 0.46));
+  },
+
+  // Aula 37: balões iguais enchem; seis moléculas em cada um.
+  volumemolar(p, el) {
+    const TAU = Math.PI * 2;
+    const f = easeOut(seg(p, 0.05, 0.3));
+    for (let k = 0; k < 3; k++) {
+      const b = el(`b${k}`);
+      at(b, 'rx', (62 * (0.15 + 0.85 * f)).toFixed(1));
+      at(b, 'ry', (70 * (0.15 + 0.85 * f)).toFixed(1));
+      at(b, 'cy', (96 + 59.5 * (1 - (0.15 + 0.85 * f))).toFixed(1));
+      const cx = 100 + k * 200, cy = 96;
+      for (let j = 0; j < 6; j++) {
+        const c = el(`p${k}-${j}`) as SVGElement | null;
+        if (!c) continue;
+        const s = 0.15 + 0.85 * f, x = Number(c.dataset.x), y = Number(c.dataset.y);
+        at(c, 'cx', (cx + (x - cx) * s + 3 * Math.sin(TAU * (2 + (j % 2)) * p + j + k)).toFixed(1));
+        at(c, 'cy', (cy + 59.5 * (1 - s) + (y - cy) * s + 3 * Math.cos(TAU * 3 * p + j)).toFixed(1));
+      }
+      op(el(`v${k}`), seg(p, 0.32 + k * 0.03, 0.38 + k * 0.03));
+    }
+  },
+
+  // Aula 38: a mesma proporção em moléculas, mol, massa e volume.
+  proporcao(p, el) {
+    for (let i = 0; i < 4; i++) op(el(`l${i}`), seg(p, 0.06 + i * 0.09, 0.12 + i * 0.09));
+  },
+
+  // Aula 39: monta 3 sanduíches; o queijo acaba e sobra pão.
+  sanduiches(p, el) {
+    const ordem = [0, 6, 1, 2, 7, 3, 4, 8, 5]; // base, queijo, tampa — um sanduíche de cada vez
+    for (let n = 0; n < ordem.length; n++) {
+      const t0 = 0.04 + n * 0.035, f = easeOut(seg(p, t0, t0 + 0.08));
+      const i = ordem[n];
+      const g = (i < 6 ? el(`p${i}`) : el(`q${i - 6}`)) as SVGElement | null;
+      if (!g) continue;
+      const x0 = Number(g.dataset.x0), y0 = Number(g.dataset.y0), x1 = Number(g.dataset.x1), y1 = Number(g.dataset.y1);
+      xf(g, x0 + (x1 - x0) * f, y0 + (y1 - y0) * f - 30 * Math.sin(Math.PI * f));
+    }
+    op(el('r-total'), seg(p, 0.38, 0.44));
+    op(el('r-sobra'), seg(p, 0.4, 0.46));
+    op(el('r-acabou'), seg(p, 0.4, 0.46));
+  },
 };
 
 // Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.

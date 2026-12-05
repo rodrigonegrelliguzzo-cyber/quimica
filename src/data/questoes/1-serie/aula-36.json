@@ -1,0 +1,83 @@
+{
+  "aula": "1-serie/aula-36",
+  "titulo": "Massa molar",
+  "questoes": [
+    {
+      "id": "praticar-agua",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quantos mols de moléculas há em 36 g de água (H₂O)? Massas atômicas: H = 1; O = 16.</p>",
+      "alternativas": ["0,5 mol", "2 mol", "18 mol", "36 mol"],
+      "correta": 1,
+      "explicacao": "M(H₂O) = 2 × 1 + 16 = 18 g/mol. n = 36 ÷ 18 = 2 mol."
+    },
+    {
+      "id": "enem-2012-90",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Aspartame é um edulcorante artificial (adoçante dietético) que apresenta potencial adoçante 200 vezes maior que o açúcar comum, permitindo seu uso em pequenas quantidades. Muito usado pela indústria alimentícia, principalmente nos refrigerantes diet, tem valor energético que corresponde a 4 calorias/grama. É contraindicado a portadores de fenilcetonúria, uma doença genética rara que provoca o acúmulo da fenilalanina no organismo, causando retardo mental. O IDA (índice diário aceitável) desse adoçante é 40 mg/kg de massa corpórea.</p><p>Disponível em: http://boaspraticasfarmaceuticas.blogspot.com. Acesso em: 27 fev. 2012.</p><p>Com base nas informações do texto, a quantidade máxima recomendada de aspartame, em mol, que uma pessoa de 70 kg de massa corporal pode ingerir por dia é mais próxima de</p><p>Dado: massa molar do aspartame = 294 g/mol</p>",
+      "alternativas": ["1,3 × 10⁻⁴.", "9,5 × 10⁻³.", "4 × 10⁻².", "2,6.", "823."],
+      "correta": 1,
+      "explicacao": "Dose máxima: 40 mg por kg × 70 kg = 2 800 mg = 2,8 g. Em mol: n = m ÷ M = 2,8 ÷ 294 ≈ 0,0095 mol = 9,5 × 10⁻³ mol. Repare que o texto traz outros números (200 vezes, 4 calorias) que não entram na conta.",
+      "fonte": "ENEM 2012 · 1º dia · caderno azul · questão 90"
+    },
+    {
+      "id": "av-massamolar",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A massa molar do ácido sulfúrico, H₂SO₄, é (H = 1; O = 16; S = 32)</p>",
+      "alternativas": ["49 g/mol", "96 g/mol", "98 g/mol", "100 g/mol"],
+      "correta": 2,
+      "explicacao": "2 × 1 + 32 + 4 × 16 = 2 + 32 + 64 = 98 g/mol.",
+      "pontos": 1
+    },
+    {
+      "id": "av-massa",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual a massa de 3 mol de gás carbônico, CO₂? (C = 12; O = 16)</p>",
+      "alternativas": ["44 g", "88 g", "132 g", "156 g"],
+      "correta": 2,
+      "explicacao": "M(CO₂) = 44 g/mol. m = 3 × 44 = 132 g.",
+      "pontos": 1
+    },
+    {
+      "id": "av-particulas",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Quantas moléculas há em 8 g de gás oxigênio, O₂? (O = 16; use 6 × 10²³)</p>",
+      "alternativas": ["1,5 × 10²³", "3 × 10²³", "6 × 10²³", "4,8 × 10²⁴"],
+      "correta": 0,
+      "explicacao": "M(O₂) = 32 g/mol; n = 8 ÷ 32 = 0,25 mol; N = 0,25 × 6 × 10²³ = 1,5 × 10²³ moléculas.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Calcule a massa molar da glicose, C₆H₁₂O₆ (H = 1; C = 12; O = 16).</p>",
+      "resposta": "6 × 12 + 12 × 1 + 6 × 16 = 72 + 12 + 96 = 180 g/mol."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quantos mols há em 117 g de NaCl? (Na = 23; Cl = 35,5)</p>",
+      "resposta": "M = 58,5 g/mol; n = 117 ÷ 58,5 = 2 mol."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre massa (m), massa molar (M) e quantidade de matéria (n)?</p>",
+      "resposta": "m é quanto a amostra pesa (g); M é quanto pesa 1 mol da substância (g/mol); n é quantos mols há na amostra (mol). n = m ÷ M."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que 1 kg de sal tem mais partículas que 1 kg de açúcar?</p>",
+      "resposta": "Porque a massa molar do sal (58,5 g/mol) é bem menor que a do açúcar (342 g/mol): na mesma massa cabem mais mols de sal."
+    }
+  ]
+}

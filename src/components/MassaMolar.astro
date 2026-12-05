@@ -1,0 +1,131 @@
+---
+// Calculadora de massa molar: o aluno digita uma fórmula (ou toca num exemplo) e vê, elemento por
+// elemento, quantos átomos há, a massa atômica e o subtotal. Com uma massa em gramas, converte para
+// mol e para número de partículas. Massas atômicas da tabela (src/data/elementos.json), com uma casa.
+//
+// <MassaMolar exemplos={['H2O', 'CO2', 'NaCl', 'C6H12O6']} />
+// Fórmulas em texto simples; aceita parênteses (Ca(OH)2) e hidratos com · (CuSO4·5H2O).
+import ELEMENTOS from '../data/elementos.json';
+interface Props { exemplos?: string[]; titulo?: string; massa?: boolean; inicial?: string }
+const { exemplos = ['H2O', 'CO2', 'NaCl', 'C6H12O6', 'Ca(OH)2', 'C12H22O11'], titulo = 'Calculadora de massa molar', massa = true, inicial } = Astro.props;
+const um = (m: number) => Math.round(m * 10 + 1e-9) / 10;
+const MASSAS = Object.fromEntries((ELEMENTOS as { s: string; massa: number | null; nome: string }[])
+  .filter((e) => e.massa != null).map((e) => [e.s, [um(e.massa as number), e.nome]]));
+const sub = (f: string) => f.replace(/(\d+)/g, '<sub>$1</sub>');
+---
+<figure class="massa-molar" data-massa-molar data-massas={JSON.stringify(MASSAS)}>
+  <div class="mm-cab"><span class="lbl">{titulo}</span></div>
+  <div class="mm-corpo">
+    <label class="mm-campo">
+      <span>Fórmula</span>
+      <input type="text" inputmode="text" autocomplete="off" spellcheck="false" value={inicial ?? exemplos[0]} aria-describedby="mm-ajuda" />
+    </label>
+    <div class="mm-exemplos" role="group" aria-label="Exemplos">
+      {exemplos.map((f) => <button type="button" data-f={f} set:html={sub(f)} />)}
+    </div>
+    <p class="mm-ajuda" id="mm-ajuda">Escreva como na tabela: Na, Cl, Ca (maiúscula e minúscula); números depois do símbolo.</p>
+    <div class="mm-tab-wrap"><table class="mm-tab">
+      <thead><tr><th>Elemento</th><th>Átomos</th><th>Massa atômica</th><th>Subtotal</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="mm-total" aria-live="polite"></p>
+    {massa && (
+      <div class="mm-conv">
+        <label class="mm-campo mm-campo-massa">
+          <span>Massa da amostra (g)</span>
+          <input type="number" inputmode="decimal" min="0" step="any" value="18" />
+        </label>
+        <p class="mm-res" aria-live="polite"></p>
+      </div>
+    )}
+  </div>
+  <figcaption>Massas atômicas com uma casa decimal. Nas provas, os valores costumam vir dados e arredondados (Fe = 56, Cu = 63,5).</figcaption>
+</figure>
+<script>
+  type Conta = Record<string, number>;
+  function conta(f: string): Conta | null {
+    let i = 0;
+    let ok = true;
+    const grupo = (): Conta => {
+      const r: Conta = {};
+      while (i < f.length && f[i] !== ')') {
+        let parte: Conta;
+        if (f[i] === '(') { i++; parte = grupo(); if (f[i] !== ')') ok = false; i++; }
+        else {
+          const m = /^[A-Z][a-z]?/.exec(f.slice(i));
+          if (!m) { ok = false; i++; continue; }
+          i += m[0].length; parte = { [m[0]]: 1 };
+        }
+        const n = /^\d+/.exec(f.slice(i));
+        const k = n ? Number(n[0]) : 1;
+        if (n) i += n[0].length;
+        for (const [e, q] of Object.entries(parte)) r[e] = (r[e] ?? 0) + q * k;
+      }
+      return r;
+    };
+    const total: Conta = {};
+    for (const pedaco of f.replace(/\s+/g, '').split(/[·*.]/)) {
+      if (!pedaco) continue;
+      const mult = /^\d+/.exec(pedaco);
+      i = mult ? mult[0].length : 0;
+      const sub = pedaco;
+      const g = (() => { const salva = f; f = sub; const r = grupo(); f = salva; return r; })();
+      if (i < sub.length) ok = false;
+      for (const [e, q] of Object.entries(g)) total[e] = (total[e] ?? 0) + q * (mult ? Number(mult[0]) : 1);
+    }
+    return ok && Object.keys(total).length ? total : null;
+  }
+  const br = (n: number, casas = 1) => n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+  const SUP: Record<string, string> = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  const cient = (x: number) => {
+    if (x === 0) return '0';
+    const e = Math.floor(Math.log10(Math.abs(x)));
+    if (e >= -2 && e <= 3) return br(x, x < 10 ? 2 : 1);
+    const m = x / 10 ** e;
+    return `${br(m, 2)} × 10${String(e).split('').map((c) => SUP[c]).join('')}`;
+  };
+  const formula = (f: string) => f.replace(/(\d+)/g, '<sub>$1</sub>');
+
+  document.querySelectorAll<HTMLElement>('[data-massa-molar]').forEach((fig) => {
+    const MASSAS: Record<string, [number, string]> = JSON.parse(fig.dataset.massas ?? '{}');
+    const campo = fig.querySelector<HTMLInputElement>('.mm-campo input[type=text]')!;
+    const corpo = fig.querySelector<HTMLElement>('.mm-tab tbody')!;
+    const total = fig.querySelector<HTMLElement>('.mm-total')!;
+    const campoMassa = fig.querySelector<HTMLInputElement>('.mm-campo-massa input');
+    const res = fig.querySelector<HTMLElement>('.mm-res');
+    let M = 0;
+    const converte = () => {
+      if (!campoMassa || !res) return;
+      const m = Number(campoMassa.value.replace(',', '.'));
+      if (!M || !(m >= 0)) { res.textContent = ''; return; }
+      const n = m / M;
+      res.innerHTML = `n = m ÷ M = ${br(m, m % 1 ? 2 : 0)} ÷ ${br(M)} = <b>${cient(n)} mol</b><br>partículas = n × 6,02 × 10²³ = <b>${cient(n * 6.02e23)}</b>`;
+    };
+    const calcula = () => {
+      const f = campo.value.trim();
+      const c = f ? conta(f) : null;
+      const falta = c ? Object.keys(c).filter((e) => !MASSAS[e]) : [];
+      if (!c || falta.length) {
+        corpo.innerHTML = '';
+        total.className = 'mm-total erro';
+        total.textContent = !f ? 'Digite uma fórmula.' : falta.length ? `Não conheço o símbolo ${falta.join(', ')}. Confira maiúsculas e minúsculas.` : 'Não consegui ler essa fórmula. Confira parênteses e símbolos.';
+        M = 0; converte(); return;
+      }
+      M = 0;
+      corpo.innerHTML = Object.entries(c).map(([e, q]) => {
+        const [a, nome] = MASSAS[e];
+        const s = Math.round(a * q * 10) / 10;
+        M += s;
+        return `<tr><th scope="row">${e} <small>${nome}</small></th><td>${q}</td><td>${br(a)}</td><td>${br(s)}</td></tr>`;
+      }).join('');
+      M = Math.round(M * 10) / 10;
+      total.className = 'mm-total';
+      total.innerHTML = `M(${formula(f)}) = <b>${br(M)} g/mol</b>`;
+      converte();
+    };
+    campo.addEventListener('input', calcula);
+    campoMassa?.addEventListener('input', converte);
+    fig.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => { campo.value = b.dataset.f ?? ''; calcula(); }));
+    calcula();
+  });
+</script>

@@ -1,0 +1,29 @@
+---
+// Três amostras de 1 mol: 12 g de carbono, 18 g de água e 58,5 g de sal. Massas diferentes,
+// o mesmo número de partículas: 6,02 × 10²³.
+import Cena from '../components/Cena.astro';
+const COL = [
+  { x: 100, massa: '12 g', nome: 'carbono', cor: '#3b3f45', forma: 'pilha' },
+  { x: 300, massa: '18 g', nome: 'água', cor: '#5bc8f5', forma: 'copo' },
+  { x: 500, massa: '58,5 g', nome: 'sal', cor: '#f4f4f4', forma: 'pilha' },
+];
+---
+<Cena nome="mesmonumero" viewBox="0 0 600 226" duracao={5200}
+  rotulo="Três balanças. Numa, um montinho de 12 gramas de carbono; noutra, 18 gramas de água; na terceira, 58,5 gramas de sal. Cada amostra é 1 mol: tem 6,02 vezes 10 elevado a 23 partículas."
+  legenda="Massas diferentes, a mesma quantidade de partículas: 1 mol de cada.">
+  {COL.map((c, k) => (
+    <g>
+      <text data-el={`m${k}`} x={c.x} y="34" text-anchor="middle" class="txt" font-size="24" font-weight="700" opacity="0">{c.massa}</text>
+      <g data-el={`a${k}`} data-x={c.x} transform={`translate(${c.x},148)`}>
+        {c.forma === 'pilha'
+          ? <path d="M -46 0 Q -30 -58 0 -62 Q 30 -58 46 0 Z" fill={c.cor} stroke="#16324f" stroke-width="2" />
+          : <g><rect x="-30" y="-58" width="60" height="58" rx="4" fill={c.cor} fill-opacity=".55" /><path d="M -34 -70 L -30 0 L 30 0 L 34 -70" class="ink" style="stroke-width:2.5" fill="none" /></g>}
+      </g>
+      <rect x={c.x - 64} y="148" width="128" height="14" rx="3" fill="#dfe6ee" stroke="#16324f" stroke-width="2" />
+      <rect x={c.x - 10} y="162" width="20" height="14" fill="#dfe6ee" stroke="#16324f" stroke-width="2" />
+      <text x={c.x} y="198" text-anchor="middle" class="txt" font-size="20">{c.nome}</text>
+      <text data-el={`u${k}`} x={c.x} y="64" text-anchor="middle" class="txt-ok" font-size="21" opacity="0">1 mol</text>
+    </g>
+  ))}
+  <text data-el="r-n" x="300" y="222" text-anchor="middle" class="txt halo" font-size="20" opacity="0">em cada um: 6,02 × 10²³ partículas</text>
+</Cena>

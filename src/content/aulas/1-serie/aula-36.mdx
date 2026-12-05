@@ -1,0 +1,110 @@
+---
+titulo: Massa molar
+numero: 36
+serie: 1-serie
+tema: estequiometria
+habilidade: EM13CNT101QUId/ES
+duracao: 50
+resumo: A massa de um mol de qualquer substância e as conversões entre massa, quantidade de matéria e número de partículas.
+gancho: Um saco de 1 kg de açúcar e um de 1 kg de sal têm o mesmo número de partículas?
+proxima:
+  pergunta: Um balão cheio de hélio sobe e um cheio de ar cai. Se os dois têm o mesmo tamanho, têm o mesmo número de partículas?
+  tema: Volume molar
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import MassaMolar from '../../../components/MassaMolar.astro';
+
+<p class="lead">Com a tabela periódica e uma soma, você descobre quanto pesa um mol de qualquer substância. A partir daí, a balança vira um contador de moléculas.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Calcular a massa molar de uma substância a partir da fórmula
+- Converter massa em quantidade de matéria (mol) e vice-versa
+- Converter quantidade de matéria em número de partículas
+</Caixa>
+
+## O gancho
+
+Na prateleira do mercado, os dois pacotes marcam 1 kg. Na balança, empatam. Mas a pergunta não é sobre massa: é sobre **quantas partículas** cada um tem.
+
+<Nota>Um quilo de melancia e um quilo de uva pesam igual. Ninguém diria que têm o mesmo número de frutas.</Nota>
+
+## Massa molar
+
+A massa de uma molécula é a soma das massas dos átomos dela, em u. A massa de **um mol** dessas moléculas tem o mesmo número, em gramas.
+
+<Caixa tipo="definicao">
+A <mark>**massa molar**</mark> (M) é a massa de 1 mol de uma substância, em g/mol. Ela é a soma das massas atômicas dos átomos da fórmula.
+</Caixa>
+
+**H₂O:** 2 × 1 + 16 = **18 g/mol**. **CO₂:** 12 + 2 × 16 = **44 g/mol**. **NaCl:** 23 + 35,5 = **58,5 g/mol**.
+
+<Caixa tipo="cuidado" rotulo="O índice multiplica">
+Em Ca(OH)₂, o 2 multiplica o O e o H: 40 + 2 × (16 + 1) = 74 g/mol. Esquecer o parêntese é o erro mais comum.
+</Caixa>
+
+Experimente com qualquer fórmula:
+
+<MassaMolar exemplos={['H2O', 'CO2', 'NaCl', 'C6H12O6', 'Ca(OH)2', 'C12H22O11', 'C8H10N4O2']} />
+
+## De gramas para mols e para partículas
+
+<div class="tw">
+
+| Converter | Conta |
+| --- | --- |
+| massa → mol | n = m ÷ M |
+| mol → massa | m = n × M |
+| mol → partículas | N = n × 6,02 × 10²³ |
+
+</div>
+
+**Exemplo:** 90 g de água. n = 90 ÷ 18 = **5 mol**. N = 5 × 6,02 × 10²³ = **3,01 × 10²⁴ moléculas**.
+
+<Revela
+  titulo="Faça a conta"
+  dica="Calcule M, depois divida a massa por ela."
+  itens={[
+    { nome: '88 g de CO₂', resposta: '2 mol', detalhe: 'M = 44 g/mol; 88 ÷ 44 = 2.', cor: 'azul' },
+    { nome: '117 g de NaCl', resposta: '2 mol', detalhe: 'M = 58,5 g/mol.', cor: 'azul' },
+    { nome: '0,5 mol de glicose (C₆H₁₂O₆)', resposta: '90 g', detalhe: 'M = 180 g/mol; 0,5 × 180.', cor: 'azul' },
+    { nome: '4 g de H₂: quantas moléculas?', resposta: '1,2 × 10²⁴', detalhe: '4 ÷ 2 = 2 mol; 2 × 6,02 × 10²³.', cor: 'azul' },
+  ]}
+/>
+
+<Quiz aula="1-serie/aula-36" id="praticar-agua" />
+
+<Caixa tipo="dia" rotulo="Quanta cafeína tem o cafezinho?">
+Uma xícara de café coado tem algo perto de 100 mg de cafeína. A cafeína é C₈H₁₀N₄O₂, com massa molar de 194 g/mol (confira na calculadora). Então são 0,1 g ÷ 194 g/mol ≈ 5 × 10⁻⁴ mol — cerca de 3 × 10²⁰ moléculas por xícara. Um número enorme numa quantidade que mal se vê na balança.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Grandeza | Símbolo | Unidade |
+| --- | --- | --- |
+| massa | m | g |
+| massa molar | M | g/mol |
+| quantidade de matéria | n | mol |
+| número de partículas | N | — |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="1 kg de açúcar × 1 kg de sal">
+O açúcar é sacarose, C₁₂H₂₂O₁₁: M = 342 g/mol. Em 1 000 g há 1 000 ÷ 342 ≈ **2,9 mol** de moléculas.
+
+O sal, NaCl, tem M = 58,5 g/mol: 1 000 ÷ 58,5 ≈ **17,1 mol**. O pacote de sal tem quase seis vezes mais "unidades" que o de açúcar — e cada unidade de sal ainda são dois íons.
+
+Mesma massa, quantidades de matéria bem diferentes: quem decide é a massa molar.
+</Caixa>
+
+<Verificacao aula="1-serie/aula-36" />
+
+<Quiz aula="1-serie/aula-36" id="enem-2012-90" rotulo="Agora uma do ENEM" />

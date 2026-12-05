@@ -540,6 +540,32 @@ button:hover { background: var(--ink); color: var(--paper); }
 .eph-bola { width: .7rem; height: .7rem; border-radius: 50%; border: 1.5px solid var(--ink); }
 .escala-ph figcaption { padding: .3rem .85rem .75rem; font-size: .8rem; color: var(--ink-soft); }
 
+/* ---------- calculadora de massa molar ---------- */
+.massa-molar { margin: 0; border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); }
+.mm-cab { padding: .6rem .85rem; border-bottom: 1.5px solid var(--line); background: var(--surface-2); }
+.mm-cab .lbl { color: var(--pen); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+.mm-corpo { padding: .8rem .85rem .4rem; }
+.mm-campo { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; font-weight: 600; }
+.mm-campo input { font: 700 1.2rem/1.2 var(--body); padding: .35rem .55rem; width: 11rem; max-width: 100%;
+  border: 2px solid var(--ink); border-radius: 3px; background: var(--paper); color: var(--ink); }
+.mm-exemplos { display: flex; flex-wrap: wrap; gap: .35rem; margin: .6rem 0 .2rem; }
+.mm-exemplos button { text-transform: none; letter-spacing: 0; font: 600 .9rem/1.1 var(--body); padding: .35rem .6rem;
+  border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); }
+.mm-ajuda { margin: .2rem 0 .5rem; font-size: .82rem; color: var(--ink-soft); }
+.mm-tab-wrap { overflow-x: auto; }
+.mm-tab { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.mm-tab th, .mm-tab td { padding: .3rem .45rem; border-bottom: 1px solid var(--line); text-align: center; }
+.mm-tab thead th { font-size: .78rem; color: var(--ink-soft); font-weight: 600; text-transform: none; letter-spacing: 0; }
+.mm-tab tbody th { text-align: left; font-family: var(--display); font-size: 1.05rem; text-transform: none; letter-spacing: 0; }
+.mm-tab tbody th small { font-family: var(--body); font-size: .75rem; color: var(--ink-soft); font-weight: 400; }
+.mm-total { margin: .6rem 0; font-size: 1.15rem; }
+.mm-total b { color: var(--pen); }
+.mm-total.erro { color: var(--no); font-size: .95rem; font-weight: 600; }
+.mm-conv { border-top: 1.5px dashed var(--line); padding-top: .6rem; }
+.mm-campo-massa input { width: 7rem; font-size: 1.05rem; }
+.mm-res { margin: .5rem 0 .3rem; line-height: 1.6; }
+.massa-molar figcaption { padding: .2rem .85rem .75rem; font-size: .8rem; color: var(--ink-soft); }
+
 /* ---------- balanceador de equações ---------- */
 .balanceia { margin: 0; border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); }
 .bal-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem;

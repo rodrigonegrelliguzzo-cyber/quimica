@@ -1,0 +1,132 @@
+---
+titulo: O mol
+numero: 35
+serie: 1-serie
+tema: estequiometria
+habilidade: EM13CNT101QUId/ES
+duracao: 50
+resumo: Como contar partículas pequenas demais para ver — a massa atômica, o mol e a constante de Avogadro.
+gancho: Uma colher de sopa de água tem mais moléculas do que há grãos de areia em todas as praias da Terra. Como contar coisas tão pequenas?
+proxima:
+  pergunta: Um saco de 1 kg de açúcar e um de 1 kg de sal têm o mesmo número de partículas?
+  tema: Massa molar
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import MesmoNumero from '../../../cenas/MesmoNumero.astro';
+
+<p class="lead">Ninguém conta grãos de arroz um por um: compra-se um quilo. Os químicos fazem o mesmo com os átomos. Hoje você conhece o "pacote" deles: o mol.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar por que a Química conta partículas em pacotes
+- Usar o mol e a constante de Avogadro
+- Relacionar a massa atômica (em u) à massa de 1 mol (em g)
+</Caixa>
+
+## O gancho
+
+Estimativas falam em alguns quintilhões de grãos de areia em todas as praias do planeta — um número com 18 zeros. Uma colher de sopa de água tem perto de 5 × 10²³ moléculas: dezenas de milhares de vezes mais.
+
+<Nota>Nem contando a areia de Guarapari, de Itaúnas e do resto do mundo, grão por grão, a gente chega perto. Precisamos de outro jeito de contar.</Nota>
+
+## Contar em pacotes
+
+<div class="tw">
+
+| Pacote | Quantidade |
+| --- | --- |
+| uma dúzia de ovos | 12 |
+| uma resma de papel | 500 folhas |
+| um milheiro de tijolos | 1 000 |
+| **um mol** de átomos, moléculas ou íons | **6,02 × 10²³** |
+
+</div>
+
+<Caixa tipo="definicao">
+Um <mark>**mol**</mark> é a quantidade de matéria que contém 6,02 × 10²³ partículas. Esse número é a **constante de Avogadro**.
+</Caixa>
+
+O valor exato é 6,022 140 76 × 10²³, fixado por definição em 2019. Nas contas da escola, usa-se 6,02 × 10²³ ou até 6 × 10²³.
+
+<Nota>Se todas as pessoas da Terra contassem um átomo por segundo, sem parar, levariam mais de 2 milhões de anos para contar um mol.</Nota>
+
+<Caixa tipo="cuidado" rotulo="Mol de quê?">
+Sempre diga do que é o mol. Um mol de moléculas de água tem 6,02 × 10²³ moléculas — mas 3 × 6,02 × 10²³ átomos, porque cada molécula tem três.
+</Caixa>
+
+## A massa dos átomos
+
+Átomo não se pesa sozinho na balança. Por isso a tabela periódica traz a **massa atômica** numa unidade própria, a **u** (unidade de massa atômica): 1 u é um doze avos da massa de um átomo de carbono-12.
+
+<div class="tw">
+
+| Átomo | Massa atômica |
+| --- | --- |
+| H | 1 u |
+| C | 12 u |
+| O | 16 u |
+| Na | 23 u |
+| Cl | 35,5 u |
+
+</div>
+
+<Caixa tipo="dia" rotulo="Por que o cloro tem 35,5?">
+Nenhum átomo de cloro tem massa 35,5. Na natureza há dois isótopos (Aula 10), o cloro-35 e o cloro-37, e a tabela traz a média ponderada pela quantidade de cada um.
+</Caixa>
+
+## A ponte entre u e grama
+
+O número 6,02 × 10²³ não foi escolhido por acaso: é o que faz **1 mol de átomos ter, em gramas, o mesmo número da massa atômica em u**.
+
+<MesmoNumero />
+
+<div class="tw">
+
+| Um átomo de… | pesa | Um mol de… | pesa |
+| --- | --- | --- | --- |
+| carbono | 12 u | carbono | 12 g |
+| oxigênio | 16 u | oxigênio | 16 g |
+| sódio | 23 u | sódio | 23 g |
+
+</div>
+
+<Revela
+  titulo="Quantas partículas?"
+  dica="Um mol é sempre 6,02 × 10²³ do que se está contando."
+  itens={[
+    { nome: '2 mol de átomos de ferro', resposta: '1,2 × 10²⁴ átomos', detalhe: '2 × 6,02 × 10²³.', cor: 'azul' },
+    { nome: '0,5 mol de moléculas de CO₂', resposta: '3,01 × 10²³ moléculas', detalhe: 'Metade de um mol.', cor: 'azul' },
+    { nome: '1 mol de moléculas de O₂: quantos átomos?', resposta: '1,2 × 10²⁴ átomos', detalhe: 'Cada molécula tem 2 átomos.', cor: 'azul' },
+    { nome: '1,2 × 10²⁴ moléculas de água', resposta: '2 mol', detalhe: 'Divida por 6,02 × 10²³.', cor: 'azul' },
+  ]}
+/>
+
+<Quiz aula="1-serie/aula-35" id="praticar-mol" />
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Em uma linha |
+| --- | --- |
+| **mol** | pacote de 6,02 × 10²³ partículas |
+| **massa atômica** | massa de um átomo, em u (na tabela) |
+| **a ponte** | 1 mol de átomos pesa, em gramas, o número da massa atômica |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Quantas moléculas há numa colher de água?">
+Uma colher de sopa tem cerca de 15 mL de água, ou 15 g. Uma molécula de água pesa 18 u (2 × 1 + 16), então 1 mol de água pesa 18 g.
+
+15 g é um pouco menos que um mol: cerca de 0,83 mol. São 0,83 × 6,02 × 10²³ ≈ 5 × 10²³ moléculas. Ninguém contou uma por uma — bastou pesar. É para isso que serve o mol.
+</Caixa>
+
+<Verificacao aula="1-serie/aula-35" />
+
+<Quiz aula="1-serie/aula-35" id="fuvest-2020-06" rotulo="Agora uma da Fuvest" />

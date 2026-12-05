@@ -1,0 +1,88 @@
+{
+  "aula": "1-serie/aula-35",
+  "titulo": "O mol",
+  "questoes": [
+    {
+      "id": "praticar-mol",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quantos átomos há em 3 mol de átomos de alumínio? (Use 6 × 10²³.)</p>",
+      "alternativas": ["3 × 10²³", "6 × 10²³", "1,8 × 10²⁴", "2 × 10²³"],
+      "correta": 2,
+      "explicacao": "3 × 6 × 10²³ = 18 × 10²³ = 1,8 × 10²⁴ átomos."
+    },
+    {
+      "id": "fuvest-2020-06",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Note e adote: Número de Avogadro = 6 × 10²³.</p><p>Os chamados \"remédios homeopáticos\" são produzidos seguindo a farmacotécnica homeopática, que se baseia em diluições sequenciais de determinados compostos naturais. A dosagem utilizada desses produtos é da ordem de poucos mL. Uma das técnicas de diluição homeopática é chamada de diluição centesimal (CH), ou seja, uma parte da solução é diluída em 99 partes de solvente e a solução resultante é homogeneizada (ver esquema). Alguns desses produtos homeopáticos são produzidos com até 200 diluições centesimais sequenciais (200CH).</p><p>Considerando uma solução de partida de 100 mL com concentração 1 mol/L de princípio ativo, a partir de qual diluição centesimal a solução passa a não ter, em média, nem mesmo uma molécula do princípio ativo?</p>",
+      "alternativas": ["12ª diluição (12CH).", "24ª diluição (24CH).", "51ª diluição (51CH).", "99ª diluição (99CH).", "200ª diluição (200CH)."],
+      "correta": 0,
+      "explicacao": "Concentração 1 mol/L quer dizer 1 mol em cada litro; em 100 mL (0,1 L) há 0,1 mol = 6 × 10²² moléculas. Cada diluição centesimal divide a quantidade por 100. Depois de 11 diluições, sobram 6 × 10²² ÷ 10²² = 6 moléculas em média; depois de 12, 0,06 — menos de uma. A partir da 12CH, em média, não resta nenhuma molécula do princípio ativo.",
+      "fonte": "Fuvest 2020 · 1ª fase · prova V · questão 6 (sem o esquema)"
+    },
+    {
+      "id": "av-atomos",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Em 1 mol de moléculas de água (H₂O), o número total de átomos é aproximadamente</p>",
+      "alternativas": ["6 × 10²³", "1,2 × 10²⁴", "1,8 × 10²⁴", "18"],
+      "correta": 2,
+      "explicacao": "São 6 × 10²³ moléculas, cada uma com 3 átomos: 1,8 × 10²⁴ átomos.",
+      "pontos": 1
+    },
+    {
+      "id": "av-ponte",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A massa atômica do sódio é 23 u. Isso significa que</p>",
+      "alternativas": [
+        "um átomo de sódio pesa 23 g.",
+        "1 mol de átomos de sódio pesa 23 g.",
+        "23 átomos de sódio formam 1 mol.",
+        "1 g de sódio tem 23 átomos."
+      ],
+      "correta": 1,
+      "explicacao": "Um átomo pesa 23 u, uma massa minúscula. Um mol de átomos (6,02 × 10²³ deles) pesa 23 g.",
+      "pontos": 1
+    },
+    {
+      "id": "av-divide",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma amostra tem 3 × 10²³ moléculas de gás carbônico. Quantos mols isso representa? (Use 6 × 10²³.)</p>",
+      "alternativas": ["0,5 mol", "2 mol", "3 mol", "18 mol"],
+      "correta": 0,
+      "explicacao": "3 × 10²³ ÷ 6 × 10²³ = 0,5 mol.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que é um mol? Compare com uma dúzia.</p>",
+      "resposta": "É um pacote de 6,02 × 10²³ partículas, assim como a dúzia é um pacote de 12 coisas. Serve para contar átomos e moléculas, pequenos demais para contar um a um."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quantas moléculas há em 2 mol de O₂? E quantos átomos?</p>",
+      "resposta": "1,2 × 10²⁴ moléculas e 2,4 × 10²⁴ átomos."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a massa atômica do cloro na tabela é 35,5 e não um número inteiro?</p>",
+      "resposta": "Porque é a média ponderada dos isótopos do cloro (35 e 37), conforme a quantidade de cada um na natureza."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a massa de 1 mol de átomos de carbono? E de 1 mol de átomos de oxigênio?</p>",
+      "resposta": "12 g e 16 g."
+    }
+  ]
+}

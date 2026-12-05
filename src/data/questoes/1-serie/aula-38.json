@@ -1,0 +1,83 @@
+{
+  "aula": "1-serie/aula-38",
+  "titulo": "Cálculo estequiométrico",
+  "questoes": [
+    {
+      "id": "praticar-amonia",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Na síntese da amônia, N₂ + 3 H₂ → 2 NH₃, qual a massa de amônia formada a partir de 28 g de N₂? (H = 1; N = 14)</p>",
+      "alternativas": ["17 g", "28 g", "34 g", "56 g"],
+      "correta": 2,
+      "explicacao": "28 g de N₂ = 1 mol. A proporção é 1 mol de N₂ para 2 mol de NH₃. M(NH₃) = 17 g/mol; 2 × 17 = 34 g."
+    },
+    {
+      "id": "enem-2012-59",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>No Japão, um movimento nacional para a promoção da luta contra o aquecimento global leva o slogan: <b>1 pessoa, 1 dia, 1 kg de CO₂ a menos!</b> A ideia é cada pessoa reduzir em 1 kg a quantidade de CO₂ emitida todo dia, por meio de pequenos gestos ecológicos, como diminuir a queima de gás de cozinha.</p><p>Um hamburguer ecológico? É pra já! Disponível em: http://lqes.iqm.unicamp.br. Acesso em: 24 fev. 2012 (adaptado).</p><p>Considerando um processo de combustão completa de um gás de cozinha composto exclusivamente por butano (C₄H₁₀), a mínima quantidade desse gás que um japonês deve deixar de queimar para atender à meta diária, apenas com esse gesto, é de</p><p>Dados: CO₂ (44 g/mol); C₄H₁₀ (58 g/mol)</p>",
+      "alternativas": ["0,25 kg.", "0,33 kg.", "1,0 kg.", "1,3 kg.", "3,0 kg."],
+      "correta": 1,
+      "explicacao": "Passo 1: 2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O. Passo 2: 1 mol de butano forma 4 mol de CO₂. Passo 3: 58 g de butano formam 4 × 44 = 176 g de CO₂. Passo 4: 58 g — 176 g; x — 1 000 g. x ≈ 330 g = 0,33 kg.",
+      "fonte": "ENEM 2012 · 1º dia · caderno azul · questão 59"
+    },
+    {
+      "id": "fuvest-2023-25",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Note e adote: Massas molares (g/mol): O = 16; S = 32. 1 ppm de enxofre equivale a 1 mg de enxofre por kg de diesel.</p><p>Combustíveis fósseis, como o diesel, contém em sua composição uma fração de enxofre. Durante o processo de combustão, o enxofre é convertido em SO₂, tornando-se um poluente ambiental. Em postos de combustível, normalmente são comercializados dois tipos de diesel, o Diesel S10 e o Diesel S500. O primeiro contém 10 ppm de enxofre, e o segundo, 500 ppm de enxofre.</p><p>Considere que, na combustão do diesel, todo enxofre seja convertido em SO₂, conforme reação a seguir:</p><p>S(s) + O₂(g) → SO₂(g)</p><p>Nesse caso, a diferença de massa de SO₂ emitido para a atmosfera por kg de diesel quando cada um dos dois tipos é queimado é de</p>",
+      "alternativas": ["245 mg/kg.", "490 mg/kg.", "980 mg/kg.", "1960 mg/kg.", "3920 mg/kg."],
+      "correta": 2,
+      "explicacao": "A diferença de enxofre é 500 − 10 = 490 mg por kg. Pela equação, 1 mol de S (32 g) forma 1 mol de SO₂ (64 g): a massa dobra. 490 × 64 ÷ 32 = 980 mg/kg.",
+      "fonte": "Fuvest 2023 · 1ª fase · prova V · questão 25"
+    },
+    {
+      "id": "enem-2020-120",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O crescimento da frota de veículos em circulação no mundo tem levado à busca e desenvolvimento de tecnologias que permitam minimizar emissões de poluentes atmosféricos. O uso de veículos elétricos é uma das propostas mais propagandeadas por serem de emissão zero. Podemos comparar a emissão de carbono na forma de CO₂ (massa molar igual a 44 g mol⁻¹) para os dois tipos de carros (a combustão e elétrico). Considere que os veículos tradicionais a combustão, movidos a etanol (massa molar igual a 46 g mol⁻¹), emitem uma média de 2,6 mol de CO₂ por quilômetro rodado, e os elétricos emitem o equivalente a 0,45 mol de CO₂ por quilômetro rodado (considerando as emissões na geração e transmissão da eletricidade). A reação de combustão do etanol pode ser representada pela equação química:</p><p>C₂H₅OH (l) + 3 O₂ (g) → 2 CO₂ (g) + 3 H₂O (g)</p><p>Foram analisadas as emissões de CO₂ envolvidas em dois veículos, um movido a etanol e outro elétrico, em um mesmo trajeto de 1 000 km.</p><p>CHIARADIA, C. A. Estudo da viabilidade da implantação de frotas de veículos elétricos e híbridos elétricos no atual cenário econômico, político, energético e ambiental brasileiro. Guaratinguetá: Unesp, 2015 (adaptado).</p><p>A quantidade equivalente de etanol economizada, em quilograma, com o uso do veículo elétrico nesse trajeto, é mais próxima de</p>",
+      "alternativas": ["50.", "60.", "95.", "99.", "120."],
+      "correta": 0,
+      "explicacao": "Diferença por km: 2,6 − 0,45 = 2,15 mol de CO₂; em 1 000 km, 2 150 mol. Pela equação, 2 mol de CO₂ vêm de 1 mol de etanol: 1 075 mol de etanol × 46 g ≈ 49 450 g ≈ 50 kg.",
+      "fonte": "ENEM 2020 · 2º dia · caderno azul · questão 120"
+    },
+    {
+      "id": "av-volume",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Na decomposição do calcário, CaCO₃ → CaO + CO₂, qual o volume de CO₂ liberado, nas CNTP, por 50 g de CaCO₃? (C = 12; O = 16; Ca = 40)</p>",
+      "alternativas": ["5,6 L", "11,2 L", "22,4 L", "44,8 L"],
+      "correta": 1,
+      "explicacao": "M(CaCO₃) = 100 g/mol; 50 g = 0,5 mol. Forma 0,5 mol de CO₂ = 0,5 × 22,4 = 11,2 L.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quais são os quatro passos de um cálculo estequiométrico?</p>",
+      "resposta": "1) Escrever e balancear a equação; 2) ler a proporção em mol pelos coeficientes; 3) converter para massa, volume ou partículas; 4) montar a regra de três."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Na reação 2 H₂ + O₂ → 2 H₂O, quantos mols de O₂ são necessários para formar 10 mol de água?</p>",
+      "resposta": "5 mol (proporção 1 de O₂ para 2 de H₂O)."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a massa de CO₂ formada na queima de 12 g de carbono, C + O₂ → CO₂? (C = 12; O = 16)</p>",
+      "resposta": "12 g de C = 1 mol → 1 mol de CO₂ = 44 g."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a massa de gás carbônico que sai do escapamento é maior que a massa de combustível queimado?</p>",
+      "resposta": "Porque o oxigênio do ar também entra na reação e sai combinado ao carbono no CO₂. Somando o ar, a massa se conserva."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+---
+// A equação lida em quatro escalas: moléculas, mol, massa e volume (CNTP). A proporção não muda.
+import Cena from '../components/Cena.astro';
+const LIN = [
+  { r: 'moléculas', v: ['2', '1', '2'] },
+  { r: 'mol', v: ['2 mol', '1 mol', '2 mol'] },
+  { r: 'massa', v: ['4 g', '32 g', '36 g'] },
+  { r: 'volume (CNTP)', v: ['44,8 L', '22,4 L', '—'] },
+];
+const XS = [300, 410, 530];
+---
+<Cena nome="proporcao" viewBox="0 0 600 226" duracao={6000}
+  rotulo="A equação 2 H2 mais O2 forma 2 H2O, lida em quatro linhas: 2, 1 e 2 moléculas; 2 mol, 1 mol e 2 mol; 4 gramas, 32 gramas e 36 gramas; 44,8 litros e 22,4 litros de gás."
+  legenda="Os coeficientes dão a proporção; dela saem moléculas, mol, massa e volume.">
+  <text x="300" y="30" text-anchor="middle" class="txt" font-size="23" font-weight="700">2 H₂</text>
+  <text x="355" y="30" text-anchor="middle" class="txt" font-size="23">+</text>
+  <text x="410" y="30" text-anchor="middle" class="txt" font-size="23" font-weight="700">O₂</text>
+  <text x="470" y="30" text-anchor="middle" class="txt" font-size="23">→</text>
+  <text x="530" y="30" text-anchor="middle" class="txt" font-size="23" font-weight="700">2 H₂O</text>
+  {LIN.map((l, i) => (
+    <g data-el={`l${i}`} opacity="0">
+      <text x="16" y={73 + i * 42} class="txt-soft" font-size="20">{l.r}</text>
+      {l.v.map((v, j) => <text x={XS[j]} y={73 + i * 42} text-anchor="middle" class="txt" font-size="21">{v}</text>)}
+    </g>
+  ))}
+</Cena>

@@ -1,0 +1,93 @@
+{
+  "aula": "1-serie/aula-37",
+  "titulo": "Volume molar",
+  "questoes": [
+    {
+      "id": "praticar-volume",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual o volume ocupado por 0,5 mol de gás nitrogênio (N₂) nas CNTP?</p>",
+      "alternativas": ["0,5 L", "11,2 L", "22,4 L", "44,8 L"],
+      "correta": 1,
+      "explicacao": "V = n × 22,4 L = 0,5 × 22,4 = 11,2 L. Vale para qualquer gás nas CNTP."
+    },
+    {
+      "id": "fuvest-2024-61",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Note e adote: Volume molar do gás ideal nas condições do experimento = 24,9 L. Massa molar do Zn = 65,4 g/mol.</p><p>Para gerar hidrogênio, foi utilizado o aparato ilustrado na figura.</p><p>Ao frasco à esquerda adicionou-se uma quantidade pré-determinada de raspas de zinco metálico e ácido clorídrico. Em seguida, o frasco foi fechado com uma rolha conectada a uma tubulação. À medida que o hidrogênio é produzido pela reação Zn⁰(s) + 2H⁺(aq) → Zn⁺²(aq) + H₂(g), o gás se acumula em uma proveta previamente cheia de água. Dado que a solubilidade do hidrogênio na água é desprezível, o volume ocupado pelo gás na proveta corresponde ao volume de hidrogênio produzido durante a reação.</p><p>Considerando que, nas condições do experimento, foram gerados 49,8 mL de hidrogênio, qual a quantidade de Zn metálico, em gramas, que de fato reagiu?</p>",
+      "alternativas": ["0,07", "0,13", "0,26", "0,29", "0,48"],
+      "correta": 1,
+      "explicacao": "O volume molar dado é 24,9 L = 24 900 mL. n(H₂) = 49,8 ÷ 24 900 = 0,002 mol. Pela equação, 1 Zn forma 1 H₂: reagiram 0,002 mol de zinco. m = 0,002 × 65,4 ≈ 0,13 g. Repare que a prova não usou 22,4 L: as condições do experimento não eram as CNTP.",
+      "fonte": "Fuvest 2024 · 1ª fase · prova Q · questão 61 (sem as figuras)"
+    },
+    {
+      "id": "av-avogadro",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Dois recipientes iguais, na mesma temperatura e pressão, contêm um gás oxigênio (O₂) e o outro gás carbônico (CO₂). É correto afirmar que eles têm</p>",
+      "alternativas": [
+        "a mesma massa e o mesmo número de moléculas.",
+        "o mesmo número de moléculas, mas massas diferentes.",
+        "o mesmo número de átomos.",
+        "massas iguais, mas números de moléculas diferentes."
+      ],
+      "correta": 1,
+      "explicacao": "Princípio de Avogadro: mesmo volume, temperatura e pressão → mesmo número de moléculas. As massas diferem, porque as massas molares são 32 e 44 g/mol. O número de átomos também difere: 2 por molécula no O₂ e 3 no CO₂.",
+      "pontos": 1
+    },
+    {
+      "id": "av-massa",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual a massa de 44,8 L de gás metano (CH₄) nas CNTP? (H = 1; C = 12)</p>",
+      "alternativas": ["8 g", "16 g", "32 g", "64 g"],
+      "correta": 2,
+      "explicacao": "n = 44,8 ÷ 22,4 = 2 mol. M(CH₄) = 16 g/mol. m = 2 × 16 = 32 g.",
+      "pontos": 1
+    },
+    {
+      "id": "av-liquido",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um estudante disse que 1 mol de água líquida ocupa 22,4 L. Ele errou porque</p>",
+      "alternativas": [
+        "o volume molar só vale para gases.",
+        "a água tem massa molar 18 g/mol.",
+        "1 mol de água tem menos moléculas que 1 mol de gás.",
+        "a água não tem moléculas."
+      ],
+      "correta": 0,
+      "explicacao": "O volume molar de 22,4 L é para gases nas CNTP. No líquido as moléculas estão juntas: 1 mol de água ocupa cerca de 18 mL.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Enuncie o princípio de Avogadro.</p>",
+      "resposta": "Volumes iguais de gases quaisquer, na mesma temperatura e pressão, têm o mesmo número de moléculas."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quantos mols há em 67,2 L de gás oxigênio nas CNTP? E qual a massa?</p>",
+      "resposta": "67,2 ÷ 22,4 = 3 mol. 3 × 32 = 96 g."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que significa CNTP e qual o volume molar nessas condições?</p>",
+      "resposta": "Condições normais de temperatura e pressão: 0 °C e 1 atm. O volume molar é cerca de 22,4 L."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que o balão de hélio sobe e o de ar, do mesmo tamanho, não?</p>",
+      "resposta": "Os dois têm praticamente o mesmo número de partículas, mas o hélio tem massa molar 4 g/mol, bem menor que a do ar (cerca de 29 g/mol). O balão de hélio é mais leve que o ar que ele desloca."
+    }
+  ]
+}

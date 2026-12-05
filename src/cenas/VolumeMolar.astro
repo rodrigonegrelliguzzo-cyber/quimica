@@ -1,0 +1,25 @@
+---
+// Três balões iguais, na mesma temperatura e pressão, com H₂, O₂ e CO₂. Volumes iguais guardam
+// o mesmo número de moléculas (Avogadro), mas as massas são diferentes.
+import Cena from '../components/Cena.astro';
+const BAL = [
+  { x: 100, gas: 'H₂', massa: '2 g', r: 4, cor: '#f4f4f4' },
+  { x: 300, gas: 'O₂', massa: '32 g', r: 6, cor: '#e05d5d' },
+  { x: 500, gas: 'CO₂', massa: '44 g', r: 7, cor: '#3b3f45' },
+];
+const POS = [[-24, -20], [14, -30], [26, 2], [-8, 4], [-28, 22], [10, 28]];
+---
+<Cena nome="volumemolar" viewBox="0 0 600 226" duracao={5600}
+  rotulo="Três balões iguais, cheios de hidrogênio, oxigênio e gás carbônico. Cada um tem 22,4 litros e o mesmo número de moléculas, seis no desenho, mas as massas são 2, 32 e 44 gramas."
+  legenda="Mesmo volume, mesma temperatura e pressão: mesmo número de moléculas.">
+  {BAL.map((b, k) => (
+    <g>
+      <ellipse data-el={`b${k}`} cx={b.x} cy="96" rx="62" ry="70" fill="#bfdcf7" fill-opacity=".45" stroke="#16324f" stroke-width="2.5" />
+      <path d={`M ${b.x} 166 l -6 8 h 12 z`} fill="#16324f" />
+      <path d={`M ${b.x} 174 q 8 14 0 28`} class="thin" fill="none" />
+      {POS.map(([dx, dy], j) => <circle data-el={`p${k}-${j}`} data-x={b.x + dx} data-y={96 + dy} cx={b.x + dx} cy={96 + dy} r={b.r} fill={b.cor} stroke="#16324f" stroke-width="1.4" />)}
+      <text x={b.x} y="220" text-anchor="middle" class="txt" font-size="20">{b.gas} · {b.massa}</text>
+      <text data-el={`v${k}`} x={b.x} y="20" text-anchor="middle" class="txt-ok" font-size="20" opacity="0">22,4 L</text>
+    </g>
+  ))}
+</Cena>

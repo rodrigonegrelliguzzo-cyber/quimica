@@ -1,0 +1,111 @@
+---
+titulo: Volume molar
+numero: 37
+serie: 1-serie
+tema: estequiometria
+habilidade: EM13CNT101QUId/ES
+duracao: 50
+resumo: O princípio de Avogadro, o volume ocupado por um mol de gás e as conversões entre volume, quantidade de matéria e massa.
+gancho: Um balão cheio de hélio sobe e um cheio de ar cai. Se os dois têm o mesmo tamanho, têm o mesmo número de partículas?
+proxima:
+  pergunta: Um carro queima 1 litro de gasolina e solta mais de 2 kg de gás carbônico. Como pode sair mais massa do que entrou no tanque?
+  tema: Cálculo estequiométrico
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import VolumeMolar from '../../../cenas/VolumeMolar.astro';
+
+<p class="lead">Gás não se pesa com facilidade, mas se mede o volume. Hoje você descobre que, para gases, volume também é um jeito de contar moléculas.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Enunciar o princípio de Avogadro
+- Usar o volume molar dos gases nas CNTP e em outras condições dadas
+- Converter volume de gás em mol, massa e número de moléculas
+</Caixa>
+
+## O gancho
+
+Na festa, dois balões do mesmo tamanho: um de hélio, que puxa o barbante para cima, e um de ar soprado, que cai no chão.
+
+<Nota>Se o de hélio sobe, ele deve ter "menos coisa" dentro. Será que tem menos moléculas, ou moléculas mais leves?</Nota>
+
+## O princípio de Avogadro
+
+Em 1811, o italiano **Amedeo Avogadro** propôs uma ideia que parecia ousada:
+
+<Caixa tipo="definicao">
+O <mark>**princípio de Avogadro**</mark>: volumes iguais de gases quaisquer, na mesma temperatura e pressão, têm o mesmo número de moléculas.
+</Caixa>
+
+<VolumeMolar />
+
+Isso vale porque, num gás, as moléculas ficam muito distantes umas das outras (Aula 2). O espaço que o gás ocupa depende de quantas moléculas há, e quase nada do tamanho delas.
+
+## O volume de um mol
+
+<Caixa tipo="definicao">
+O <mark>**volume molar**</mark> é o volume ocupado por 1 mol de um gás. Nas **CNTP** — 0 °C e 1 atm —, vale cerca de **22,4 L**, para qualquer gás.
+</Caixa>
+
+<div class="tw">
+
+| Condição | Volume de 1 mol de gás |
+| --- | --- |
+| 0 °C e 1 atm (CNTP) | 22,4 L |
+| 25 °C e 1 atm | cerca de 24,5 L |
+| outra condição | a prova informa |
+
+</div>
+
+<Nota>22,4 L cabem numa caixa cúbica de uns 28 cm de lado — mais ou menos uma caixa de sapato grande, cheia de 6,02 × 10²³ moléculas.</Nota>
+
+<Caixa tipo="cuidado" rotulo="Só para gases">
+O volume molar vale para **gases**. Um mol de água líquida (18 g) ocupa só 18 mL, não 22,4 L. Antes de usar 22,4, confira o estado físico e as condições.
+</Caixa>
+
+## As contas
+
+**V = n × V<sub>m</sub>** e **n = V ÷ V<sub>m</sub>**
+
+**Exemplo:** quanto pesam 11,2 L de CO₂ nas CNTP? n = 11,2 ÷ 22,4 = 0,5 mol. m = 0,5 × 44 = **22 g**.
+
+<Revela
+  titulo="Mesmo volume, mesma massa?"
+  dica="Todos ocupam 22,4 L nas CNTP. Calcule a massa de 1 mol de cada."
+  itens={[
+    { nome: '22,4 L de H₂', resposta: '2 g', detalhe: 'O gás mais leve que existe.', cor: 'azul' },
+    { nome: '22,4 L de He', resposta: '4 g', detalhe: 'Leve e não pega fogo: o gás dos balões.', cor: 'azul' },
+    { nome: '22,4 L de ar', resposta: 'cerca de 29 g', detalhe: 'Média do nitrogênio (28) e do oxigênio (32), com mais nitrogênio.', cor: 'azul' },
+    { nome: '22,4 L de CO₂', resposta: '44 g', detalhe: 'Mais pesado que o ar: acumula no fundo de poços e cavernas.', cor: 'azul' },
+  ]}
+/>
+
+<Quiz aula="1-serie/aula-37" id="praticar-volume" />
+
+## O mapa
+
+<div class="tw">
+
+| De | Para | Conta |
+| --- | --- | --- |
+| volume de gás | mol | n = V ÷ V<sub>m</sub> |
+| mol | massa | m = n × M |
+| mol | moléculas | N = n × 6,02 × 10²³ |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Hélio × ar no mesmo tamanho">
+Na mesma temperatura e pressão, balões do mesmo tamanho têm praticamente o **mesmo número de partículas** — é o princípio de Avogadro.
+
+O que muda é a massa de cada partícula: o hélio tem massa molar 4 g/mol e o ar, cerca de 29 g/mol. O balão de hélio é mais leve que o ar que ele empurra para o lado, e sobe. O de ar, somado à borracha, é mais pesado, e cai.
+</Caixa>
+
+<Verificacao aula="1-serie/aula-37" />
+
+<Quiz aula="1-serie/aula-37" id="fuvest-2024-61" rotulo="Agora uma da Fuvest" />

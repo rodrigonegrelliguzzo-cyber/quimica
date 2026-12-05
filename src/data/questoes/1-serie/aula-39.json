@@ -1,0 +1,93 @@
+{
+  "aula": "1-serie/aula-39",
+  "titulo": "Excesso, pureza e rendimento",
+  "questoes": [
+    {
+      "id": "praticar-limitante",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Misturam-se 4 mol de H₂ com 3 mol de O₂ para formar água: 2 H₂ + O₂ → 2 H₂O. O reagente limitante e o que sobra são</p>",
+      "alternativas": [
+        "H₂ é o limitante; sobra 1 mol de O₂.",
+        "O₂ é o limitante; sobra 1 mol de H₂.",
+        "Não há limitante: a proporção é exata.",
+        "H₂ é o limitante; sobram 2 mol de O₂."
+      ],
+      "correta": 0,
+      "explicacao": "4 mol de H₂ pedem 2 mol de O₂; há 3. O hidrogênio acaba primeiro (limitante) e sobra 1 mol de O₂ (excesso). Formam-se 4 mol de água."
+    },
+    {
+      "id": "enem-2015-76",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Para proteger estruturas de aço da corrosão, a indústria utiliza uma técnica chamada galvanização. Um metal bastante utilizado nesse processo é o zinco, que pode ser obtido a partir de um minério denominado esfalerita (ZnS), de pureza 75%. Considere que a conversão do minério em zinco metálico tem rendimento de 80% nesta sequência de equações químicas:</p><p>2 ZnS + 3 O₂ → 2 ZnO + 2 SO₂<br>ZnO + CO → Zn + CO₂</p><p>Considere as massas molares: ZnS (97 g/mol); O₂ (32 g/mol); ZnO (81 g/mol); SO₂ (64 g/mol); CO (28 g/mol); CO₂ (44 g/mol); e Zn (65 g/mol).</p><p>Que valor mais próximo de massa de zinco metálico, em quilogramas, será produzido a partir de 100 kg de esfalerita?</p>",
+      "alternativas": ["25", "33", "40", "50", "54"],
+      "correta": 2,
+      "explicacao": "Pureza primeiro: 100 kg × 75% = 75 kg de ZnS. As duas equações juntas dão 1 ZnS → 1 Zn: 97 kg de ZnS formariam 65 kg de zinco. Então 75 kg formariam 75 × 65 ÷ 97 ≈ 50 kg (a resposta D é a armadilha de quem esquece o rendimento). Rendimento no fim: 50 × 80% ≈ 40 kg.",
+      "fonte": "ENEM 2015 · 1º dia · caderno azul · questão 76"
+    },
+    {
+      "id": "av-pureza",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma amostra de 250 g de calcário tem 80% de CaCO₃. Qual a massa de CaO obtida na decomposição completa, CaCO₃ → CaO + CO₂, com rendimento de 100%? (CaCO₃ = 100 g/mol; CaO = 56 g/mol)</p>",
+      "alternativas": ["56 g", "112 g", "140 g", "200 g"],
+      "correta": 1,
+      "explicacao": "250 × 80% = 200 g de CaCO₃ = 2 mol. Formam 2 mol de CaO = 112 g.",
+      "pontos": 1
+    },
+    {
+      "id": "av-rendimento",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Pelos cálculos, uma reação deveria produzir 40 g de um sal, mas foram obtidos 30 g. O rendimento foi de</p>",
+      "alternativas": ["30%", "60%", "75%", "133%"],
+      "correta": 2,
+      "explicacao": "Rendimento = real ÷ teórico × 100% = 30 ÷ 40 × 100% = 75%.",
+      "pontos": 1
+    },
+    {
+      "id": "av-excesso",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Na reação Fe + S → FeS, misturam-se 56 g de ferro com 40 g de enxofre. (Fe = 56; S = 32) O que acontece?</p>",
+      "alternativas": [
+        "Reagem tudo e formam 96 g de FeS.",
+        "O ferro é o limitante; formam-se 88 g de FeS e sobram 8 g de enxofre.",
+        "O enxofre é o limitante; sobram 16 g de ferro.",
+        "Não há reação."
+      ],
+      "correta": 1,
+      "explicacao": "56 g de Fe = 1 mol; pede 1 mol de S = 32 g. Há 40 g: sobram 8 g de enxofre. O ferro é o limitante e forma 1 mol de FeS = 88 g.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que é reagente limitante? E reagente em excesso?</p>",
+      "resposta": "Limitante é o que acaba primeiro e define quanto produto se forma. Em excesso é o que sobra depois da reação."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Num problema com pureza e rendimento, onde se aplica cada um?</p>",
+      "resposta": "A pureza se aplica ao reagente, no começo (só a parte pura reage). O rendimento se aplica ao produto, no fim (só parte do previsto é obtida)."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Misturam-se 2 mol de N₂ com 3 mol de H₂: N₂ + 3 H₂ → 2 NH₃. Quem é o limitante e quanto de amônia se forma?</p>",
+      "resposta": "3 mol de H₂ pedem só 1 mol de N₂: o H₂ é o limitante. Formam-se 2 mol de NH₃ e sobra 1 mol de N₂."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Com 10 fatias de pão e 3 de queijo, quantos sanduíches (2 pães e 1 queijo) se montam? Quem é o limitante?</p>",
+      "resposta": "3 sanduíches. O queijo é o limitante; sobram 4 fatias de pão."
+    }
+  ]
+}
