@@ -97,6 +97,8 @@ footer { padding-block: 2rem; border-top: 1px solid var(--line); font-size: .85r
 /* tema da aula na capa: lettering verde-limão, sempre a mesma cor */
 .capa .capa-tema { --le-t: var(--le1-t); --le-h: var(--le1-h); margin: .1rem 0 .1rem .1rem;
   font-size: clamp(1.45rem, 4.6vw, 1.95rem); line-height: 1.1; }
+/* lema da série na capa da série: o mesmo lettering do tema da aula, em azul e um pouco maior */
+.capa .capa-tema.serie-lema { --le-t: var(--le3-t); --le-h: var(--le3-h); font-size: clamp(1.7rem, 5.4vw, 2.45rem); margin: .2rem 0 .15rem .1rem; }
 
 /* ---------- mascote ----------
    O mascote fica de pé sobre a linha de baixo da capa e fala pelo balão.

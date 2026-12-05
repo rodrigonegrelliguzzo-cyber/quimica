@@ -27,7 +27,8 @@ export type Tema = {
   paginas: number[];
   aulas?: AulaPlanejada[];
 };
-export type Serie = { id: string; nome: string; numeral: string; temas: Tema[] };
+// lema: o assunto do ano numa frase curta; sai em lettering azul na capa da série
+export type Serie = { id: string; nome: string; numeral: string; lema: string; temas: Tema[] };
 
 export const fonteCurriculo: string = curriculo.fonte;
 const paginas = curriculo.series as Record<string, Habilidade[]>;
@@ -37,6 +38,7 @@ export const series: Serie[] = [
     id: '1-serie',
     nome: '1ª série',
     numeral: '1ª',
+    lema: 'Materiais, átomos, ligações e reações',
     temas: [
       {
         id: 'propriedades', trimestre: 1, titulo: 'Propriedades dos materiais e substâncias', paginas: [12, 13, 14],
@@ -118,6 +120,7 @@ export const series: Serie[] = [
     id: '2-serie',
     nome: '2ª série',
     numeral: '2ª',
+    lema: 'Soluções, energia, pilhas e equilíbrio',
     temas: [
       {
         id: 'estequiometria', trimestre: 1, titulo: 'Cálculo estequiométrico', paginas: [27, 28],
@@ -147,6 +150,7 @@ export const series: Serie[] = [
     id: '3-serie',
     nome: '3ª série',
     numeral: '3ª',
+    lema: 'Radioatividade e química orgânica',
     temas: [
       { id: 'radioatividade', trimestre: 1, titulo: 'Radioatividade', paginas: [41, 42] },
       { id: 'compostos-organicos', trimestre: 2, titulo: 'Estrutura dos compostos orgânicos', paginas: [43] },

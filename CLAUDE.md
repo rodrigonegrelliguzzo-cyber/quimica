@@ -33,7 +33,7 @@ ferramentas/gerar-forms.gs               Apps Script que cria o Google Forms ava
 ## Como o site é organizado
 
 - **Início** (`/`): uma entrada para cada série, com os temas dos três trimestres.
-- **Série** (`/<serie>/`): 1º, 2º e 3º trimestre (âncoras `#trimestre-N`). Cada trimestre lista os **temas** do currículo; cada tema mostra o que se estuda (objetos de conhecimento), as aulas (Disponível / Em breve) e os códigos das habilidades.
+- **Série** (`/<serie>/`): na capa, o lema do ano em lettering azul (campo `lema` da série em `curso.ts`; o tema da aula, na capa da aula, é verde-limão). Depois, 1º, 2º e 3º trimestre (âncoras `#trimestre-N`). Cada trimestre lista os **temas** do currículo; cada tema mostra o que se estuda (objetos de conhecimento), as aulas (Disponível / Em breve) e os códigos das habilidades.
 - **Aula** (`/<serie>/aula-NN/`): trilha "série › trimestre › aula" no alto e link de volta para o trimestre no fim.
 - Os temas estão em `src/data/curso.ts`, cada um apontando para as páginas do `curriculo.json`. O build falha se alguma página do currículo ficar sem tema ou cair no trimestre errado.
 - Aula numerada na ordem da série (Aula 1, 2, 3… atravessando os trimestres).
