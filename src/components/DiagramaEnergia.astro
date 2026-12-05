@@ -32,11 +32,12 @@ const { titulo = 'Diagrama de energia', exemplos = PADRAO, inicial = 0, ativacao
     <path data-p="ref" d="" stroke="#9aa7b4" stroke-width="2" stroke-dasharray="4 5" fill="none" />
     <g data-p="ea">
       <path data-p="ea-seta" d="" stroke="#8a4fb3" stroke-width="3" fill="none" />
-      <text data-p="ea-txt" class="de-rot" fill="#8a4fb3">energia de ativação</text>
+      <text data-p="ea-txt" class="de-rot" fill="#8a4fb3" text-anchor="end"><tspan x="204">energia de</tspan><tspan x="204" dy="21">ativação</tspan></text>
     </g>
     <g data-p="eacat">
       <path data-p="eacat-seta" d="" stroke="#2f9e44" stroke-width="3" fill="none" />
-      <text data-p="eacat-txt" class="de-rot" fill="#2f9e44">com catalisador</text>
+      <path d="M 558 21 L 588 21" stroke="#2f9e44" stroke-width="3.5" stroke-dasharray="8 6" />
+      <text x="550" y="28" text-anchor="end" class="de-rot" fill="#2f9e44">com catalisador</text>
     </g>
     <path data-p="dh-seta" d="" stroke-width="4" fill="none" />
     <text data-p="dh-txt" class="de-rot de-forte"></text>
@@ -91,11 +92,9 @@ const { titulo = 'Diagrama de energia', exemplos = PADRAO, inicial = 0, ativacao
       q('ea').style.display = ativacao ? '' : 'none';
       q('ea-seta').setAttribute('d', seta(214, yR, topo + 2));
       const tea = q('ea-txt');
-      tea.setAttribute('x', '206'); tea.setAttribute('y', String(topo - 10)); tea.setAttribute('text-anchor', 'end');
+      tea.setAttribute('y', String((yR + topo) / 2 - 3));
       q('eacat').style.display = ativacao && comCat ? '' : 'none';
       q('eacat-seta').setAttribute('d', seta(262, yR, topoCat + 2));
-      const tc = q('eacat-txt');
-      tc.setAttribute('x', '272'); tc.setAttribute('y', String((yR + topoCat) / 2 + 14));
       const tr = q('r-txt'), tp = q('p-txt');
       tr.setAttribute('x', '120'); tr.setAttribute('y', String(yR + 26));
       tp.setAttribute('x', '505'); tp.setAttribute('y', String(yP + (e.dh > 0 ? -12 : 26)));

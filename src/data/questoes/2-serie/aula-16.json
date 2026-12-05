@@ -1,0 +1,128 @@
+{
+  "aula": "2-serie/aula-16",
+  "titulo": "Teoria das colisões",
+  "questoes": [
+    {
+      "id": "praticar-ea",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Num diagrama de energia, os reagentes estão em 50 kJ, o complexo ativado em 120 kJ e os produtos em 20 kJ. Qual é a energia de ativação da reação?</p>",
+      "alternativas": [
+        "120 kJ",
+        "70 kJ",
+        "30 kJ",
+        "100 kJ"
+      ],
+      "correta": 1,
+      "explicacao": "A energia de ativação é a subida dos reagentes até o complexo ativado: 120 − 50 = 70 kJ. O ΔH é outra coisa: 20 − 50 = −30 kJ. E 100 kJ (120 − 20) seria a energia de ativação da reação inversa."
+    },
+    {
+      "id": "fuvest-2023-56",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>O cientista Richard Feynman, prêmio Nobel de Física em 1965, fez comentários sobre o processo de combustão em uma entrevista chamada <em>Fun to Imagine</em>. Segundo ele, à primeira vista, é impressionante pensar que os átomos de carbono de uma árvore não entram em combustão com o oxigênio da atmosfera de forma espontânea, já que existe uma grande afinidade entre essas espécies para a formação de CO₂. Entretanto, quando a reação tem início, o fogo se espalha facilmente.</p><p>Essa aparente contradição pode ser explicada pois</p>",
+      "alternativas": [
+        "a reação depende de um processo que concentre o carbono para ocorrer.",
+        "o fogo torna a reação desfavorável.",
+        "o fogo depende da presença de CO₂ para começar.",
+        "o átomo de carbono da árvore é muito mais resistente ao O₂ do que os átomos de carbono dispersos no fogo.",
+        "a reação precisa de uma energia de ativação para começar."
+      ],
+      "correta": 4,
+      "explicacao": "A combustão libera muita energia: é a grande afinidade de que Feynman fala. Mas, para começar, precisa vencer a energia de ativação, e o ar parado em volta da árvore não dá esse empurrão. Quando uma faísca dá, a madeira que queima libera calor suficiente para ativar a madeira vizinha, e o fogo se espalha sozinho.",
+      "fonte": "Fuvest 2023 · 1ª fase · prova V · questão 56"
+    },
+    {
+      "id": "av-orientacao",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Duas moléculas de reagentes se chocam com energia maior que a energia de ativação, mas em posição desfavorável. O que acontece?</p>",
+      "alternativas": [
+        "Reagem do mesmo jeito, porque a energia basta.",
+        "Reagem, mas formam outro produto.",
+        "Não reagem: o choque não é efetivo.",
+        "A energia de ativação da reação diminui."
+      ],
+      "correta": 2,
+      "explicacao": "Colisão efetiva exige as duas coisas: energia suficiente e orientação favorável. Faltando uma, as moléculas só quicam.",
+      "pontos": 1
+    },
+    {
+      "id": "av-complexo",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O complexo ativado é</p>",
+      "alternativas": [
+        "o produto final da reação.",
+        "uma substância que acelera a reação sem ser consumida.",
+        "o reagente que sobra no fim.",
+        "um arranjo instável, no ponto mais alto de energia, entre reagentes e produtos."
+      ],
+      "correta": 3,
+      "explicacao": "No topo da lombada do diagrama, as ligações dos reagentes estão se quebrando e as dos produtos, se formando. Esse arranjo de vida curtíssima é o complexo ativado.",
+      "pontos": 1
+    },
+    {
+      "id": "av-ea-dh",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Uma reação tem energia de ativação de 80 kJ e ΔH = −200 kJ. Qual afirmação está correta?</p>",
+      "alternativas": [
+        "Ela não precisa de energia nenhuma para começar, porque é exotérmica.",
+        "Ela absorve 200 kJ e libera 80 kJ.",
+        "A energia de ativação dela é de 280 kJ.",
+        "Ela precisa de um empurrão de 80 kJ para começar e, no total, libera 200 kJ."
+      ],
+      "correta": 3,
+      "explicacao": "A energia de ativação é a subida até o topo; o ΔH é a diferença entre o fim e o começo. Uma reação pode liberar muita energia e mesmo assim precisar de um empurrão para começar.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Segundo a teoria das colisões, quais são as duas condições para um choque entre moléculas ser efetivo?</p>",
+      "resposta": "Energia igual ou maior que a energia de ativação e orientação favorável (as partes certas das moléculas se encontrando)."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O que é energia de ativação?</p>",
+      "resposta": "É a energia mínima que os reagentes precisam ganhar para chegar ao complexo ativado e a reação acontecer."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Descreva o diagrama de energia de uma reação exotérmica, indicando onde ficam a energia de ativação, o complexo ativado e o ΔH.</p>",
+      "resposta": "Os reagentes ficam num nível mais alto que os produtos. Entre eles há uma lombada: o topo é o complexo ativado. A energia de ativação é a altura dos reagentes até o topo; o ΔH, negativo, é a diferença entre o nível dos produtos e o dos reagentes."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que o palito de fósforo só acende quando é riscado na lixa da caixa?</p>",
+      "resposta": "O atrito esquenta a cabeça do palito e fornece a energia de ativação. Depois que a combustão começa, o calor que ela libera mantém a reação."
+    }
+  ]
+}

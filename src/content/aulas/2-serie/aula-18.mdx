@@ -1,0 +1,130 @@
+---
+titulo: Superfície e catalisadores
+numero: 18
+serie: 2-serie
+tema: cinetica
+habilidade: EM13CNT205QUId/ES
+duracao: 50
+resumo: Sólido mais dividido, mais superfície de contato e mais choques. O catalisador abre um caminho com energia de ativação menor e sai inteiro no fim; as enzimas são os catalisadores da vida.
+gancho: Por que a serragem pega fogo num instante e um tronco inteiro demora tanto para queimar?
+proxima:
+  pergunta: Uma pilha é um pacotinho de reação química. Como uma reação vira corrente elétrica?
+  tema: Eletroquímica
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Colisoes from '../../../components/Colisoes.astro';
+import DiagramaEnergia from '../../../components/DiagramaEnergia.astro';
+import Superficie from '../../../cenas/Superficie.astro';
+
+<p class="lead">Faltam dois aceleradores: picar o sólido em pedacinhos e chamar um ajudante que não se gasta.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar por que um sólido em pedaços menores reage mais depressa
+- Explicar como um catalisador acelera uma reação
+- Reconhecer catalisadores no dia a dia: enzimas e o catalisador do carro
+</Caixa>
+
+## O gancho
+
+Quem já acendeu fogueira sabe: o tronco grosso não pega com um fósforo. Primeiro vão os gravetos e a serragem. A madeira é a mesma; o oxigênio, também.
+
+<Nota>Em marcenaria e em silo de grãos, poeira fina espalhada no ar pode até explodir com uma faísca. Por isso esses lugares têm regras rígidas de limpeza e de ventilação.</Nota>
+
+## Superfície de contato
+
+<Caixa tipo="definicao">
+Num reagente sólido, só a <mark class="laranja">**superfície de contato**</mark> reage: as partículas de dentro esperam a vez. Quanto mais dividido o sólido, mais superfície exposta e mais rápida a reação.
+</Caixa>
+
+<Superficie />
+
+<Caixa tipo="praticar" rotulo="Continue cortando">
+O bloco de 2 cm tem 6 faces de 4 cm²: 24 cm². Partido em 8 cubinhos de 1 cm: 8 × 6 × 1 cm² = 48 cm².
+
+Cortando cada cubinho em 8 de 0,5 cm: 64 × 6 × 0,25 cm² = **96 cm²**. A massa não mudou. A cada corte pela metade, a área dobra.
+</Caixa>
+
+<Nota>Em Cachoeiro de Itapemirim, o corte das chapas de mármore deixa um pó fino. Um bloco de mármore no ácido solta bolhas devagar; o pó, na mesma quantidade, borbulha muito mais depressa. Mesma rocha, muito mais superfície.</Nota>
+
+<Caixa tipo="dia">
+O comprimido triturado age mais rápido que o inteiro. O carvão em pedaços pequenos acende melhor que o de pedaços grandes. E o café moído perde o aroma bem mais depressa que o café em grão: a superfície enorme deixa o ar agir mais rápido. O ES é o maior produtor de café conilon do Brasil, então essa química vale dinheiro por aqui.
+</Caixa>
+
+## Catalisadores
+
+<Caixa tipo="definicao">
+O <mark class="verde">**catalisador**</mark> é uma substância que acelera a reação sem ser consumida: ele abre um caminho com energia de ativação menor e sai inteiro no fim.
+</Caixa>
+
+<DiagramaEnergia ativacao catalisador />
+
+Ligue o catalisador no diagrama: aparece o caminho verde, com a lombada mais baixa. Os reagentes e os produtos continuam no mesmo lugar.
+
+<Caixa tipo="cuidado" rotulo="O que o catalisador não faz">
+Ele **não** muda o ΔH: o começo e o fim são os mesmos.
+
+Ele **não** aumenta a quantidade de produto que se forma no fim. Só faz a reação chegar lá mais depressa.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Ligue o catalisador">
+Rode o simulador na temperatura ambiente e anote em quanto tempo metade do reagente reagiu. Depois marque **Com catalisador**, aperte **Recomeçar** e compare.
+
+Repare nos efetivos: com a lombada mais baixa, uma fração muito maior dos choques vira estrelinha.
+</Caixa>
+
+<Colisoes catalisador concentracao={false} />
+
+<Quiz aula="2-serie/aula-18" id="praticar-cat" />
+
+## Enzimas
+
+<Caixa tipo="definicao" rotulo="Enzimas">
+As <mark class="verde">enzimas</mark> são os catalisadores dos seres vivos, quase sempre proteínas. Elas aceleram as reações do corpo milhares ou milhões de vezes, na temperatura do corpo.
+</Caixa>
+
+<Nota>Lembra a água oxigenada da Aula 15, que se decompõe devagar no frasco? No machucado ela espuma na hora: a catalase, uma enzima das nossas células, acelera a decomposição, e a espuma é o oxigênio saindo.</Nota>
+
+<Revela
+  titulo="Quem é o catalisador?"
+  dica="Procure quem acelera e sai inteiro."
+  itens={[
+    { nome: 'Água oxigenada espumando no machucado', resposta: 'catalase', detalhe: 'Enzima das células: 2 H₂O₂ → 2 H₂O + O₂.' },
+    { nome: 'Mamão verde amaciando a carne', resposta: 'papaína', detalhe: 'Enzima do mamão que quebra as proteínas da carne. O ES é o maior produtor de mamão do Brasil.' },
+    { nome: 'Pão mastigado ficando adocicado', resposta: 'amilase da saliva', detalhe: 'Ela quebra o amido em açúcares menores.' },
+    { nome: 'Escapamento do carro', resposta: 'platina, paládio e ródio', detalhe: 'No catalisador automotivo.' },
+  ]}
+/>
+
+<Caixa tipo="dia" rotulo="O catalisador do carro">
+Dentro do escapamento há uma colmeia de cerâmica coberta por uma camada fina de platina, paládio e ródio. Ali, o monóxido de carbono, os óxidos de nitrogênio e o combustível que não queimou viram CO₂, N₂ e água antes de sair. A colmeia junta as duas ideias da aula: catalisador e muita superfície de contato.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Em uma frase |
+| --- | --- |
+| **Superfície de contato** | sólido mais dividido, mais partículas expostas, reação mais rápida |
+| **Catalisador** | caminho com energia de ativação menor; sai inteiro no fim |
+| **O que não muda** | o ΔH e a quantidade final de produto |
+| **Enzimas** | os catalisadores dos seres vivos |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Serragem × tronco">
+No tronco, só a casca encosta no oxigênio: o resto da madeira espera a vez. A serragem tem uma superfície enorme para a mesma massa, com o ar chegando por todos os lados. Mais choques por segundo, reação muito mais rápida.
+</Caixa>
+
+<Nota>Fecha aqui a cinética: temperatura, concentração, superfície e catalisador. Os quatro mexem nos choques; só o catalisador mexe na lombada.</Nota>
+
+<Verificacao aula="2-serie/aula-18" />
+
+<Quiz aula="2-serie/aula-18" id="enem-2018-102" rotulo="Agora uma do ENEM" />

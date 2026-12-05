@@ -1,0 +1,32 @@
+---
+// 2ª série, Aula 17: o mesmo comprimido efervescente na água gelada e na água quente. Na quente,
+// borbulha forte e some primeiro; na gelada, ainda sobra um pedaço borbulhando devagar.
+import Cena from '../components/Cena.astro';
+const copos = [
+  { id: 'g', cx: 165, nome: 'água gelada', cor: '#2e86de', bolhas: 5 },
+  { id: 'q', cx: 435, nome: 'água quente', cor: '#e8743b', bolhas: 10 },
+];
+const FUNDO = 202, TOPO = 46, AGUA = 78;
+const copo = (cx: number) => `M ${cx - 72} ${TOPO} L ${cx - 56} ${FUNDO} L ${cx + 56} ${FUNDO} L ${cx + 72} ${TOPO}`;
+const agua = (cx: number) => {
+  const k = (AGUA - TOPO) / (FUNDO - TOPO), w = 72 - 16 * k;
+  return `M ${cx - w + 2} ${AGUA} L ${cx - 57} ${FUNDO - 2} L ${cx + 57} ${FUNDO - 2} L ${cx + w - 2} ${AGUA} Z`;
+};
+---
+<Cena nome="comprimidos" viewBox="0 0 600 220" duracao={5200}
+  rotulo="Dois copos com o mesmo comprimido efervescente no fundo. À esquerda, água gelada; à direita, água quente. Na água quente sobem muitas bolhas depressa e o comprimido some logo. Na gelada sobem poucas bolhas, devagar, e no fim ainda sobra um pedaço do comprimido borbulhando."
+  legenda="Mesmo comprimido, mesma água: na quente, a reação que solta o gás carbônico anda bem mais depressa.">
+  {copos.map((c) => (
+    <g>
+      <text x={c.cx} y="28" text-anchor="middle" font-size="21" font-weight="700" fill={c.cor}>{c.nome}</text>
+      <path d={agua(c.cx)} fill="#a5d8ff" opacity="0.55" />
+      <ellipse data-el={`${c.id}-comp`} cx={c.cx} cy={FUNDO - 10} rx="32" ry="8" fill="#ffffff" class="inkf" style="stroke-width:2.5" />
+      {Array.from({ length: c.bolhas }, (_, k) => (
+        <circle data-el={`${c.id}-b${k}`} cx={c.cx} cy={FUNDO - 20} r={k % 3 === 0 ? 5 : 3.5} fill="#ffffff" stroke="#4a90c2" stroke-width="2" />
+      ))}
+      <path d={copo(c.cx)} class="ink" style="stroke-width:4" fill="none" />
+    </g>
+  ))}
+  <text data-el="g-res" x="165" y="128" text-anchor="middle" class="txt halo" font-size="24" style="font-family: var(--hand); font-weight: 700">ainda borbulha</text>
+  <text data-el="q-res" x="435" y="128" text-anchor="middle" class="txt-ok halo" font-size="27">acabou!</text>
+</Cena>

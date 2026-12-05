@@ -1,0 +1,128 @@
+{
+  "aula": "2-serie/aula-17",
+  "titulo": "Temperatura e concentração",
+  "questoes": [
+    {
+      "id": "praticar-fator",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual destas mudanças <strong>diminui</strong> a velocidade de uma reação?</p>",
+      "alternativas": [
+        "Aquecer os reagentes.",
+        "Aumentar a concentração dos reagentes.",
+        "Guardar os reagentes na geladeira.",
+        "Comprimir os reagentes gasosos num volume menor."
+      ],
+      "correta": 2,
+      "explicacao": "Na geladeira as partículas ficam mais lentas: há menos choques e muito menos choques com energia suficiente. Comprimir um gás aumenta a concentração e, portanto, acelera."
+    },
+    {
+      "id": "fuvest-2019-37",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>Um antiácido comercial em pastilhas possui, em sua composição, entre outras substâncias, bicarbonato de sódio, carbonato de sódio e ácido cítrico. Ao ser colocada em água, a pastilha dissolve-se completamente e libera gás carbônico, o que causa a efervescência. Para entender a influência de alguns fatores sobre a velocidade de dissolução da pastilha, adicionou-se uma pastilha a cada um dos quatro recipientes descritos na tabela, medindo-se o tempo até a sua dissolução completa.</p><table><thead><tr><th>Solução</th><th>Tempo medido até a completa dissolução da pastilha (em segundos)</th></tr></thead><tbody><tr><td>1. Água mineral sem gás à temperatura ambiente (25 °C)</td><td>36</td></tr><tr><td>2. Água mineral com gás à temperatura ambiente (25 °C)</td><td>35</td></tr><tr><td>3. Água mineral sem gás deixada em geladeira (4 °C)</td><td>53</td></tr><tr><td>4. Água mineral com gás deixada em geladeira (4 °C)</td><td>55</td></tr></tbody></table><p>Para todos os experimentos, foi usada água mineral da mesma marca. Considere a água com gás como tendo gás carbônico dissolvido.</p><p>Com base nessas informações, é correto afirmar que</p>",
+      "alternativas": [
+        "o uso da água com gás, ao invés da sem gás, diminuiu a velocidade de dissolução da pastilha em cerca de 50%, uma vez que, como já possui gás carbônico, há o deslocamento do equilíbrio para a formação dos reagentes.",
+        "o uso da água com gás, ao invés da sem gás, aumentou a velocidade de dissolução da pastilha em cerca de 33%, uma vez que o gás carbônico acidifica a água, aumentando a velocidade de consumo do carbonato de sódio.",
+        "nem a mudança de temperatura nem a adição de gás carbônico na solução afetaram a velocidade da reação, uma vez que o sistema não se encontra em equilíbrio.",
+        "o aumento da temperatura da água, de 4 °C para 25 °C, levou a um aumento na velocidade da reação, uma vez que aumentou a frequência e a energia de colisão entre as moléculas envolvidas na reação.",
+        "o aumento da temperatura da água, de 4 °C para 25 °C, levou a um aumento na velocidade da reação, uma vez que facilita a liberação de gás carbônico da solução, deslocando o equilíbrio para a formação dos reagentes."
+      ],
+      "correta": 3,
+      "explicacao": "Compare 1 com 3 (ou 2 com 4): só muda a temperatura, e a pastilha leva cerca de 35 s a 25 °C contra cerca de 54 s a 4 °C. Mais quente, partículas mais rápidas: mais colisões e mais colisões com energia acima da de ativação. A água com gás quase não muda o tempo (36 s × 35 s; 53 s × 55 s), o que derruba (a), (b) e (c). A (e) acerta o efeito, mas explica com equilíbrio, que não é o que está em jogo.",
+      "fonte": "Fuvest 2019 · 1ª fase · prova V · questão 37"
+    },
+    {
+      "id": "av-temperatura",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Segundo a teoria das colisões, por que uma temperatura mais alta acelera uma reação?</p>",
+      "alternativas": [
+        "Porque baixa a energia de ativação.",
+        "Porque muda o ΔH da reação.",
+        "Porque as partículas ficam mais rápidas: há mais choques e mais choques com energia suficiente.",
+        "Porque aumenta a quantidade de reagente."
+      ],
+      "correta": 2,
+      "explicacao": "Aquecer não mexe na lombada: a energia de ativação e o ΔH ficam iguais. O que muda é a fração de partículas com energia para passar por cima, além de os choques ficarem mais frequentes.",
+      "pontos": 1
+    },
+    {
+      "id": "av-concentracao",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Uma brasa de palito, quase apagada, volta a pegar fogo quando é colocada num frasco com oxigênio puro. O fator que explica esse efeito é</p>",
+      "alternativas": [
+        "a temperatura.",
+        "a concentração de um reagente.",
+        "o catalisador.",
+        "a superfície de contato."
+      ],
+      "correta": 1,
+      "explicacao": "O ar tem cerca de 21% de oxigênio. No oxigênio puro, a concentração do reagente é quase cinco vezes maior: muito mais choques por segundo, e a combustão acelera.",
+      "pontos": 1
+    },
+    {
+      "id": "av-experimento",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Para mostrar que a temperatura acelera a reação de um comprimido efervescente, um aluno pôs um comprimido inteiro em água a 10 °C e um comprimido triturado em água a 40 °C. O problema desse experimento é que</p>",
+      "alternativas": [
+        "mudou duas coisas ao mesmo tempo, e não dá para saber qual causou a diferença.",
+        "usou temperaturas próximas demais.",
+        "deveria ter usado água com gás.",
+        "não pesou a água dos dois copos."
+      ],
+      "correta": 0,
+      "explicacao": "Mudou a temperatura e a superfície de contato juntas. Num experimento justo, muda-se uma coisa de cada vez e mantém-se o resto igual.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Explique, com a teoria das colisões, por que os alimentos duram mais na geladeira.</p>",
+      "resposta": "No frio, as partículas se movem mais devagar: há menos choques e muito menos choques com energia acima da de ativação. As reações que estragam o alimento ficam mais lentas."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que aumentar a concentração dos reagentes aumenta a velocidade de uma reação?</p>",
+      "resposta": "Com mais partículas no mesmo espaço, os encontros ficam mais frequentes: mais choques por segundo e, portanto, mais choques efetivos por segundo."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Aquecer uma reação muda a energia de ativação? Explique.</p>",
+      "resposta": "Não. A energia de ativação continua a mesma; o que aumenta é a quantidade de partículas com energia suficiente para vencê-la."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Planeje um experimento para mostrar o efeito da concentração do vinagre na reação com bicarbonato de sódio. O que muda e o que fica igual?</p>",
+      "resposta": "Muda só a concentração do vinagre (puro e diluído com água, por exemplo). Ficam iguais a massa de bicarbonato, o volume do líquido, a temperatura e a forma do bicarbonato. Mede-se o tempo da efervescência ou o volume de gás, e repete-se cada condição mais de uma vez."
+    }
+  ]
+}

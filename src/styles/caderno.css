@@ -618,6 +618,42 @@ button:hover { background: var(--ink); color: var(--paper); }
 .de-res { margin: .3rem .85rem .2rem; font-size: .95rem; }
 .diagrama-energia figcaption { padding: .3rem .85rem .75rem; font-size: .8rem; color: var(--ink-soft); }
 
+/* ---------- simulador de colisões ---------- */
+.colisoes { margin: 0; border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); }
+.col-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem;
+  padding: .6rem .85rem; border-bottom: 1.5px solid var(--line); background: var(--surface-2); }
+.col-cab .lbl { color: var(--pen); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+.col-eq { font-family: var(--display); font-size: 1rem; }
+.col-caixa { display: block; width: calc(100% - 1.7rem); max-width: 600px; aspect-ratio: 600 / 230; height: auto; margin: .7rem auto 0; }
+.col-legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .9rem; margin: .45rem .85rem 0; padding: 0;
+  list-style: none; font-size: .82rem; color: var(--ink-soft); }
+.col-legenda li { display: inline-flex; align-items: center; gap: .3rem; margin: 0; }
+.col-legenda i { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; border: 1.5px solid var(--ink); }
+.col-legenda .col-pa { background: #f783ac; }
+.col-legenda .col-pb { background: #ffa94d; }
+.col-legenda .col-pab { background: #74c0fc; width: 1.3rem; border-radius: .4rem; }
+.col-legenda .col-pef { background: #ffd43b; border: 0; clip-path: polygon(50% 0, 62% 35%, 100% 50%, 62% 65%, 50% 100%, 38% 65%, 0 50%, 38% 35%); }
+.col-legenda .col-pnef { border: 2px solid #9aa7b4; }
+.col-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; padding: .7rem .85rem .2rem; }
+.col-botoes { display: flex; gap: .4rem; }
+.col-botoes button { text-transform: none; letter-spacing: 0; font: 700 .88rem/1.1 var(--body); padding: .45rem .8rem;
+  border: 2px solid var(--ink); border-radius: 3px; background: var(--paper); color: var(--ink); }
+.col-botoes button[data-c="play"] { background: var(--ink); color: var(--paper); min-width: 6.4rem; }
+.col-faixa { display: flex; flex-direction: column; gap: .15rem; flex: 1 1 11rem; font-weight: 600; font-size: .9rem; }
+.col-faixa b { font-family: var(--display); font-weight: 500; color: var(--pen); }
+.col-faixa input { width: 100%; accent-color: var(--pen); }
+.col-cat { display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; color: #2f9e44; }
+.col-cat input { width: 1.1rem; height: 1.1rem; accent-color: #2f9e44; }
+.col-placar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; margin: .6rem .85rem 0; }
+.col-placar div { border: 1.5px solid var(--line); border-radius: 3px; padding: .3rem .5rem; background: var(--surface-2); }
+.col-placar dt { font-size: .72rem; color: var(--ink-soft); letter-spacing: .06em; }
+.col-placar dd { margin: 0; font-family: var(--display); font-size: 1.15rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.col-msg { margin: .45rem .85rem 0; font-size: .95rem; font-weight: 600; min-height: 0; }
+.col-msg:empty { display: none; }
+.col-graf { display: block; width: calc(100% - 1.7rem); max-width: 600px; aspect-ratio: 600 / 150; height: auto; margin: .6rem auto 0; }
+.colisoes figcaption { padding: .35rem .85rem .75rem; font-size: .8rem; color: var(--ink-soft); }
+@media (max-width: 480px) { .col-placar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* ---------- balanceador de equações ---------- */
 .balanceia { margin: 0; border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface); }
 .bal-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem;

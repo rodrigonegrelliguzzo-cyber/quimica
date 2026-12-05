@@ -1,0 +1,396 @@
+---
+// Simulador de colisões (2ª série, Cinética, Aulas 15 a 18). A + B → AB numa caixa: reagente A rosa e
+// reagente B laranja, produto AB azul. Um choque entre A e B só vira reação quando a energia do
+// choque (a parte da velocidade relativa na linha que une os centros) passa da energia de ativação:
+// aí aparece uma estrelinha amarela. Choque sem efeito deixa um anel cinza e as partículas quicam.
+//
+// Controles: temperatura (cinco níveis, com termostato), concentração (quantas partículas de cada
+// reagente) e, com `catalisador`, a chave que baixa a energia de ativação. Embaixo, o gráfico da
+// quantidade de reagente e de produto pelo tempo, com o produto da corrida anterior tracejado para
+// comparar. Só anda quando o aluno aperta "Começar" e pausa sozinho fora da tela.
+//
+// Modelo esquemático: velocidades e energia de ativação escolhidas para a reação caber na tela
+// (metade do reagente em ~9 s no ambiente, ~3 s no quente ou com catalisador, ~1 min no gelado).
+// Quando metade do reagente reagiu, a mensagem embaixo do placar avisa o tempo, para comparar corridas.
+//
+// <Colisoes />  ·  <Colisoes concentracao={false} />  ·  <Colisoes catalisador />
+interface Props {
+  titulo?: string;
+  temperatura?: boolean;
+  concentracao?: boolean;
+  catalisador?: boolean;
+  grafico?: boolean;
+  nivel?: number;      // temperatura inicial, de 1 (gelada) a 5 (quente)
+  quantidade?: number; // partículas de cada reagente, de 4 a 16
+}
+const {
+  titulo = 'Simulador de colisões',
+  temperatura = true,
+  concentracao = true,
+  catalisador = false,
+  grafico = true,
+  nivel = 3,
+  quantidade = 10,
+} = Astro.props;
+---
+<figure class="colisoes" data-colisoes data-nivel={nivel} data-qtd={quantidade}>
+  <div class="col-cab"><span class="lbl">{titulo}</span><span class="col-eq">A + B → AB</span></div>
+  <canvas class="col-caixa" data-c="caixa" width="600" height="230" role="img"
+    aria-label="Caixa com partículas de dois reagentes, A em rosa e B em laranja, se movendo e se chocando. Quando um choque tem energia suficiente, A e B se juntam no produto AB, em azul."></canvas>
+  <ul class="col-legenda" aria-hidden="true">
+    <li><i class="col-pa"></i>reagente A</li>
+    <li><i class="col-pb"></i>reagente B</li>
+    <li><i class="col-pab"></i>produto AB</li>
+    <li><i class="col-pef"></i>choque efetivo</li>
+    <li><i class="col-pnef"></i>choque sem efeito</li>
+  </ul>
+  <div class="col-ctrl">
+    <div class="col-botoes">
+      <button type="button" data-c="play">Começar</button>
+      <button type="button" data-c="reset">Recomeçar</button>
+    </div>
+    {temperatura && (
+      <label class="col-faixa">
+        <span>Temperatura: <b data-c="temp-txt">ambiente</b></span>
+        <input type="range" min="1" max="5" step="1" value={nivel} data-c="temp" />
+      </label>
+    )}
+    {concentracao && (
+      <label class="col-faixa">
+        <span>Concentração: <b data-c="qtd-txt">{quantidade}</b> de cada reagente</span>
+        <input type="range" min="4" max="16" step="2" value={quantidade} data-c="qtd" />
+      </label>
+    )}
+    {catalisador && (
+      <label class="col-cat"><input type="checkbox" data-c="cat" /> Com catalisador</label>
+    )}
+  </div>
+  <dl class="col-placar">
+    <div><dt>Tempo</dt><dd data-c="t">0,0 s</dd></div>
+    <div><dt>Choques A–B</dt><dd data-c="ch">0</dd></div>
+    <div><dt>Efetivos</dt><dd data-c="ef">0</dd></div>
+    <div><dt>Produto</dt><dd data-c="pr">0 de {quantidade}</dd></div>
+  </dl>
+  <p class="col-msg" data-c="msg" aria-live="polite"></p>
+  {grafico && (
+    <canvas class="col-graf" data-c="graf" width="600" height="150" role="img"
+      aria-label="Gráfico da quantidade pelo tempo: a curva rosa do reagente desce e a curva azul do produto sobe."></canvas>
+  )}
+  <figcaption>Modelo esquemático: as velocidades e a energia de ativação não estão em escala. Mude uma coisa de cada vez e compare as corridas.</figcaption>
+</figure>
+<script>
+  type P = { x: number; y: number; vx: number; vy: number; t: 0 | 1 | 2; m: number; r: number };
+  type Fx = { x: number; y: number; t0: number; ef: boolean };
+  const NIVEIS = [
+    { nome: 'gelada', kT: 0.55 },
+    { nome: 'fria', kT: 0.75 },
+    { nome: 'ambiente', kT: 1.0 },
+    { nome: 'morna', kT: 1.35 },
+    { nome: 'quente', kT: 1.8 },
+  ];
+  const EA = 1.8, EA_CAT = 1.0; // em unidades de kT ambiente
+  const S = 140; // px/s por unidade de velocidade
+  const W = 600, H = 230, R = 11, RAB = 14, TMAX = 120;
+  const COR = { a: '#f783ac', b: '#ffa94d', ab: '#74c0fc', linhaA: '#e64980', linhaAB: '#1c7ed6', ef: '#ffd43b', cat: '#2f9e44' };
+  const fmt = (v: number, d = 1) => v.toFixed(d).replace('.', ',');
+  const gauss = () => {
+    let u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-colisoes]').forEach((fig) => {
+    const q = <T extends Element>(k: string) => fig.querySelector<T>(`[data-c="${k}"]`);
+    const caixa = q<HTMLCanvasElement>('caixa')!;
+    const graf = q<HTMLCanvasElement>('graf');
+    const bPlay = q<HTMLButtonElement>('play')!;
+    const bReset = q<HTMLButtonElement>('reset')!;
+    const iTemp = q<HTMLInputElement>('temp');
+    const iQtd = q<HTMLInputElement>('qtd');
+    const iCat = q<HTMLInputElement>('cat');
+    const out = { t: q('t')!, ch: q('ch')!, ef: q('ef')!, pr: q('pr')!, msg: q('msg')!, temp: q('temp-txt'), qtd: q('qtd-txt') };
+
+    let nivel = Math.min(5, Math.max(1, Number(fig.dataset.nivel) || 3));
+    let n = Math.min(16, Math.max(4, Number(fig.dataset.qtd) || 10));
+    let ps: P[] = [];
+    let fx: Fx[] = [];
+    let t = 0, choques = 0, efetivos = 0, produto = 0, meia = 0;
+    let hist: [number, number, number][] = []; // tempo, reagente A, produto
+    let anterior: [number, number][] | null = null;
+    let nAnterior = n;
+    let rodando = false, pausaAuto = false, ultimo = 0, raf = 0;
+
+    const kT = () => NIVEIS[nivel - 1].kT;
+    const ea = () => (iCat?.checked ? EA_CAT : EA);
+
+    function sorteiaVel(p: P) {
+      const s = Math.sqrt(kT() / p.m) * S;
+      p.vx = gauss() * s; p.vy = gauss() * s;
+    }
+    function monta() {
+      ps = []; fx = [];
+      for (let i = 0; i < 2 * n; i++) {
+        let x = 0, y = 0, tent = 0;
+        do {
+          x = R + 2 + Math.random() * (W - 2 * R - 4);
+          y = R + 2 + Math.random() * (H - 2 * R - 4);
+          tent++;
+        } while (tent < 400 && ps.some((o) => (o.x - x) ** 2 + (o.y - y) ** 2 < (2 * R + 6) ** 2));
+        const p: P = { x, y, vx: 0, vy: 0, t: (i % 2) as 0 | 1, m: 1, r: R };
+        sorteiaVel(p);
+        ps.push(p);
+      }
+      t = 0; choques = 0; efetivos = 0; produto = 0; meia = 0;
+      hist = [[0, n, 0]];
+      out.msg.textContent = '';
+    }
+
+    function passo(dt: number) {
+      for (const p of ps) {
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.x < p.r) { p.x = p.r; p.vx = Math.abs(p.vx); }
+        if (p.x > W - p.r) { p.x = W - p.r; p.vx = -Math.abs(p.vx); }
+        if (p.y < p.r) { p.y = p.r; p.vy = Math.abs(p.vy); }
+        if (p.y > H - p.r) { p.y = H - p.r; p.vy = -Math.abs(p.vy); }
+      }
+      const fora = new Set<number>();
+      for (let i = 0; i < ps.length; i++) {
+        if (fora.has(i)) continue;
+        for (let j = i + 1; j < ps.length; j++) {
+          if (fora.has(j) || fora.has(i)) continue;
+          const a = ps[i], b = ps[j];
+          const dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy, rr = a.r + b.r;
+          if (d2 >= rr * rr || d2 === 0) continue;
+          const d = Math.sqrt(d2), nx = dx / d, ny = dy / d;
+          const vn = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+          if (vn <= 0) continue; // já estão se afastando
+          if (a.t + b.t === 1 && a.t !== 2 && b.t !== 2) {
+            choques++;
+            const mu = (a.m * b.m) / (a.m + b.m);
+            const e = 0.5 * mu * (vn / S) ** 2;
+            if (e > ea()) {
+              efetivos++; produto++;
+              const M = a.m + b.m;
+              a.x = (a.x + b.x) / 2; a.y = (a.y + b.y) / 2;
+              a.vx = (a.vx * a.m + b.vx * b.m) / M; a.vy = (a.vy * a.m + b.vy * b.m) / M;
+              a.t = 2; a.m = 2; a.r = RAB;
+              fora.add(j);
+              fx.push({ x: a.x, y: a.y, t0: t, ef: true });
+              continue;
+            }
+            fx.push({ x: a.x + nx * a.r, y: a.y + ny * a.r, t0: t, ef: false });
+          }
+          const imp = (2 * vn) / (a.m + b.m);
+          a.vx -= imp * b.m * nx; a.vy -= imp * b.m * ny;
+          b.vx += imp * a.m * nx; b.vy += imp * a.m * ny;
+          const sob = (rr - d) / 2;
+          a.x -= nx * sob; a.y -= ny * sob; b.x += nx * sob; b.y += ny * sob;
+        }
+      }
+      if (fora.size) ps = ps.filter((_, k) => !fora.has(k));
+      // termostato: a caixa fica na temperatura escolhida
+      let ke = 0;
+      for (const p of ps) ke += 0.5 * p.m * ((p.vx / S) ** 2 + (p.vy / S) ** 2);
+      ke /= ps.length;
+      if (ke > 0) {
+        const f = Math.sqrt(Math.max(0.5, Math.min(2, 1 + (dt / 0.5) * (kT() / ke - 1))));
+        for (const p of ps) { p.vx *= f; p.vy *= f; }
+      }
+      t += dt;
+      if (t - hist[hist.length - 1][0] >= 0.25) hist.push([t, n - produto, produto]);
+    }
+
+    // cores do tema (tinta, papel), relidas de tempos em tempos
+    let tema = { ink: '#16324f', soft: '#5a7184', line: '#e2ddcd', surf: '#ffffff' };
+    let temaEm = -Infinity;
+    function leTema(agora: number) {
+      if (agora - temaEm < 500) return;
+      temaEm = agora;
+      const cs = getComputedStyle(fig);
+      tema = {
+        ink: cs.getPropertyValue('--ink').trim() || tema.ink,
+        soft: cs.getPropertyValue('--ink-soft').trim() || tema.soft,
+        line: cs.getPropertyValue('--line').trim() || tema.line,
+        surf: cs.getPropertyValue('--surface').trim() || tema.surf,
+      };
+    }
+    function prepara(cv: HTMLCanvasElement, w: number, h: number) {
+      const k = (cv.clientWidth || w) * (window.devicePixelRatio || 1);
+      const larg = Math.round(k), alt = Math.round((k * h) / w);
+      if (cv.width !== larg || cv.height !== alt) { cv.width = larg; cv.height = alt; }
+      const ctx = cv.getContext('2d')!;
+      ctx.setTransform(larg / w, 0, 0, larg / w, 0, 0);
+      return ctx;
+    }
+
+    function bolinha(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, cor: string) {
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = cor; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = tema.ink; ctx.stroke();
+    }
+    function desenhaCaixa() {
+      const ctx = prepara(caixa, W, H);
+      ctx.clearRect(0, 0, W, H);
+      const cat = !!iCat?.checked;
+      ctx.lineWidth = cat ? 4 : 2.5;
+      ctx.setLineDash(cat ? [10, 7] : []);
+      ctx.strokeStyle = cat ? COR.cat : tema.soft;
+      ctx.strokeRect(1.5, 1.5, W - 3, H - 3);
+      ctx.setLineDash([]);
+      for (const f of fx) {
+        const g = (t - f.t0) / (f.ef ? 0.5 : 0.3);
+        if (g < 0 || g > 1) continue;
+        ctx.globalAlpha = 1 - g;
+        if (f.ef) {
+          const r1 = 12 + 16 * g, r0 = r1 * 0.45;
+          ctx.beginPath();
+          for (let k = 0; k < 16; k++) {
+            const a = (k * Math.PI) / 8, r = k % 2 ? r0 : r1;
+            ctx.lineTo(f.x + r * Math.cos(a), f.y + r * Math.sin(a));
+          }
+          ctx.closePath(); ctx.fillStyle = COR.ef; ctx.fill();
+        } else {
+          ctx.beginPath(); ctx.arc(f.x, f.y, 5 + 9 * g, 0, Math.PI * 2);
+          ctx.lineWidth = 2.5; ctx.strokeStyle = '#9aa7b4'; ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+      fx = fx.filter((f) => t - f.t0 < 0.5);
+      for (const p of ps) {
+        if (p.t === 2) {
+          const v = Math.hypot(p.vx, p.vy) || 1, ox = (p.vy / v) * 7, oy = (-p.vx / v) * 7;
+          bolinha(ctx, p.x - ox, p.y - oy, 9.5, COR.ab);
+          bolinha(ctx, p.x + ox, p.y + oy, 9.5, COR.ab);
+        } else bolinha(ctx, p.x, p.y, p.r, p.t === 0 ? COR.a : COR.b);
+      }
+      if (cat) {
+        ctx.font = '600 19px "Source Sans 3", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.lineWidth = 5; ctx.strokeStyle = tema.surf; ctx.strokeText('com catalisador', W - 12, H - 12);
+        ctx.fillStyle = COR.cat; ctx.fillText('com catalisador', W - 12, H - 12);
+      }
+    }
+
+    function desenhaGrafico() {
+      if (!graf) return;
+      const GW = 600, GH = 150, x0 = 56, x1 = 586, y0 = 40, y1 = 112;
+      const ctx = prepara(graf, GW, GH);
+      ctx.clearRect(0, 0, GW, GH);
+      const tm = Math.max(30, Math.ceil(t / 30) * 30);
+      const nmax = Math.max(n, anterior ? nAnterior : 0);
+      const X = (v: number) => x0 + ((x1 - x0) * Math.min(v, tm)) / tm;
+      const Y = (v: number) => y1 - ((y1 - y0) * v) / nmax;
+      ctx.lineWidth = 2; ctx.strokeStyle = tema.soft; ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(x0, y0 - 6); ctx.lineTo(x0, y1); ctx.lineTo(x1, y1); ctx.stroke();
+      ctx.font = '600 19px "Source Sans 3", sans-serif'; ctx.fillStyle = tema.soft;
+      ctx.textAlign = 'right';
+      ctx.fillText('0', x0 - 8, y1 + 6); ctx.fillText(String(nmax), x0 - 8, y0 + 6);
+      ctx.textAlign = 'center';
+      ctx.fillText('0', x0, y1 + 26); ctx.fillText(String(tm / 2), (x0 + x1) / 2, y1 + 26);
+      ctx.textAlign = 'right'; ctx.fillText(`${tm} s`, x1, y1 + 26);
+      const linha = (pts: [number, number][], cor: string, tracejado = false) => {
+        if (pts.length < 2) return;
+        ctx.beginPath(); ctx.setLineDash(tracejado ? [7, 6] : []);
+        pts.forEach(([a, b], k) => (k ? ctx.lineTo(X(a), Y(b)) : ctx.moveTo(X(a), Y(b))));
+        ctx.lineWidth = tracejado ? 2.5 : 3.5; ctx.strokeStyle = cor; ctx.lineJoin = 'round'; ctx.stroke();
+        ctx.setLineDash([]);
+      };
+      if (anterior) linha(anterior.filter(([a]) => a <= tm), '#9aa7b4', true);
+      linha(hist.map(([a, b]) => [a, b]), COR.linhaA);
+      linha(hist.map(([a, , c]) => [a, c]), COR.linhaAB);
+      // legenda
+      ctx.textAlign = 'left'; ctx.font = '600 19px "Source Sans 3", sans-serif';
+      const item = (x: number, cor: string, txt: string, tracejado = false) => {
+        ctx.beginPath(); ctx.setLineDash(tracejado ? [6, 5] : []);
+        ctx.moveTo(x, 15); ctx.lineTo(x + 24, 15); ctx.lineWidth = 3.5; ctx.strokeStyle = cor; ctx.stroke();
+        ctx.setLineDash([]); ctx.fillStyle = tema.ink; ctx.fillText(txt, x + 31, 21);
+      };
+      item(x0 + 6, COR.linhaA, 'reagente');
+      item(x0 + 130, COR.linhaAB, 'produto');
+      if (anterior) item(x0 + 248, '#9aa7b4', 'produto, corrida anterior', true);
+    }
+
+    function placar() {
+      out.t.textContent = `${fmt(t)} s`;
+      out.ch.textContent = String(choques);
+      out.ef.textContent = choques ? `${efetivos} (${Math.round((100 * efetivos) / choques)}%)` : '0';
+      out.pr.textContent = `${produto} de ${n}`;
+    }
+    function desenha() { leTema(performance.now()); desenhaCaixa(); desenhaGrafico(); placar(); }
+
+    function para(msg?: string) {
+      rodando = false; cancelAnimationFrame(raf);
+      bPlay.textContent = t > 0 && produto < n && t < TMAX ? 'Continuar' : 'Começar';
+      if (msg) out.msg.textContent = msg;
+    }
+    function quadro(agora: number) {
+      if (!rodando) return;
+      const dt = Math.min(0.05, (agora - ultimo) / 1000);
+      ultimo = agora;
+      const k = Math.max(1, Math.ceil(dt / (1 / 120)));
+      for (let i = 0; i < k; i++) passo(dt / k);
+      if (!meia && produto >= n / 2) {
+        meia = t;
+        out.msg.textContent = `Metade do reagente já reagiu: ${fmt(meia)} s.`;
+      }
+      desenha();
+      if (produto >= n) {
+        hist.push([t, 0, n]);
+        para(`Metade em ${fmt(meia)} s; todo o reagente virou produto em ${fmt(t)} s.`);
+        return;
+      }
+      if (t >= TMAX) {
+        para(`Depois de ${TMAX} s, ainda sobram ${n - produto} de cada reagente.${meia ? ` A metade tinha reagido em ${fmt(meia)} s.` : ''} Esta reação está lenta.`);
+        return;
+      }
+      raf = requestAnimationFrame(quadro);
+    }
+    function anda() {
+      if (produto >= n || t >= TMAX) { reinicia(); }
+      rodando = true; pausaAuto = false;
+      bPlay.textContent = 'Pausar';
+      ultimo = performance.now();
+      raf = requestAnimationFrame(quadro);
+    }
+    function reinicia() {
+      if (t > 1) { anterior = hist.map(([a, , c]) => [a, c]); nAnterior = n; }
+      const ia = rodando;
+      para();
+      monta();
+      bPlay.textContent = 'Começar';
+      desenha();
+      if (ia) anda();
+    }
+
+    bPlay.addEventListener('click', () => (rodando ? para() : anda()));
+    bReset.addEventListener('click', reinicia);
+    iTemp?.addEventListener('input', () => {
+      nivel = Number(iTemp.value);
+      if (out.temp) out.temp.textContent = NIVEIS[nivel - 1].nome;
+      if (t === 0) ps.forEach(sorteiaVel);
+    });
+    iQtd?.addEventListener('input', () => {
+      n = Number(iQtd.value);
+      if (out.qtd) out.qtd.textContent = String(n);
+      reinicia();
+    });
+    iCat?.addEventListener('change', () => { if (!rodando) desenha(); });
+
+    // fora da tela, pausa; voltando, continua
+    new IntersectionObserver((es) => {
+      for (const e of es) {
+        if (!e.isIntersecting && rodando) { para(); pausaAuto = true; }
+        else if (e.isIntersecting && pausaAuto) anda();
+      }
+    }, { threshold: 0.15 }).observe(caixa);
+    new ResizeObserver(() => { if (!rodando) desenha(); }).observe(caixa);
+    const reTema = () => { temaEm = -Infinity; if (!rodando) desenha(); };
+    new MutationObserver(reTema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', reTema);
+
+    if (out.temp) out.temp.textContent = NIVEIS[nivel - 1].nome;
+    monta();
+    desenha();
+  });
+</script>

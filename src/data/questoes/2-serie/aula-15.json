@@ -1,0 +1,126 @@
+{
+  "aula": "2-serie/aula-15",
+  "titulo": "Velocidade das reações",
+  "questoes": [
+    {
+      "id": "praticar-vm",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Numa reação, a quantidade de gás carbônico formado passou de 0 para 0,60 mol em 3 minutos. Qual foi a velocidade média de formação do CO₂?</p>",
+      "alternativas": [
+        "1,8 mol por minuto",
+        "0,20 mol por minuto",
+        "0,60 mol por minuto",
+        "5,0 mol por minuto"
+      ],
+      "correta": 1,
+      "explicacao": "vm = |Δquantidade| ÷ Δt = 0,60 ÷ 3 = 0,20 mol por minuto. O 1,8 vem de multiplicar em vez de dividir; o 0,60 esquece o tempo."
+    },
+    {
+      "id": "desafio-gas",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>Um pedaço de magnésio foi colocado em ácido clorídrico: Mg(s) + 2 HCl(aq) → MgCl₂(aq) + H₂(g). O gás hidrogênio foi recolhido numa seringa:</p><table><thead><tr><th>Tempo</th><th>Volume de H₂ recolhido</th></tr></thead><tbody><tr><td>0 s</td><td>0 mL</td></tr><tr><td>20 s</td><td>30 mL</td></tr><tr><td>40 s</td><td>50 mL</td></tr><tr><td>60 s</td><td>60 mL</td></tr><tr><td>80 s</td><td>64 mL</td></tr></tbody></table><p>Em qual intervalo a velocidade média de formação do H₂ foi maior, e quanto ela valeu?</p>",
+      "alternativas": [
+        "Entre 0 e 20 s: 1,5 mL por segundo",
+        "Entre 20 e 40 s: 2,5 mL por segundo",
+        "Entre 60 e 80 s: 3,2 mL por segundo",
+        "Entre 0 e 80 s: 0,8 mL por segundo"
+      ],
+      "correta": 0,
+      "explicacao": "Em cada intervalo de 20 s: 30 ÷ 20 = 1,5; 20 ÷ 20 = 1,0; 10 ÷ 20 = 0,5; 4 ÷ 20 = 0,2 mL por segundo. A maior é a do começo, quando há mais reagente. O 2,5 e o 3,2 dividem o volume lido, e não a variação; 0,8 é a média da reação inteira (64 ÷ 80), menor que a do primeiro trecho."
+    },
+    {
+      "id": "av-calculo",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Em 5 minutos, a concentração de um reagente caiu de 1,20 mol/L para 0,45 mol/L. Qual foi a velocidade média de consumo desse reagente?</p>",
+      "alternativas": [
+        "0,09 mol/L por minuto",
+        "0,24 mol/L por minuto",
+        "0,15 mol/L por minuto",
+        "3,75 mol/L por minuto"
+      ],
+      "correta": 2,
+      "explicacao": "Δ[ ] = 0,45 − 1,20 = −0,75 mol/L. Em módulo, 0,75 ÷ 5 = 0,15 mol/L por minuto.",
+      "pontos": 1
+    },
+    {
+      "id": "av-proporcao",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Na síntese da amônia, N₂ + 3 H₂ → 2 NH₃, a amônia se forma a 0,40 mol por minuto. A que velocidade o H₂ é consumido?</p>",
+      "alternativas": [
+        "0,40 mol por minuto",
+        "0,27 mol por minuto",
+        "0,20 mol por minuto",
+        "0,60 mol por minuto"
+      ],
+      "correta": 3,
+      "explicacao": "Para cada 2 mol de NH₃ formados, somem 3 mol de H₂. Então 0,40 × 3 ÷ 2 = 0,60 mol por minuto.",
+      "pontos": 1
+    },
+    {
+      "id": "av-grafico",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Num gráfico de concentração pelo tempo, a curva de um reagente começa bem inclinada e vai ficando quase horizontal. Isso indica que</p>",
+      "alternativas": [
+        "a reação acelera com o tempo.",
+        "a velocidade diminui com o tempo, porque sobra cada vez menos reagente.",
+        "o reagente está sendo produzido.",
+        "a velocidade é a mesma do começo ao fim."
+      ],
+      "correta": 1,
+      "explicacao": "A inclinação da curva é a velocidade. Ela é grande no começo e vai diminuindo à medida que o reagente acaba.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O que estuda a cinética química?</p>",
+      "resposta": "A velocidade das reações químicas e os fatores que alteram essa velocidade."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Escreva a expressão da velocidade média de uma reação. Por que se usa o módulo?</p>",
+      "resposta": "vm = |Δquantidade| ÷ Δt. O reagente diminui e o seu Δ é negativo; o módulo deixa a velocidade sempre positiva."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Na decomposição 2 H₂O₂ → 2 H₂O + O₂, a água oxigenada é consumida a 0,10 mol/L por minuto. A que velocidade se forma o O₂?</p>",
+      "resposta": "0,05 mol/L por minuto: para cada 2 mol de H₂O₂ consumidos, forma-se 1 mol de O₂."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que a velocidade de uma reação costuma diminuir com o passar do tempo?</p>",
+      "resposta": "Porque o reagente vai sendo consumido. Com menos reagente, há menos encontros entre as partículas por segundo e menos produto se forma em cada intervalo."
+    }
+  ]
+}

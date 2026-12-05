@@ -1,0 +1,48 @@
+---
+// 2ª série, Aula 16: teoria das colisões. À esquerda, A e B se aproximam devagar, batem e voltam:
+// choque sem efeito. À direita, chegam depressa: no choque formam o complexo ativado (halo roxo)
+// e saem como o produto AB, azul.
+import Cena from '../components/Cena.astro';
+const Y = 118, R = 24;
+---
+<Cena nome="colisao" viewBox="0 0 600 220" duracao={6000}
+  rotulo="Dois choques entre as partículas A, rosa, e B, laranja. À esquerda, elas chegam devagar, batem e voltam: choque sem efeito. À direita, chegam depressa, com riscos de velocidade atrás; no choque formam o complexo ativado, um arranjo instável marcado por um halo roxo tracejado, e saem como o produto AB, em azul."
+  legenda="Só o choque com energia suficiente (e na posição certa) vira reação: a colisão efetiva.">
+  <path d="M 300 14 L 300 206" class="thin" style="stroke-width:2" stroke-dasharray="6 8" />
+  <text x="150" y="34" text-anchor="middle" class="txt" font-size="21">pouca energia</text>
+  <text x="450" y="34" text-anchor="middle" class="txt" font-size="21">energia suficiente</text>
+
+  <g data-el="a1" transform={`translate(70,${Y})`}>
+    <circle r={R} fill="#f783ac" class="inkf" style="stroke-width:3" />
+    <text y="7" text-anchor="middle" font-size="21" font-weight="700" fill="#16324f">A</text>
+  </g>
+  <g data-el="b1" transform={`translate(230,${Y})`}>
+    <circle r={R} fill="#ffa94d" class="inkf" style="stroke-width:3" />
+    <text y="7" text-anchor="middle" font-size="21" font-weight="700" fill="#16324f">B</text>
+  </g>
+  <text data-el="t1" x="150" y="196" text-anchor="middle" class="txt-no halo" font-size="25">bateu e voltou</text>
+
+  <ellipse data-el="halo" cx="450" cy={Y} rx="72" ry="44" fill="none" stroke="#8a4fb3" stroke-width="3.5" stroke-dasharray="8 6" />
+  <text data-el="tc" x="450" y="66" text-anchor="middle" font-size="19" font-weight="700" fill="#8a4fb3" class="halo">complexo ativado</text>
+  <path data-el="estrela" d="M 450 72 L 460 104 L 494 94 L 470 118 L 494 142 L 460 132 L 450 164 L 440 132 L 406 142 L 430 118 L 406 94 L 440 104 Z" fill="#ffd43b" />
+  <g data-el="v2a" transform={`translate(330,${Y})`}>
+    <path d="M -36 -12 L -60 -12 M -38 0 L -70 0 M -36 12 L -60 12" class="thin" style="stroke-width:3" />
+  </g>
+  <g data-el="v2b" transform={`translate(570,${Y})`}>
+    <path d="M 36 -12 L 60 -12 M 38 0 L 70 0 M 36 12 L 60 12" class="thin" style="stroke-width:3" />
+  </g>
+  <g data-el="a2" transform={`translate(330,${Y})`}>
+    <circle r={R} fill="#f783ac" class="inkf" style="stroke-width:3" />
+    <text y="7" text-anchor="middle" font-size="21" font-weight="700" fill="#16324f">A</text>
+  </g>
+  <g data-el="b2" transform={`translate(570,${Y})`}>
+    <circle r={R} fill="#ffa94d" class="inkf" style="stroke-width:3" />
+    <text y="7" text-anchor="middle" font-size="21" font-weight="700" fill="#16324f">B</text>
+  </g>
+  <g data-el="ab" transform={`translate(450,${Y})`}>
+    <circle cx="-17" r="22" fill="#74c0fc" class="inkf" style="stroke-width:3" />
+    <circle cx="17" r="22" fill="#74c0fc" class="inkf" style="stroke-width:3" />
+    <text y="7" text-anchor="middle" font-size="21" font-weight="700" fill="#16324f">AB</text>
+  </g>
+  <text data-el="t2" x="450" y="196" text-anchor="middle" class="txt-ok halo" font-size="25">reagiu: virou AB</text>
+</Cena>

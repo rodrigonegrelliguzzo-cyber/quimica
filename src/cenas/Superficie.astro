@@ -1,0 +1,37 @@
+---
+// 2ª série, Aula 18: superfície de contato. Um bloco de pedra de 2 cm de aresta se parte em
+// 8 cubinhos de 1 cm. As faces que estavam escondidas aparecem (laranja, a cor da superfície de
+// contato) e a área exposta vai de 24 cm² para 48 cm², com a mesma massa.
+import Cena from '../components/Cena.astro';
+const S = 40, C = 0.866, CX = 170, CY = 112;
+const pt = (u: number, v: number, w: number) => `${(CX + (u - v) * S * C).toFixed(1)},${(CY + (u + v) * S * 0.5 - w * S).toFixed(1)}`;
+const cubos: { id: string; faces: { d: string; nova: boolean; tom: string }[] }[] = [];
+const ordem: [number, number, number][] = [];
+for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) ordem.push([i, j, k]);
+ordem.sort((a, b) => a[0] + a[1] + a[2] - (b[0] + b[1] + b[2]));
+for (const [i, j, k] of ordem) {
+  const poli = (ps: [number, number, number][]) => ps.map(([u, v, w]) => pt(u, v, w)).join(' ');
+  cubos.push({
+    id: `c${i}${j}${k}`,
+    faces: [
+      { d: poli([[i, j, k + 1], [i + 1, j, k + 1], [i + 1, j + 1, k + 1], [i, j + 1, k + 1]]), nova: k === 0, tom: '#ddd6ca' },
+      { d: poli([[i + 1, j, k], [i + 1, j + 1, k], [i + 1, j + 1, k + 1], [i + 1, j, k + 1]]), nova: i === 0, tom: '#b3aa9c' },
+      { d: poli([[i, j + 1, k], [i + 1, j + 1, k], [i + 1, j + 1, k + 1], [i, j + 1, k + 1]]), nova: j === 0, tom: '#958c7e' },
+    ],
+  });
+}
+---
+<Cena nome="superficie" viewBox="0 0 600 220" duracao={4800}
+  rotulo="Um bloco de pedra em forma de cubo, com 2 centímetros de aresta, se parte em 8 cubinhos de 1 centímetro que se afastam um pouco. As faces que estavam escondidas dentro do bloco aparecem em laranja. Ao lado, a área exposta passa de 24 para 48 centímetros quadrados: mesma massa, o dobro de área."
+  legenda="Partir o sólido não muda a massa, mas expõe faces novas: mais superfície de contato para reagir.">
+  {cubos.map((c) => (
+    <g data-el={c.id}>
+      {c.faces.map((f) => <polygon points={f.d} fill={f.nova ? '#ffa94d' : f.tom} class="inkf" style="stroke-width:2" />)}
+    </g>
+  ))}
+  <text x="440" y="62" text-anchor="middle" class="txt-soft" font-size="20">área exposta</text>
+  <text data-el="a24" x="440" y="110" text-anchor="middle" class="txt" font-size="40">24 cm²</text>
+  <text data-el="a48" x="440" y="110" text-anchor="middle" font-size="40" font-weight="600" fill="#e8743b" style="font-family: var(--display)">48 cm²</text>
+  <text data-el="msg" x="440" y="156" text-anchor="middle" class="txt-ok" font-size="27">mesma massa,</text>
+  <text data-el="msg2" x="440" y="182" text-anchor="middle" class="txt-ok" font-size="27">o dobro de área</text>
+</Cena>

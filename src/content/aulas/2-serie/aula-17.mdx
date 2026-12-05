@@ -1,0 +1,125 @@
+---
+titulo: Temperatura e concentração
+numero: 17
+serie: 2-serie
+tema: cinetica
+habilidade: EM13CNT205QUId/ES
+duracao: 50
+resumo: Mais quente, mais choques e mais choques com energia; mais concentrado, mais encontros por segundo. E como planejar um experimento justo.
+gancho: Por que a comida dura mais na geladeira, e o comprimido efervescente some mais depressa na água quente?
+proxima:
+  pergunta: Por que a serragem pega fogo num instante e um tronco inteiro demora tanto para queimar?
+  tema: Superfície e catalisadores
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Colisoes from '../../../components/Colisoes.astro';
+import Comprimidos from '../../../cenas/Comprimidos.astro';
+
+<p class="lead">Dá para mudar a pressa de uma reação sem trocar os reagentes. Hoje são duas alavancas: esquentar e concentrar.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar, com a teoria das colisões, por que a temperatura acelera as reações
+- Explicar por que mais concentração dá mais choques por segundo
+- Planejar e interpretar um experimento de velocidade
+</Caixa>
+
+## O gancho
+
+A moqueca de domingo, na geladeira, aguenta alguns dias. Esquecida em cima do fogão, no calor de Vitória, estraga de um dia para o outro. Estragar é química: reações de micro-organismos e do próprio alimento.
+
+E o comprimido efervescente: na água quente, borbulha e some depressa; na gelada, demora bem mais.
+
+<Nota>A geladeira não mata os micro-organismos nem impede as reações. Ela só deixa tudo mais preguiçoso.</Nota>
+
+## Temperatura
+
+<Caixa tipo="definicao">
+Aumentar a <mark>**temperatura**</mark> aumenta a velocidade de quase todas as reações. As partículas ficam mais rápidas: chocam-se mais vezes e, principalmente, muito mais choques passam da energia de ativação.
+</Caixa>
+
+<Comprimidos />
+
+<Caixa tipo="cuidado" rotulo="A lombada não muda">
+Esquentar **não** baixa a energia de ativação. A lombada continua da mesma altura; o que muda é que muito mais partículas têm energia para passar por cima dela.
+</Caixa>
+
+<Nota>Regra de bolso: em muitas reações, 10 °C a mais deixam a reação umas duas vezes mais rápida. É estimativa, não lei, mas ajuda a ter noção do tamanho do efeito.</Nota>
+
+<Caixa tipo="dia">
+A geladeira (perto de 4 °C) e o freezer (−18 °C) freiam as reações que estragam a comida. A panela de pressão faz o contrário: a água ferve acima de 100 °C lá dentro, e o feijão cozinha bem mais depressa.
+</Caixa>
+
+## Concentração
+
+<Caixa tipo="definicao">
+Aumentar a <mark>**concentração**</mark> dos reagentes aumenta a velocidade. Com mais partículas no mesmo espaço, os encontros ficam mais frequentes: mais choques por segundo, mais choques efetivos por segundo.
+</Caixa>
+
+<Nota>Corredor da escola na troca de aula: quanto mais gente, mais esbarrão por minuto. A fração de esbarrões "efetivos" é a mesma; o número é que sobe.</Nota>
+
+Para gases, apertar o gás num volume menor também aumenta a concentração. E por isso a velocidade cai ao longo da reação, como no gráfico da Aula 15: o reagente vai sendo gasto e a concentração diminui.
+
+<Caixa tipo="dia">
+O ar tem cerca de 21% de oxigênio. Num frasco de oxigênio puro, uma brasa quase apagada volta a ter chama: a concentração do reagente ficou quase cinco vezes maior. É também por isso que cilindro de oxigênio de hospital fica longe de qualquer chama.
+</Caixa>
+
+<Quiz aula="2-serie/aula-17" id="praticar-fator" />
+
+## O experimento
+
+<Caixa tipo="praticar" rotulo="Faça o experimento">
+Use o simulador e **mude uma coisa de cada vez**.
+
+1. Na temperatura ambiente, com 10 de cada reagente, aperte **Começar** e anote o tempo em que **metade** do reagente reagiu (aparece embaixo do placar).
+
+2. Ponha em **quente**, aperte **Recomeçar** e compare o tempo e as curvas. Depois teste a **gelada**.
+
+3. Volte para ambiente e compare 4 com 16 de cada reagente: quantos choques e quanto produto aparecem nos primeiros 5 segundos?
+
+4. Rode a mesma condição duas vezes. O tempo foi igual?
+</Caixa>
+
+<Colisoes />
+
+<Nota>Na 4 o tempo muda um pouco de uma corrida para outra: os choques acontecem ao acaso. Toda medida tem essa incerteza. Por isso o cientista repete o experimento e compara médias, não uma corrida só.</Nota>
+
+<Revela
+  titulo="Acelera ou freia?"
+  dica="Pense em temperatura e em concentração."
+  itens={[
+    { nome: 'Carne guardada no freezer', resposta: 'freia', detalhe: 'Temperatura mais baixa.' },
+    { nome: 'Feijão na panela de pressão', resposta: 'acelera', detalhe: 'A água ferve acima de 100 °C.' },
+    { nome: 'Água sanitária bem diluída no balde', resposta: 'freia', detalhe: 'Menor concentração: alveja mais devagar.' },
+    { nome: 'Soprar a brasa da churrasqueira', resposta: 'acelera', detalhe: 'Chega mais oxigênio à brasa.' },
+  ]}
+/>
+
+## O mapa
+
+<div class="tw">
+
+| Fator | O que muda nos choques |
+| --- | --- |
+| **Temperatura maior** | mais choques e muito mais choques com energia suficiente |
+| **Concentração maior** | mais choques por segundo |
+| **Energia de ativação** | não muda com a temperatura nem com a concentração |
+| **Experimento justo** | uma variável de cada vez, com repetição |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Geladeira e água quente">
+Na geladeira, as partículas ficam lentas: há menos choques e pouquíssimos com energia acima da de ativação. As reações que estragam a moqueca andam devagar. Na água quente acontece o contrário: o comprimido reage depressa porque muito mais choques passam da lombada.
+</Caixa>
+
+<Nota>Freezer, geladeira e panela de pressão são a cinética química morando na sua cozinha.</Nota>
+
+<Verificacao aula="2-serie/aula-17" />
+
+<Quiz aula="2-serie/aula-17" id="fuvest-2019-37" rotulo="Agora uma da Fuvest" />

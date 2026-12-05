@@ -1012,6 +1012,86 @@ const CENAS: Record<string, Render> = {
     if (temp) temp.textContent = `${Math.round(22 + 16 * t)} °C`;
     op(el('formula'), seg(p, 0.42, 0.48));
   },
+
+  // 2ª série, Aula 15: curvas de reagente e produto se desenhando; depois o triângulo da velocidade média.
+  grafvel(p, el) {
+    const f = easeOut(seg(p, 0.03, 0.36));
+    for (const k of ['cr', 'cp']) {
+      const c = el(k);
+      at(c, 'stroke-dasharray', '1 1');
+      at(c, 'stroke-dashoffset', (1 - f).toFixed(4));
+      op(c, f > 0.002 ? 1 : 0);
+    }
+    op(el('lr'), seg(p, 0.03, 0.08));
+    op(el('lp'), seg(p, 0.32, 0.37));
+    op(el('tri'), seg(p, 0.38, 0.43));
+    op(el('vm'), seg(p, 0.45, 0.5));
+  },
+
+  // 2ª série, Aula 16: choque sem efeito (esquerda) e colisão efetiva com complexo ativado (direita).
+  colisao(p, el) {
+    const Y = 118;
+    // esquerda: devagar, bate em 0,24 e volta
+    let ax: number, bx: number;
+    if (p < 0.24) { const f = easeIn(seg(p, 0.02, 0.24)); ax = 70 + 56 * f; bx = 230 - 56 * f; }
+    else { const f = easeOut(seg(p, 0.24, 0.42)); ax = 126 - 56 * f; bx = 174 + 56 * f; }
+    xf(el('a1'), ax, Y); xf(el('b1'), bx, Y);
+    op(el('t1'), seg(p, 0.4, 0.46));
+    // direita: depressa, bate em 0,14
+    const g = easeIn(seg(p, 0.04, 0.14));
+    const a2 = 330 + 96 * g, b2 = 570 - 96 * g;
+    xf(el('a2'), a2, Y); xf(el('b2'), b2, Y);
+    xf(el('v2a'), a2, Y); xf(el('v2b'), b2, Y);
+    const indo = p > 0.04 && p < 0.14 ? 1 : 0;
+    op(el('v2a'), indo); op(el('v2b'), indo);
+    const complexo = seg(p, 0.14, 0.17) * (1 - seg(p, 0.32, 0.36));
+    op(el('halo'), complexo); op(el('tc'), complexo);
+    const vira = seg(p, 0.28, 0.31);
+    op(el('a2'), 1 - vira); op(el('b2'), 1 - vira);
+    op(el('ab'), vira);
+    const s = seg(p, 0.28, 0.4);
+    const est = el('estrela');
+    op(est, s > 0 && s < 1 ? 1 - s : 0);
+    at(est, 'transform', `translate(450 ${Y}) scale(${(0.5 + 0.9 * s).toFixed(3)}) translate(-450 -${Y})`);
+    op(el('t2'), seg(p, 0.4, 0.46));
+  },
+
+  // 2ª série, Aula 17: comprimido efervescente na água gelada e na quente.
+  comprimidos(p, el) {
+    // quente: some entre 0,04 e 0,36; gelada: encolhe até a metade até 0,46
+    const fq = easeIn(seg(p, 0.04, 0.36));
+    const fg = seg(p, 0.04, 0.46);
+    const cq = el('q-comp'), cg = el('g-comp');
+    at(cq, 'rx', (32 * (1 - fq)).toFixed(1)); at(cq, 'ry', (8 * (1 - fq * 0.6)).toFixed(1));
+    op(cq, fq < 0.98 ? 1 : 0);
+    at(cg, 'rx', (32 * (1 - 0.45 * fg)).toFixed(1)); at(cg, 'ry', (8 * (1 - 0.3 * fg)).toFixed(1));
+    const bolhas = (id: string, cx: number, n: number, freq: number, vis: number, largura: number) => {
+      for (let k = 0; k < n; k++) {
+        const b = el(`${id}-b${k}`);
+        const g = (p * freq + k / n) % 1;
+        const x = cx + ((k * 37) % 9 - 4) * largura * (0.3 + g) + Math.sin(g * 9 + k) * 3;
+        xf(b, x - cx, -g * 118);
+        op(b, vis * Math.min(1, g * 6) * (1 - Math.max(0, g - 0.85) / 0.15));
+      }
+    };
+    bolhas('q', 435, 10, 6, p < 0.34 ? 1 : 1 - seg(p, 0.34, 0.4), 4);
+    bolhas('g', 165, 5, 2, 1, 3);
+    op(el('g-res'), seg(p, 0.46, 0.52));
+    op(el('q-res'), seg(p, 0.38, 0.44));
+  },
+
+  // 2ª série, Aula 18: o bloco se parte em 8 cubinhos e a área exposta dobra.
+  superficie(p, el) {
+    const S = 40, C = 0.866, G = 0.55;
+    const e = easeInOut(seg(p, 0.08, 0.36));
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) {
+      const du = (i - 0.5) * G * e, dv = (j - 0.5) * G * e, dw = (k - 0.5) * G * e;
+      xf(el(`c${i}${j}${k}`), (du - dv) * S * C, (du + dv) * S * 0.5 - dw * S);
+    }
+    const t = seg(p, 0.3, 0.36);
+    op(el('a24'), 1 - t); op(el('a48'), t);
+    op(el('msg'), seg(p, 0.4, 0.46)); op(el('msg2'), seg(p, 0.4, 0.46));
+  },
 };
 
 // Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.
