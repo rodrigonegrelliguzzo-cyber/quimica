@@ -1,0 +1,83 @@
+{
+  "aula": "2-serie/aula-02",
+  "titulo": "Equações e proporções",
+  "questoes": [
+    {
+      "id": "praticar-propano",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Na queima do propano do gás de cozinha, C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O, quantos mols de gás oxigênio são consumidos por 2 mol de propano?</p>",
+      "alternativas": ["2,5 mol", "5 mol", "7 mol", "10 mol"],
+      "correta": 3,
+      "explicacao": "A proporção é 1 mol de propano para 5 mol de O₂. Com 2 mol de propano: 2 × 5 = 10 mol de O₂."
+    },
+    {
+      "id": "enem-2017-122",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O ácido acetilsalicílico, AAS (massa molar igual a 180 g/mol), é sintetizado a partir da reação do ácido salicílico (massa molar igual a 138 g/mol) com anidrido acético, usando-se ácido sulfúrico como catalisador, conforme a equação química:</p><p>ácido salicílico (C₇H₆O₃) + anidrido acético (C₄H₆O₃) → AAS (C₉H₈O₄) + ácido acético (C₂H₄O₂)</p><p><small>Na prova, a equação aparece com fórmulas estruturais; aqui ela foi escrita com fórmulas moleculares.</small></p><p>Após a síntese, o AAS é purificado e o rendimento final é de aproximadamente 50%. Devido às suas propriedades farmacológicas (antitérmico, analgésico, anti-inflamatório e antitrombótico), o AAS é utilizado como medicamento na forma de comprimidos, nos quais se emprega tipicamente uma massa de 500 mg dessa substância.</p><p>Uma indústria farmacêutica pretende fabricar um lote de 900 mil comprimidos, de acordo com as especificações do texto. Qual é a massa de ácido salicílico, em kg, que deve ser empregada para esse fim?</p>",
+      "alternativas": ["293", "345", "414", "690", "828"],
+      "correta": 3,
+      "explicacao": "O lote precisa de 900 000 × 0,5 g = 450 000 g de AAS = 2 500 mol. A proporção é 1 : 1, então seriam 2 500 mol de ácido salicílico × 138 g = 345 kg com rendimento de 100%. Como o rendimento é 50%, é preciso o dobro: 690 kg. Quem marca 345 esqueceu o rendimento.",
+      "fonte": "ENEM 2017 · 2º dia · caderno azul · questão 122 (equação escrita com fórmulas moleculares)"
+    },
+    {
+      "id": "av-airbag",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>No airbag, a azida de sódio se decompõe: 2 NaN₃ → 2 Na + 3 N₂. Que massa de NaN₃ forma 33,6 L de N₂ nas CNTP? (N = 14; Na = 23; volume molar = 22,4 L/mol)</p>",
+      "alternativas": ["43,3 g", "65 g", "97,5 g", "130 g"],
+      "correta": 1,
+      "explicacao": "33,6 L ÷ 22,4 L = 1,5 mol de N₂. A proporção é 2 de NaN₃ para 3 de N₂: 1,5 × 2 ÷ 3 = 1 mol de NaN₃ = 65 g.",
+      "pontos": 1
+    },
+    {
+      "id": "av-rendimento",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Aquecendo 100 g de carbonato de cálcio puro, CaCO₃ → CaO + CO₂, obtiveram-se 42 g de cal viva (CaO). Qual foi o rendimento? (C = 12; O = 16; Ca = 40)</p>",
+      "alternativas": ["42%", "56%", "75%", "100%"],
+      "correta": 2,
+      "explicacao": "100 g de CaCO₃ = 1 mol, que deveria formar 1 mol de CaO = 56 g. Rendimento: 42 ÷ 56 × 100 = 75%.",
+      "pontos": 1
+    },
+    {
+      "id": "av-balanceamento",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Balanceando a combustão do etanol, C₂H₆O + O₂ → CO₂ + H₂O, com os menores coeficientes inteiros, qual é a soma dos coeficientes?</p>",
+      "alternativas": ["6", "7", "9", "12"],
+      "correta": 2,
+      "explicacao": "C₂H₆O + 3 O₂ → 2 CO₂ + 3 H₂O. Soma: 1 + 3 + 2 + 3 = 9.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que, para balancear uma equação, não se pode mudar os índices das fórmulas?</p>",
+      "resposta": "Porque o índice faz parte da substância. Mudar o índice troca a substância (H₂O vira H₂O₂, por exemplo). Só os coeficientes podem ser ajustados."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Em N₂ + 3 H₂ → 2 NH₃, quantos gramas de H₂ são necessários para formar 68 g de amônia? (H = 1; N = 14)</p>",
+      "resposta": "68 g de NH₃ = 4 mol. A proporção é 3 de H₂ para 2 de NH₃: 6 mol de H₂ × 2 g = 12 g."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Uma reação deveria formar 80 g de produto, mas formou 60 g. Qual o rendimento?</p>",
+      "resposta": "60 ÷ 80 × 100 = 75%."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Com rendimento de 50%, por que é preciso o dobro de reagente para obter a quantidade desejada de produto?</p>",
+      "resposta": "Porque só metade do que a equação prevê é obtida. Para chegar ao valor desejado, a conta tem de prever o dobro: divide-se a quantidade desejada por 0,5."
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+---
+titulo: Equações e proporções
+numero: 2
+serie: 2-serie
+tema: estequiometria
+habilidade: EM13CNT204QUIa/ES
+duracao: 50
+resumo: Balancear a equação, lê-la como uma receita em mol, massa e volume e corrigir a conta quando o rendimento não chega a 100%.
+gancho: Um airbag enche em menos de um segundo com o gás de uma reação. Como o fabricante sabe quanto sólido pôr lá dentro?
+proxima:
+  pergunta: Uma tonelada de minério de ferro entra no alto-forno. Quanto ferro sai embaixo — e quanto gás carbônico sobe pela chaminé?
+  tema: Do minério ao aço
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Balanceia from '../../../components/Balanceia.astro';
+import Proporcao from '../../../cenas/Proporcao.astro';
+
+<p class="lead">A equação química é a receita da reação. Hoje você aprende a ler essa receita em qualquer unidade — e a descontar o que se perde no caminho.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Balancear uma equação contando os átomos de cada lado
+- Usar os coeficientes como proporção em mol, massa e volume
+- Calcular o rendimento de uma reação e corrigir a quantidade de reagente
+</Caixa>
+
+## O gancho
+
+Na batida, um sensor manda um sinal elétrico e um sólido guardado no volante se decompõe em milésimos de segundo. O gás formado enche o airbag. Nos primeiros modelos, esse sólido era a **azida de sódio**, NaN₃.
+
+<Nota>Pouco gás, o airbag fica murcho. Gás demais, ele explode na cara do motorista. A conta precisa sair certa antes do carro sair da fábrica.</Nota>
+
+## Balancear é contar átomos
+
+<Caixa tipo="definicao">
+Uma equação está <mark>**balanceada**</mark> quando cada elemento tem o mesmo número de átomos dos dois lados da seta. Lavoisier explica: na reação, átomo não some nem aparece, só troca de parceiro.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Mexa só no número da frente">
+Para balancear, ajuste o <mark class="laranja">**coeficiente**</mark>, o número na frente da fórmula. O <mark class="roxo">**índice**</mark>, o número pequeno embaixo, faz parte da substância: trocar H₂O por H₂O₂ é trocar água por água oxigenada.
+</Caixa>
+
+<Balanceia
+  titulo="Balanceie as equações desta aula"
+  equacoes={[
+    { nome: 'Airbag', reagentes: ['NaN3'], produtos: ['Na', 'N2'] },
+    { nome: 'Gás de cozinha', reagentes: ['C3H8', 'O2'], produtos: ['CO2', 'H2O'] },
+    { nome: 'Alto-forno', reagentes: ['Fe2O3', 'CO'], produtos: ['Fe', 'CO2'] },
+    { nome: 'Etanol', reagentes: ['C2H6O', 'O2'], produtos: ['CO2', 'H2O'] },
+  ]}
+/>
+
+<Nota>Comece pelo elemento que aparece em menos substâncias e deixe o oxigênio e o hidrogênio sozinhos para o fim. Funciona quase sempre.</Nota>
+
+## A receita em qualquer unidade
+
+<Caixa tipo="definicao">
+Os <mark>**coeficientes**</mark> da equação balanceada dão a proporção em **mol**. Com a massa molar e o volume molar, a mesma proporção vira gramas e litros.
+</Caixa>
+
+<Proporcao />
+
+Veja a equação do airbag lida de três jeitos (Na = 23; N = 14):
+
+<div class="tw">
+
+| Leitura | azida de sódio | | sódio | | nitrogênio |
+| --- | --- | --- | --- | --- | --- |
+| **equação** | 2 NaN₃ | → | 2 Na | + | 3 N₂ |
+| **mol** | 2 | | 2 | | 3 |
+| **massa** | 130 g | | 46 g | | 84 g |
+| **volume nas CNTP** | — | | — | | 67,2 L |
+
+</div>
+
+<Caixa tipo="cuidado" rotulo="Massa se conserva; mol, nem sempre">
+Dos dois lados há 130 g: a massa se conserva. Mas 2 mol de reagente viraram 5 mol de produtos. Não some os coeficientes esperando que eles fechem.
+</Caixa>
+
+<Quiz aula="2-serie/aula-02" id="praticar-propano" />
+
+## Rendimento
+
+<Caixa tipo="definicao">
+O <mark>**rendimento**</mark> compara o que a reação realmente deu com o que a equação previa:
+
+rendimento = quantidade obtida ÷ quantidade prevista × 100
+</Caixa>
+
+Na indústria e no laboratório, quase nunca se chega a 100%. Parte do reagente não reage, parte do produto fica no filtro, na parede do frasco ou se perde na purificação.
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido">
+Na síntese da amônia, N₂ + 3 H₂ → 2 NH₃, 28 g de N₂ deveriam formar 34 g de NH₃ (H = 1; N = 14). Saíram 17 g.
+
+Rendimento = 17 ÷ 34 × 100 = **50%**.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Rendimento baixo pede mais reagente">
+Se o rendimento é 50% e você precisa de 34 g de amônia, planeje como se fosse fazer 34 ÷ 0,5 = 68 g. Para achar o reagente, **divida** pela fração do rendimento. Multiplicar por 0,5 dá metade do necessário.
+</Caixa>
+
+<Revela
+  titulo="Quanto rende?"
+  dica="Obtido = previsto × rendimento. Para planejar o reagente, faça o caminho inverso."
+  itens={[
+    { nome: 'Previsto 200 g, obtido 150 g', resposta: 'rendimento de 75%', detalhe: '150 ÷ 200 × 100.' },
+    { nome: 'Previsto 50 g, rendimento de 80%', resposta: 'obtém 40 g', detalhe: '50 × 0,8.' },
+    { nome: 'Quero 90 g; o rendimento é 90%', resposta: 'planeje 100 g na conta', detalhe: '90 ÷ 0,9 = 100 g previstos.' },
+  ]}
+/>
+
+<Nota>Rendimento é como a receita de pão de queijo: diz que rende 40, mas sempre tem uns que grudam na forma. E alguém que come antes de assar.</Nota>
+
+## O mapa
+
+<div class="tw">
+
+| Passo | O que fazer |
+| --- | --- |
+| **1** | escrever e balancear a equação |
+| **2** | ler a proporção em mol nos coeficientes |
+| **3** | converter: × M (massa), × 22,4 L (gás nas CNTP), × 6,02 × 10²³ (partículas) |
+| **4** | montar a regra de três |
+| **5** | corrigir pelo rendimento, se houver |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Quanto gás sai do airbag?">
+2 NaN₃ → 2 Na + 3 N₂
+
+130 g de azida de sódio são 2 mol. Pela equação, formam 3 mol de N₂: 3 × 22,4 = **67,2 L** nas CNTP. Na temperatura de dentro do carro, um pouco mais.
+
+O fabricante faz a conta ao contrário: parte do volume do airbag e calcula a massa de sólido.
+</Caixa>
+
+<Nota>O sódio metálico que sobra é perigoso. Por isso o pó do airbag levava outras substâncias para reagir com ele. Hoje, muitos airbags usam outros sólidos, mas a conta continua a mesma.</Nota>
+
+<Verificacao aula="2-serie/aula-02" />
+
+<Quiz aula="2-serie/aula-02" id="enem-2017-122" rotulo="Agora uma do ENEM" />

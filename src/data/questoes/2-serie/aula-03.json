@@ -1,0 +1,83 @@
+{
+  "aula": "2-serie/aula-03",
+  "titulo": "Do minério ao aço",
+  "questoes": [
+    {
+      "id": "praticar-pureza",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Um calcário tem 90% de carbonato de cálcio. Quanto gás carbônico sai do aquecimento de 200 g desse calcário? CaCO₃ → CaO + CO₂ (C = 12; O = 16; Ca = 40)</p>",
+      "alternativas": ["79,2 g", "88 g", "72 g", "180 g"],
+      "correta": 0,
+      "explicacao": "Pureza primeiro: 200 g × 0,9 = 180 g de CaCO₃ = 1,8 mol. A proporção é 1 : 1, então forma 1,8 mol de CO₂ × 44 g = 79,2 g. Os 88 g esquecem a pureza."
+    },
+    {
+      "id": "enem-2013-77",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>A produção de aço envolve o aquecimento do minério de ferro, junto com carvão (carbono) e ar atmosférico em uma série de reações de oxirredução. O produto é chamado de ferro-gusa e contém cerca de 3,3% de carbono. Uma forma de eliminar o excesso de carbono é a oxidação a partir do aquecimento do ferro-gusa com gás oxigênio puro. Os dois principais produtos formados são aço doce (liga de ferro com teor de 0,3% de carbono restante) e gás carbônico. As massas molares aproximadas dos elementos carbono e oxigênio são, respectivamente, 12 g/mol e 16 g/mol.</p><p>LEE, J. D. Química Inorgânica não tão concisa. São Paulo: Edgard Blucher, 1999 (adaptado).</p><p>Considerando que um forno foi alimentado com 2,5 toneladas de ferro-gusa, a massa de gás carbônico formada, em quilogramas, na produção de aço doce, é mais próxima de</p>",
+      "alternativas": ["28.", "75.", "175.", "275.", "303."],
+      "correta": 3,
+      "explicacao": "O gusa tem 3,3% de 2 500 kg = 82,5 kg de carbono. Depois do sopro restam cerca de 0,3%, uns 7,5 kg. Saíram cerca de 75 kg de carbono, que viram CO₂: C + O₂ → CO₂, 12 g formam 44 g. 75 × 44 ÷ 12 = 275 kg. A alternativa 75 é a massa de carbono, não a de gás carbônico.",
+      "fonte": "ENEM 2013 · 1º dia · caderno azul · questão 77"
+    },
+    {
+      "id": "av-ferro",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Quanto ferro se obtém de 320 kg de Fe₂O₃ puro, com rendimento de 100%? Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂ (O = 16; Fe = 56)</p>",
+      "alternativas": ["112 kg", "160 kg", "224 kg", "320 kg"],
+      "correta": 2,
+      "explicacao": "320 kg de Fe₂O₃ = 2 000 mol. Formam 4 000 mol de Fe × 56 g = 224 kg (70% da massa do óxido).",
+      "pontos": 1
+    },
+    {
+      "id": "av-pureza-rendimento",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Aquecem-se 100 g de um calcário com 80% de CaCO₃. A reação CaCO₃ → CaO + CO₂ tem rendimento de 90%. Que massa de cal viva (CaO) se obtém? (C = 12; O = 16; Ca = 40)</p>",
+      "alternativas": ["40,3 g", "44,8 g", "50,4 g", "56,0 g"],
+      "correta": 0,
+      "explicacao": "Pureza: 80 g de CaCO₃ = 0,8 mol → 0,8 mol de CaO = 44,8 g previstos. Rendimento: 44,8 × 0,9 ≈ 40,3 g.",
+      "pontos": 1
+    },
+    {
+      "id": "av-carbono",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>No conversor, o carbono do ferro-gusa queima: C + O₂ → CO₂. Quantos quilogramas de CO₂ se formam quando saem 24 kg de carbono? (C = 12; O = 16)</p>",
+      "alternativas": ["24 kg", "44 kg", "64 kg", "88 kg"],
+      "correta": 3,
+      "explicacao": "24 kg de C = 2 000 mol → 2 000 mol de CO₂ × 44 g = 88 kg.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre corrigir um cálculo pela pureza e pelo rendimento?</p>",
+      "resposta": "A pureza corrige o reagente antes da conta: só a parte pura reage. O rendimento corrige o produto depois da conta: só parte do previsto é obtida."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quanto Fe₂O₃ há em 500 kg de um minério com 70% de pureza?</p>",
+      "resposta": "500 × 0,70 = 350 kg de Fe₂O₃."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>No alto-forno, qual substância tira o oxigênio do Fe₂O₃? Escreva a equação.</p>",
+      "resposta": "O monóxido de carbono: Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que acontece com o carbono do ferro-gusa no conversor? Por que isso transforma gusa em aço?</p>",
+      "resposta": "O oxigênio soprado queima o carbono, que sai como CO₂. Com menos carbono, o ferro deixa de ser quebradiço e vira aço, mais tenaz."
+    }
+  ]
+}

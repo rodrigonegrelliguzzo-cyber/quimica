@@ -1,0 +1,121 @@
+---
+titulo: Do minério ao aço
+numero: 3
+serie: 2-serie
+tema: estequiometria
+habilidade: EM13CNT204QUIa/ES
+duracao: 50
+resumo: Cálculos em várias etapas na siderurgia capixaba — a pureza do minério, reações em sequência no alto-forno e o carbono que sai do ferro-gusa para virar aço.
+gancho: Uma tonelada de minério de ferro entra no alto-forno. Quanto ferro sai embaixo — e quanto gás carbônico sobe pela chaminé?
+proxima:
+  pergunta: Água do mar, o ar que você respira e o aço de uma panela. O que os três têm em comum?
+  tema: O que é uma solução
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import AltoForno from '../../../cenas/AltoForno.astro';
+
+<p class="lead">Indústria de verdade não trabalha com reagente puro nem com uma reação só. Hoje você junta as peças e faz as contas de uma química que acontece a poucos quilômetros de Vitória.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Corrigir um cálculo pela pureza do reagente
+- Encadear duas reações num mesmo cálculo
+- Explicar como o ferro-gusa vira aço e calcular o gás carbônico liberado
+</Caixa>
+
+## O gancho
+
+O minério de ferro desce de Minas Gerais pela Estrada de Ferro Vitória a Minas e chega ao Complexo de Tubarão, em Vitória, onde vira pelotas e embarca nos navios. Ali do lado, entre Vitória e a Serra, uma grande siderúrgica transforma minério em aço nos seus altos-fornos.
+
+<Nota>Tudo isso é química do oxigênio indo e vindo. E química industrial é conta: errar 1% numa tonelada é jogar 10 kg fora.</Nota>
+
+## Pureza
+
+<Caixa tipo="definicao">
+A <mark>**pureza**</mark> é a porcentagem da amostra que é, de fato, a substância que interessa. O resto é impureza e não entra na reação.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido">
+Um minério tem 80% de Fe₂O₃; o resto é areia e argila. Em 1 tonelada (1 000 kg) desse minério, quanto Fe₂O₃ há?
+
+1 000 kg × 0,80 = **800 kg de Fe₂O₃**. Só esses 800 kg entram na conta.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Pureza na entrada, rendimento na saída">
+Pureza corrige o **reagente**, antes da conta: multiplique pela fração pura. Rendimento corrige o **produto**, depois da conta (Aula 2). Trocar um pelo outro é erro clássico de prova.
+</Caixa>
+
+<Quiz aula="2-serie/aula-03" id="praticar-pureza" />
+
+## O alto-forno
+
+No alto-forno, o carvão queima com ar quente e forma **monóxido de carbono**. É o CO que tira o oxigênio do minério e deixa o ferro:
+
+2 C + O₂ → 2 CO
+
+Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂
+
+<AltoForno />
+
+<Caixa tipo="definicao">
+Em <mark>**reações em sequência**</mark>, o produto de uma é reagente da seguinte. A substância comum faz a ponte: o número de mols dela liga as duas contas.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido: duas reações">
+Quanto carbono, no mínimo, é preciso para transformar 160 g de Fe₂O₃ em ferro? (C = 12; O = 16; Fe = 56)
+
+160 g de Fe₂O₃ = 1 mol. A segunda equação pede 3 mol de CO.
+
+Na primeira, 2 C formam 2 CO: 1 para 1. Logo, 3 mol de CO vêm de 3 mol de C = **36 g de carbono**.
+</Caixa>
+
+<Nota>Na usina se usa bem mais carvão que isso. Parte dele é queimada só para manter o forno a mais de mil graus.</Nota>
+
+## Do gusa ao aço
+
+<Caixa tipo="definicao">
+O <mark>**ferro-gusa**</mark> que sai do alto-forno tem alguns por cento de carbono, em geral entre 3% e 4,5%. Com tanto carbono, ele é duro e quebradiço.
+</Caixa>
+
+No **conversor**, sopra-se oxigênio puro sobre o gusa líquido. O carbono queima e vai embora como gás:
+
+C + O₂ → CO₂
+
+O que sobra é **aço**: ferro com bem menos carbono, em geral menos de 1%. Menos carbono, mais tenacidade: o aço entorta em vez de quebrar.
+
+<Caixa tipo="dia">
+O aço feito na Grande Vitória sai em placas e bobinas, que viram carro, geladeira, prego, trilho e viga de prédio.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Situação | O que fazer | Quando |
+| --- | --- | --- |
+| **Reagente impuro** | multiplicar pela fração pura | antes da conta |
+| **Várias reações** | ligar pelo mol da substância comum | durante a conta |
+| **Rendimento abaixo de 100%** | multiplicar o produto pelo rendimento | depois da conta |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="O que sai de 1 tonelada de minério?">
+Suponha um minério com 80% de Fe₂O₃ e rendimento de 100% (Fe = 56; C = 12; O = 16).
+
+1\. Pureza: 1 000 kg × 0,80 = 800 kg de Fe₂O₃ = 800 000 g ÷ 160 g/mol = 5 000 mol.
+
+2\. Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂: 5 000 mol de Fe₂O₃ formam 10 000 mol de Fe e 15 000 mol de CO₂.
+
+3\. Ferro: 10 000 × 56 g = **560 kg**. Gás carbônico: 15 000 × 44 g = **660 kg**.
+</Caixa>
+
+<Nota>Sai mais gás carbônico do que ferro! E a conta nem inclui o carvão queimado só para aquecer o forno. É por isso que as siderúrgicas testam trocar parte do carvão por gás natural e, no futuro, por hidrogênio.</Nota>
+
+<Verificacao aula="2-serie/aula-03" />
+
+<Quiz aula="2-serie/aula-03" id="enem-2013-77" rotulo="Agora uma do ENEM" />

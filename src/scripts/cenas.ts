@@ -776,6 +776,50 @@ const CENAS: Record<string, Render> = {
     op(el('r-sobra'), seg(p, 0.4, 0.46));
     op(el('r-acabou'), seg(p, 0.4, 0.46));
   },
+
+  // 2ª série, Aula 1: a água do ar entra no pote antimofo e a balança sobe de 111 g para 147 g.
+  antimofo(p, el) {
+    let chegou = 0;
+    for (let i = 0; i < 8; i++) {
+      const g = el(`a${i}`) as SVGElement | null;
+      if (!g) continue;
+      const t0 = 0.03 + i * 0.04, f = easeOut(seg(p, t0, t0 + 0.12));
+      const x0 = Number(g.dataset.x0), y0 = Number(g.dataset.y0), x1 = Number(g.dataset.x1), y1 = Number(g.dataset.y1);
+      // vem pelo ar até em cima do pote e desce pela tampa furada
+      const x = f < 0.6 ? x0 + (x1 - x0) * (f / 0.6) : x1;
+      const y = f < 0.6 ? y0 + (60 - y0) * (f / 0.6) : 60 + (y1 - 60) * ((f - 0.6) / 0.4);
+      xf(g, x, y);
+      chegou += seg(p, t0 + 0.1, t0 + 0.12);
+    }
+    const visor = el('visor');
+    if (visor) visor.textContent = `${Math.round(111 + 4.5 * chegou)} g`;
+    const troca = seg(p, 0.42, 0.48);
+    op(el('antes'), 1 - troca); op(el('depois'), troca); op(el('ganho'), troca);
+  },
+
+  // 2ª série, Aula 3: a carga desce no alto-forno, o gusa se junta no fundo e o CO₂ sai por cima.
+  altoforno(p, el) {
+    for (let i = 0; i < 10; i++) {
+      const c = el(`c${i}`) as SVGElement | null;
+      if (!c) continue;
+      const f = (p * 2 + Number(c.dataset.fase)) % 1;
+      const y = 36 + 128 * f;
+      const x = Number(c.dataset.x) + Math.sin(f * 6 + i) * 3;
+      if (c.tagName === 'circle') { at(c, 'cx', x.toFixed(1)); at(c, 'cy', y.toFixed(1)); }
+      else { at(c, 'x', (x - 7).toFixed(1)); at(c, 'y', (y - 6).toFixed(1)); }
+      op(c, 1 - seg(f, 0.72, 0.95));
+    }
+    at(el('gusa'), 'y', (180 - 20 * easeOut(seg(p, 0, 0.45))).toFixed(1));
+    op(el('bica'), seg(p, 0.3, 0.4));
+    for (let i = 0; i < 5; i++) {
+      const g = el(`f${i}`) as SVGElement | null;
+      if (!g) continue;
+      const f = (p * 2 + Number(g.dataset.fase)) % 1;
+      at(g, 'cx', (Number(g.dataset.x) + 90 * f).toFixed(1));
+      at(g, 'cy', (24 - 12 * f).toFixed(1));
+      op(g, 0.7 * (1 - f));
+    }
+  },
 };
 
 // Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.

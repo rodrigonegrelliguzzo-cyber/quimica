@@ -1,0 +1,102 @@
+{
+  "aula": "2-serie/aula-01",
+  "titulo": "Mol, massa e volume",
+  "questoes": [
+    {
+      "id": "praticar-mols",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quantos mols de água há numa garrafinha com 90 g de água? (H = 1; O = 16)</p>",
+      "alternativas": ["0,5 mol", "2 mol", "5 mol", "18 mol"],
+      "correta": 2,
+      "explicacao": "M(H₂O) = 2 × 1 + 16 = 18 g/mol. n = m ÷ M = 90 ÷ 18 = 5 mol."
+    },
+    {
+      "id": "praticar-hidrato",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual é a massa molar do sulfato de cobre penta-hidratado, CuSO₄·5H₂O? (H = 1; O = 16; S = 32; Cu = 63,5)</p>",
+      "alternativas": ["159,5 g/mol", "177,5 g/mol", "249,5 g/mol", "14 355 g/mol"],
+      "correta": 2,
+      "explicacao": "CuSO₄ = 63,5 + 32 + 4 × 16 = 159,5 g/mol. Somam-se 5 águas: 5 × 18 = 90. Total: 249,5 g/mol. O ponto é soma, não multiplicação."
+    },
+    {
+      "id": "enem-2023-96",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Existe no comércio um produto antimofo constituído por uma embalagem com tampa perfurada contendo cloreto de cálcio anidro, CaCl₂. Uma vez aberto o lacre, essa substância absorve a umidade ambiente, transformando-se em cloreto de cálcio di-hidratado, CaCl₂·2H₂O. Considere a massa molar da água igual a 18 g mol⁻¹, e a massa molar do cloreto de cálcio anidro igual a 111 g mol⁻¹.</p><p>Na hidratação da substância presente no antimofo, o ganho percentual, em massa, é mais próximo de</p>",
+      "alternativas": ["14%", "16%", "24%", "32%", "75%"],
+      "correta": 3,
+      "explicacao": "Cada 1 mol de CaCl₂ (111 g) incorpora 2 mol de água (2 × 18 = 36 g). O ganho em relação à massa inicial é 36 ÷ 111 ≈ 0,32, ou 32%. Os 24% seriam a porcentagem de água no hidrato (36 ÷ 147), não o ganho.",
+      "fonte": "ENEM 2023 · 2º dia · caderno azul · questão 96"
+    },
+    {
+      "id": "av-particulas",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Quantas moléculas há em 4,4 g de gás carbônico, CO₂? (C = 12; O = 16; constante de Avogadro = 6,02 × 10²³ mol⁻¹)</p>",
+      "alternativas": ["6,02 × 10²²", "6,02 × 10²³", "2,65 × 10²⁴", "1,37 × 10²²"],
+      "correta": 0,
+      "explicacao": "M(CO₂) = 44 g/mol. 4,4 g = 0,1 mol. 0,1 × 6,02 × 10²³ = 6,02 × 10²² moléculas.",
+      "pontos": 1
+    },
+    {
+      "id": "av-volume",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Que volume ocupam 8 g de gás metano, CH₄, nas CNTP? (H = 1; C = 12; volume molar = 22,4 L/mol)</p>",
+      "alternativas": ["5,6 L", "11,2 L", "22,4 L", "179,2 L"],
+      "correta": 1,
+      "explicacao": "M(CH₄) = 16 g/mol. 8 g = 0,5 mol. 0,5 × 22,4 L = 11,2 L.",
+      "pontos": 1
+    },
+    {
+      "id": "av-porcentagem",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O calcário é formado principalmente por carbonato de cálcio, CaCO₃. Qual é a porcentagem em massa de cálcio nessa substância? (C = 12; O = 16; Ca = 40)</p>",
+      "alternativas": ["12%", "40%", "48%", "60%"],
+      "correta": 1,
+      "explicacao": "M(CaCO₃) = 40 + 12 + 3 × 16 = 100 g/mol. Cálcio: 40 ÷ 100 × 100 = 40%.",
+      "pontos": 1
+    },
+    {
+      "id": "av-hematita",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Quanto ferro existe em 500 kg de hematita pura, Fe₂O₃? (O = 16; Fe = 56)</p>",
+      "alternativas": ["112 kg", "280 kg", "350 kg", "500 kg"],
+      "correta": 2,
+      "explicacao": "M(Fe₂O₃) = 160 g/mol, com 112 g de ferro: 70%. 70% de 500 kg = 350 kg.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que é massa molar? Em que unidade ela é dada?</p>",
+      "resposta": "É a massa de 1 mol da substância (6,02 × 10²³ partículas), em g/mol. O valor é o mesmo da massa molecular em u."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quantos mols de gás oxigênio, O₂, ocupam 44,8 L nas CNTP?</p>",
+      "resposta": "44,8 ÷ 22,4 = 2 mol."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual é a massa molar do cloreto de cálcio di-hidratado, CaCl₂·2H₂O? (H = 1; O = 16; Cl = 35,5; Ca = 40)</p>",
+      "resposta": "CaCl₂ = 40 + 2 × 35,5 = 111 g/mol; mais 2 × 18 = 36 da água. Total: 147 g/mol."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que não dá para usar 22,4 L para o volume de 1 mol de água líquida?</p>",
+      "resposta": "Porque o volume molar de 22,4 L vale para gases nas CNTP. Num líquido, as moléculas estão juntas: 1 mol de água (18 g) ocupa cerca de 18 mL."
+    }
+  ]
+}

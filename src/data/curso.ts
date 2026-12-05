@@ -119,8 +119,24 @@ export const series: Serie[] = [
     nome: '2ª série',
     numeral: '2ª',
     temas: [
-      { id: 'estequiometria', trimestre: 1, titulo: 'Cálculo estequiométrico', paginas: [27, 28] },
-      { id: 'solucoes', trimestre: 1, titulo: 'Soluções', paginas: [29, 30] },
+      {
+        id: 'estequiometria', trimestre: 1, titulo: 'Cálculo estequiométrico', paginas: [27, 28],
+        aulas: [
+          { numero: 1, titulo: 'Mol, massa e volume', resumo: 'Retomada: contar partículas em mol, massa molar, volume molar e porcentagem em massa' },
+          { numero: 2, titulo: 'Equações e proporções', resumo: 'Balanceamento, a equação lida como receita em mol, massa e volume, e o rendimento' },
+          { numero: 3, titulo: 'Do minério ao aço', resumo: 'Cálculos em várias etapas na siderurgia: pureza, reações em sequência e o carbono do gusa' },
+        ],
+      },
+      {
+        id: 'solucoes', trimestre: 1, titulo: 'Soluções', paginas: [29, 30],
+        aulas: [
+          { numero: 4, titulo: 'O que é uma solução', resumo: 'Soluto e solvente, tipos de solução e o que se dissolve em quê' },
+          { numero: 5, titulo: 'Concentração comum e densidade', resumo: 'Gramas por litro de solução e a diferença entre concentração e densidade' },
+          { numero: 6, titulo: 'Concentração em mol por litro', resumo: 'Quantidade de matéria por volume de solução e as conversões com g/L' },
+          { numero: 7, titulo: 'Título, ppm e ppb', resumo: 'Porcentagem em massa e em volume, partes por milhão e por bilhão' },
+          { numero: 8, titulo: 'Preparo e diluição', resumo: 'Como preparar uma solução, diluir com C₁V₁ = C₂V₂ e lidar com a incerteza das medidas' },
+        ],
+      },
       { id: 'termoquimica', trimestre: 2, titulo: 'Termoquímica', paginas: [31, 32, 33, 34] },
       { id: 'cinetica', trimestre: 2, titulo: 'Cinética química', paginas: [35, 36] },
       { id: 'eletroquimica', trimestre: 3, titulo: 'Eletroquímica', paginas: [37, 38] },

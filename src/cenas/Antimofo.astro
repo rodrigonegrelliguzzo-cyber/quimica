@@ -1,0 +1,33 @@
+---
+// 2ª série, Aula 1: o pote antimofo na balança. Moléculas de água do ar entram pela tampa furada,
+// ficam presas no cloreto de cálcio e a balança sobe de 111 g para 147 g (CaCl₂ → CaCl₂·2H₂O).
+import Cena from '../components/Cena.astro';
+// 8 moléculas de água: começam no ar, à direita, e terminam presas entre os cristais
+const AGUA = Array.from({ length: 8 }, (_, i) => ({
+  x0: 430 + (i % 4) * 40, y0: 40 + Math.floor(i / 4) * 44 + (i % 2) * 14,
+  x1: 222 + (i % 4) * 26 + (i > 3 ? 13 : 0), y1: 128 + (i > 3 ? 14 : 0),
+}));
+const CRISTAL = Array.from({ length: 9 }, (_, i) => ({ x: 214 + (i % 5) * 24 + (i > 4 ? 12 : 0), y: 150 - (i > 4 ? 16 : 0) }));
+---
+<Cena nome="antimofo" viewBox="0 0 600 226" duracao={5000}
+  rotulo="Um pote antimofo com cloreto de cálcio está sobre uma balança que marca 111 gramas. Moléculas de água do ar entram pela tampa furada e ficam presas entre os cristais. A balança sobe para 147 gramas: o sólido virou cloreto de cálcio di-hidratado."
+  legenda="A água do ar fica presa no cristal: CaCl₂ vira CaCl₂·2H₂O e a massa sobe 36 g a cada 111 g.">
+  <path d="M 196 84 L 196 166 Q 196 172 202 172 L 318 172 Q 324 172 324 166 L 324 84" class="ink" style="stroke-width:3" fill="none" />
+  <rect x="188" y="72" width="144" height="12" rx="3" fill="#cfd8e3" stroke="#16324f" stroke-width="2" />
+  {[206, 230, 254, 278, 302, 316].map((x) => <circle cx={x} cy="78" r="2.6" fill="#16324f" />)}
+  {CRISTAL.map((c) => <rect x={c.x - 10} y={c.y - 8} width="20" height="16" rx="3" fill="#f7f7f2" stroke="#16324f" stroke-width="1.6" />)}
+  {AGUA.map((a, i) => (
+    <g data-el={`a${i}`} data-x0={a.x0} data-y0={a.y0} data-x1={a.x1} data-y1={a.y1} transform={`translate(${a.x1},${a.y1})`}>
+      <circle r="7" fill="#e0483e" stroke="#16324f" stroke-width="1.2" />
+      <circle cx="-7" cy="5" r="4" fill="#f4f6f8" stroke="#16324f" stroke-width="1" />
+      <circle cx="7" cy="5" r="4" fill="#f4f6f8" stroke="#16324f" stroke-width="1" />
+    </g>
+  ))}
+  <rect x="150" y="178" width="220" height="34" rx="5" fill="#dfe6ee" stroke="#16324f" stroke-width="2" />
+  <rect x="214" y="184" width="92" height="22" rx="3" fill="#16324f" />
+  <text data-el="visor" x="260" y="202" text-anchor="middle" font-size="19" font-weight="700" fill="#7CFC9A" font-family="monospace">147 g</text>
+  <text x="500" y="22" text-anchor="middle" class="txt-soft" font-size="19">água do ar</text>
+  <text data-el="antes" x="96" y="140" text-anchor="middle" class="txt" font-size="20" opacity="0">CaCl₂</text>
+  <text data-el="depois" x="96" y="140" text-anchor="middle" class="txt" font-size="20">CaCl₂·2H₂O</text>
+  <text data-el="ganho" x="470" y="200" text-anchor="middle" class="txt-ok" font-size="22">+36 g de água</text>
+</Cena>

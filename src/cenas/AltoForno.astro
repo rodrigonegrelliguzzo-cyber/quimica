@@ -1,0 +1,32 @@
+---
+// 2ª série, Aula 3: o alto-forno. Minério (vermelho) e carvão (preto) descem pelo topo, o ar quente
+// entra embaixo, o ferro-gusa líquido se junta no fundo e sai pela bica; o CO₂ sai por cima.
+import Cena from '../components/Cena.astro';
+const CARGA = Array.from({ length: 10 }, (_, i) => ({ x: 276 + (i * 23) % 50, fase: i / 10, minerio: i % 2 === 0 }));
+const FUMACA = Array.from({ length: 5 }, (_, i) => ({ x: 290 + (i % 3) * 10, fase: i / 5 }));
+---
+<Cena nome="altoforno" viewBox="0 0 600 220" duracao={5000}
+  rotulo="Um alto-forno. Pelo topo descem pedaços de minério de ferro e de carvão. Ar quente entra pela parte de baixo. No fundo se junta ferro-gusa líquido, cor de laranja, que escorre por uma bica. Pelo topo sai gás carbônico."
+  legenda="O carbono tira o oxigênio do minério: o ferro líquido escorre embaixo e o CO₂ sai por cima.">
+  <defs>
+    <clipPath id="af-dentro"><path d="M 268 28 L 332 28 L 356 110 L 340 188 L 260 188 L 244 110 Z" /></clipPath>
+  </defs>
+  <g clip-path="url(#af-dentro)">
+    {CARGA.map((c, i) => (
+      c.minerio
+        ? <circle data-el={`c${i}`} data-x={c.x} data-fase={c.fase} cx={c.x} cy="60" r="7" fill="#b5462f" stroke="#16324f" stroke-width="1.4" />
+        : <rect data-el={`c${i}`} data-x={c.x} data-fase={c.fase} x={c.x - 7} y="53" width="14" height="12" rx="2" fill="#2f2f2f" stroke="#16324f" stroke-width="1.4" />
+    ))}
+    <rect data-el="gusa" x="240" y="160" width="120" height="30" fill="#ff8a1f" />
+  </g>
+  <path d="M 268 28 L 332 28 L 356 110 L 340 188 L 260 188 L 244 110 Z" class="ink" style="stroke-width:4" fill="none" />
+  <path data-el="bica" d="M 340 176 Q 372 178 384 198" stroke="#ff8a1f" stroke-width="7" fill="none" stroke-linecap="round" />
+  {FUMACA.map((f, i) => <circle data-el={`f${i}`} data-x={f.x} data-fase={f.fase} cx={f.x} cy="20" r="8" fill="#9aa7b4" opacity=".7" />)}
+  <path d="M 172 150 L 238 150" class="thin" style="stroke:#2e86de" />
+  <path d="M 228 142 L 240 150 L 228 158" class="thin" style="stroke:#2e86de" />
+  <text x="150" y="44" text-anchor="middle" class="txt-soft" font-size="19">minério</text>
+  <text x="150" y="68" text-anchor="middle" class="txt-soft" font-size="19">+ carvão</text>
+  <text x="150" y="132" text-anchor="middle" class="txt-soft" font-size="19">ar quente</text>
+  <text x="470" y="198" text-anchor="middle" class="txt" font-size="20">ferro-gusa</text>
+  <text x="420" y="30" text-anchor="middle" class="txt" font-size="20">CO₂</text>
+</Cena>
