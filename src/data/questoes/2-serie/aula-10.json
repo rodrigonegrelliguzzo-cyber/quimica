@@ -1,0 +1,83 @@
+{
+  "aula": "2-serie/aula-10",
+  "titulo": "Entalpia e diagramas",
+  "questoes": [
+    {
+      "id": "praticar-dobra",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>A queima do metano é CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(l), com ΔH = −890 kJ. Qual é o ΔH de 2 CH₄(g) + 4 O₂(g) → 2 CO₂(g) + 4 H₂O(l)?</p>",
+      "alternativas": ["−445 kJ", "−890 kJ", "−1 780 kJ", "+1 780 kJ"],
+      "correta": 2,
+      "explicacao": "A equação foi multiplicada por 2, então o ΔH também: 2 × (−890) = −1 780 kJ. O sinal continua negativo porque a reação continua liberando calor."
+    },
+    {
+      "id": "fuvest-2020-2",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Equipamentos domésticos chamados de vaporizadores para roupa utilizam o vapor de água gerado por um sistema de resistências elétricas a partir de água líquida. Um equipamento com potência nominal de 1.600 W foi utilizado para passar roupas por 20 minutos, consumindo 540 mL de água. Em relação ao gasto total de energia do equipamento, o gasto de energia utilizado apenas para vaporizar a água, após ela já ter atingido a temperatura de ebulição, equivale a, aproximadamente,</p><p><b>Note e adote:</b> Entalpia de vaporização da água a 100 °C = 40 kJ/mol; Massa molar da água = 18 g/mol; Densidade da água = 1 g/mL.</p>",
+      "alternativas": ["0,04%.", "0,062%.", "4,6%.", "40%.", "62%."],
+      "correta": 4,
+      "explicacao": "Energia total: 1 600 W × 1 200 s = 1 920 000 J = 1 920 kJ. Água: 540 g ÷ 18 = 30 mol; vaporizar 30 mol custa 30 × 40 = 1 200 kJ. Fração: 1 200 ÷ 1 920 ≈ 0,62 = 62%.",
+      "fonte": "Fuvest 2020 · 1ª fase · prova V · questão 2"
+    },
+    {
+      "id": "av-sinal",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Num diagrama de energia, os produtos ficam 150 kJ abaixo dos reagentes. A reação</p>",
+      "alternativas": ["é endotérmica, com ΔH = +150 kJ", "é exotérmica, com ΔH = −150 kJ", "é exotérmica, com ΔH = +150 kJ", "não troca calor, porque ΔH não depende da posição"],
+      "correta": 1,
+      "explicacao": "ΔH = H dos produtos − H dos reagentes = −150 kJ. Negativo: a reação libera calor, é exotérmica.",
+      "pontos": 1
+    },
+    {
+      "id": "av-inversa",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A decomposição do calcário, CaCO₃(s) → CaO(s) + CO₂(g), tem ΔH = +178 kJ. Qual é o ΔH de CaO(s) + CO₂(g) → CaCO₃(s)?</p>",
+      "alternativas": ["+178 kJ", "−178 kJ", "+356 kJ", "−89 kJ"],
+      "correta": 1,
+      "explicacao": "A equação foi invertida: o ΔH troca de sinal e vira −178 kJ. A formação do carbonato libera o mesmo calor que a decomposição absorve.",
+      "pontos": 1
+    },
+    {
+      "id": "av-evapora",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A 25 °C, H₂O(l) → H₂O(g) tem ΔH = +44 kJ por mol. Quanto calor 90 g de água absorvem para evaporar? (H₂O = 18 g/mol)</p>",
+      "alternativas": ["44 kJ", "88 kJ", "220 kJ", "3 960 kJ"],
+      "correta": 2,
+      "explicacao": "90 g ÷ 18 g/mol = 5 mol. 5 × 44 = 220 kJ.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que significa ΔH negativo? E positivo?</p>",
+      "resposta": "Negativo: os produtos têm menos entalpia que os reagentes; a reação libera calor (exotérmica). Positivo: têm mais; a reação absorve calor (endotérmica)."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Que informações uma equação termoquímica traz a mais que uma equação comum?</p>",
+      "resposta": "O estado físico de cada substância, o valor do ΔH e as quantidades em mol (os coeficientes) às quais esse ΔH se refere."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Se A → B tem ΔH = −50 kJ, qual o ΔH de 2 B → 2 A?</p>",
+      "resposta": "Invertendo, +50 kJ; dobrando, +100 kJ."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Num diagrama de energia, como se reconhece uma reação endotérmica?</p>",
+      "resposta": "Os produtos ficam acima dos reagentes: a entalpia aumentou, então o sistema absorveu calor e ΔH é positivo."
+    }
+  ]
+}

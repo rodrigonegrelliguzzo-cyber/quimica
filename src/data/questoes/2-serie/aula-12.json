@@ -1,0 +1,82 @@
+{
+  "aula": "2-serie/aula-12",
+  "titulo": "Entalpia de formação",
+  "questoes": [
+    {
+      "id": "praticar-zero",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>A 25 °C e 1 atm, qual destas substâncias tem entalpia padrão de formação igual a zero?</p>",
+      "alternativas": ["H₂O(l)", "O₃(g)", "C(diamante)", "N₂(g)"],
+      "correta": 3,
+      "explicacao": "N₂(g) é substância simples na forma mais estável do nitrogênio: vale zero. A água é composto; o ozônio e o diamante são substâncias simples, mas não na forma mais estável do elemento."
+    },
+    {
+      "id": "desafio-etanol",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O etanol queima segundo a equação C₂H₅OH(l) + 3 O₂(g) → 2 CO₂(g) + 3 H₂O(l). Use as entalpias padrão de formação, em kJ/mol: C₂H₅OH(l) = −278; CO₂(g) = −394; H₂O(l) = −286.</p><p>Qual é o ΔH da combustão de 1 mol de etanol?</p>",
+      "alternativas": ["−402 kJ", "−1 368 kJ", "−1 646 kJ", "+1 368 kJ"],
+      "correta": 1,
+      "explicacao": "Produtos: 2 × (−394) + 3 × (−286) = −788 − 858 = −1 646 kJ. Reagentes: −278 + 3 × 0 = −278 kJ. ΔH = −1 646 − (−278) = −1 368 kJ. Os −402 vêm de esquecer os coeficientes; os −1 646, de esquecer o etanol; o +1 368, de fazer reagentes menos produtos."
+    },
+    {
+      "id": "av-amonia",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A entalpia padrão de formação da amônia é −46 kJ/mol. Qual é o ΔH de N₂(g) + 3 H₂(g) → 2 NH₃(g)?</p>",
+      "alternativas": ["−46 kJ", "−92 kJ", "+92 kJ", "−138 kJ"],
+      "correta": 1,
+      "explicacao": "Formam-se 2 mol de amônia a partir de substâncias simples (que valem zero): 2 × (−46) = −92 kJ.",
+      "pontos": 1
+    },
+    {
+      "id": "av-cal",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Com ΔH°f: CaO(s) = −635; H₂O(l) = −286; Ca(OH)₂(s) = −986 kJ/mol, qual é o ΔH de CaO(s) + H₂O(l) → Ca(OH)₂(s), a reação da cal virgem com a água?</p>",
+      "alternativas": ["−65 kJ", "+65 kJ", "−1 907 kJ", "−351 kJ"],
+      "correta": 0,
+      "explicacao": "Produtos: −986. Reagentes: −635 + (−286) = −921. ΔH = −986 − (−921) = −65 kJ: exotérmica, por isso a cal esquenta ao receber água.",
+      "pontos": 1
+    },
+    {
+      "id": "av-estavel",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Por que o gás carbônico não serve como combustível?</p>",
+      "alternativas": ["Porque é um gás muito leve", "Porque seu carbono já está ligado ao oxigênio, num nível de entalpia muito baixo, e não há reação com O₂ que libere energia", "Porque sua entalpia de formação é zero", "Porque é uma substância simples"],
+      "correta": 1,
+      "explicacao": "O CO₂ é o produto final da queima do carbono, com ΔH°f = −394 kJ/mol. Não existe um degrau mais baixo que ele alcance reagindo com oxigênio.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que é a entalpia padrão de formação de uma substância?</p>",
+      "resposta": "É o ΔH da reação que forma 1 mol dessa substância a partir das substâncias simples, na forma mais estável, a 25 °C e 1 atm."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a entalpia de formação do O₂(g) é zero e a do O₃(g), não?</p>",
+      "resposta": "Por convenção, vale zero a substância simples na forma mais estável do elemento. O O₂ é a forma mais estável do oxigênio; o ozônio não é."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Escreva a expressão do ΔH de uma reação a partir das entalpias de formação.</p>",
+      "resposta": "ΔH = soma dos ΔH°f dos produtos − soma dos ΔH°f dos reagentes, cada um multiplicado pelo seu coeficiente."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Calcule o ΔH de H₂O(l) → H₂O(g), sabendo que ΔH°f H₂O(l) = −286 e H₂O(g) = −242 kJ/mol.</p>",
+      "resposta": "ΔH = −242 − (−286) = +44 kJ: a vaporização é endotérmica."
+    }
+  ]
+}

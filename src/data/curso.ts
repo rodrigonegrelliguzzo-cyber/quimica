@@ -140,8 +140,26 @@ export const series: Serie[] = [
           { numero: 8, titulo: 'Preparo e diluição', resumo: 'Como preparar uma solução, diluir com C₁V₁ = C₂V₂ e lidar com a incerteza das medidas' },
         ],
       },
-      { id: 'termoquimica', trimestre: 2, titulo: 'Termoquímica', paginas: [31, 32, 33, 34] },
-      { id: 'cinetica', trimestre: 2, titulo: 'Cinética química', paginas: [35, 36] },
+      {
+        id: 'termoquimica', trimestre: 2, titulo: 'Termoquímica', paginas: [31, 32, 33, 34],
+        aulas: [
+          { numero: 9, titulo: 'Calor que entra, calor que sai', resumo: 'Processos endotérmicos e exotérmicos nas bolsas instantâneas de gelo e de calor' },
+          { numero: 10, titulo: 'Entalpia e diagramas', resumo: 'Entalpia, ΔH, equações termoquímicas e a leitura dos diagramas de energia' },
+          { numero: 11, titulo: 'Energia de ligação', resumo: 'Quebrar ligação absorve energia, formar libera: o ΔH pelas energias de ligação' },
+          { numero: 12, titulo: 'Entalpia de formação', resumo: 'O nível zero das substâncias simples e o ΔH calculado pelas entalpias de formação' },
+          { numero: 13, titulo: 'Lei de Hess', resumo: 'Somar equações para achar o ΔH de uma reação que não dá para medir; o FeO do alto-forno' },
+          { numero: 14, titulo: 'Combustão e combustíveis', resumo: 'Entalpia de combustão, calorimetria e a conta do etanol contra a gasolina' },
+        ],
+      },
+      {
+        id: 'cinetica', trimestre: 2, titulo: 'Cinética química', paginas: [35, 36],
+        aulas: [
+          { numero: 15, titulo: 'Velocidade das reações', resumo: 'Velocidade média e os gráficos de concentração pelo tempo' },
+          { numero: 16, titulo: 'Teoria das colisões', resumo: 'Colisão efetiva, energia de ativação e complexo ativado' },
+          { numero: 17, titulo: 'Temperatura e concentração', resumo: 'Mais quente e mais concentrado: mais colisões efetivas por segundo' },
+          { numero: 18, titulo: 'Superfície e catalisadores', resumo: 'Superfície de contato, catalisadores e enzimas' },
+        ],
+      },
       { id: 'eletroquimica', trimestre: 3, titulo: 'Eletroquímica', paginas: [37, 38] },
       { id: 'equilibrio', trimestre: 3, titulo: 'Equilíbrio químico', paginas: [39] },
     ],

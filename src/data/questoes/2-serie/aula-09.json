@@ -1,0 +1,89 @@
+{
+  "aula": "2-serie/aula-09",
+  "titulo": "Calor que entra, calor que sai",
+  "questoes": [
+    {
+      "id": "praticar-sentido",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Você segura um copo com água e gelo, e sua mão esfria. Para o gelo, que está derretendo, o processo é</p>",
+      "alternativas": ["endotérmico: o gelo absorve calor da sua mão", "exotérmico: o gelo libera frio para a sua mão", "exotérmico: o gelo libera calor para a sua mão", "nem um nem outro: não há troca de calor"],
+      "correta": 0,
+      "explicacao": "O sistema é o gelo. Ele recebe calor da vizinhança (sua mão, o copo, o ar) para derreter: processo endotérmico. Frio não é uma coisa que passa de um lado para o outro; o que passa é o calor."
+    },
+    {
+      "id": "enem-2010-67",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O abastecimento de nossas necessidades energéticas futuras dependerá certamente do desenvolvimento de tecnologias para aproveitar a energia solar com maior eficiência. A energia solar é a maior fonte de energia mundial. Num dia ensolarado, por exemplo, aproximadamente 1 kJ de energia solar atinge cada metro quadrado de superfície terrestre por segundo. No entanto, o aproveitamento dessa energia é difícil porque ela é diluída (distribuída por uma área muito extensa) e oscila com o horário e as condições climáticas. O uso efetivo da energia solar depende de formas de estocar a energia coletada para o uso posterior.</p><p>BROWN, T. Química e Ciência Central. São Paulo: Pearson Prentice Hall, 2005.</p><p>Atualmente, uma das formas de se utilizar a energia solar tem sido armazená-la por meio de processos químicos endotérmicos que mais tarde podem ser revertidos para liberar calor. Considerando a reação: CH₄(g) + H₂O(v) + calor ⇌ CO(g) + 3H₂(g) e analisando-a como potencial mecanismo para aproveitamento posterior da energia solar, conclui-se que se trata de uma estratégia</p>",
+      "alternativas": [
+        "insatisfatória, pois a reação apresentada não permite que a energia presente no meio externo seja absorvida pelo sistema para ser utilizada posteriormente.",
+        "insatisfatória, uma vez que há formação de gases poluentes e com potencial poder explosivo, tornando-a uma reação perigosa e de difícil controle.",
+        "insatisfatória, uma vez que a a formação do gás CO que não possui conteúdo energético passível de ser aproveitado posteriormente e é considerado um gás poluente.",
+        "satisfatória, uma vez que a reação direta ocorre com absorção de calor e promove a formação das substâncias combustíveis que poderão ser utilizadas posteriormente para a obtenção de energia e realização de trabalho útil.",
+        "satisfatória, uma vez que a reação direta ocorre com liberação de calor havendo ainda a formação das substâncias combustíveis que poderão ser utilizadas posteriormente para a obtenção de energia a realização de trabalho útil."
+      ],
+      "correta": 3,
+      "explicacao": "O \"calor\" está do lado dos reagentes: a reação direta absorve calor, é endotérmica. A energia do Sol fica guardada no CO e no H₂, que são combustíveis: queimados depois, devolvem essa energia. A alternativa E erra o sentido do calor.",
+      "fonte": "ENEM 2010 · 1º dia · caderno azul · questão 67"
+    },
+    {
+      "id": "av-endo",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual destes processos é endotérmico?</p>",
+      "alternativas": ["Queima de uma vela", "Álcool evaporando da pele", "Água congelando", "Vapor de água condensando no espelho do banheiro"],
+      "correta": 1,
+      "explicacao": "Para evaporar, o álcool absorve calor da pele (por isso ela esfria). A queima, o congelamento e a condensação liberam calor.",
+      "pontos": 1
+    },
+    {
+      "id": "av-vizinhanca",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Numa reação feita num béquer, o vidro esquenta e o termômetro mergulhado na mistura sobe. Pode-se concluir que a reação</p>",
+      "alternativas": ["é exotérmica: o sistema libera calor para a vizinhança", "é endotérmica: o sistema absorve calor da vizinhança", "é endotérmica: o béquer cede calor para a reação", "não troca calor com o ambiente"],
+      "correta": 0,
+      "explicacao": "Se a vizinhança (o vidro, o termômetro, a sua mão) esquenta, o calor saiu do sistema: reação exotérmica.",
+      "pontos": 1
+    },
+    {
+      "id": "av-bolsa",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Por que a bolsa de gelo instantâneo, com nitrato de amônio, deixa a pele fria?</p>",
+      "alternativas": ["Porque a dissolução do sal libera frio para a pele", "Porque a dissolução do sal é endotérmica e absorve calor da pele", "Porque a dissolução do sal é exotérmica e absorve calor da pele", "Porque a água do saquinho já vem congelada"],
+      "correta": 1,
+      "explicacao": "A dissolução do nitrato de amônio absorve calor: é endotérmica. Parte desse calor sai da pele, que esfria.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Defina sistema e vizinhança, usando a bolsa de calor como exemplo.</p>",
+      "resposta": "Sistema é o que se estuda: o conteúdo da bolsa (sal e água). Vizinhança é todo o resto: o plástico, a pele, o ar."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre processo endotérmico e exotérmico?</p>",
+      "resposta": "No endotérmico, o sistema absorve calor da vizinhança. No exotérmico, o sistema libera calor para a vizinhança."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Classifique: fusão do gelo, condensação do vapor, queima do carvão.</p>",
+      "resposta": "Fusão: endotérmica. Condensação: exotérmica. Queima do carvão: exotérmica."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que suar ajuda a baixar a temperatura do corpo?</p>",
+      "resposta": "Porque a evaporação do suor é endotérmica: a água absorve calor da pele para virar vapor, e a pele esfria."
+    }
+  ]
+}

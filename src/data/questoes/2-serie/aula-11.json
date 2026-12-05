@@ -1,0 +1,83 @@
+{
+  "aula": "2-serie/aula-11",
+  "titulo": "Energia de ligação",
+  "questoes": [
+    {
+      "id": "praticar-amonia",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Calcule o ΔH da síntese da amônia, N₂(g) + 3 H₂(g) → 2 NH₃(g), com as energias de ligação: N≡N = 945; H–H = 436; N–H = 391 kJ/mol.</p>",
+      "alternativas": ["−93 kJ", "+93 kJ", "+1 471 kJ", "−4 599 kJ"],
+      "correta": 0,
+      "explicacao": "Quebradas: 945 + 3 × 436 = 2 253 kJ. Formadas: 2 NH₃ têm 6 ligações N–H = 6 × 391 = 2 346 kJ. ΔH = 2 253 − 2 346 = −93 kJ. Quem conta só 2 ligações N–H chega a +1 471."
+    },
+    {
+      "id": "enem-2019ppl-131",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O gás hidrogênio é considerado um ótimo combustível — o único produto da combustão desse gás é o vapor de água, como mostrado na equação química.</p><p>2 H₂(g) + O₂(g) → 2 H₂O(g)</p><p>Um cilindro contém 1 kg de hidrogênio e todo esse gás foi queimado. Nessa reação, são rompidas e formadas ligações químicas que envolvem as energias listadas no quadro.</p><table><thead><tr><th>Ligação</th><th>Energia de ligação (kJ/mol)</th></tr></thead><tbody><tr><td>H–H</td><td>437</td></tr><tr><td>H–O</td><td>463</td></tr><tr><td>O=O</td><td>494</td></tr></tbody></table><p>Massas molares (g/mol): H₂ = 2; O₂ = 32; H₂O = 18.</p><p>Qual é a variação da entalpia, em quilojoule, da reação de combustão do hidrogênio contido no cilindro?</p>",
+      "alternativas": ["−242 000", "−121 000", "−2 500", "+110 500", "+234 000"],
+      "correta": 1,
+      "explicacao": "Para 2 mol de H₂ (4 g): quebradas 2 × 437 + 494 = 1 368 kJ; formadas 4 × 463 = 1 852 kJ; ΔH = −484 kJ. Em 1 kg há 1 000 ÷ 4 = 250 vezes isso: 250 × (−484) = −121 000 kJ.",
+      "fonte": "ENEM 2019 · PPL · 2º dia · caderno azul · questão 131"
+    },
+    {
+      "id": "av-hcl",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Com as energias de ligação H–H = 436, Cl–Cl = 243 e H–Cl = 431 kJ/mol, qual é o ΔH de H₂(g) + Cl₂(g) → 2 HCl(g)?</p>",
+      "alternativas": ["−183 kJ", "+183 kJ", "+248 kJ", "−1 110 kJ"],
+      "correta": 0,
+      "explicacao": "Quebradas: 436 + 243 = 679 kJ. Formadas: 2 × 431 = 862 kJ. ΔH = 679 − 862 = −183 kJ.",
+      "pontos": 1
+    },
+    {
+      "id": "av-sinal",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Numa reação, a energia das ligações quebradas é maior que a das ligações formadas. A reação é</p>",
+      "alternativas": ["exotérmica, com ΔH negativo", "endotérmica, com ΔH positivo", "exotérmica, com ΔH positivo", "impossível de classificar sem a massa"],
+      "correta": 1,
+      "explicacao": "ΔH = quebradas − formadas > 0: o sistema gastou mais energia do que recebeu de volta. Reação endotérmica.",
+      "pontos": 1
+    },
+    {
+      "id": "av-contar",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Quantas ligações O–H se formam na reação 2 H₂(g) + O₂(g) → 2 H₂O(g)?</p>",
+      "alternativas": ["1", "2", "4", "6"],
+      "correta": 2,
+      "explicacao": "Cada molécula de água tem 2 ligações O–H; são 2 moléculas: 4 ligações.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que é energia de ligação?</p>",
+      "resposta": "É a energia necessária para quebrar 1 mol de uma ligação, no estado gasoso. A mesma quantidade é liberada quando a ligação se forma."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que quebrar uma ligação absorve energia?</p>",
+      "resposta": "Porque os átomos ligados se atraem; para separá-los, é preciso fornecer energia para vencer essa atração."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Escreva a expressão do ΔH a partir das energias de ligação.</p>",
+      "resposta": "ΔH = soma das energias das ligações quebradas (nos reagentes) − soma das energias das ligações formadas (nos produtos)."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a queima do hidrogênio libera energia, se o produto é só água?</p>",
+      "resposta": "Porque as ligações O–H que se formam na água liberam mais energia (4 × 463 kJ para 2 mol de água) do que se gasta para quebrar as ligações H–H e O=O (1 370 kJ). O saldo é negativo."
+    }
+  ]
+}

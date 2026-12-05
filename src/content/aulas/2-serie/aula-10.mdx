@@ -1,0 +1,120 @@
+---
+titulo: Entalpia e diagramas
+numero: 10
+serie: 2-serie
+tema: termoquimica
+habilidade: EM13CNT302QUI/ES
+duracao: 50
+resumo: Entalpia e ΔH, equações termoquímicas e a leitura dos diagramas de energia de reações exotérmicas e endotérmicas.
+gancho: Suar refresca porque a água que evapora da pele leva calor embora. Dá para saber quanto?
+proxima:
+  pergunta: O hidrogênio é chamado de combustível do futuro, porque queima e só sobra água. De onde vem tanta energia?
+  tema: Energia de ligação
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import DiagramaEnergia from '../../../components/DiagramaEnergia.astro';
+
+<p class="lead">Saber se o calor entra ou sai é metade da história. Hoje você aprende a dizer quanto — e a desenhar isso num gráfico que aparece em toda prova.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar o que é entalpia e o que o sinal do ΔH quer dizer
+- Ler e escrever equações termoquímicas
+- Interpretar diagramas de energia de reações exotérmicas e endotérmicas
+</Caixa>
+
+## O gancho
+
+Num dia quente, o corpo sua. A água do suor evapora da pele e, como você viu na Aula 9, evaporar é endotérmico: a água leva embora calor da pele.
+
+<Nota>Todo mundo sabe que suar refresca. Pouca gente sabe que dá para calcular quanto calor cada gota leva. É isso que a gente vai fazer.</Nota>
+
+## Entalpia
+
+<Caixa tipo="definicao">
+A <mark>**entalpia**</mark> (H) é a energia guardada nas substâncias que pode entrar ou sair como calor, à pressão constante.
+
+Não dá para medir a entalpia sozinha; mede-se a variação: ΔH = H dos produtos − H dos reagentes.
+</Caixa>
+
+<Caixa tipo="definicao" rotulo="O sinal conta a história">
+ΔH <mark class="laranja">**positivo**</mark>: os produtos têm mais energia que os reagentes. O sistema absorveu calor: endotérmico.
+
+ΔH <mark class="azul">**negativo**</mark>: os produtos têm menos energia. O sistema liberou calor: exotérmico.
+</Caixa>
+
+## A equação termoquímica
+
+Uma **equação termoquímica** traz três informações a mais que a equação comum: o estado físico de cada substância, o ΔH e as quantidades em mol para as quais aquele ΔH vale.
+
+H₂O(l) → H₂O(g)    ΔH = +44 kJ (a 25 °C)
+
+Lê-se: 1 mol de água líquida, ao virar vapor, absorve 44 kJ.
+
+<Caixa tipo="cuidado" rotulo="O ΔH acompanha a equação">
+Dobrou a equação, dobra o ΔH: 2 H₂O(l) → 2 H₂O(g), ΔH = +88 kJ.
+
+Inverteu a equação, troca o sinal: H₂O(g) → H₂O(l), ΔH = −44 kJ.
+
+Mudou o estado físico, muda o valor: água líquida e vapor não têm a mesma entalpia.
+</Caixa>
+
+<Quiz aula="2-serie/aula-10" id="praticar-dobra" />
+
+## O diagrama de energia
+
+O **diagrama de energia** desenha a reação. No eixo vertical vai a entalpia; no horizontal, o caminho da reação. Reagentes de um lado, produtos do outro, e a distância entre eles é o ΔH. Troque a reação e veja os níveis mudarem.
+
+<DiagramaEnergia />
+
+<Caixa tipo="cuidado" rotulo="Desceu ou subiu?">
+Produtos **abaixo** dos reagentes: a energia desceu, sobrou energia, ela saiu como calor. Exotérmica.
+
+Produtos **acima**: a energia subiu, e alguém teve de fornecer. Endotérmica.
+</Caixa>
+
+<Revela
+  titulo="Leia o ΔH"
+  dica="ΔH = H dos produtos − H dos reagentes."
+  itens={[
+    { nome: 'Reagentes em 100 kJ, produtos em 40 kJ', resposta: 'ΔH = −60 kJ, exotérmica', detalhe: '40 − 100.' },
+    { nome: 'Reagentes em 20 kJ, produtos em 90 kJ', resposta: 'ΔH = +70 kJ, endotérmica', detalhe: '90 − 20.' },
+    { nome: 'A inversa de uma reação com ΔH = −120 kJ', resposta: 'ΔH = +120 kJ', detalhe: 'Inverteu, troca o sinal.' },
+  ]}
+/>
+
+<Nota>A lombada que aparece no meio do caminho tem nome e vai ser a estrela da cinética, daqui a algumas aulas. Por enquanto, olhe só para o começo e o fim.</Nota>
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Em uma frase |
+| --- | --- |
+| **Entalpia (H)** | energia guardada nas substâncias |
+| **ΔH** | H dos produtos − H dos reagentes |
+| **ΔH negativo** | libera calor: exotérmica, produtos embaixo no diagrama |
+| **ΔH positivo** | absorve calor: endotérmica, produtos em cima |
+| **Equação termoquímica** | estados físicos, mols e ΔH juntos; dobra, dobra; inverte, troca o sinal |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Quanto calor o suor leva embora?">
+H₂O(l) → H₂O(g)    ΔH = +44 kJ por mol, a 25 °C
+
+1 mol de água tem 18 g, pouco mais que uma colher de sopa. Cada 18 g de suor que **evaporam** levam embora 44 kJ do corpo.
+
+Um litro de suor evaporado (cerca de 55,6 mol) leva perto de **2 400 kJ**.
+</Caixa>
+
+<Nota>Detalhe importante: suor que pinga não refresca. Só leva calor a água que evapora na pele. Por isso o abafado das tardes de verão em Vitória é tão cansativo: com o ar úmido, o suor evapora devagar.</Nota>
+
+<Verificacao aula="2-serie/aula-10" />
+
+<Quiz aula="2-serie/aula-10" id="fuvest-2020-2" rotulo="Agora uma da Fuvest" />

@@ -1,0 +1,111 @@
+---
+titulo: Calor que entra, calor que sai
+numero: 9
+serie: 2-serie
+tema: termoquimica
+habilidade: EM13CNT101QUIg/ES
+duracao: 50
+resumo: Sistema e vizinhança, processos endotérmicos e exotérmicos e o sentido do calor nas bolsas instantâneas de gelo e de calor.
+gancho: A bolsa de gelo instantâneo fica gelada quando você aperta, sem geladeira nenhuma. De onde vem o frio?
+proxima:
+  pergunta: Suar refresca porque a água que evapora da pele leva calor embora. Dá para saber quanto?
+  tema: Entalpia e diagramas
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Compressas from '../../../cenas/Compressas.astro';
+
+<p class="lead">Toda transformação mexe com energia. Algumas puxam calor de fora; outras empurram calor para fora. Hoje você aprende a separar umas das outras — e descobre que o frio da bolsa de gelo é calor saindo de você.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Separar o sistema da vizinhança e dizer para onde vai o calor
+- Diferenciar processos endotérmicos e exotérmicos
+- Classificar processos do dia a dia, físicos e químicos, pelo calor envolvido
+</Caixa>
+
+## O gancho
+
+Farmácias e kits de primeiros socorros vendem bolsas que gelam ou esquentam sem tomada nem geladeira. Você aperta, um saquinho de água estoura lá dentro e, em segundos, a bolsa fica gelada. Ou quente, dependendo do sal que vem dentro.
+
+<Nota>Ninguém colocou gelo nessa bolsa. Então de onde vem o frio? Guarda a pergunta: a resposta é meio de ponta-cabeça.</Nota>
+
+## Sistema e vizinhança
+
+<Caixa tipo="definicao">
+O <mark>**sistema**</mark> é a parte que a gente está estudando: o que está dentro da bolsa. Todo o resto — a sua mão, o ar, a mesa — é a **vizinhança**.
+</Caixa>
+
+**Calor** é energia passando de um para o outro, sempre do mais quente para o mais frio. A pergunta da aula é uma só: o calor está entrando no sistema ou saindo dele?
+
+<Caixa tipo="dia">
+O café que esfria na xícara está liberando calor para a vizinhança: para a xícara, para o ar, para a sua mão. Quando chega à temperatura da cozinha, a troca para.
+</Caixa>
+
+## Endotérmico e exotérmico
+
+<Caixa tipo="definicao" rotulo="Dois sentidos">
+Num processo <mark class="laranja">**endotérmico**</mark>, o sistema **absorve** calor da vizinhança.
+
+Num processo <mark class="azul">**exotérmico**</mark>, o sistema **libera** calor para a vizinhança.
+</Caixa>
+
+As cores são as das setas de aquecer e resfriar da 1ª série: laranja é energia entrando, azul é energia saindo.
+
+<Compressas />
+
+<Caixa tipo="cuidado" rotulo="O frio não entra">
+Na bolsa de gelo, não é o frio que passa da bolsa para a pele. É o calor da sua pele que entra na bolsa. Por isso ela é **endotérmica**, mesmo sendo a que parece gelada.
+</Caixa>
+
+<Quiz aula="2-serie/aula-09" id="praticar-sentido" />
+
+## No dia a dia
+
+Mudança de estado também entra na conta. Fusão, vaporização e sublimação absorvem calor; solidificação, condensação e ressublimação liberam. É o diagrama das mudanças de estado da 1ª série, agora com nome novo.
+
+<Revela
+  titulo="Endotérmico ou exotérmico?"
+  dica="Pergunte: o sistema recebe calor ou entrega calor?"
+  itens={[
+    { nome: 'Queima do gás de cozinha', resposta: 'exotérmico', detalhe: 'Libera calor: é para isso que se acende o fogão.' },
+    { nome: 'Suor evaporando da pele', resposta: 'endotérmico', detalhe: 'A água absorve calor da pele para virar vapor.' },
+    { nome: 'Fotossíntese', resposta: 'endotérmico', detalhe: 'A planta absorve a energia da luz e guarda na glicose.' },
+    { nome: 'Água virando gelo no congelador', resposta: 'exotérmico', detalhe: 'A água libera calor; o congelador tira esse calor.' },
+    { nome: 'Cal virgem misturada com água', resposta: 'exotérmico', detalhe: 'A mistura esquenta muito: libera calor.' },
+    { nome: 'Cozinhar um ovo', resposta: 'endotérmico', detalhe: 'O ovo só muda se receber calor da panela.' },
+  ]}
+/>
+
+<Nota>Um teste rápido: se, para o processo acontecer, você precisa ligar o fogo, ele provavelmente é endotérmico. Se ele mesmo esquenta as coisas, é exotérmico.</Nota>
+
+## O mapa
+
+<div class="tw">
+
+| | Endotérmico | Exotérmico |
+| --- | --- | --- |
+| **O calor** | entra no sistema | sai do sistema |
+| **A vizinhança** | esfria | esquenta |
+| **Exemplos** | bolsa de gelo, evaporação, fotossíntese | queima, bolsa de calor, congelamento |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="De onde vem o frio da bolsa de gelo?">
+A bolsa de gelo leva **nitrato de amônio**. Quando o saquinho de água estoura, o sal se dissolve, e essa dissolução é **endotérmica**: o sistema puxa calor da vizinhança, que inclui a sua pele.
+
+A pele perde calor e você sente frio. O frio não veio de lugar nenhum: foi o seu calor que foi embora.
+
+Na bolsa de calor, com **cloreto de cálcio**, a dissolução é exotérmica e o calor faz o caminho contrário.
+</Caixa>
+
+<Nota>Cloreto de cálcio, aquele mesmo do antimofo da Aula 1. Ele puxa água do ar e, quando se dissolve, ainda solta calor. Sal versátil.</Nota>
+
+<Verificacao aula="2-serie/aula-09" />
+
+<Quiz aula="2-serie/aula-09" id="enem-2010-67" rotulo="Agora uma do ENEM" />

@@ -1,0 +1,35 @@
+---
+// 2ª série, Aula 11: H₂ + Cl₂ → 2 HCl. As ligações H–H e Cl–Cl se quebram (energia entra, barra
+// laranja +679 kJ) e se formam duas H–Cl (energia sai, barra azul −862 kJ). Saldo: −183 kJ.
+import Cena from '../components/Cena.astro';
+// posições: antes (molécula), quebrado (átomos soltos), depois (HCl)
+const AT = [
+  { id: 'h1', h: true, a: [100, 72], b: [70, 58], c: [238, 72] },
+  { id: 'h2', h: true, a: [124, 72], b: [160, 50], c: [238, 150] },
+  { id: 'c1', h: false, a: [94, 152], b: [66, 172], c: [270, 72] },
+  { id: 'c2', h: false, a: [130, 152], b: [168, 168], c: [270, 150] },
+];
+---
+<Cena nome="quebraforma" viewBox="0 0 600 230" duracao={6000}
+  rotulo="À esquerda, uma molécula de hidrogênio e uma de cloro. As ligações se quebram e os átomos se soltam: uma barra laranja sobe, mostrando 679 quilojoules absorvidos. Depois os átomos se juntam em duas moléculas de cloreto de hidrogênio: uma barra azul desce, mostrando 862 quilojoules liberados. O saldo é menos 183 quilojoules."
+  legenda="Quebrar ligações absorve energia; formar libera. Aqui forma-se mais do que se quebra: ΔH negativo.">
+  <path data-el="l-hh" d="M 100 72 L 124 72" class="ink" />
+  <path data-el="l-cc" d="M 94 152 L 130 152" class="ink" />
+  <path data-el="l-hc1" d="M 238 72 L 270 72" class="ink" opacity="0" />
+  <path data-el="l-hc2" d="M 238 150 L 270 150" class="ink" opacity="0" />
+  {AT.map((t) => (
+    <g data-el={t.id} data-a={t.a.join(',')} data-b={t.b.join(',')} data-c={t.c.join(',')} transform={`translate(${t.c[0]},${t.c[1]})`}>
+      <circle r={t.h ? 11 : 16} fill={t.h ? '#f4f6f8' : '#9fe07a'} stroke="#16324f" stroke-width="2" />
+    </g>
+  ))}
+  <text data-el="t-antes" x="112" y="196" text-anchor="middle" class="txt-soft" font-size="19">H₂ + Cl₂</text>
+  <text data-el="t-depois" x="254" y="196" text-anchor="middle" class="txt-soft" font-size="19">2 HCl</text>
+  <path d="M 410 112 L 580 112" class="thin" style="stroke-width:2" />
+  <rect data-el="b-q" x="430" y="58" width="46" height="54" fill="#e8743b" />
+  <rect data-el="b-f" x="500" y="112" width="46" height="69" fill="#2e86de" />
+  <text data-el="v-q" x="453" y="48" text-anchor="middle" font-size="20" font-weight="700" fill="#e8743b">+679</text>
+  <text data-el="v-f" x="523" y="202" text-anchor="middle" font-size="20" font-weight="700" fill="#2e86de">−862</text>
+  <text x="453" y="136" text-anchor="middle" class="txt-soft" font-size="19">quebra</text>
+  <text x="523" y="100" text-anchor="middle" class="txt-soft" font-size="19">forma</text>
+  <text data-el="t-dh" x="345" y="226" text-anchor="middle" class="txt-ok" font-size="20">ΔH = 679 − 862 = −183 kJ</text>
+</Cena>

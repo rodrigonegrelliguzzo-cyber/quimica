@@ -1,0 +1,83 @@
+{
+  "aula": "2-serie/aula-14",
+  "titulo": "Combustão e combustíveis",
+  "questoes": [
+    {
+      "id": "praticar-metano",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quanto calor libera a queima completa de 32 g de metano? (ΔH de combustão = −890 kJ/mol; CH₄ = 16 g/mol)</p>",
+      "alternativas": ["445 kJ", "890 kJ", "1 780 kJ", "28 480 kJ"],
+      "correta": 2,
+      "explicacao": "32 g ÷ 16 g/mol = 2 mol. 2 × 890 = 1 780 kJ liberados."
+    },
+    {
+      "id": "enem-2019-117",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Em uma aula experimental de calorimetria, uma professora queimou 2,5 g de castanha-de-caju crua para aquecer 350 g de água, em um recipiente apropriado para diminuir as perdas de calor. Com base na leitura da tabela nutricional a seguir e da medida da temperatura da água, após a queima total do combustível, ela concluiu que 50% da energia disponível foi aproveitada. O calor específico da água é 1 cal g⁻¹ °C⁻¹, e sua temperatura inicial era de 20 °C.</p><table><thead><tr><th colspan=\"2\">Quantidade por porção de 10 g (2 castanhas)</th></tr></thead><tbody><tr><td>Valor energético</td><td>70 kcal</td></tr><tr><td>Carboidratos</td><td>0,8 g</td></tr><tr><td>Proteínas</td><td>3,5 g</td></tr><tr><td>Gorduras totais</td><td>3,5 g</td></tr></tbody></table><p>Qual foi a temperatura da água, em grau Celsius, medida ao final do experimento?</p>",
+      "alternativas": ["25", "27", "45", "50", "70"],
+      "correta": 2,
+      "explicacao": "Pela tabela, 10 g dão 70 kcal; 2,5 g dão 17,5 kcal = 17 500 cal. Só 50% foi aproveitado: 8 750 cal. Q = m · c · ΔT: 8 750 = 350 × 1 × ΔT, ΔT = 25 °C. Temperatura final: 20 + 25 = 45 °C. Quem marca 25 deu a variação, não a temperatura final.",
+      "fonte": "ENEM 2019 · 2º dia · caderno azul · questão 117 (tabela reescrita)"
+    },
+    {
+      "id": "av-grama",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Pela tabela da aula, qual combustível libera mais energia por grama queimado?</p>",
+      "alternativas": ["Etanol", "Carvão", "Octano", "Hidrogênio"],
+      "correta": 3,
+      "explicacao": "O hidrogênio libera cerca de 143 kJ por grama, quase três vezes o octano (48 kJ/g). Por mol ele libera pouco (286 kJ), mas cada mol pesa só 2 g.",
+      "pontos": 1
+    },
+    {
+      "id": "av-incompleta",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um aquecedor a gás funcionando num banheiro fechado e sem ventilação é perigoso principalmente porque</p>",
+      "alternativas": ["a combustão completa produz gás tóxico", "com pouco oxigênio a combustão fica incompleta e forma monóxido de carbono, tóxico", "o metano vira hidrogênio e explode", "a água formada na queima apaga a chama"],
+      "correta": 1,
+      "explicacao": "Quando falta oxigênio, a queima é incompleta e produz CO, gás tóxico, sem cheiro e sem cor.",
+      "pontos": 1
+    },
+    {
+      "id": "av-calorimetro",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Num calorímetro, a queima de uma amostra aqueceu 500 g de água de 20 °C para 30 °C. Qual foi o calor absorvido pela água? (c = 4,18 J g⁻¹ °C⁻¹)</p>",
+      "alternativas": ["2,09 kJ", "20,9 kJ", "62,7 kJ", "209 kJ"],
+      "correta": 1,
+      "explicacao": "Q = 500 × 4,18 × 10 = 20 900 J = 20,9 kJ.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Escreva a equação balanceada da combustão completa do metano.</p>",
+      "resposta": "CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O, ΔH ≈ −890 kJ (com a água líquida)."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre combustão completa e incompleta?</p>",
+      "resposta": "Na completa, há oxigênio suficiente e o carbono vira CO₂. Na incompleta, falta oxigênio e se formam monóxido de carbono (CO) e fuligem (C)."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que 1 L de etanol rende menos quilômetros que 1 L de gasolina?</p>",
+      "resposta": "Porque libera menos energia por litro: cerca de 23 500 kJ, contra cerca de 33 600 kJ da gasolina (perto de 70%)."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Como um calorímetro mede o calor de uma combustão?</p>",
+      "resposta": "O calor da queima aquece uma massa conhecida de água; mede-se a subida de temperatura e calcula-se Q = m · c · ΔT."
+    }
+  ]
+}

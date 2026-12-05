@@ -1,0 +1,127 @@
+---
+titulo: Combustão e combustíveis
+numero: 14
+serie: 2-serie
+tema: termoquimica
+habilidade: EM13CNT206
+duracao: 50
+resumo: Entalpia de combustão, energia por grama e por litro, gás carbônico emitido e a medida do calor num calorímetro de lata.
+gancho: No posto, a regra é abastecer com etanol se ele custar até 70% do preço da gasolina. De onde vem esse número?
+proxima:
+  pergunta: Um prego leva meses para enferrujar; um palito de fósforo queima em segundos. Como se mede a pressa de uma reação?
+  tema: Velocidade das reações
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Calorimetro from '../../../cenas/Calorimetro.astro';
+
+<p class="lead">Combustível bom não é só o que pega fogo: é o que entrega muita energia por grama, por litro e por real — e deixa pouco estrago no ar. Hoje você faz essas contas.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Escrever e interpretar a equação de combustão de um combustível
+- Calcular a energia liberada a partir da entalpia de combustão
+- Comparar combustíveis pela energia e pelo gás carbônico, e medir calor num calorímetro
+</Caixa>
+
+## O gancho
+
+Em todo posto do Brasil circula uma regra prática: o etanol compensa quando custa até **70%** do preço da gasolina. Acima disso, vale mais a gasolina.
+
+<Nota>Setenta por cento não é palpite de frentista. É química pura, e você vai conseguir chegar nesse número com as contas desta aula.</Nota>
+
+## Combustão
+
+<Caixa tipo="definicao">
+A <mark>**entalpia de combustão**</mark> é o ΔH da queima completa de 1 mol de uma substância com oxigênio, formando CO₂ e H₂O. É sempre negativa: toda combustão libera calor.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Completa ou incompleta">
+Com pouco oxigênio, a queima fica incompleta: forma **monóxido de carbono** (CO), gás tóxico, e fuligem. Chama azul no fogão é sinal de queima completa; chama amarela e fundo de panela preto, de queima incompleta. Por isso aquecedor a gás precisa de ventilação.
+</Caixa>
+
+<div class="tw">
+
+| Combustível | ΔH de combustão | Energia por grama | CO₂ por energia |
+| --- | --- | --- | --- |
+| **Hidrogênio** (H₂) | −286 | 143 kJ | zero |
+| **Metano** (CH₄, gás natural) | −890 | 56 kJ | 49 g |
+| **Octano** (C₈H₁₈, modelo da gasolina) | −5 471 | 48 kJ | 64 g |
+| **Carbono** (carvão) | −394 | 33 kJ | 112 g |
+| **Etanol** (C₂H₅OH) | −1 368 | 30 kJ | 64 g |
+
+</div>
+
+ΔH de combustão em kJ por mol, com a água formada no estado líquido, a 25 °C. A última coluna é o gás carbônico que sai da chaminé para cada 1 000 kJ de calor obtido.
+
+<Quiz aula="2-serie/aula-14" id="praticar-metano" />
+
+<Nota>Repare: etanol e gasolina soltam quase o mesmo CO₂ por energia. A diferença é a origem do carbono. O do etanol saiu do ar há poucos meses, puxado pela cana; o da gasolina estava guardado no subsolo havia milhões de anos.</Nota>
+
+## Medindo o calor
+
+<Caixa tipo="definicao">
+O <mark>**calorímetro**</mark> mede o calor de uma reação pela água que ela aquece:
+
+Q = m · c · ΔT
+
+m é a massa de água, c é o calor específico da água (4,18 J por grama por °C, ou 1 cal) e ΔT é quanto a temperatura subiu.
+</Caixa>
+
+<Calorimetro />
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido">
+Uma amostra queimada aquece 200 g de água de 22 °C para 38 °C.
+
+Q = 200 × 4,18 × 16 = 13 376 J ≈ **13,4 kJ**.
+
+O valor real é um pouco maior: parte do calor esquenta a lata e o ar, e não a água.
+</Caixa>
+
+<Caixa tipo="dia">
+As "calorias" do rótulo dos alimentos são quilocalorias: 1 kcal = 1 000 cal ≈ 4,18 kJ. Esse número foi medido exatamente assim, queimando o alimento num calorímetro.
+</Caixa>
+
+<Revela
+  titulo="Quanto calor?"
+  dica="Energia = mols × |ΔH de combustão|. Q = m · c · ΔT."
+  itens={[
+    { nome: '92 g de etanol queimados (46 g/mol)', resposta: '2 736 kJ', detalhe: '2 mol × 1 368 kJ.' },
+    { nome: '1 kg de água aquecido em 10 °C', resposta: '41,8 kJ', detalhe: '1 000 × 4,18 × 10 = 41 800 J.' },
+    { nome: '10 g de hidrogênio queimados (2 g/mol)', resposta: '1 430 kJ', detalhe: '5 mol × 286 kJ.' },
+  ]}
+/>
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Em uma frase |
+| --- | --- |
+| **Entalpia de combustão** | ΔH da queima completa de 1 mol; sempre negativa |
+| **Queima incompleta** | pouco O₂: forma CO, tóxico, e fuligem |
+| **Comparar combustíveis** | energia por grama, por litro e CO₂ por energia |
+| **Calorímetro** | Q = m · c · ΔT na água aquecida |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="De onde vem a regra dos 70%?">
+Usando o octano como modelo da gasolina, a conta por litro fica assim.
+
+**Etanol:** 1 L tem cerca de 790 g ÷ 46 g/mol = 17,2 mol × 1 368 kJ ≈ **23 500 kJ**.
+
+**Gasolina:** 1 L tem cerca de 700 g ÷ 114 g/mol = 6,14 mol × 5 471 kJ ≈ **33 600 kJ**.
+
+23 500 ÷ 33 600 ≈ **0,70**. Um litro de etanol rende uns 70% da energia de um litro de gasolina, então só compensa se custar até 70% do preço.
+</Caixa>
+
+<Nota>A gasolina do posto já vem com etanol misturado, e o motor não aproveita tudo do mesmo jeito. Mesmo assim, a conta química cai em cima da regra do frentista.</Nota>
+
+<Verificacao aula="2-serie/aula-14" />
+
+<Quiz aula="2-serie/aula-14" id="enem-2019-117" rotulo="Agora uma do ENEM" />

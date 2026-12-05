@@ -1,0 +1,83 @@
+{
+  "aula": "2-serie/aula-13",
+  "titulo": "Lei de Hess",
+  "questoes": [
+    {
+      "id": "praticar-soma",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Sabendo que A → B tem ΔH = +50 kJ e que B → C tem ΔH = −80 kJ, qual é o ΔH de A → C?</p>",
+      "alternativas": ["+130 kJ", "−130 kJ", "−30 kJ", "+30 kJ"],
+      "correta": 2,
+      "explicacao": "Somando as duas equações, o B se cancela e sobra A → C. ΔH = +50 + (−80) = −30 kJ."
+    },
+    {
+      "id": "enem-2017-124",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O ferro é encontrado na natureza na forma de seus minérios, tais como a hematita (α-Fe₂O₃), a magnetita (Fe₃O₄) e a wustita (FeO). Na siderurgia, o ferro gusa é obtido pela fusão de minérios de ferro em altos fornos em condições adequadas. Uma das etapas nesse processo é a formação de monóxido de carbono. O CO (gasoso) é utilizado para reduzir o FeO (sólido), conforme a equação química:</p><p>FeO (s) + CO (g) → Fe (s) + CO₂ (g)</p><p>Considere as seguintes equações termoquímicas:</p><p>Fe₂O₃ (s) + 3 CO (g) → 2 Fe (s) + 3 CO₂ (g)    ΔrH = −25 kJ/mol de Fe₂O₃<br>3 FeO (s) + CO₂ (g) → Fe₃O₄ (s) + CO (g)    ΔrH = −36 kJ/mol de CO₂<br>2 Fe₃O₄ (s) + CO₂ (g) → 3 Fe₂O₃ (s) + CO (g)    ΔrH = +47 kJ/mol de CO₂</p><p>O valor mais próximo de ΔrH em kJ/mol de FeO, para a reação indicada do FeO (sólido) com o CO (gasoso) é</p>",
+      "alternativas": ["−14", "−17", "−50", "−64", "−100"],
+      "correta": 1,
+      "explicacao": "Somando 3 × (1ª) + 2 × (2ª) + 1 × (3ª), cancelam-se o Fe₂O₃ e o Fe₃O₄ e sobra 6 FeO + 6 CO → 6 Fe + 6 CO₂, com ΔH = 3 × (−25) + 2 × (−36) + 47 = −100 kJ. Isso é para 6 mol de FeO: por mol, −100 ÷ 6 ≈ −17 kJ. Quem para no −100 esqueceu de dividir.",
+      "fonte": "ENEM 2017 · 2º dia · caderno azul · questão 124"
+    },
+    {
+      "id": "av-inverter",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A queima do hidrogênio, 2 H₂(g) + O₂(g) → 2 H₂O(l), tem ΔH = −572 kJ. Qual é o ΔH da decomposição de 1 mol de água líquida, H₂O(l) → H₂(g) + ½ O₂(g)?</p>",
+      "alternativas": ["−572 kJ", "+572 kJ", "−286 kJ", "+286 kJ"],
+      "correta": 3,
+      "explicacao": "Inverte-se (troca o sinal: +572 kJ) e divide-se por 2 (1 mol de água): +286 kJ.",
+      "pontos": 1
+    },
+    {
+      "id": "av-hess-co",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Dados: C(grafite) + O₂ → CO₂, ΔH = −394 kJ; C(grafite) + ½ O₂ → CO, ΔH = −111 kJ. Qual é o ΔH de CO + ½ O₂ → CO₂?</p>",
+      "alternativas": ["−505 kJ", "−283 kJ", "+283 kJ", "−111 kJ"],
+      "correta": 1,
+      "explicacao": "Mantém-se a primeira e inverte-se a segunda (CO → C + ½ O₂, +111 kJ). Somando: CO + ½ O₂ → CO₂, ΔH = −394 + 111 = −283 kJ.",
+      "pontos": 1
+    },
+    {
+      "id": "av-caminho",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma reação pode ir de A até D direto ou passando por B e C. Pela lei de Hess, o ΔH total</p>",
+      "alternativas": ["é maior pelo caminho mais longo", "é o mesmo pelos dois caminhos", "é menor pelo caminho com mais etapas", "só pode ser medido pelo caminho direto"],
+      "correta": 1,
+      "explicacao": "O ΔH depende só do estado inicial (A) e do final (D), não do caminho percorrido.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Enuncie a lei de Hess.</p>",
+      "resposta": "O ΔH de uma reação depende apenas dos estados inicial e final. Se uma reação é a soma de outras, seu ΔH é a soma dos ΔH dessas reações."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que acontece com o ΔH quando se inverte uma equação? E quando se multiplica por 3?</p>",
+      "resposta": "Inverter troca o sinal do ΔH. Multiplicar por 3 multiplica o ΔH por 3."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a lei de Hess é útil para a reação C + ½ O₂ → CO?</p>",
+      "resposta": "Porque não dá para queimar carbono formando só CO e medir o calor. O ΔH sai da combinação de reações fáceis de medir: a queima do carbono e a do CO até CO₂."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Dados X → Y, ΔH = −20 kJ, e Z → Y, ΔH = +15 kJ, calcule o ΔH de X → Z.</p>",
+      "resposta": "Mantém-se a primeira e inverte-se a segunda (Y → Z, −15 kJ). Somando: X → Z, ΔH = −20 + (−15) = −35 kJ."
+    }
+  ]
+}

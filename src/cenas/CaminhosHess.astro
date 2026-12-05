@@ -1,0 +1,31 @@
+---
+// 2ª série, Aula 13: lei de Hess. Do C + O₂ ao CO₂ pelo caminho direto (−394 kJ) ou em duas
+// etapas, passando pelo CO (−111 e −283 kJ). A soma das etapas dá o mesmo ΔH.
+import Cena from '../components/Cena.astro';
+const E = 0.38; // px por kJ
+const YA = 40, YB = YA + 111 * E, YC = YA + 394 * E;
+---
+<Cena nome="hess" viewBox="0 0 600 240" duracao={5600}
+  rotulo="Três níveis de entalpia: no alto, carbono e oxigênio; no meio, monóxido de carbono e meio oxigênio; embaixo, gás carbônico. Uma seta azul desce direto do alto até embaixo: menos 394 quilojoules. Depois, duas setas descem em etapas: menos 111 até o monóxido de carbono e menos 283 até o gás carbônico. A soma das etapas dá os mesmos menos 394."
+  legenda="Pelo caminho direto ou em etapas, a variação de entalpia total é a mesma: lei de Hess.">
+  <path d={`M 50 ${YA} L 360 ${YA}`} class="thin" style="stroke-width:3" />
+  <path d={`M 300 ${YB} L 470 ${YB}`} class="thin" style="stroke-width:3" />
+  <path d={`M 50 ${YC} L 570 ${YC}`} class="thin" style="stroke-width:3" />
+  <text x="50" y={YA - 10} class="txt" font-size="20">C(grafite) + O₂</text>
+  <text x="478" y={YB + 7} class="txt" font-size="20">CO + ½ O₂</text>
+  <text x="570" y={YC + 26} text-anchor="end" class="txt" font-size="20">CO₂</text>
+  <g data-el="seta-d">
+    <path d={`M 130 ${YA + 4} L 130 ${YC - 4} M 122 ${YC - 16} L 130 ${YC - 4} L 138 ${YC - 16}`} stroke="#2e86de" stroke-width="5" fill="none" stroke-linecap="round" />
+    <text x="142" y={(YA + YC) / 2 + 7} font-size="21" font-weight="700" fill="#2e86de">−394</text>
+  </g>
+  <g data-el="seta-1">
+    <path d={`M 330 ${YA + 4} L 330 ${YB - 4} M 322 ${YB - 16} L 330 ${YB - 4} L 338 ${YB - 16}`} stroke="#2e86de" stroke-width="4" fill="none" stroke-linecap="round" />
+    <text x="320" y={(YA + YB) / 2 + 7} text-anchor="end" font-size="20" font-weight="700" fill="#2e86de">−111</text>
+  </g>
+  <g data-el="seta-2">
+    <path d={`M 440 ${YB + 4} L 440 ${YC - 4} M 432 ${YC - 16} L 440 ${YC - 4} L 448 ${YC - 16}`} stroke="#2e86de" stroke-width="4" fill="none" stroke-linecap="round" />
+    <text x="452" y={(YB + YC) / 2 + 7} font-size="20" font-weight="700" fill="#2e86de">−283</text>
+  </g>
+  <circle data-el="bola" cx="0" cy="0" r="9" fill="#ffd75a" stroke="#16324f" stroke-width="2" transform={`translate(440,${YC - 12})`} />
+  <text data-el="soma" x="285" y="150" text-anchor="middle" class="txt-ok" font-size="20">−111 + (−283) = −394 kJ</text>
+</Cena>

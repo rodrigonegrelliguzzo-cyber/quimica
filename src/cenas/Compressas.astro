@@ -1,0 +1,34 @@
+---
+// 2ª série, Aula 9: bolsa de gelo instantâneo × bolsa de calor. Aperta-se, o saquinho de água
+// estoura e o sal se dissolve. Na fria, a energia entra (setas laranja, absorve) e o termômetro
+// desce; na quente, a energia sai (setas azuis, libera) e o termômetro sobe.
+import Cena from '../components/Cena.astro';
+const BOLSAS = [
+  { id: 'f', x: 70, titulo: 'bolsa de gelo', sal: 'NH₄NO₃ + água', res: 'absorve calor', cor: '#e8743b' },
+  { id: 'q', x: 340, titulo: 'bolsa de calor', sal: 'CaCl₂ + água', res: 'libera calor', cor: '#2e86de' },
+];
+---
+<Cena nome="compressas" viewBox="0 0 600 230" duracao={5000}
+  rotulo="Duas bolsas. Na bolsa de gelo, com nitrato de amônio, o saquinho de água estoura, o sal se dissolve, setas laranja de energia entram na bolsa e o termômetro desce: absorve calor. Na bolsa de calor, com cloreto de cálcio, o sal se dissolve, setas azuis de energia saem da bolsa e o termômetro sobe: libera calor."
+  legenda="Bolsa de gelo: a dissolução absorve calor (endotérmica). Bolsa de calor: libera calor (exotérmica).">
+  {BOLSAS.map((b) => (
+    <g>
+      <text x={b.x + 80} y="26" text-anchor="middle" class="txt" font-size="20">{b.titulo}</text>
+      <rect x={b.x} y="44" width="160" height="104" rx="18" fill="#e4f1fb" stroke="#16324f" stroke-width="2.5" />
+      <rect data-el={`${b.id}-agua`} x={b.x + 50} y="62" width="60" height="34" rx="8" fill="#8ec8ee" stroke="#16324f" stroke-width="1.6" opacity="0" />
+      {Array.from({ length: 8 }, (_, i) => (
+        <rect data-el={`${b.id}-c${i}`} x={b.x + 22 + (i % 4) * 32} y={110 + Math.floor(i / 4) * 16} width="12" height="10" rx="2" fill="#ffffff" stroke="#16324f" stroke-width="1.3" opacity="0" />
+      ))}
+      {[0, 1, 2].map((k) => (
+        <g data-el={`${b.id}-s${k}`} data-x={b.x - 6} data-y={68 + k * 28} transform={`translate(${b.x - 6},${68 + k * 28})`}>
+          <path d={b.id === 'f' ? 'M -30 0 L -4 0 M -13 -7 L -3 0 L -13 7' : 'M -4 0 L -30 0 M -21 -7 L -31 0 L -21 7'} stroke={b.cor} stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      ))}
+      <rect x={b.x + 176} y="50" width="12" height="96" rx="6" fill="#ffffff" stroke="#16324f" stroke-width="2" />
+      <circle cx={b.x + 182} cy="152" r="11" fill="#e0483e" stroke="#16324f" stroke-width="2" />
+      <rect data-el={`${b.id}-term`} x={b.x + 179} y={b.id === 'f' ? 122 : 62} width="6" height={b.id === 'f' ? 26 : 86} fill="#e0483e" />
+      <text x={b.x + 80} y="186" text-anchor="middle" class="txt-soft" font-size="19">{b.sal}</text>
+      <text data-el={`${b.id}-res`} x={b.x + 80} y="216" text-anchor="middle" font-size="21" font-weight="700" fill={b.cor}>{b.res}</text>
+    </g>
+  ))}
+</Cena>

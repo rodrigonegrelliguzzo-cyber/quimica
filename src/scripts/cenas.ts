@@ -8,6 +8,7 @@ type Render = (p: number, el: El) => void;
 
 const easeOut = (p: number) => 1 - Math.pow(1 - p, 3);
 const easeIn = (p: number) => p * p * p;
+const easeInOut = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 const cl01 = (v: number) => Math.max(0, Math.min(1, v));
 const seg = (p: number, a: number, b: number) => cl01((p - a) / (b - a));
 
@@ -908,6 +909,108 @@ const CENAS: Record<string, Render> = {
     op(el('r-v1'), 1 - seg(p, 0.1, 0.16));
     op(el('r-v2'), seg(p, 0.38, 0.44));
     op(el('r-conta'), seg(p, 0.44, 0.5));
+  },
+
+  // 2ª série, Aula 9: bolsa de gelo (energia entra, termômetro desce) × bolsa de calor (sai, sobe).
+  compressas(p, el) {
+    const estoura = seg(p, 0.05, 0.1);
+    for (const b of ['f', 'q']) {
+      op(el(`${b}-agua`), 1 - estoura);
+      for (let i = 0; i < 8; i++) op(el(`${b}-c${i}`), 1 - seg(p, 0.1 + i * 0.025, 0.2 + i * 0.025));
+      for (let k = 0; k < 3; k++) {
+        const s = el(`${b}-s${k}`) as SVGElement | null;
+        if (!s) continue;
+        const f = p < 0.45 ? (p * 4 + k / 3) % 1 : 0.5;
+        const dx = (b === 'f' ? 1 : -1) * 14 * (f - 0.5);
+        xf(s, Number(s.dataset.x) + dx, Number(s.dataset.y));
+        op(s, seg(p, 0.1, 0.16) * (p < 0.45 ? 0.35 + 0.65 * Math.sin(Math.PI * f) : 1));
+      }
+      const t = easeOut(seg(p, 0.1, 0.42));
+      const h = b === 'f' ? 56 - 30 * t : 56 + 30 * t;
+      at(el(`${b}-term`), 'y', (148 - h).toFixed(1)); at(el(`${b}-term`), 'height', h.toFixed(1));
+      op(el(`${b}-res`), seg(p, 0.4, 0.46));
+    }
+  },
+
+  // 2ª série, Aula 11: quebra H–H e Cl–Cl (barra laranja), forma 2 H–Cl (barra azul).
+  quebraforma(p, el) {
+    const quebra = easeOut(seg(p, 0.1, 0.22)), forma = easeOut(seg(p, 0.26, 0.4));
+    for (const id of ['h1', 'h2', 'c1', 'c2']) {
+      const g = el(id) as SVGElement | null;
+      if (!g) continue;
+      const [ax, ay] = g.dataset.a!.split(',').map(Number);
+      const [bx, by] = g.dataset.b!.split(',').map(Number);
+      const [cx, cy] = g.dataset.c!.split(',').map(Number);
+      const x = p < 0.26 ? ax + (bx - ax) * quebra : bx + (cx - bx) * forma;
+      const y = p < 0.26 ? ay + (by - ay) * quebra : by + (cy - by) * forma;
+      xf(g, x, y);
+    }
+    op(el('l-hh'), 1 - seg(p, 0.1, 0.14)); op(el('l-cc'), 1 - seg(p, 0.1, 0.14));
+    op(el('l-hc1'), seg(p, 0.38, 0.42)); op(el('l-hc2'), seg(p, 0.38, 0.42));
+    const hq = 54 * quebra, hf = 69 * forma;
+    at(el('b-q'), 'y', (112 - hq).toFixed(1)); at(el('b-q'), 'height', hq.toFixed(1));
+    at(el('b-f'), 'height', hf.toFixed(1));
+    op(el('v-q'), seg(p, 0.18, 0.22)); op(el('v-f'), seg(p, 0.36, 0.4));
+    op(el('t-antes'), 1 - seg(p, 0.1, 0.16)); op(el('t-depois'), seg(p, 0.36, 0.42));
+    op(el('t-dh'), seg(p, 0.42, 0.48));
+  },
+
+  // 2ª série, Aula 12: compostos saem do nível zero até a entalpia de formação.
+  nivelzero(p, el) {
+    ['ch4', 'h2o', 'co2', 'no'].forEach((id, i) => {
+      const n = el(`n-${id}`) as SVGElement | null;
+      if (!n) return;
+      const v = Number(n.dataset.v), x = Number(n.dataset.x);
+      const f = easeOut(seg(p, 0.04 + i * 0.08, 0.18 + i * 0.08));
+      const y = 84 - v * 0.29 * f;
+      xf(n, x, y);
+      at(el(`r-${id}`), 'd', `M ${x} 84 L ${x} ${y.toFixed(1)}`);
+      op(el(`v-${id}`), seg(p, 0.16 + i * 0.08, 0.22 + i * 0.08));
+    });
+  },
+
+  // 2ª série, Aula 13: lei de Hess — a bolinha desce direto e depois em duas etapas.
+  hess(p, el) {
+    const YA = 40, YB = 40 + 111 * 0.38, YC = 40 + 394 * 0.38;
+    op(el('seta-d'), seg(p, 0.04, 0.1));
+    op(el('seta-1'), seg(p, 0.2, 0.25));
+    op(el('seta-2'), seg(p, 0.28, 0.33));
+    op(el('soma'), seg(p, 0.42, 0.48));
+    const b = el('bola');
+    if (p < 0.18) {
+      const f = easeInOut(seg(p, 0.06, 0.16));
+      xf(b, 130, YA + 12 + (YC - YA - 24) * f);
+    } else if (p < 0.28) {
+      const f = easeInOut(seg(p, 0.2, 0.27));
+      xf(b, 330, YA + 12 + (YB - YA - 24) * f);
+    } else {
+      const f = easeInOut(seg(p, 0.29, 0.4));
+      xf(b, 440, YB + 12 + (YC - YB - 24) * f);
+    }
+  },
+
+  // 2ª série, Aula 14: calorímetro de lata — a amostra queima e a água esquenta.
+  calorimetro(p, el) {
+    const f = seg(p, 0.05, 0.42);
+    const queima = p > 0.02 && p < 0.44 ? 1 : 0;
+    const am = el('amostra');
+    at(am, 'rx', (13 - 7 * f).toFixed(1)); at(am, 'ry', (9 - 5 * f).toFixed(1));
+    const s = 0.85 + 0.15 * Math.sin(p * Math.PI * 24);
+    at(el('chama'), 'transform', `translate(248 160) scale(${(s * (1 - 0.4 * f)).toFixed(3)}) translate(-248 -160)`);
+    op(el('chama'), queima);
+    for (let k = 0; k < 3; k++) {
+      const c = el(`calor${k}`) as SVGElement | null;
+      if (!c) continue;
+      const g = (p * 4 + k / 3) % 1;
+      xf(c, 0, -22 * g);
+      op(c, queima * Math.sin(Math.PI * g));
+    }
+    const t = easeOut(f);
+    const y = 72 - 32 * t;
+    at(el('merc'), 'y', y.toFixed(1)); at(el('merc'), 'height', (104 - y).toFixed(1));
+    const temp = el('temp');
+    if (temp) temp.textContent = `${Math.round(22 + 16 * t)} °C`;
+    op(el('formula'), seg(p, 0.42, 0.48));
   },
 };
 

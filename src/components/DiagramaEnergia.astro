@@ -1,0 +1,119 @@
+---
+// Diagrama de energia (entalpia × caminho da reação). O aluno escolhe a reação e vê os níveis de
+// reagentes e produtos, a seta do ΔH (laranja quando absorve, azul quando libera, as cores de
+// sempre) e, com `ativacao`, a energia de ativação em roxo. Com `catalisador`, aparece a chave
+// "com catalisador": o caminho verde tracejado com a lombada mais baixa e o mesmo ΔH.
+// As alturas são esquemáticas (fora de escala), para que os ΔH pequenos também apareçam.
+//
+// <DiagramaEnergia />  ·  <DiagramaEnergia ativacao catalisador inicial={2} />
+interface Exemplo { nome: string; equacao: string; dh: number; nota?: string }
+interface Props { titulo?: string; exemplos?: Exemplo[]; inicial?: number; ativacao?: boolean; catalisador?: boolean }
+const PADRAO: Exemplo[] = [
+  { nome: 'Queima do metano', equacao: 'CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(l)', dh: -890, nota: 'o gás natural do fogão' },
+  { nome: 'Decomposição do calcário', equacao: 'CaCO₃(s) → CaO(s) + CO₂(g)', dh: 178, nota: 'o forno da cal' },
+  { nome: 'Síntese da amônia', equacao: 'N₂(g) + 3 H₂(g) → 2 NH₃(g)', dh: -92, nota: 'a base dos fertilizantes' },
+  { nome: 'Bolsa de gelo instantâneo', equacao: 'NH₄NO₃(s) → NH₄⁺(aq) + NO₃⁻(aq)', dh: 26, nota: 'dissolução do nitrato de amônio' },
+  { nome: 'Evaporação da água', equacao: 'H₂O(l) → H₂O(g)', dh: 44, nota: 'a 25 °C: o suor secando na pele' },
+];
+const { titulo = 'Diagrama de energia', exemplos = PADRAO, inicial = 0, ativacao = false, catalisador = false } = Astro.props;
+---
+<figure class="diagrama-energia" data-diagrama data-exemplos={JSON.stringify(exemplos)} data-inicial={inicial} data-ativacao={ativacao ? '1' : '0'}>
+  <div class="de-cab"><span class="lbl">{titulo}</span><span class="de-dica">Escolha a reação{catalisador ? ' e ligue o catalisador' : ''}.</span></div>
+  <div class="de-botoes" role="group" aria-label="Reação">
+    {exemplos.map((e, i) => <button type="button" data-i={i} aria-pressed={i === inicial ? 'true' : 'false'}>{e.nome}</button>)}
+  </div>
+  <svg class="de-svg" viewBox="0 0 600 300" role="img" aria-label="Diagrama de energia">
+    <path d="M 46 18 L 46 262 L 584 262" class="thin" style="stroke-width:2.5" />
+    <path d="M 38 30 L 46 16 L 54 30" class="thin" style="stroke-width:2.5" />
+    <text x="30" y="150" text-anchor="middle" transform="rotate(-90 30 150)" class="de-eixo">entalpia (H)</text>
+    <text x="580" y="290" text-anchor="end" class="de-eixo">caminho da reação →</text>
+    <path data-p="cat" d="" fill="none" stroke="#2f9e44" stroke-width="3.5" stroke-dasharray="9 7" stroke-linecap="round" />
+    <path data-p="curva" d="" class="ink" style="stroke-width:4" />
+    <path data-p="ref" d="" stroke="#9aa7b4" stroke-width="2" stroke-dasharray="4 5" fill="none" />
+    <g data-p="ea">
+      <path data-p="ea-seta" d="" stroke="#8a4fb3" stroke-width="3" fill="none" />
+      <text data-p="ea-txt" class="de-rot" fill="#8a4fb3">energia de ativação</text>
+    </g>
+    <g data-p="eacat">
+      <path data-p="eacat-seta" d="" stroke="#2f9e44" stroke-width="3" fill="none" />
+      <text data-p="eacat-txt" class="de-rot" fill="#2f9e44">com catalisador</text>
+    </g>
+    <path data-p="dh-seta" d="" stroke-width="4" fill="none" />
+    <text data-p="dh-txt" class="de-rot de-forte"></text>
+    <text data-p="r-txt" class="de-rot" text-anchor="middle">reagentes</text>
+    <text data-p="p-txt" class="de-rot" text-anchor="middle">produtos</text>
+  </svg>
+  {catalisador && (
+    <label class="de-cat"><input type="checkbox" data-cat /> Com catalisador</label>
+  )}
+  <p class="de-eq" data-p="eq"></p>
+  <p class="de-res" data-p="res" aria-live="polite"></p>
+  <figcaption>Alturas esquemáticas, fora de escala. Valores de ΔH aproximados, a 25 °C e 1 atm, para as quantidades em mol escritas na equação.</figcaption>
+</figure>
+<script>
+  type Ex = { nome: string; equacao: string; dh: number; nota?: string };
+  const AZUL = '#2e86de', LARANJA = '#e8743b';
+  document.querySelectorAll<HTMLElement>('[data-diagrama]').forEach((fig) => {
+    const ex: Ex[] = JSON.parse(fig.dataset.exemplos!);
+    const ativacao = fig.dataset.ativacao === '1';
+    let atual = Number(fig.dataset.inicial) || 0;
+    const q = (k: string) => fig.querySelector<SVGElement & HTMLElement>(`[data-p="${k}"]`)!;
+    const cat = fig.querySelector<HTMLInputElement>('[data-cat]');
+    const seta = (x: number, y1: number, y2: number) => {
+      const d = y2 > y1 ? 1 : -1;
+      return `M ${x} ${y1} L ${x} ${y2} M ${x - 7} ${y2 - 11 * d} L ${x} ${y2} L ${x + 7} ${y2 - 11 * d}`;
+    };
+    const desenha = () => {
+      const e = ex[atual];
+      const comCat = !!cat?.checked;
+      // diferença de altura esquemática: cresce com |ΔH|, mas nunca some
+      const dif = 26 + 120 * Math.sqrt(Math.min(1, Math.abs(e.dh) / 900));
+      const base = 150;
+      const yR = e.dh < 0 ? base - dif / 2 : base + dif / 2;
+      const yP = e.dh < 0 ? base + dif / 2 : base - dif / 2;
+      const topo = Math.min(yR, yP) - 62;
+      const topoCat = Math.min(yR, yP) - 22;
+      const curva = (t: number) =>
+        `M 70 ${yR} L 170 ${yR} C 230 ${yR}, 250 ${t}, 300 ${t} C 350 ${t}, 370 ${yP}, 430 ${yP} L 540 ${yP}`;
+      q('curva').setAttribute('d', curva(topo));
+      q('cat').setAttribute('d', comCat ? curva(topoCat) : '');
+      q('ref').setAttribute('d', `M 170 ${yR} L 560 ${yR}`);
+      // ΔH: dos reagentes aos produtos, à direita
+      const cor = e.dh > 0 ? LARANJA : AZUL;
+      const sdh = q('dh-seta');
+      sdh.setAttribute('d', seta(470, yR, yP));
+      sdh.setAttribute('stroke', cor);
+      const tdh = q('dh-txt');
+      tdh.textContent = `ΔH = ${e.dh > 0 ? '+' : '−'}${Math.abs(e.dh).toLocaleString('pt-BR')} kJ`;
+      tdh.setAttribute('x', '480'); tdh.setAttribute('text-anchor', 'start');
+      tdh.setAttribute('y', String((yR + yP) / 2 + 7)); tdh.setAttribute('fill', cor);
+      // energia de ativação: dos reagentes ao topo
+      q('ea').style.display = ativacao ? '' : 'none';
+      q('ea-seta').setAttribute('d', seta(214, yR, topo + 2));
+      const tea = q('ea-txt');
+      tea.setAttribute('x', '206'); tea.setAttribute('y', String(topo - 10)); tea.setAttribute('text-anchor', 'end');
+      q('eacat').style.display = ativacao && comCat ? '' : 'none';
+      q('eacat-seta').setAttribute('d', seta(262, yR, topoCat + 2));
+      const tc = q('eacat-txt');
+      tc.setAttribute('x', '272'); tc.setAttribute('y', String((yR + topoCat) / 2 + 14));
+      const tr = q('r-txt'), tp = q('p-txt');
+      tr.setAttribute('x', '120'); tr.setAttribute('y', String(yR + 26));
+      tp.setAttribute('x', '505'); tp.setAttribute('y', String(yP + (e.dh > 0 ? -12 : 26)));
+      q('eq').textContent = e.equacao + (e.nota ? ` — ${e.nota}` : '');
+      const libera = e.dh < 0;
+      q('res').innerHTML = libera
+        ? `Os produtos ficam <b style="color:${AZUL}">abaixo</b> dos reagentes: a reação <b>libera ${Math.abs(e.dh)} kJ</b>. É <b>exotérmica</b>, ΔH negativo.`
+        : `Os produtos ficam <b style="color:${LARANJA}">acima</b> dos reagentes: a reação <b>absorve ${e.dh} kJ</b>. É <b>endotérmica</b>, ΔH positivo.`;
+      if (comCat) q('res').innerHTML += ' O catalisador baixou a lombada, mas o ΔH continua o mesmo.';
+      fig.querySelector('svg')!.setAttribute('aria-label', `Diagrama de energia: ${e.nome}, ΔH ${e.dh} kJ`);
+    };
+    fig.querySelectorAll<HTMLButtonElement>('.de-botoes button').forEach((b) =>
+      b.addEventListener('click', () => {
+        atual = Number(b.dataset.i);
+        fig.querySelectorAll('.de-botoes button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        desenha();
+      }));
+    cat?.addEventListener('change', desenha);
+    desenha();
+  });
+</script>
