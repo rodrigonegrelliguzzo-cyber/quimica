@@ -1,0 +1,139 @@
+---
+titulo: Sais e neutralização
+numero: 32
+serie: 1-serie
+tema: funcoes-inorganicas
+habilidade: EM13CNT101
+duracao: 50
+resumo: A reação entre ácido e base, a formação dos sais, a fórmula e o nome deles, e os sais do dia a dia.
+gancho: Gesso, mármore, fermento e o adubo do cafezal. O que eles têm em comum com o sal de cozinha?
+proxima:
+  pergunta: Por que as estátuas de mármore das cidades poluídas vão se desmanchando com a chuva?
+  tema: Óxidos
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Neutralizacao from '../../../cenas/Neutralizacao.astro';
+
+<p class="lead">Quando um ácido encontra uma base, um anula o outro — e sobra um sal. Hoje você descobre que "sal" é uma família enorme, e aprende a dar nome a cada membro.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Escrever a reação de neutralização entre um ácido e uma base
+- Montar a fórmula e dar nome a um sal
+- Reconhecer sais do dia a dia e para que servem
+</Caixa>
+
+## O gancho
+
+O **gesso** da parede é sulfato de cálcio. O **mármore** é carbonato de cálcio. O **bicarbonato** do fermento é hidrogenocarbonato de sódio. O adubo que dá potássio ao cafezal costuma ser **cloreto de potássio**.
+
+<Nota>Nenhum deles vai no feijão. Mesmo assim, para a Química, todos são sais. Por quê?</Nota>
+
+## Ácido + base
+
+<Neutralizacao />
+
+<Caixa tipo="definicao">
+Na <mark>**neutralização**</mark>, um ácido reage com uma base e forma sal e água. O H⁺ do ácido se junta ao OH⁻ da base: H⁺ + OH⁻ → H₂O.
+</Caixa>
+
+**HCl + NaOH → NaCl + H₂O**
+
+Os íons que não viram água — Na⁺ e Cl⁻ — ficam na solução. Se a água evaporar, eles se arrumam num cristal: o sal.
+
+<Caixa tipo="definicao">
+Um <mark>**sal**</mark> é um composto iônico formado por um cátion vindo da base (diferente de H⁺) e um ânion vindo do ácido (diferente de OH⁻).
+</Caixa>
+
+Para balancear, conte os H⁺ e os OH⁻: cada H⁺ precisa de um OH⁻.
+
+<div class="tw">
+
+| Ácido | Base | Sal | Água |
+| --- | --- | --- | --- |
+| HCl | NaOH | NaCl | 1 H₂O |
+| H₂SO₄ | 2 NaOH | Na₂SO₄ | 2 H₂O |
+| 2 HCl | Ca(OH)₂ | CaCl₂ | 2 H₂O |
+| H₃PO₄ | 3 KOH | K₃PO₄ | 3 H₂O |
+
+</div>
+
+## O nome dos sais
+
+O nome do sal é: **nome do ânion + de + nome do cátion**. O ânion herda o nome do ácido, trocando a terminação:
+
+<div class="tw">
+
+| Ácido termina em | Ânion termina em | Exemplo |
+| --- | --- | --- |
+| **ídrico** | **eto** | clorídrico → **cloreto** |
+| **ico** | **ato** | sulfúrico → **sulfato**; nítrico → **nitrato**; carbônico → **carbonato** |
+| **oso** | **ito** | sulfuroso → **sulfito**; nitroso → **nitrito** |
+
+</div>
+
+<Nota>Para decorar: "ico" vira "ato", como bico de pato; "oso" vira "ito", como mosquito teimoso; e "ídrico" vira "eto".</Nota>
+
+A fórmula sai cruzando as cargas (Aula 20): Ca²⁺ e CO₃²⁻ → CaCO₃; K⁺ e SO₄²⁻ → K₂SO₄.
+
+<div class="tw">
+
+| Ânion | Carga | Vem do ácido |
+| --- | --- | --- |
+| Cl⁻ (cloreto) | −1 | clorídrico |
+| NO₃⁻ (nitrato) | −1 | nítrico |
+| SO₄²⁻ (sulfato) | −2 | sulfúrico |
+| CO₃²⁻ (carbonato) | −2 | carbônico |
+| PO₄³⁻ (fosfato) | −3 | fosfórico |
+
+</div>
+
+<Revela
+  titulo="Que sal se forma?"
+  dica="O cátion vem da base, o ânion vem do ácido."
+  itens={[
+    { nome: 'HNO₃ + KOH', resposta: 'KNO₃, nitrato de potássio', detalhe: 'Um adubo que dá nitrogênio e potássio.', cor: 'verde' },
+    { nome: 'H₂SO₄ + Ca(OH)₂', resposta: 'CaSO₄, sulfato de cálcio', detalhe: 'O gesso.', cor: 'verde' },
+    { nome: 'H₂CO₃ + 2 NaOH', resposta: 'Na₂CO₃, carbonato de sódio', detalhe: 'A barrilha, usada para fazer vidro.', cor: 'verde' },
+    { nome: 'HCl + NH₄OH', resposta: 'NH₄Cl, cloreto de amônio', detalhe: 'O cátion amônio faz o papel de um metal.', cor: 'verde' },
+  ]}
+/>
+
+<Quiz aula="1-serie/aula-32" id="praticar-sulfato" />
+
+## No seu dia a dia
+
+<div class="tw">
+
+| Sal | Fórmula | Uso |
+| --- | --- | --- |
+| cloreto de sódio | NaCl | tempero, soro, conservação de alimentos |
+| bicarbonato de sódio | NaHCO₃ | fermento, antiácido |
+| carbonato de cálcio | CaCO₃ | mármore, calcário, calagem |
+| sulfato de cálcio | CaSO₄ | gesso |
+| cloreto de potássio | KCl | adubo |
+| fluoreto de sódio | NaF | pasta de dente |
+| sulfato de alumínio | Al₂(SO₄)₃ | tratamento de água: junta a sujeira em flocos |
+| hipoclorito de sódio | NaClO | água sanitária |
+
+</div>
+
+<Caixa tipo="cuidado" rotulo="Sal não é sempre neutro">
+Nem todo sal deixa a água com pH 7. O bicarbonato deixa a água levemente básica (pH perto de 8,3), e é por isso que serve de antiácido. Como isso acontece é assunto da 2ª série.
+</Caixa>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="O que gesso, mármore, fermento e adubo têm em comum?">
+Todos são compostos iônicos formados por um cátion que poderia vir de uma base e um ânion que poderia vir de um ácido: Ca²⁺ com SO₄²⁻ (gesso), Ca²⁺ com CO₃²⁻ (mármore), Na⁺ com HCO₃⁻ (bicarbonato), K⁺ com Cl⁻ (adubo).
+
+Todos são **sais**, parentes do sal de cozinha. O sabor salgado é só de alguns deles.
+</Caixa>
+
+<Verificacao aula="1-serie/aula-32" />
+
+<Quiz aula="1-serie/aula-32" id="enem-2013-69" rotulo="Agora uma do ENEM" />

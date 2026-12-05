@@ -1,0 +1,95 @@
+{
+  "aula": "1-serie/aula-31",
+  "titulo": "Escala de pH",
+  "questoes": [
+    {
+      "id": "praticar-dez",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>O vinagre tem pH perto de 3 e o café, perto de 5. Comparado ao café, o vinagre é</p>",
+      "alternativas": ["2 vezes mais ácido.", "10 vezes mais ácido.", "100 vezes mais ácido.", "menos ácido, porque o número é menor."],
+      "correta": 2,
+      "explicacao": "Cada unidade de pH a menos é 10 vezes mais ácido. De 5 para 3 são duas unidades: 10 × 10 = 100 vezes."
+    },
+    {
+      "id": "enem-2020-103",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O dióxido de carbono passa para o estado sólido (gelo seco) a –78 °C e retorna ao estado gasoso à temperatura ambiente. O gás é facilmente solubilizado em água, capaz de absorver radiação infravermelha da superfície da terra e não conduz eletricidade. Ele é utilizado como matéria-prima para a fotossíntese até o limite de saturação. Após a fixação pelos organismos autotróficos, o gás retorna ao meio ambiente pela respiração aeróbica, fermentação, decomposição ou por resíduos industriais, queima de combustíveis fósseis e queimadas. Apesar da sua importância ecológica, seu excesso causa perturbações no equilíbrio ambiental.</p><p>Considerando as propriedades descritas, o aumento atmosférico da substância afetará os organismos aquáticos em razão da</p>",
+      "alternativas": [
+        "redução do potencial hidrogeniônico da água.",
+        "restrição da aerobiose pelo excesso de poluentes.",
+        "diminuição da emissão de oxigênio pelos autótrofos.",
+        "limitação de transferência de energia entre os seres vivos.",
+        "retração dos oceanos pelo congelamento do gás nos polos."
+      ],
+      "correta": 0,
+      "explicacao": "\"Potencial hidrogeniônico\" é o nome por extenso do pH. O CO₂ se dissolve facilmente na água e forma ácido carbônico (CO₂ + H₂O → H₂CO₃), que libera H⁺: a água fica mais ácida e o pH diminui. Conchas e corais, feitos de carbonato de cálcio, sofrem com isso.",
+      "fonte": "ENEM 2020 · 2º dia · caderno azul · questão 103"
+    },
+    {
+      "id": "enem-2010-85",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Decisão de asfaltamento da rodovia MG-010, acompanha da introdução de espécies exóticas, e a prática de incêndios criminosos, ameaçam o sofisticado ecossistema do campo rupestre da reserva da Serra do Espinhaço. As plantas nativas desta região, altamente adaptadas a uma alta concentração de alumínio, que inibe o crescimento das raízes e dificultam a absorção de nutrientes e água, estão sendo substituídas por espécies invasoras que não teriam naturalmente adaptação para este ambiente, no entanto elas estão dominando as margens da rodovia, equivocadamente chamada de \"estrada ecológica\". Possivelmente a entrada de espécies de plantas exóticas neste ambiente foi provocada pelo uso, neste empreendimento, de um tipo de asfalto (cimento-solo), que possui uma mistura rica em cálcio, que causou modificações químicas aos solos adjacentes à rodovia MG-010.</p><p><i>Scientific American</i>. Brasil. Ano 7, nº 79. 2008 (adaptado).</p><p>Essa afirmação baseia-se no uso de cimento-solo, mistura rica em cálcio que</p>",
+      "alternativas": [
+        "inibe a toxicidade do alumínio, elevando o pH dessas áreas.",
+        "inibe a toxicidade do alumínio, reduzindo o pH dessas áreas.",
+        "aumenta a toxicidade do alumínio, elevando o pH dessas áreas.",
+        "aumenta a toxicidade do alumínio, reduzindo o pH dessas áreas.",
+        "neutraliza a toxicidade do alumínio, reduzindo o pH dessas áreas."
+      ],
+      "correta": 0,
+      "explicacao": "A mistura rica em cálcio tem caráter básico: eleva o pH do solo. Com menos acidez, o alumínio sai da solução como hidróxido e deixa de ser tóxico — e plantas que não toleravam o solo ácido conseguem crescer ali.",
+      "fonte": "ENEM 2010 · 1º dia · caderno azul · questão 85"
+    },
+    {
+      "id": "av-fenol",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Algumas gotas de fenolftaleína são adicionadas a três copos: vinagre, água pura e água com soda cáustica. Fica rosa apenas</p>",
+      "alternativas": ["o vinagre.", "a água pura.", "a água com soda cáustica.", "o vinagre e a água pura."],
+      "correta": 2,
+      "explicacao": "A fenolftaleína é incolor em meio ácido e neutro e fica rosa em meio básico, acima de pH 8,2. Só a soda cáustica é básica.",
+      "pontos": 1
+    },
+    {
+      "id": "av-sangue",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O pH do sangue humano fica entre 7,35 e 7,45. Isso significa que o sangue é</p>",
+      "alternativas": ["fortemente ácido.", "levemente ácido.", "neutro.", "levemente básico."],
+      "correta": 3,
+      "explicacao": "Valores um pouco acima de 7 indicam solução levemente básica.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Classifique como ácida, neutra ou básica: pH 2; pH 7; pH 12.</p>",
+      "resposta": "Ácida; neutra; básica."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que é um indicador ácido-base? Dê dois exemplos.</p>",
+      "resposta": "Uma substância que muda de cor conforme o pH. Exemplos: fenolftaleína, tornassol, repolho roxo."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Uma solução de pH 4 é quantas vezes mais ácida que uma de pH 6?</p>",
+      "resposta": "100 vezes (duas unidades: 10 × 10)."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a chuva, mesmo sem poluição, é levemente ácida?</p>",
+      "resposta": "Porque o gás carbônico do ar se dissolve na água e forma ácido carbônico, deixando o pH perto de 5,6."
+    }
+  ]
+}

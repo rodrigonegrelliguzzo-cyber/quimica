@@ -1,0 +1,94 @@
+{
+  "aula": "1-serie/aula-30",
+  "titulo": "Bases",
+  "questoes": [
+    {
+      "id": "praticar-formula",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>O bário é um metal do grupo 2. A fórmula do hidróxido de bário é</p>",
+      "alternativas": ["BaOH", "Ba(OH)₂", "Ba₂OH", "Ba(OH)₃"],
+      "correta": 1,
+      "explicacao": "O bário forma Ba²⁺. Para zerar as cargas, são precisos dois OH⁻: Ba(OH)₂."
+    },
+    {
+      "id": "enem-2018-121",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O manejo adequado do solo possibilita a manutenção de sua fertilidade à medida que as trocas de nutrientes entre matéria orgânica, água, solo e o ar são mantidas para garantir a produção. Algumas espécies iônicas de alumínio são tóxicas, não só para a planta, mas para muitos organismos como as bactérias responsáveis pelas transformações no ciclo do nitrogênio. O alumínio danifica as membranas das células das raízes e restringe a expansão de suas paredes, com isso, a planta não cresce adequadamente. Para promover benefícios para a produção agrícola, é recomendada a remediação do solo utilizando calcário (CaCO₃).</p><p>BRADY, N. C.; WEIL, R. R. <b>Elementos da natureza e propriedades dos solos</b>. Porto Alegre: Bookman, 2013 (adaptado).</p><p>Essa remediação promove no solo o(a)</p>",
+      "alternativas": [
+        "diminuição do pH, deixando-o fértil.",
+        "solubilização do alumínio, ocorrendo sua lixiviação pela chuva.",
+        "interação do íon cálcio com o íon alumínio, produzindo uma liga metálica.",
+        "reação do carbonato de cálcio com os íons alumínio, formando alumínio metálico.",
+        "aumento da sua alcalinidade, tornando os íons alumínio menos disponíveis."
+      ],
+      "correta": 4,
+      "explicacao": "No solo, o carbonato de cálcio libera OH⁻ e diminui a acidez: o solo fica mais alcalino (básico). Os íons Al³⁺ encontram esses OH⁻ e formam Al(OH)₃, um hidróxido quase insolúvel — preso no sólido, o alumínio não entra na raiz. Liga metálica e alumínio metálico não se formam no solo.",
+      "fonte": "ENEM 2018 · 2º dia · caderno azul · questão 121"
+    },
+    {
+      "id": "av-arrhenius",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Na água, o hidróxido de sódio (NaOH)</p>",
+      "alternativas": [
+        "se ioniza, criando íons H⁺ e O²⁻.",
+        "se dissocia, separando os íons Na⁺ e OH⁻ que já existiam.",
+        "não forma íons, porque é molecular.",
+        "libera H⁺ como único cátion."
+      ],
+      "correta": 1,
+      "explicacao": "O NaOH é iônico: na água, os íons Na⁺ e OH⁻ se separam (dissociação). Liberar OH⁻ é o que define uma base de Arrhenius.",
+      "pontos": 1
+    },
+    {
+      "id": "av-ferro",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O nome do Fe(OH)₃ é</p>",
+      "alternativas": ["hidróxido de ferro(II)", "hidróxido de ferro(III)", "hidróxido ferroso", "óxido de ferro"],
+      "correta": 1,
+      "explicacao": "Três OH⁻ equilibram um Fe³⁺: hidróxido de ferro(III), ou férrico. O ferroso é o Fe(OH)₂.",
+      "pontos": 1
+    },
+    {
+      "id": "av-forca",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual das bases abaixo é muito solúvel em água e forte?</p>",
+      "alternativas": ["Mg(OH)₂", "Al(OH)₃", "KOH", "Fe(OH)₃"],
+      "correta": 2,
+      "explicacao": "Hidróxidos dos metais do grupo 1, como o KOH, dissolvem muito e liberam muito OH⁻: são fortes. Os outros são pouco solúveis e fracos.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual íon caracteriza uma base de Arrhenius? Escreva a dissociação do KOH.</p>",
+      "resposta": "O íon hidróxido, OH⁻. KOH → K⁺ + OH⁻."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Escreva a fórmula do hidróxido de alumínio e do hidróxido de cálcio.</p>",
+      "resposta": "Al(OH)₃ e Ca(OH)₂."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre ionização e dissociação?</p>",
+      "resposta": "Na ionização, uma substância molecular forma íons ao reagir com a água (ácidos). Na dissociação, um composto iônico só separa os íons que já tinha (hidróxidos)."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que o leite de magnésia pode ser tomado e a soda cáustica não?</p>",
+      "resposta": "O hidróxido de magnésio quase não dissolve e solta pouco OH⁻ de cada vez. O hidróxido de sódio dissolve muito e libera muito OH⁻ de uma vez, atacando os tecidos."
+    }
+  ]
+}

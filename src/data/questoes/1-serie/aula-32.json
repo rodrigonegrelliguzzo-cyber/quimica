@@ -1,0 +1,83 @@
+{
+  "aula": "1-serie/aula-32",
+  "titulo": "Sais e neutralização",
+  "questoes": [
+    {
+      "id": "praticar-sulfato",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Na neutralização total do ácido sulfúrico (H₂SO₄) pelo hidróxido de potássio (KOH), o sal formado é</p>",
+      "alternativas": ["KSO₄, sulfito de potássio.", "K₂SO₄, sulfato de potássio.", "K₂S, sulfeto de potássio.", "KHSO₄, sulfato de hidrogênio."],
+      "correta": 1,
+      "explicacao": "O ácido sulfúrico dá o ânion sulfato, SO₄²⁻ (ico → ato). Com K⁺, são precisos dois potássios: K₂SO₄. Equação: H₂SO₄ + 2 KOH → K₂SO₄ + 2 H₂O."
+    },
+    {
+      "id": "enem-2013-69",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>A formação frequente de grandes volumes de pirita (FeS₂) em uma variedade de depósitos minerais favorece a formação de soluções ácidas ferruginosas, conhecidas como \"drenagem ácida de minas\". Esse fenômeno tem sido bastante pesquisado pelos cientistas e representa uma grande preocupação entre os impactos da mineração no ambiente. Em contato com oxigênio, a 25 °C, a pirita sofre reação, de acordo com a equação química:</p><p>4 FeS₂(s) + 15 O₂(g) + 2 H₂O(l) → 2 Fe₂(SO₄)₃(aq) + 2 H₂SO₄(aq)</p><p>FIGUEIREDO, B. R. <b>Minérios e ambiente</b>. Campinas: Unicamp, 2000.</p><p>Para corrigir os problemas ambientais causados por essa drenagem, a substância mais recomendada a ser adicionada ao meio é o</p>",
+      "alternativas": ["sulfeto de sódio.", "cloreto de amônio.", "dióxido de enxofre.", "dióxido de carbono.", "carbonato de cálcio."],
+      "correta": 4,
+      "explicacao": "O problema é o ácido sulfúrico formado. É preciso algo que neutralize ácido, barato e sem efeito tóxico: o carbonato de cálcio (calcário). Ele reage com o ácido e forma sulfato de cálcio, água e gás carbônico: CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂. Dióxido de enxofre e dióxido de carbono deixariam a água ainda mais ácida (Aula 33).",
+      "fonte": "ENEM 2013 · 1º dia · caderno azul · questão 69"
+    },
+    {
+      "id": "av-nome",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O nome correto do sal KNO₂ é</p>",
+      "alternativas": ["nitrato de potássio.", "nitrito de potássio.", "nitreto de potássio.", "nitroso de potássio."],
+      "correta": 1,
+      "explicacao": "NO₂⁻ vem do ácido nitroso (HNO₂): oso → ito, nitrito. O nitrato é o NO₃⁻, do ácido nítrico.",
+      "pontos": 1
+    },
+    {
+      "id": "av-neutraliza",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Na reação 2 HCl + Ca(OH)₂ → CaCl₂ + 2 H₂O, o sal formado e o nome dele são</p>",
+      "alternativas": ["H₂O, óxido de hidrogênio.", "CaCl₂, cloreto de cálcio.", "Ca(OH)₂, hidróxido de cálcio.", "HCl, cloreto de hidrogênio."],
+      "correta": 1,
+      "explicacao": "O sal reúne o cátion da base (Ca²⁺) e o ânion do ácido (Cl⁻): CaCl₂, cloreto de cálcio.",
+      "pontos": 1
+    },
+    {
+      "id": "av-fosfato",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O fosfato de cálcio, um dos componentes dos ossos, é formado por Ca²⁺ e PO₄³⁻. A fórmula dele é</p>",
+      "alternativas": ["CaPO₄", "Ca₂(PO₄)₃", "Ca₃(PO₄)₂", "Ca₃PO₄"],
+      "correta": 2,
+      "explicacao": "Cruzando as cargas: três Ca²⁺ (+6) para dois PO₄³⁻ (−6). Ca₃(PO₄)₂.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Escreva a equação da neutralização do ácido nítrico (HNO₃) pelo hidróxido de sódio (NaOH) e dê o nome do sal.</p>",
+      "resposta": "HNO₃ + NaOH → NaNO₃ + H₂O. Nitrato de sódio."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que acontece, no nível dos íons, numa neutralização?</p>",
+      "resposta": "O H⁺ do ácido se junta ao OH⁻ da base e forma água. O cátion da base e o ânion do ácido ficam na solução: são o sal."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Dê o nome de CaCO₃, Na₂SO₄ e KCl.</p>",
+      "resposta": "Carbonato de cálcio, sulfato de sódio e cloreto de potássio."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Cite dois sais do dia a dia e para que servem.</p>",
+      "resposta": "Exemplos: cloreto de sódio (tempero), bicarbonato de sódio (fermento e antiácido), sulfato de cálcio (gesso), fluoreto de sódio (pasta de dente)."
+    }
+  ]
+}

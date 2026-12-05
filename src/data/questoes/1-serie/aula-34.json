@@ -1,0 +1,98 @@
+{
+  "aula": "1-serie/aula-34",
+  "titulo": "Inorgânicos do dia a dia",
+  "questoes": [
+    {
+      "id": "praticar-risco",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>O cloro é colocado na água tratada que chega às casas e também é usado, muito mais concentrado, em piscinas. O risco do cloro para a saúde depende</p>",
+      "alternativas": [
+        "só da substância: cloro é sempre perigoso.",
+        "da toxicidade e da exposição: quanto, por quanto tempo e por qual caminho ele chega ao corpo.",
+        "só da cor do produto.",
+        "de nada: produtos vendidos no mercado não têm risco."
+      ],
+      "correta": 1,
+      "explicacao": "Risco combina toxicidade e exposição. Na água tratada, a dose é pequena e segura; respirar o gás concentrado é perigoso."
+    },
+    {
+      "id": "enem-2022-124",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Durante o ano de 2020, impulsionado pela necessidade de respostas rápidas e eficientes para desinfectar ambientes de possíveis contaminações com o SARS-CoV-2, causador da covid-19, diversas alternativas foram buscadas para os procedimentos de descontaminação de materiais e ambientes. Entre elas, o uso de ozônio em meio aquoso como agente sanitizante para pulverização em humanos e equipamentos de proteção em câmaras ou túneis, higienização de automóveis e de ambientes fechados e descontaminação de trajes. No entanto, pouca atenção foi dada à toxicidade do ozônio, à formação de subprodutos, ao nível de concentração segura e às precauções necessárias.</p><p>LIMA, M. J. A.; FELIX, E. P.; CARDOSO, A. A. Aplicações e implicações do ozônio na indústria, ambiente e saúde. <b>Química Nova</b>, n. 9, 2021 (adaptado).</p><p>O grande risco envolvido no emprego indiscriminado dessa substância deve-se à sua ação química como</p>",
+      "alternativas": ["catalisador.", "oxidante.", "redutor.", "ácido.", "base."],
+      "correta": 1,
+      "explicacao": "O ozônio (O₃) é um oxidante forte: arranca elétrons de outras substâncias (Aula 28). É isso que destrói vírus e bactérias — e também as células do nariz, dos olhos e dos pulmões de quem o respira. A mesma propriedade que desinfeta é a que fere: o risco está na exposição.",
+      "fonte": "ENEM 2022 · 2º dia · caderno azul · questão 124"
+    },
+    {
+      "id": "av-mistura",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma pessoa misturou água sanitária com um limpador ácido para \"limpar melhor\" o banheiro e sentiu forte irritação na garganta. O que aconteceu?</p>",
+      "alternativas": [
+        "Os dois produtos se neutralizaram e formaram só água.",
+        "O hipoclorito reagiu com o ácido e liberou gás cloro, tóxico.",
+        "A água sanitária evaporou mais rápido.",
+        "Formou-se um sal inofensivo com cheiro forte."
+      ],
+      "correta": 1,
+      "explicacao": "Hipoclorito em meio ácido libera gás cloro, que ataca as vias respiratórias. Por isso o rótulo proíbe misturar.",
+      "pontos": 1
+    },
+    {
+      "id": "av-pilha",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O destino correto de pilhas e baterias usadas é</p>",
+      "alternativas": ["o lixo orgânico.", "o vaso sanitário.", "um ponto de coleta, porque contêm metais tóxicos.", "a reciclagem de plástico."],
+      "correta": 2,
+      "explicacao": "Pilhas e baterias podem conter metais tóxicos, como chumbo e cádmio, e devem ir para pontos de coleta.",
+      "pontos": 1
+    },
+    {
+      "id": "av-cal",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O saco de cal virgem traz o aviso \"corrosivo: evite contato com a pele e os olhos\". Isso acontece porque a cal virgem (CaO)</p>",
+      "alternativas": [
+        "é um óxido ácido que forma ácido com a umidade da pele.",
+        "é um óxido básico que reage com a água da pele, esquenta e forma hidróxido de cálcio.",
+        "é um óxido neutro e tóxico.",
+        "é um sal que absorve calor."
+      ],
+      "correta": 1,
+      "explicacao": "CaO + H₂O → Ca(OH)₂ libera calor e forma uma base: a pele sofre com o calor e com a base.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Explique a frase \"a dose faz o veneno\" com um exemplo.</p>",
+      "resposta": "Qualquer substância pode fazer mal dependendo da quantidade. Exemplo: o sal é necessário ao corpo, mas em excesso aumenta a pressão."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que não se deve guardar produto de limpeza em garrafa de refrigerante?</p>",
+      "resposta": "Porque alguém, principalmente uma criança, pode beber achando que é bebida. O produto deve ficar na embalagem original, com o rótulo."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Cite dois resíduos que não devem ir para o lixo comum e para onde devem ir.</p>",
+      "resposta": "Exemplos: pilhas e baterias (pontos de coleta), lâmpadas fluorescentes (pontos de coleta), remédios vencidos (farmácias com coleta), óleo de cozinha (ponto de coleta)."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Classifique, como ácido, base, sal ou óxido: hipoclorito de sódio, ácido muriático, soda cáustica e cal virgem.</p>",
+      "resposta": "Sal, ácido, base e óxido."
+    }
+  ]
+}

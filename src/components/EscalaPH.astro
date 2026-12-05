@@ -1,0 +1,120 @@
+---
+// Escala de pH interativa: o aluno toca numa substância (ou arrasta o controle) e vê o pH, se é ácida,
+// neutra ou básica, e a cor de três indicadores — fenolftaleína, tornassol e repolho roxo.
+// Valores típicos e aproximados, a 25 °C.
+interface Item { nome: string; ph: number; faixa?: string; nota?: string }
+interface Props { titulo?: string; itens?: Item[] }
+const PADRAO: Item[] = [
+  { nome: 'Suco gástrico', ph: 2, faixa: '1 a 3', nota: 'O ácido clorídrico do estômago.' },
+  { nome: 'Suco de limão', ph: 2.3, faixa: 'cerca de 2', nota: 'Ácido cítrico.' },
+  { nome: 'Refrigerante de cola', ph: 2.5, faixa: 'cerca de 2,5', nota: 'Ácido fosfórico e gás carbônico.' },
+  { nome: 'Vinagre', ph: 3, faixa: 'cerca de 3', nota: 'Ácido acético.' },
+  { nome: 'Café', ph: 5, faixa: 'cerca de 5' },
+  { nome: 'Chuva sem poluição', ph: 5.6, faixa: 'cerca de 5,6', nota: 'O gás carbônico do ar deixa a chuva levemente ácida.' },
+  { nome: 'Leite', ph: 6.6, faixa: 'cerca de 6,6' },
+  { nome: 'Água pura', ph: 7, faixa: '7', nota: 'Neutra, a 25 °C.' },
+  { nome: 'Sangue', ph: 7.4, faixa: '7,35 a 7,45', nota: 'O corpo mantém essa faixa estreita.' },
+  { nome: 'Água do mar', ph: 8.1, faixa: 'cerca de 8,1' },
+  { nome: 'Bicarbonato na água', ph: 8.3, faixa: 'cerca de 8,3' },
+  { nome: 'Leite de magnésia', ph: 10.5, faixa: 'cerca de 10,5', nota: 'Hidróxido de magnésio, um antiácido.' },
+  { nome: 'Amoníaco de limpeza', ph: 11.5, faixa: 'cerca de 11,5' },
+  { nome: 'Água sanitária', ph: 12.5, faixa: '11 a 13', nota: 'Corrosiva: use luvas.' },
+  { nome: 'Soda cáustica (solução)', ph: 14, faixa: 'até 14', nota: 'Muito corrosiva.' },
+];
+const { titulo = 'Escala de pH', itens = PADRAO } = Astro.props;
+const fmt = (n: number) => String(n).replace('.', ',');
+// Cor da bolinha de cada substância: a mesma régua de cores da barra.
+const PARADAS: [number, number[]][] = [
+  [0, [215, 38, 61]], [2, [244, 96, 54]], [4, [247, 179, 43]], [6, [232, 227, 55]], [7, [123, 201, 80]],
+  [8, [60, 180, 165]], [10, [46, 134, 222]], [12, [95, 75, 182]], [14, [106, 44, 145]],
+];
+const corPH = (ph: number) => {
+  for (let i = 1; i < PARADAS.length; i++) {
+    const [p1, c1] = PARADAS[i - 1], [p2, c2] = PARADAS[i];
+    if (ph <= p2) {
+      const t = (ph - p1) / (p2 - p1);
+      return `rgb(${c1.map((v, k) => Math.round(v + (c2[k] - v) * t)).join(',')})`;
+    }
+  }
+  return 'rgb(106,44,145)';
+};
+---
+<figure class="escala-ph" data-escala-ph>
+  <div class="eph-cab"><span class="lbl">{titulo}</span><span class="eph-dica">Toque numa substância ou arraste o controle.</span></div>
+  <div class="eph-barra-wrap">
+    <div class="eph-barra" aria-hidden="true">
+      <span class="eph-ponteiro" style="left: 50%"></span>
+    </div>
+    <div class="eph-numeros" aria-hidden="true">{Array.from({ length: 15 }, (_, i) => <span>{i}</span>)}</div>
+    <div class="eph-zonas" aria-hidden="true"><span>ácido</span><span>neutro</span><span>básico</span></div>
+    <label class="eph-slider">
+      <span class="sr-only">pH</span>
+      <input type="range" min="0" max="14" step="0.1" value="7" />
+    </label>
+  </div>
+  <div class="eph-info" aria-live="polite">
+    <p class="eph-titulo"><span class="eph-nome">Água pura</span> · pH <b class="eph-valor">7</b> · <span class="eph-classe">neutro</span></p>
+    <p class="eph-nota"></p>
+    <div class="eph-ind">
+      <div><span class="eph-tubo" data-ind="fenol"></span><small>fenolftaleína</small><b data-cor="fenol"></b></div>
+      <div><span class="eph-tubo" data-ind="torn"></span><small>tornassol</small><b data-cor="torn"></b></div>
+      <div><span class="eph-tubo" data-ind="repolho"></span><small>repolho roxo</small><b data-cor="repolho"></b></div>
+    </div>
+  </div>
+  <div class="eph-lista" role="group" aria-label="Substâncias">
+    {itens.map((it) => (
+      <button type="button" data-ph={it.ph} data-nome={it.nome} data-faixa={it.faixa ?? fmt(it.ph)} data-nota={it.nota ?? ''}>
+        <span class="eph-bola" style={`background:${corPH(it.ph)}`}></span>{it.nome}
+      </button>
+    ))}
+  </div>
+  <figcaption>Valores típicos e aproximados, a 25 °C. Cores dos indicadores aproximadas.</figcaption>
+</figure>
+<script>
+  const fmt = (n: number) => (Math.round(n * 10) / 10).toString().replace('.', ',');
+  const fenol = (ph: number) => (ph < 8.2 ? ['transparent', 'incolor'] : ['#ff4fa3', 'rosa']);
+  const torn = (ph: number) => (ph < 4.5 ? ['#d93b3b', 'vermelho'] : ph <= 8.3 ? ['#8a4fb3', 'roxo'] : ['#2f6fd6', 'azul']);
+  const repolho = (ph: number) => {
+    const t: [number, string, string][] = [
+      [2.5, '#d1263b', 'vermelho'], [4.5, '#e0508a', 'rosa'], [6.5, '#8e3fa6', 'roxo'], [7.5, '#6a4fbf', 'violeta'],
+      [8.5, '#3f6fd1', 'azul'], [10.5, '#2fa39a', 'verde-azulado'], [12.5, '#4cae4c', 'verde'], [99, '#e3c83b', 'amarelo'],
+    ];
+    const c = t.find(([lim]) => ph <= lim)!;
+    return [c[1], c[2]];
+  };
+  document.querySelectorAll<HTMLElement>('[data-escala-ph]').forEach((fig) => {
+    const ponteiro = fig.querySelector<HTMLElement>('.eph-ponteiro')!;
+    const slider = fig.querySelector<HTMLInputElement>('input[type=range]')!;
+    const nome = fig.querySelector<HTMLElement>('.eph-nome')!;
+    const valor = fig.querySelector<HTMLElement>('.eph-valor')!;
+    const classe = fig.querySelector<HTMLElement>('.eph-classe')!;
+    const nota = fig.querySelector<HTMLElement>('.eph-nota')!;
+    const mostra = (ph: number, n?: string, faixa?: string, txt?: string) => {
+      ponteiro.style.left = `${(ph / 14) * 100}%`;
+      nome.textContent = n ?? 'pH escolhido';
+      valor.textContent = faixa ?? fmt(ph);
+      const cl = ph < 6.95 ? 'ácido' : ph > 7.05 ? 'básico' : 'neutro';
+      classe.textContent = cl;
+      classe.dataset.classe = cl;
+      nota.textContent = txt ?? '';
+      for (const [k, f] of [['fenol', fenol], ['torn', torn], ['repolho', repolho]] as const) {
+        const [cor, nomeCor] = f(ph);
+        fig.querySelector<HTMLElement>(`[data-ind="${k}"]`)!.style.setProperty('--cor', cor);
+        fig.querySelector<HTMLElement>(`[data-cor="${k}"]`)!.textContent = nomeCor;
+      }
+    };
+    fig.querySelectorAll<HTMLButtonElement>('.eph-lista button').forEach((b) =>
+      b.addEventListener('click', () => {
+        const ph = Number(b.dataset.ph);
+        slider.value = String(ph);
+        fig.querySelectorAll('.eph-lista button').forEach((x) => x.removeAttribute('aria-pressed'));
+        b.setAttribute('aria-pressed', 'true');
+        mostra(ph, b.dataset.nome, b.dataset.faixa, b.dataset.nota);
+      }));
+    slider.addEventListener('input', () => {
+      fig.querySelectorAll('.eph-lista button').forEach((x) => x.removeAttribute('aria-pressed'));
+      mostra(Number(slider.value));
+    });
+    mostra(7, 'Água pura', '7', 'Neutra, a 25 °C.');
+  });
+</script>

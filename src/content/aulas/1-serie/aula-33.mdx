@@ -1,0 +1,127 @@
+---
+titulo: Óxidos
+numero: 33
+serie: 1-serie
+tema: funcoes-inorganicas
+habilidade: EM13CNT101
+duracao: 50
+resumo: Óxidos básicos, ácidos e neutros, como reagem com a água, seus nomes, a chuva ácida e a acidificação dos oceanos.
+gancho: Por que as estátuas de mármore das cidades poluídas vão se desmanchando com a chuva?
+proxima:
+  pergunta: O rótulo da água sanitária proíbe misturá-la com outros produtos de limpeza. Por quê?
+  tema: Inorgânicos do dia a dia
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import ChuvaAcida from '../../../cenas/ChuvaAcida.astro';
+
+<p class="lead">Ferrugem, cal, gás carbônico, a fumaça da chaminé: tudo óxido. Hoje você descobre que eles são os pais dos ácidos e das bases — e o que acontece quando chovem.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Reconhecer um óxido e classificá-lo como básico, ácido ou neutro
+- Escrever a reação de um óxido com a água e dar nome aos óxidos
+- Explicar a chuva ácida e a acidificação dos oceanos
+</Caixa>
+
+## O gancho
+
+Em cidades com muita fumaça de fábrica e de motor, estátuas e fachadas de mármore perdem os detalhes: narizes, dedos e letras vão se apagando com os anos.
+
+<Nota>O mármore aguenta séculos de sol. O que a chuva da cidade tem de diferente da chuva do mato?</Nota>
+
+## O que é um óxido
+
+<Caixa tipo="definicao">
+Um <mark>**óxido**</mark> é um composto formado por dois elementos, em que um deles é o oxigênio, o mais eletronegativo dos dois.
+</Caixa>
+
+CaO, Fe₂O₃, CO₂, SO₂ e H₂O são óxidos. O flúor é a exceção: é mais eletronegativo que o oxigênio, e o OF₂ não conta.
+
+## Básicos, ácidos e neutros
+
+<div class="tw">
+
+| Tipo | Quem forma | Com água, forma | Exemplo |
+| --- | --- | --- | --- |
+| <mark class="azul">**óxido básico**</mark> | metal (iônico) | base | CaO + H₂O → Ca(OH)₂ |
+| <mark class="rosa">**óxido ácido**</mark> | ametal (molecular) | ácido | CO₂ + H₂O → H₂CO₃ |
+| <mark class="verde">**óxido neutro**</mark> | poucos ametais | nada | CO, NO, N₂O |
+
+</div>
+
+Mais óxidos ácidos com água: SO₂ + H₂O → H₂SO₃ e SO₃ + H₂O → H₂SO₄. Os óxidos básicos reagem com ácidos, e os ácidos, com bases — em ambos os casos, forma-se sal e água.
+
+<Caixa tipo="cuidado" rotulo="Neutro não quer dizer inofensivo">
+O monóxido de carbono (CO) é neutro porque não reage com água, ácido nem base. Mas é muito tóxico: gruda na hemoglobina do sangue no lugar do oxigênio. Aquecedor a gás e motor ligados em lugar fechado matam por isso.
+</Caixa>
+
+## Os nomes
+
+**Óxidos de metal (iônicos):** óxido de + nome do metal, com algarismo romano quando o metal tem mais de uma carga. CaO, óxido de cálcio; Fe₂O₃, óxido de ferro(III).
+
+**Óxidos de ametal (moleculares):** prefixos que contam os átomos — mono, di, tri, tetra, penta.
+
+<Revela
+  titulo="Qual é o nome?"
+  dica="Metal: óxido de… Ametal: conte os átomos com prefixos."
+  itens={[
+    { nome: 'CO₂', resposta: 'dióxido de carbono', detalhe: 'Óxido ácido: forma ácido carbônico.', cor: 'rosa' },
+    { nome: 'CO', resposta: 'monóxido de carbono', detalhe: 'Óxido neutro e tóxico.', cor: 'verde' },
+    { nome: 'SO₃', resposta: 'trióxido de enxofre', detalhe: 'Óxido ácido: forma ácido sulfúrico.', cor: 'rosa' },
+    { nome: 'Na₂O', resposta: 'óxido de sódio', detalhe: 'Óxido básico: forma hidróxido de sódio.', cor: 'azul' },
+    { nome: 'P₂O₅', resposta: 'pentóxido de difósforo', detalhe: 'Óxido ácido: forma ácido fosfórico.', cor: 'rosa' },
+  ]}
+/>
+
+<Quiz aula="1-serie/aula-33" id="praticar-classifica" />
+
+## A chuva ácida
+
+<ChuvaAcida />
+
+Toda chuva é levemente ácida: o CO₂ do ar forma ácido carbônico, e o pH fica perto de 5,6 (Aula 31). A **chuva ácida** é a que fica abaixo disso, por causa de dois óxidos:
+
+- o **dióxido de enxofre** (SO₂), da queima de carvão e de combustíveis com enxofre, como o diesel S500;
+- os **óxidos de nitrogênio** (NO e NO₂), formados quando o nitrogênio do ar reage no calor dos motores (lembra do N≡N da Aula 21?).
+
+Na nuvem, eles viram ácido sulfúrico e ácido nítrico.
+
+<Caixa tipo="dia" rotulo="Diesel S10">
+Nos postos há dois tipos de diesel: o S500 e o S10. O número diz quantas partes de enxofre há em um milhão de partes de diesel. O S10 tem 50 vezes menos enxofre — e solta muito menos SO₂.
+</Caixa>
+
+## Oceanos mais ácidos
+
+Os oceanos absorvem parte do CO₂ que a humanidade lança no ar. Esse gás forma ácido carbônico na água do mar, e o pH dos oceanos vem caindo. Corais, conchas e o plâncton com carapaça de carbonato de cálcio têm mais dificuldade para crescer.
+
+## O mapa
+
+<div class="tw">
+
+| Óxido | + água | + ácido | + base |
+| --- | --- | --- | --- |
+| <mark class="azul">**básico**</mark> (CaO) | base | sal + água | — |
+| <mark class="rosa">**ácido**</mark> (SO₃) | ácido | — | sal + água |
+| <mark class="verde">**neutro**</mark> (CO) | — | — | — |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que o mármore se desmancha?">
+Na cidade poluída, a chuva traz ácido sulfúrico e ácido nítrico, formados a partir do SO₂ e dos óxidos de nitrogênio. O mármore é carbonato de cálcio, e reage com ácido (Aula 29):
+
+CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂
+
+O carbonato vira sulfato de cálcio — gesso —, que é mais solúvel e mais frágil. A chuva seguinte lava o gesso, e a estátua perde mais uma camada.
+</Caixa>
+
+<Nota>O ES exporta mármore e granito para o mundo inteiro. Ar limpo também é jeito de cuidar das pedras daqui.</Nota>
+
+<Verificacao aula="1-serie/aula-33" />
+
+<Quiz aula="1-serie/aula-33" id="fuvest-2021-30" rotulo="Agora uma da Fuvest" />

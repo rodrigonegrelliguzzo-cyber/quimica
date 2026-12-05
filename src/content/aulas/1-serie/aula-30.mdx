@@ -1,0 +1,141 @@
+---
+titulo: Bases
+numero: 30
+serie: 1-serie
+tema: funcoes-inorganicas
+habilidade: EM13CNT101
+duracao: 50
+resumo: O que torna uma substância uma base, a dissociação em água, solubilidade e força, e os nomes dos hidróxidos.
+gancho: A soda cáustica desentope a pia e o leite de magnésia vai para o estômago. Os dois são bases. Como pode?
+proxima:
+  pergunta: O suco de repolho roxo muda de cor no vinagre e no sabão. Como uma verdura pode medir a acidez?
+  tema: Escala de pH
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import DissociacaoBase from '../../../cenas/DissociacaoBase.astro';
+
+<p class="lead">As bases são o outro lado da moeda dos ácidos. Hoje você vê o que elas soltam na água, por que umas queimam e outras curam, e como se chamam.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Reconhecer uma base pela fórmula e pelo que ela faz na água
+- Relacionar solubilidade e força das bases
+- Dar nome e escrever a fórmula dos hidróxidos
+</Caixa>
+
+## O gancho
+
+A **soda cáustica**, o desentupidor de pia, é hidróxido de sódio: NaOH. O **leite de magnésia**, remédio contra azia, é hidróxido de magnésio: Mg(OH)₂.
+
+Um queima a pele. O outro a gente bebe de colher.
+
+<Nota>Mesma família, temperamentos opostos. Lembra o forte × concentrado da Aula 29? Hoje entra mais um ingrediente.</Nota>
+
+## O que é uma base
+
+<Caixa tipo="definicao">
+Uma <mark class="azul">**base**</mark>, segundo Arrhenius, é uma substância que, na água, libera o íon **OH⁻** (hidróxido) como único ânion.
+</Caixa>
+
+A maioria das bases é um **hidróxido** de metal, um composto iônico (Aula 20). Na água, os íons que já existiam se separam: é a **dissociação** (Aula 27).
+
+<DissociacaoBase />
+
+<Caixa tipo="cuidado" rotulo="Ácido ioniza, base dissocia">
+O ácido é molecular e **cria** íons na água (ionização). O hidróxido já é feito de íons e só os **separa** (dissociação). A exceção é a amônia, NH₃: molecular, ela reage com a água e forma NH₄⁺ e OH⁻.
+</Caixa>
+
+### O que toda base faz
+
+- as soluções são escorregadias ao toque — é o caso do sabão (e é por isso que soda na pele é perigosa);
+- conduz corrente elétrica dissolvida, porque libera íons;
+- deixa a fenolftaleína rosa (Aula 31);
+- reage com ácidos e os **neutraliza** (Aula 32).
+
+## Os nomes
+
+**hidróxido de** + nome do metal. A fórmula sai cruzando as cargas, como na Aula 20: cada OH⁻ tem carga −1.
+
+<div class="tw">
+
+| Cátion | Fórmula | Nome |
+| --- | --- | --- |
+| Na⁺ | NaOH | hidróxido de sódio |
+| Ca²⁺ | Ca(OH)₂ | hidróxido de cálcio |
+| Al³⁺ | Al(OH)₃ | hidróxido de alumínio |
+| Fe²⁺ | Fe(OH)₂ | hidróxido de ferro(II) |
+| Fe³⁺ | Fe(OH)₃ | hidróxido de ferro(III) |
+
+</div>
+
+Quando o metal tem duas cargas possíveis, como o ferro, a carga vai em algarismo romano. Nomes antigos ainda aparecem: **ferroso** para a carga menor e **férrico** para a maior.
+
+<Revela
+  titulo="Fórmula e nome"
+  dica="Ache a carga do metal pelo grupo e conte os OH⁻."
+  itens={[
+    { nome: 'Potássio (grupo 1)', resposta: 'KOH, hidróxido de potássio', detalhe: 'Usado na fabricação de sabão mole.', cor: 'azul' },
+    { nome: 'Magnésio (grupo 2)', resposta: 'Mg(OH)₂, hidróxido de magnésio', detalhe: 'O leite de magnésia.', cor: 'azul' },
+    { nome: 'Cálcio (grupo 2)', resposta: 'Ca(OH)₂, hidróxido de cálcio', detalhe: 'A cal hidratada da obra (Aula 27).', cor: 'azul' },
+    { nome: 'Alumínio (grupo 13)', resposta: 'Al(OH)₃, hidróxido de alumínio', detalhe: 'Antiácido e ajudante no tratamento da água.', cor: 'azul' },
+  ]}
+/>
+
+<Quiz aula="1-serie/aula-30" id="praticar-formula" />
+
+## Solúveis e fortes, pouco solúveis e fracas
+
+<div class="tw">
+
+| Hidróxidos de… | Na água | Força |
+| --- | --- | --- |
+| **grupo 1** (Na, K) | dissolvem muito | fortes |
+| **grupo 2** (Ca, Ba) | dissolvem pouco | fortes no que dissolve |
+| **magnésio** | dissolve muito pouco | fraca |
+| **amônio** (NH₄OH) | solúvel | fraca |
+| **demais metais** (Al, Fe…) | quase insolúveis | fracas |
+
+</div>
+
+A força de uma base depende de quanto OH⁻ ela solta na água. Quem dissolve pouco solta pouco OH⁻ de cada vez.
+
+<Caixa tipo="cuidado" rotulo="Segurança em casa">
+Soda cáustica e desentupidores queimam pele e olhos e são uma causa comum de acidente com crianças. Mantenha na embalagem original, fechada e fora do alcance. Nunca guarde em garrafa de bebida.
+</Caixa>
+
+## No seu dia a dia
+
+<Caixa tipo="dia" rotulo="Bases por toda parte">
+Hidróxido de sódio: sabão em barra, desentupidor, indústria de papel. Hidróxido de cálcio: cal hidratada, argamassa, caiação. Hidróxido de magnésio e de alumínio: antiácidos. Amônia: limpadores e fertilizantes.
+
+No campo capixaba, a correção do solo ácido dos cafezais é feita com calcário, que no solo se comporta como base: libera OH⁻ e diminui a acidez. É a calagem.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| | <mark class="rosa">**Ácido**</mark> | <mark class="azul">**Base**</mark> |
+| --- | --- | --- |
+| **Na água, libera** | H⁺ | OH⁻ |
+| **Como** | ionização (molecular) | dissociação (iônica) |
+| **Nome** | ácido …ídrico, …ico, …oso | hidróxido de… |
+| **Fenolftaleína** | incolor | rosa |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Soda cáustica × leite de magnésia">
+O hidróxido de sódio é muito solúvel e forte: na água, solta uma enorme quantidade de OH⁻ de uma vez. Ele ataca gordura e cabelo — e a pele também.
+
+O hidróxido de magnésio quase não dissolve. No estômago, ele vai soltando pouco OH⁻ de cada vez, o suficiente para neutralizar o excesso de ácido sem agredir o corpo. A diferença está em **quanto OH⁻ fica livre**.
+</Caixa>
+
+<Verificacao aula="1-serie/aula-30" />
+
+<Quiz aula="1-serie/aula-30" id="enem-2018-121" rotulo="Agora uma do ENEM" />

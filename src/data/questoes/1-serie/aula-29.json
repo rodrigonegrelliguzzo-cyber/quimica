@@ -1,0 +1,83 @@
+{
+  "aula": "1-serie/aula-29",
+  "titulo": "Ácidos",
+  "questoes": [
+    {
+      "id": "praticar-nome",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>O ácido usado nas baterias de carro é o H₂SO₄. Existe também o H₂SO₃, com um oxigênio a menos. Os nomes deles são, respectivamente,</p>",
+      "alternativas": ["ácido sulfídrico e ácido sulfuroso.", "ácido sulfúrico e ácido sulfuroso.", "ácido sulfuroso e ácido sulfúrico.", "ácido sulfúrico e ácido sulfídrico."],
+      "correta": 1,
+      "explicacao": "Os dois têm oxigênio: o que tem mais termina em ico (sulfúrico) e o que tem menos, em oso (sulfuroso). Sulfídrico é o H₂S, sem oxigênio."
+    },
+    {
+      "id": "enem-2022-117",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Um grupo de alunos realizou um experimento para observar algumas propriedades dos ácidos, adicionando um pedaço de mármore (CaCO₃) a uma solução aquosa de ácido clorídrico (HCl), observando a liberação de um gás e o aumento da temperatura.</p><p>O gás obtido no experimento é o:</p>",
+      "alternativas": ["H₂", "O₂", "CO₂", "CO", "Cl₂"],
+      "correta": 2,
+      "explicacao": "Ácidos reagem com carbonatos soltando gás carbônico: CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂. É uma dupla troca (Aula 28) que forma ácido carbônico, e ele se decompõe em água e CO₂ (Aula 27). O hidrogênio (A) sairia se o ácido reagisse com um metal, como o zinco — mas o mármore não é metal.",
+      "fonte": "ENEM 2022 · 2º dia · caderno azul · questão 117 (sem a figura)"
+    },
+    {
+      "id": "av-ionizacao",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Segundo Arrhenius, uma substância é ácida quando, dissolvida em água,</p>",
+      "alternativas": ["libera íons OH⁻.", "libera o íon H⁺ como único cátion.", "forma um precipitado.", "não conduz corrente elétrica."],
+      "correta": 1,
+      "explicacao": "O ácido se ioniza na água e o único cátion formado é o H⁺ (que se junta à água como H₃O⁺). Liberar OH⁻ é coisa de base.",
+      "pontos": 1
+    },
+    {
+      "id": "av-forca",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Sobre o ácido acético (CH₃COOH), presente no vinagre, é correto afirmar que é um ácido</p>",
+      "alternativas": ["forte, com quatro hidrogênios ionizáveis.", "fraco, com um hidrogênio ionizável.", "forte, sem oxigênio.", "fraco, que libera OH⁻ na água."],
+      "correta": 1,
+      "explicacao": "Só o hidrogênio ligado ao oxigênio sai como H⁺. E o ácido acético se ioniza pouco: é fraco.",
+      "pontos": 1
+    },
+    {
+      "id": "av-hidracido",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual dos ácidos abaixo é um hidrácido?</p>",
+      "alternativas": ["HNO₃", "H₂SO₄", "H₂S", "H₃PO₄"],
+      "correta": 2,
+      "explicacao": "Hidrácido não tem oxigênio: H₂S, o ácido sulfídrico. Os outros são oxiácidos.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que acontece com o HCl quando ele é colocado na água?</p>",
+      "resposta": "Ele se ioniza: as moléculas se quebram em íons H⁺ (que formam H₃O⁺ com a água) e Cl⁻."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Dê o nome de HNO₃, HNO₂ e HBr.</p>",
+      "resposta": "Ácido nítrico, ácido nitroso e ácido bromídrico."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual a diferença entre um ácido forte e um ácido concentrado?</p>",
+      "resposta": "Forte é o que se ioniza quase todo na água. Concentrado é o que tem muito ácido dissolvido. Um ácido forte pode estar diluído."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que não se deve limpar uma bancada de mármore com ácido muriático?</p>",
+      "resposta": "Porque o ácido reage com o carbonato de cálcio do mármore, soltando gás carbônico e corroendo a pedra."
+    }
+  ]
+}

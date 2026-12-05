@@ -649,6 +649,79 @@ const CENAS: Record<string, Render> = {
     xf(el('b2'), 116 + 260 * h, 178 - 34 * Math.sin(Math.PI * h));
     xf(el('d2'), 376 - 260 * h, 178 + 20 * Math.sin(Math.PI * h));
   },
+
+  // Aula 29: HCl na água se separa em H⁺ e Cl⁻.
+  ionizacao(p, el) {
+    const TAU = Math.PI * 2;
+    const f = easeOut(seg(p, 0.08, 0.34)), mexe = seg(p, 0.3, 0.4);
+    for (let k = 0; k < 4; k++) {
+      op(el(`lig${k}`), 1 - seg(p, 0.06, 0.14));
+      for (const [nome, fase] of [['h', 0], ['c', 2]] as const) {
+        const g = el(`${nome}${k}`) as SVGElement | null;
+        if (!g) continue;
+        const x0 = Number(g.dataset.x0), y0 = Number(g.dataset.y0), x1 = Number(g.dataset.x1), y1 = Number(g.dataset.y1);
+        xf(g, x0 + (x1 - x0) * f + mexe * 4 * Math.sin(TAU * (2 + (k % 2)) * p + k + fase), y0 + (y1 - y0) * f + mexe * 3 * Math.cos(TAU * 3 * p + k + fase));
+      }
+    }
+    op(el('r-ions'), seg(p, 0.36, 0.42)); op(el('r-ions2'), seg(p, 0.36, 0.42));
+  },
+
+  // Aula 30: a pastilha de NaOH se desfaz e os íons se espalham.
+  dissociacao(p, el) {
+    const TAU = Math.PI * 2;
+    for (let k = 0; k < 12; k++) {
+      const g = el(`i${k}`) as SVGElement | null;
+      if (!g) continue;
+      const f = easeOut(seg(p, 0.06 + k * 0.015, 0.26 + k * 0.012)), mexe = seg(p, 0.4, 0.46);
+      const x0 = Number(g.dataset.x0), y0 = Number(g.dataset.y0), x1 = Number(g.dataset.x1), y1 = Number(g.dataset.y1);
+      xf(g, x0 + (x1 - x0) * f + mexe * 4 * Math.sin(TAU * (1 + (k % 3)) * p + k), y0 + (y1 - y0) * f + mexe * 3 * Math.cos(TAU * 2 * p + k));
+    }
+  },
+
+  // Aula 32: H⁺ encontra OH⁻ e vira água; o rosa da fenolftaleína some.
+  neutralizacao(p, el) {
+    const TAU = Math.PI * 2;
+    for (let k = 0; k < 3; k++) {
+      const g = el(`hp${k}`) as SVGElement | null;
+      if (!g) continue;
+      const xf1 = Number(g.dataset.x), yf1 = Number(g.dataset.y);
+      const f = easeIn(seg(p, 0.05 + k * 0.05, 0.2 + k * 0.05));
+      xf(g, xf1, 10 + (yf1 - 10) * f);
+      const t = 0.22 + k * 0.05;
+      op(g, 1 - seg(p, t, t + 0.05));
+      op(el(`oh${k}`), 1 - seg(p, t, t + 0.05));
+      op(el(`ag${k}`), seg(p, t, t + 0.05));
+    }
+    for (let k = 0; k < 6; k++) {
+      const g = el(`e${k}`) as SVGElement | null;
+      if (!g) continue;
+      xf(g, Number(g.dataset.x) + 3 * Math.sin(TAU * 2 * p + k), Number(g.dataset.y) + 2 * Math.cos(TAU * 3 * p + k));
+    }
+    op(el('rosa'), 1 - seg(p, 0.25, 0.42));
+    op(el('r-rosa'), seg(p, 0.4, 0.46));
+  },
+
+  // Aula 33: fumaça com óxidos, nuvem escura, chuva ácida sobre o mármore.
+  chuva(p, el) {
+    for (let j = 0; j < 6; j++) {
+      const f = (p * 2 + j / 6) % 1, c = el(`f${j}`);
+      at(c, 'cx', (106 + 214 * f).toFixed(1));
+      at(c, 'cy', (60 - 18 * f + 6 * Math.sin(Math.PI * 2 * f)).toFixed(1));
+      at(c, 'r', (9 + 9 * f).toFixed(1));
+      op(c, 0.75 * (f < 0.1 ? f / 0.1 : 1 - f));
+    }
+    op(el('nuvem-escura'), 0.85 * seg(p, 0.05, 0.3));
+    const chove = seg(p, 0.18, 0.26);
+    for (let j = 0; j < 12; j++) {
+      const g = el(`g${j}`) as SVGElement | null;
+      if (!g) continue;
+      const ff = (p * 4 + Number(g.dataset.f)) % 1, x = Number(g.dataset.x), y = 96 + 90 * ff;
+      at(g, 'x1', String(x)); at(g, 'y1', y.toFixed(1)); at(g, 'x2', String(x - 4)); at(g, 'y2', (y + 14).toFixed(1));
+      op(g, chove * (ff < 0.9 ? 1 : (1 - ff) / 0.1));
+    }
+    op(el('mancha'), 0.85 * seg(p, 0.28, 0.45));
+    op(el('r-ph'), seg(p, 0.3, 0.36));
+  },
 };
 
 // Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.

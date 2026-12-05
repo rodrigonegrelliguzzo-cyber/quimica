@@ -1,0 +1,170 @@
+---
+titulo: Ácidos
+numero: 29
+serie: 1-serie
+tema: funcoes-inorganicas
+habilidade: EM13CNT101
+duracao: 50
+resumo: O que torna uma substância um ácido, a ionização em água, a classificação, a força e os nomes dos ácidos mais comuns.
+gancho: O ácido do seu estômago é o mesmo que se vende como ácido muriático para limpar pedra. Por que ele não dissolve você?
+proxima:
+  pergunta: A soda cáustica desentope a pia e o leite de magnésia vai para o estômago. Os dois são bases. Como pode?
+  tema: Bases
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import IonizacaoAcido from '../../../cenas/IonizacaoAcido.astro';
+
+<p class="lead">Limão, vinagre, refrigerante, bateria de carro e o seu estômago têm uma coisa em comum. Hoje você descobre qual é — e aprende a dar nome a cada ácido.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Reconhecer um ácido pela fórmula e pelo que ele faz na água
+- Classificar os ácidos e comparar a força deles
+- Dar nome aos ácidos mais comuns
+</Caixa>
+
+## O gancho
+
+O **suco gástrico**, que o estômago produz para digerir a comida, contém **ácido clorídrico** (HCl). O **ácido muriático**, vendido em loja de material de construção para tirar resto de cimento do piso, também é ácido clorídrico.
+
+<Nota>Mesmo ácido no estômago e no balde de limpeza. E você aí, inteiro. Tem truque nessa história.</Nota>
+
+## O que é um ácido
+
+No fim do século XIX, o químico sueco **Svante Arrhenius** explicou o comportamento dos ácidos pelos íons que eles formam na água.
+
+<Caixa tipo="definicao">
+Um <mark class="rosa">**ácido**</mark>, segundo Arrhenius, é uma substância que, na água, se **ioniza** e libera o íon H⁺ como único cátion.
+</Caixa>
+
+<IonizacaoAcido />
+
+O HCl puro é um gás formado por moléculas (Aula 21). Na água, as moléculas se quebram em íons: é a **ionização** (Aula 27).
+
+<Caixa tipo="cuidado" rotulo="O H⁺ não fica sozinho">
+O H⁺ é só um próton e gruda numa molécula de água, formando o íon **hidrônio**, H₃O⁺. Escrever H⁺ é uma abreviação. As duas formas aparecem nas provas.
+</Caixa>
+
+### O que todo ácido faz
+
+- tem sabor azedo (o do limão e o do vinagre — mas nunca prove nada no laboratório);
+- conduz corrente elétrica quando dissolvido, porque forma íons (Aula 23);
+- muda a cor de indicadores (Aula 31);
+- reage com metais como zinco e ferro, soltando gás hidrogênio (Aula 28);
+- reage com carbonatos, como o mármore, soltando gás carbônico.
+
+## Hidrácidos e oxiácidos
+
+<div class="tw">
+
+| Tipo | Tem oxigênio? | Exemplos |
+| --- | --- | --- |
+| **Hidrácido** | não | HCl, HF, HBr, H₂S, HCN |
+| **Oxiácido** | sim | H₂SO₄, HNO₃, H₃PO₄, H₂CO₃ |
+
+</div>
+
+Também se conta quantos H⁺ cada molécula pode liberar: HCl libera 1 (**monoácido**), H₂SO₄ libera 2 (**diácido**), H₃PO₄ libera 3 (**triácido**).
+
+<Caixa tipo="cuidado" rotulo="Nem todo H sai">
+No ácido acético do vinagre, CH₃COOH, há quatro hidrogênios, mas só um sai como H⁺: o que está ligado ao oxigênio. Os outros três estão presos ao carbono.
+</Caixa>
+
+## Os nomes
+
+**Hidrácido:** ácido + nome do elemento + **ídrico**.
+
+**Oxiácido:** quando o mesmo elemento forma dois ácidos, o que tem **mais** oxigênio termina em **ico** e o que tem **menos**, em **oso**.
+
+<div class="tw">
+
+| Fórmula | Nome |
+| --- | --- |
+| HCl | ácido clorídrico |
+| H₂S | ácido sulfídrico (o cheiro de ovo podre) |
+| H₂SO₄ | ácido sulfúrico |
+| H₂SO₃ | ácido sulfuroso |
+| HNO₃ | ácido nítrico |
+| HNO₂ | ácido nitroso |
+| H₃PO₄ | ácido fosfórico |
+| H₂CO₃ | ácido carbônico |
+
+</div>
+
+<Revela
+  titulo="Qual é o nome?"
+  dica="Tem oxigênio? Se não tem, é ídrico. Se tem, compare com o ácido irmão."
+  itens={[
+    { nome: 'HBr', resposta: 'ácido bromídrico', detalhe: 'Sem oxigênio: ídrico.', cor: 'rosa' },
+    { nome: 'HF', resposta: 'ácido fluorídrico', detalhe: 'É o único ácido comum que corrói o vidro.', cor: 'rosa' },
+    { nome: 'HCN', resposta: 'ácido cianídrico', detalhe: 'Sem oxigênio, mesmo tendo três elementos.', cor: 'rosa' },
+    { nome: 'HNO₂', resposta: 'ácido nitroso', detalhe: 'Menos oxigênio que o nítrico (HNO₃).', cor: 'rosa' },
+  ]}
+/>
+
+<Quiz aula="1-serie/aula-29" id="praticar-nome" />
+
+## Fortes e fracos
+
+Um ácido **forte** se ioniza quase todo na água; um **fraco**, só em parte.
+
+<div class="tw">
+
+| Força | Exemplos |
+| --- | --- |
+| **Fortes** | HCl, HBr, HI, H₂SO₄, HNO₃ |
+| **Moderados** | HF, H₃PO₄ |
+| **Fracos** | H₂S, HCN, H₂CO₃, ácido acético (vinagre) |
+
+</div>
+
+<Caixa tipo="cuidado" rotulo="Forte não é o mesmo que concentrado">
+**Força** é quanto do ácido se ioniza. **Concentração** é quanto ácido há na água. Um ácido forte pode estar muito diluído — e um fraco, muito concentrado.
+</Caixa>
+
+## No seu dia a dia
+
+<div class="tw">
+
+| Ácido | Onde está |
+| --- | --- |
+| clorídrico | suco gástrico; ácido muriático de limpeza |
+| sulfúrico | bateria de carro; é um dos produtos químicos mais fabricados no mundo |
+| fosfórico | refrigerante de cola; fertilizantes |
+| carbônico | água com gás e refrigerantes |
+| acético | vinagre |
+| cítrico | limão, laranja, acerola |
+
+</div>
+
+<Caixa tipo="dia" rotulo="Mármore capixaba e ácido">
+Uma gota de ácido sobre o mármore de Cachoeiro faz espuma: o carbonato de cálcio reage e solta gás carbônico. Por isso pia e bancada de mármore mancham com limão e vinagre, e ácido muriático não deve ser usado para limpá-las.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Pergunta | Resposta |
+| --- | --- |
+| O que define um ácido? | libera H⁺ na água (ionização) |
+| Como se classifica? | com ou sem oxigênio; quantos H⁺ libera; forte ou fraco |
+| Como se chama? | ídrico (sem O); ico e oso (com O) |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que o ácido do estômago não dissolve você?">
+O ácido é o mesmo, mas a concentração não: no estômago, o ácido clorídrico está bem mais diluído que no ácido muriático. E a parede do estômago se protege com uma camada grossa de muco e com bicarbonato, que neutraliza o ácido que chega perto dela. As células da superfície ainda são trocadas a cada poucos dias.
+
+Quando o ácido sobe para o esôfago, que não tem essa proteção, você sente: é a azia.
+</Caixa>
+
+<Verificacao aula="1-serie/aula-29" />
+
+<Quiz aula="1-serie/aula-29" id="enem-2022-117" rotulo="Agora uma do ENEM" />

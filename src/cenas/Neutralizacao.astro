@@ -1,0 +1,40 @@
+---
+// Gotas de ácido caem numa base com fenolftaleína (rosa). Cada H⁺ encontra um OH⁻ e vira água;
+// o rosa some. Na⁺ e Cl⁻ ficam soltos: são o sal.
+import Cena from '../components/Cena.astro';
+const PARES = [0, 1, 2].map((k) => ({ x: 236 + k * 64, y: 128 + (k % 2) * 22 }));
+const ESPECT = [[204, 178, true], [282, 186, false], [350, 180, true], [404, 166, false], [218, 112, false], [392, 112, true]] as const;
+---
+<Cena nome="neutralizacao" viewBox="0 0 600 226" duracao={5600}
+  rotulo="Um copo com solução básica rosa, por causa do indicador fenolftaleína. Caem gotas de ácido; cada íon H mais encontra um íon hidróxido e os dois formam uma molécula de água. A cor rosa some. Os íons sódio e cloreto continuam soltos: são o sal."
+  legenda="H⁺ + OH⁻ → H₂O. O que sobra, Na⁺ e Cl⁻, é o sal.">
+  <rect x="176" y="82" width="248" height="120" fill="#5bc8f5" fill-opacity=".22" />
+  <rect data-el="rosa" x="176" y="82" width="248" height="120" fill="#ff4fa3" fill-opacity=".35" />
+  <path d="M 170 52 L 176 196 Q 176 206 186 206 L 414 206 Q 424 206 424 196 L 430 52" class="ink" style="stroke-width:3" fill="none" />
+  {ESPECT.map(([x, y, na], k) => (
+    <g data-el={`e${k}`} data-x={x} data-y={y} transform={`translate(${x},${y})`}>
+      <circle r={na ? 10 : 13} fill={na ? '#cfeea0' : '#ffc3dc'} stroke="#16324f" stroke-width="1.6" />
+      <text y={na ? 5 : 5} text-anchor="middle" font-size={na ? 13 : 16} font-weight="700" fill="#16324f">{na ? '+' : '−'}</text>
+    </g>
+  ))}
+  {PARES.map((q, k) => (
+    <g>
+      <g data-el={`oh${k}`} transform={`translate(${q.x + 12},${q.y})`}>
+        <circle r="11" fill="#ffc3dc" stroke="#16324f" stroke-width="2" /><text y="5" text-anchor="middle" font-size="15" font-weight="700" fill="#16324f">−</text>
+      </g>
+      <g data-el={`hp${k}`} data-x={q.x - 10} data-y={q.y} transform={`translate(${q.x - 10},${q.y})`}>
+        <circle r="8" fill="#cfeea0" stroke="#16324f" stroke-width="2" /><text y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#16324f">+</text>
+      </g>
+      <g data-el={`ag${k}`} transform={`translate(${q.x},${q.y})`} opacity="0">
+        <circle cx="-10" cy="8" r="6" fill="#f4f4f4" stroke="#16324f" stroke-width="1.4" />
+        <circle cx="10" cy="8" r="6" fill="#f4f4f4" stroke="#16324f" stroke-width="1.4" />
+        <circle r="9" fill="#e05d5d" stroke="#16324f" stroke-width="1.6" />
+      </g>
+    </g>
+  ))}
+  <text x="12" y="34" class="txt" font-size="20">H⁺ + OH⁻ → H₂O</text>
+  <text data-el="r-rosa" x="12" y="200" class="txt-soft" font-size="19" opacity="0">o rosa some</text>
+  <text x="440" y="120" class="txt" font-size="19">Na⁺ e Cl⁻</text>
+  <text x="440" y="146" class="txt" font-size="19">ficam:</text>
+  <text x="440" y="172" class="txt" font-size="19">é o sal</text>
+</Cena>

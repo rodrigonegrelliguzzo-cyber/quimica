@@ -91,8 +91,27 @@ export const series: Serie[] = [
           { numero: 28, titulo: 'Simples troca e dupla troca', resumo: 'Deslocamento, precipitação e neutralização' },
         ],
       },
-      { id: 'funcoes-inorganicas', trimestre: 3, titulo: 'Funções inorgânicas', paginas: [21, 22] },
-      { id: 'estequiometria', trimestre: 3, titulo: 'Cálculo estequiométrico', paginas: [23, 24] },
+      {
+        id: 'funcoes-inorganicas', trimestre: 3, titulo: 'Funções inorgânicas', paginas: [21, 22],
+        aulas: [
+          { numero: 29, titulo: 'Ácidos', resumo: 'Ionização, o íon H⁺, força e nomenclatura dos ácidos' },
+          { numero: 30, titulo: 'Bases', resumo: 'Dissociação, o íon OH⁻, solubilidade, força e nomenclatura das bases' },
+          { numero: 31, titulo: 'Escala de pH', resumo: 'Ácido, neutro e básico; indicadores, do repolho roxo à fenolftaleína' },
+          { numero: 32, titulo: 'Sais e neutralização', resumo: 'Ácido + base → sal + água; fórmula e nome dos sais' },
+          { numero: 33, titulo: 'Óxidos', resumo: 'Óxidos ácidos, básicos e neutros; chuva ácida e acidificação dos oceanos' },
+          { numero: 34, titulo: 'Inorgânicos do dia a dia', resumo: 'Benefícios e riscos de produtos comuns, rótulos, misturas perigosas e descarte' },
+        ],
+      },
+      {
+        id: 'estequiometria', trimestre: 3, titulo: 'Cálculo estequiométrico', paginas: [23, 24],
+        aulas: [
+          { numero: 35, titulo: 'O mol', resumo: 'Contar partículas aos montes: a constante de Avogadro e a massa atômica' },
+          { numero: 36, titulo: 'Massa molar', resumo: 'De gramas para mols e de mols para partículas' },
+          { numero: 37, titulo: 'Volume molar', resumo: 'O princípio de Avogadro e o volume de um mol de gás' },
+          { numero: 38, titulo: 'Cálculo estequiométrico', resumo: 'Da equação balanceada às massas, mols e volumes de reagentes e produtos' },
+          { numero: 39, titulo: 'Excesso, pureza e rendimento', resumo: 'Reagente limitante, reagente em excesso, pureza e rendimento' },
+        ],
+      },
     ],
   },
   {

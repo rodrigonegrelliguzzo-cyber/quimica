@@ -1,0 +1,94 @@
+{
+  "aula": "1-serie/aula-33",
+  "titulo": "Óxidos",
+  "questoes": [
+    {
+      "id": "praticar-classifica",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>O trióxido de enxofre (SO₃), formado a partir do SO₂ na atmosfera, é um óxido</p>",
+      "alternativas": ["básico, que forma hidróxido de enxofre com a água.", "ácido, que forma ácido sulfúrico com a água.", "neutro, que não reage com a água.", "básico, porque o enxofre é metal."],
+      "correta": 1,
+      "explicacao": "O enxofre é ametal: o óxido é molecular e ácido. SO₃ + H₂O → H₂SO₄."
+    },
+    {
+      "id": "fuvest-2021-30",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O gás carbônico atmosférico reage com a água do mar conforme detalhado em (I):</p><p>(I) CO₂ + H₂O ⇄ H₂CO₃ ⇄ HCO₃⁻ + H⁺</p><p>As condições ambientais causadas pelo aumento de gás carbônico na atmosfera influenciam em processos caracterizados pela reação (II) durante o desenvolvimento de diversos organismos marinhos:</p><p>(II) Ca²⁺ + CO₃²⁻ ⇄ CaCO₃</p><p>Tendo por base essas afirmações, assinale a alternativa correta:</p>",
+      "alternativas": [
+        "O processo (I) resulta em diminuição da alcalinidade da água do mar, comprometendo a estruturação de recifes por interferir na formação dos esqueletos calcários dos corais, conforme a reação (II).",
+        "O processo (I) resulta em aumento da alcalinidade da água do mar, comprometendo processos de contração muscular de vertebrados marinhos por diminuir o cálcio livre disponível, como demonstrado em (II).",
+        "O processo (I) não altera a alcalinidade da água do mar, mas compromete o processo de formação de conchas de moluscos marinhos, nos quais a estrutura básica é o carbonato de cálcio, produto da reação (II).",
+        "O processo (I) resulta em diminuição da alcalinidade da água do mar, aumentando o pH e beneficiando o processo demonstrado em (II), o que favorece o crescimento de recifes de algas calcárias.",
+        "O processo (I) resulta em aumento da alcalinidade da água do mar, beneficiando os processos de fermentação por bactérias marinhas em regiões de recifes de coral, que são formados pelo processo (II)."
+      ],
+      "correta": 0,
+      "explicacao": "O CO₂ é um óxido ácido: com a água forma ácido carbônico, que libera H⁺. A água do mar fica menos alcalina (o pH cai). Esse H⁺ também \"rouba\" carbonato, que deixa de ficar disponível para formar o CaCO₃ dos esqueletos dos corais. A (D) se contradiz: diminuir a alcalinidade não aumenta o pH.",
+      "fonte": "Fuvest 2021 · 1ª fase · questão 30"
+    },
+    {
+      "id": "av-basico",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A cal virgem (CaO), em contato com a água, forma</p>",
+      "alternativas": ["ácido carbônico.", "hidróxido de cálcio, porque é um óxido básico.", "carbonato de cálcio, porque é um óxido neutro.", "gás carbônico."],
+      "correta": 1,
+      "explicacao": "Óxido de metal é básico: CaO + H₂O → Ca(OH)₂, a cal hidratada.",
+      "pontos": 1
+    },
+    {
+      "id": "av-nome",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O nome do NO₂, um dos causadores da chuva ácida, é</p>",
+      "alternativas": ["óxido de nitrogênio(II).", "monóxido de nitrogênio.", "dióxido de nitrogênio.", "nitrito de oxigênio."],
+      "correta": 2,
+      "explicacao": "Óxido molecular: prefixo pelo número de oxigênios. Dois oxigênios, dióxido de nitrogênio.",
+      "pontos": 1
+    },
+    {
+      "id": "av-chuva",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A troca do diesel S500 pelo diesel S10 ajuda a diminuir a chuva ácida porque</p>",
+      "alternativas": [
+        "o S10 não produz gás carbônico.",
+        "o S10 tem menos enxofre e libera menos SO₂ na queima.",
+        "o S10 produz óxidos básicos, que neutralizam a chuva.",
+        "o S10 aumenta o pH do diesel."
+      ],
+      "correta": 1,
+      "explicacao": "Com menos enxofre no combustível, forma-se menos SO₂, que na atmosfera daria ácido sulfúrico.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Classifique e escreva a reação com a água: Na₂O e SO₂.</p>",
+      "resposta": "Na₂O é óxido básico: Na₂O + H₂O → 2 NaOH. SO₂ é óxido ácido: SO₂ + H₂O → H₂SO₃."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a chuva sem poluição já é levemente ácida, e o que torna a chuva ácida mais ácida que isso?</p>",
+      "resposta": "O CO₂ do ar forma ácido carbônico (pH perto de 5,6). Na chuva ácida, SO₂ e óxidos de nitrogênio formam ácido sulfúrico e ácido nítrico, que baixam ainda mais o pH."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Dê o nome de CO, P₂O₅ e Fe₂O₃.</p>",
+      "resposta": "Monóxido de carbono, pentóxido de difósforo e óxido de ferro(III)."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Escreva a reação do mármore com o ácido sulfúrico da chuva ácida.</p>",
+      "resposta": "CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂."
+    }
+  ]
+}
