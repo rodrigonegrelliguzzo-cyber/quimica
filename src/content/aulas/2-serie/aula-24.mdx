@@ -1,0 +1,111 @@
+---
+titulo: Reações reversíveis
+numero: 24
+serie: 2-serie
+tema: equilibrio
+habilidade: EM13CNT101QUIf/ES
+duracao: 50
+resumo: Reações que andam nos dois sentidos ao mesmo tempo chegam a um empate em movimento, o equilíbrio dinâmico.
+gancho: Garrafa de refrigerante fechada fica meses sem perder o gás; aberta, perde em poucas horas. Lá dentro, o gás estava parado?
+proxima:
+  pergunta: Algumas reações quase não saem do lugar; outras viram quase tudo produto. Dá para dizer, com um número, até onde uma reação vai?
+  tema: A constante de equilíbrio
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Equilibrio from '../../../components/Equilibrio.astro';
+import Refrigerante from '../../../cenas/Refrigerante.astro';
+
+<p class="lead">Até aqui, reagente virava produto e pronto. Muitas reações, porém, andam nos dois sentidos ao mesmo tempo, e chegam a um empate em que tudo continua acontecendo.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Diferenciar reações reversíveis de irreversíveis
+- Explicar o equilíbrio químico como um equilíbrio dinâmico
+- Reconhecer o equilíbrio num gráfico de concentração e de velocidade pelo tempo
+</Caixa>
+
+## O gancho
+
+O refrigerante é água, açúcar, aroma e gás carbônico dissolvido sob pressão. Com a tampa fechada, a garrafa passa meses na prateleira e continua com gás. Abriu, em poucas horas o refrigerante fica "choco".
+
+Dentro da garrafa fechada, parece que nada acontece. Parece.
+
+## Ida e volta
+
+<Caixa tipo="definicao">
+Uma <mark>**reação reversível**</mark> acontece nos dois sentidos: os reagentes formam os produtos e os produtos voltam a formar os reagentes. Ela se escreve com seta dupla: ⇌.
+</Caixa>
+
+Na garrafa: CO₂(g) ⇌ CO₂(aq). O gás se dissolve no líquido e o gás dissolvido escapa do líquido. Outras reversíveis: N₂O₄ ⇌ 2 NO₂ e a síntese da amônia, N₂ + 3 H₂ ⇌ 2 NH₃.
+
+Já papel queimando é **irreversível**: as cinzas e o gás carbônico não voltam a ser papel sozinhos.
+
+<Revela
+  titulo="Vai e volta?"
+  dica="Pense se os produtos conseguem formar os reagentes de novo, nas mesmas condições."
+  itens={[
+    { nome: 'Papel queimando', resposta: 'irreversível' },
+    { nome: 'Gás carbônico na garrafa fechada', resposta: 'reversível', detalhe: 'CO₂(g) ⇌ CO₂(aq)' },
+    { nome: 'Ovo cozinhando', resposta: 'irreversível', detalhe: 'As proteínas mudam de forma e não voltam.' },
+    { nome: 'Síntese da amônia', resposta: 'reversível', detalhe: 'N₂ + 3 H₂ ⇌ 2 NH₃: parte da amônia volta a se decompor.' },
+  ]}
+/>
+
+## Equilíbrio dinâmico
+
+No começo, só uma das reações acontece, depressa. Conforme se forma produto, a reação inversa começa e vai acelerando, enquanto a direta vai perdendo velocidade. Uma hora as duas empatam.
+
+<Caixa tipo="definicao">
+O <mark>**equilíbrio químico**</mark> é o estado em que a velocidade da reação direta fica igual à da inversa. As concentrações param de mudar, mas as duas reações continuam: por isso se diz que o equilíbrio é **dinâmico**.
+</Caixa>
+
+<Refrigerante />
+
+<Nota>Pense na cantina no recreio: se, a cada minuto, entram e saem cinco alunos, a fila parece parada. Mas as pessoas na fila mudam o tempo todo.</Nota>
+
+<Caixa tipo="cuidado" rotulo="Equilíbrio não é metade-metade">
+No equilíbrio, as **velocidades** são iguais, não as quantidades. Pode sobrar muito reagente e pouco produto, ou o contrário. E o equilíbrio só se mantém em sistema fechado: com a garrafa aberta, o gás vai embora e não volta.
+</Caixa>
+
+<Quiz aula="2-serie/aula-24" id="praticar-equilibrio" />
+
+## Veja o empate
+
+A reação N₂O₄ ⇌ 2 NO₂ é ótima para ver: o N₂O₄ é incolor e o NO₂ é castanho. A cor diz quanto NO₂ há na seringa.
+
+<Caixa tipo="praticar" rotulo="Dois caminhos, um equilíbrio">
+Aperte **Começar só com N₂O₄** e olhe as barras: a velocidade direta começa alta e a inversa, zero. Quando as duas ficam iguais, a cor e as concentrações param de mudar.
+
+Depois aperte **Começar só com NO₂**. O sistema chega ao mesmo equilíbrio, vindo do outro lado.
+</Caixa>
+
+<Equilibrio modo="dinamico" />
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Em uma frase |
+| --- | --- |
+| **Reação reversível** | anda nos dois sentidos; seta dupla ⇌ |
+| **Equilíbrio químico** | velocidade direta = velocidade inversa |
+| **Dinâmico** | as reações continuam; só as concentrações param de mudar |
+| **Sistema fechado** | nada entra nem sai; sem isso não há equilíbrio |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="O gás estava parado?">
+Não. Na garrafa fechada, a cada segundo, moléculas de CO₂ escapam do líquido e outras se dissolvem, no mesmo ritmo: equilíbrio dinâmico. Ao abrir, o gás de cima vai para o ar, o escape passa a ganhar da dissolução e o refrigerante perde o gás.
+</Caixa>
+
+<Nota>Equilíbrio tem um número que o descreve, e esse número não muda enquanto a temperatura não mudar. É a próxima aula.</Nota>
+
+<Verificacao aula="2-serie/aula-24" />
+
+<Quiz aula="2-serie/aula-24" id="desafio-grafico" rotulo="Desafio final" />

@@ -1,0 +1,128 @@
+{
+  "aula": "2-serie/aula-27",
+  "titulo": "Equilíbrio da água e pH",
+  "questoes": [
+    {
+      "id": "praticar-ph",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Uma amostra de água de chuva tem [H⁺] = 10⁻⁵ mol/L. Qual é o pH dela e como ela se classifica?</p>",
+      "alternativas": [
+        "pH 5, ácida.",
+        "pH 9, básica.",
+        "pH 5, básica.",
+        "pH −5, ácida."
+      ],
+      "correta": 0,
+      "explicacao": "O pH é o expoente com o sinal trocado: 5. Abaixo de 7, a 25 °C, a solução é ácida. O 9 seria o pOH."
+    },
+    {
+      "id": "fuvest-2024-21",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>Um estudante (FV), intrigado com a escala de pH entre 0 e 14, perguntou a um sistema de inteligência artificial (IA) sobre a possibilidade de existirem valores negativos de pH, conforme descrito a seguir:</p><p><strong>FV:</strong> Existe pH negativo?</p><p><strong>IA:</strong> Sim, é possível existir pH negativo em soluções altamente básicas, onde a concentração de íons hidrogênio é extremamente baixa e a concentração de íons hidroxila é muito alta. Nesses casos, o pH é calculado como logaritmo negativo da concentração de íons hidrogênio em relação ao ponto neutro de pH 7.</p><p>A resposta fornecida pelo sistema de inteligência artificial está</p>",
+      "alternativas": [
+        "errada, pois pH negativo refere-se à concentração de H⁺ maior que 1 mol/L, resultando em um valor de pH menor que zero.",
+        "correta, pois pH negativo refere-se à concentração de OH⁻ maior que 1 mol/L, resultando em um valor de pH menor que zero.",
+        "correta, assim como é possível existir pH maior que 14 em soluções com concentração de H⁺ maior que 14 mol/L.",
+        "errada, pois a escala de pH é fixa entre 0 e 14, independentemente da concentração de H⁺.",
+        "correta, pois o pH tende a diminuir e tornar-se negativo em soluções com concentração de íons H⁺ extremamente baixa."
+      ],
+      "correta": 0,
+      "explicacao": "pH = −log [H⁺]. Com [H⁺] = 1 mol/L, o pH é 0; com mais de 1 mol/L (ácido muito concentrado), o pH fica negativo. Solução muito básica tem H⁺ muito baixo e pH alto, não negativo. A IA errou, e a escala não é presa entre 0 e 14.",
+      "fonte": "Fuvest 2024 · 1ª fase · prova V · questão 21 (diálogo da figura transcrito)"
+    },
+    {
+      "id": "av-kw",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Numa solução a 25 °C, [OH⁻] = 10⁻⁴ mol/L. Qual é o pH dela?</p>",
+      "alternativas": [
+        "4",
+        "10",
+        "7",
+        "14"
+      ],
+      "correta": 1,
+      "explicacao": "Kw = [H⁺] · [OH⁻] = 10⁻¹⁴, então [H⁺] = 10⁻¹⁴ ÷ 10⁻⁴ = 10⁻¹⁰ mol/L e pH = 10. O 4 é o pOH.",
+      "pontos": 1
+    },
+    {
+      "id": "av-fator",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O suco de limão tem pH perto de 2 e o café, perto de 5. Comparando a concentração de H⁺, o suco de limão é</p>",
+      "alternativas": [
+        "3 vezes mais ácido.",
+        "30 vezes mais ácido.",
+        "1 000 vezes mais ácido.",
+        "menos ácido, porque o número é menor."
+      ],
+      "correta": 2,
+      "explicacao": "Cada unidade de pH vale um fator 10. De 5 para 2 são 3 unidades: 10 × 10 × 10 = 1 000 vezes mais H⁺.",
+      "pontos": 1
+    },
+    {
+      "id": "av-neutra",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Na água pura, a 25 °C,</p>",
+      "alternativas": [
+        "não há íons, só moléculas de H₂O.",
+        "[H⁺] = [OH⁻] = 10⁻⁷ mol/L, e o pH é 7.",
+        "[H⁺] = 7 mol/L.",
+        "há mais OH⁻ que H⁺, porque a água é básica."
+      ],
+      "correta": 1,
+      "explicacao": "A água se ioniza um pouquinho, sempre formando H⁺ e OH⁻ aos pares. Como [H⁺] · [OH⁻] = 10⁻¹⁴, cada um vale 10⁻⁷ mol/L: pH 7, neutra.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O que é a autoionização da água?</p>",
+      "resposta": "É o equilíbrio H₂O + H₂O ⇌ H₃O⁺ + OH⁻ (ou, simplificado, H₂O ⇌ H⁺ + OH⁻): uma fração mínima das moléculas troca um H⁺ e forma íons."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é o pH de uma solução de HCl 0,001 mol/L?</p>",
+      "resposta": "O HCl se ioniza todo: [H⁺] = 10⁻³ mol/L, então pH = 3."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Classifique como ácida, neutra ou básica, a 25 °C: pH 3, pH 7 e pH 11.</p>",
+      "resposta": "pH 3: ácida. pH 7: neutra. pH 11: básica."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que a escala de pH costuma ir de 0 a 14?</p>",
+      "resposta": "Porque, a 25 °C, [H⁺] · [OH⁻] = 10⁻¹⁴: em soluções comuns, [H⁺] fica entre 1 e 10⁻¹⁴ mol/L, o que dá pH entre 0 e 14. Soluções muito concentradas podem passar desses limites."
+    }
+  ]
+}

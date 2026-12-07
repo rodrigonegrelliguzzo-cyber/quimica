@@ -1,0 +1,118 @@
+---
+titulo: A constante de equilíbrio
+numero: 25
+serie: 2-serie
+tema: equilibrio
+habilidade: EM13CNT101QUIf/ES
+duracao: 50
+resumo: A expressão do Kc, o cálculo a partir das concentrações no equilíbrio e o que o valor diz sobre a extensão da reação. Q comparado com Kc.
+gancho: Algumas reações quase não saem do lugar; outras viram quase tudo produto. Dá para dizer, com um número, até onde uma reação vai?
+proxima:
+  pergunta: No verão, galinha ofegante bota ovo de casca mais fina. O que a respiração da galinha tem a ver com a casca do ovo?
+  tema: Princípio de Le Châtelier
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Equilibrio from '../../../components/Equilibrio.astro';
+import ExtensaoK from '../../../cenas/ExtensaoK.astro';
+
+<p class="lead">No equilíbrio, as concentrações param de mudar. E existe uma conta com elas que dá sempre o mesmo número, numa mesma temperatura: a constante de equilíbrio.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Escrever a expressão do Kc de uma reação
+- Calcular o Kc a partir das concentrações no equilíbrio
+- Interpretar o valor do Kc: quem predomina, reagentes ou produtos
+</Caixa>
+
+## O gancho
+
+O ferro e o oxigênio do ar quase não "voltam atrás": a ferrugem não vira ferro sozinha. Já o N₂O₄ e o NO₂ convivem misturados na seringa. Cada reação reversível para num ponto diferente do caminho. A Química mede esse ponto com um número.
+
+## A expressão do Kc
+
+<Caixa tipo="definicao">
+A <mark>**constante de equilíbrio**</mark> (Kc) é o produto das concentrações dos produtos dividido pelo produto das concentrações dos reagentes, no equilíbrio, cada uma elevada ao seu coeficiente na equação. As concentrações vão em mol/L, escritas entre colchetes.
+</Caixa>
+
+<div class="tw">
+
+| Reação | Kc |
+| --- | --- |
+| N₂O₄ ⇌ 2 NO₂ | [NO₂]² ÷ [N₂O₄] |
+| H₂ + I₂ ⇌ 2 HI | [HI]² ÷ ([H₂] · [I₂]) |
+| N₂ + 3 H₂ ⇌ 2 NH₃ | [NH₃]² ÷ ([N₂] · [H₂]³) |
+
+</div>
+
+<Caixa tipo="cuidado" rotulo="Fica de fora">
+Sólidos e a água líquida que é o solvente **não** entram na expressão: a concentração deles praticamente não muda. E o valor do Kc só muda com a **temperatura**.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido">
+Numa certa temperatura, o equilíbrio N₂O₄ ⇌ 2 NO₂ tem [N₂O₄] = 0,050 mol/L e [NO₂] = 0,015 mol/L.
+
+Kc = [NO₂]² ÷ [N₂O₄] = (0,015)² ÷ 0,050 = 0,000225 ÷ 0,050 = **0,0045**, ou 4,5 × 10⁻³.
+</Caixa>
+
+<Nota>O expoente é o coeficiente da equação, não o índice da fórmula. No NO₂, o 2 pequeno é do oxigênio; o 2 grande, na frente (2 NO₂), é que vira o quadrado.</Nota>
+
+<Quiz aula="2-serie/aula-25" id="praticar-kc" />
+
+## O que o número diz
+
+<ExtensaoK />
+
+<Caixa tipo="definicao" rotulo="Lendo o Kc">
+Kc muito maior que 1: no equilíbrio predominam os <mark class="azul">produtos</mark>, a reação vai quase até o fim.
+
+Kc muito menor que 1: predominam os <mark class="rosa">reagentes</mark>, a reação quase não acontece.
+
+Kc perto de 1: há bastante dos dois.
+</Caixa>
+
+## Q e Kc
+
+E se o sistema ainda não estiver em equilíbrio? Faz-se a mesma conta com as concentrações daquele momento.
+
+<Caixa tipo="definicao">
+O <mark>**quociente de reação**</mark> (Q) tem a mesma expressão do Kc, mas com as concentrações de qualquer momento. Se Q < Kc, a reação avança no sentido dos produtos. Se Q > Kc, volta no sentido dos reagentes. Se Q = Kc, está em equilíbrio.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Mexa na mistura">
+Espere o simulador chegar ao equilíbrio (Q = Kc). Aperte **Acrescentar N₂O₄**: o Q cai, a reação direta acelera e forma NO₂ até o Q voltar a ser igual ao Kc.
+
+Repare que o Kc não mudou: a temperatura é a mesma. Teste também **Retirar NO₂**.
+</Caixa>
+
+<Equilibrio modo="kc" />
+
+<Caixa tipo="dia">
+O adubo nitrogenado das lavouras de café do ES vem, lá na origem, da síntese da amônia: N₂ + 3 H₂ ⇌ 2 NH₃. Nas condições da indústria, o Kc dessa reação não é grande, e sobra muito N₂ e H₂ sem reagir. A próxima aula mostra como a indústria empurra o equilíbrio para o lado da amônia.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Em uma frase |
+| --- | --- |
+| **Kc** | produtos sobre reagentes, cada um elevado ao coeficiente |
+| **Fica de fora** | sólidos e a água solvente |
+| **Kc grande** | predominam os produtos |
+| **Kc pequeno** | predominam os reagentes |
+| **Q** | a mesma conta fora do equilíbrio: Q < Kc avança, Q > Kc volta |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Um número para dizer até onde vai">
+É o Kc. Ele compara, no equilíbrio, quanto há de produtos com quanto há de reagentes. Um Kc de 10¹⁰ diz que a reação vai praticamente até o fim; um Kc de 10⁻¹⁰, que ela quase não sai do lugar. E, enquanto a temperatura não muda, o Kc também não muda.
+</Caixa>
+
+<Verificacao aula="2-serie/aula-25" />
+
+<Quiz aula="2-serie/aula-25" id="desafio-kc" rotulo="Desafio final" />

@@ -1,0 +1,130 @@
+{
+  "aula": "2-serie/aula-26",
+  "titulo": "Princípio de Le Châtelier",
+  "questoes": [
+    {
+      "id": "praticar-desloca",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Na síntese da amônia, N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g), reação exotérmica, qual mudança aumenta a quantidade de amônia no equilíbrio?</p>",
+      "alternativas": [
+        "Aumentar a temperatura.",
+        "Diminuir a pressão.",
+        "Aumentar a pressão.",
+        "Acrescentar um catalisador."
+      ],
+      "correta": 2,
+      "explicacao": "A esquerda tem 4 mols de gás e a direita, 2. Aumentar a pressão desloca para o lado com menos mols: mais amônia. Esquentar favorece o sentido endotérmico, que é o inverso; o catalisador não desloca."
+    },
+    {
+      "id": "fuvest-2023-80",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>O processo de transporte de O₂ para a respiração pode ser entendido como um processo de equilíbrio químico entre a hemoglobina (Hb) e o O₂. A Hb é uma proteína do sangue responsável pelo transporte do O₂ que também pode existir na forma protonada como HbH⁺. Dependendo da concentração de CO₂, podem ocorrer a alcalose ou a acidose respiratória. A ligação do oxigênio com a HbH⁺ gera a forma oxigenada (HbO₂), como pode ser representado pela equação química simplificada:</p><p>HbH⁺(aq) + O₂(g) ⇌ HbO₂(aq) + H⁺(aq)</p><p>O dióxido de carbono liberado na respiração pode alterar esse equilíbrio devido à formação de ácido carbônico, representado pela equação:</p><p>CO₂(g) + H₂O(l) ⇌ H⁺(aq) + HCO₃⁻(aq)</p><p>Com base nessas informações, é correto afirmar:</p>",
+      "alternativas": [
+        "Nos pulmões, onde a concentração de oxigênio é mais elevada, a forma de hemoglobina favorecida é a protonada.",
+        "Nos tecidos humanos, onde é consumido O₂ pelo metabolismo, a forma de hemoglobina favorecida é a HbO₂.",
+        "Quando uma pessoa expira mais depressa que o normal, a concentração de dióxido de carbono no seu sangue diminui e, nessas situações, a forma de hemoglobina favorecida é a forma protonada.",
+        "Nos tecidos humanos, onde é liberado dióxido de carbono produzido pelo metabolismo, a forma de hemoglobina favorecida é a forma protonada.",
+        "Nos tecidos humanos, onde é liberado dióxido de carbono produzido pelo metabolismo, a forma de hemoglobina favorecida é a HbO₂."
+      ],
+      "correta": 3,
+      "explicacao": "Nos tecidos, o CO₂ liberado forma H⁺ (segunda equação). Mais H⁺ desloca o primeiro equilíbrio para a esquerda: favorece a HbH⁺, e a hemoglobina solta o O₂ justamente onde ele é consumido. Nos pulmões, com muito O₂, o equilíbrio vai para a direita (HbO₂). Expirando depressa, sai CO₂, cai o H⁺ e favorece-se a HbO₂.",
+      "fonte": "Fuvest 2023 · 1ª fase · prova V · questão 80"
+    },
+    {
+      "id": "enem-2023-104",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O vidro contendo alumínio em sua composição é um excelente material para acondicionar medicamentos e suplementos, porque pode ser esterilizado por aquecimento. No entanto, quando o medicamento ou suplemento contém substâncias que se ligam fortemente ao íon desse metal, a dissolução do alumínio é promovida em função do deslocamento do equilíbrio químico estabelecido entre a espécie imobilizada no vidro e a espécie em solução. Por essa razão, recomenda-se que suplementos de nutrição de recém-nascidos contendo gluconato de cálcio sejam acondicionados em embalagens plásticas, e não nesse tipo de vidro.</p><p>Atualização da recomendação da Sociedade Portuguesa de Neonatologia. Disponível em: www.spneonatologia.pt. Acesso em: 22 out. 2021 (adaptado).</p><p>Caso esse suplemento seja acondicionado em embalagem desse tipo de vidro, o risco de contaminação por alumínio será maior se o(a)</p>",
+      "alternativas": [
+        "vidro do frasco for translúcido.",
+        "concentração de gluconato de cálcio for alta.",
+        "frasco de vidro apresentar uma maior espessura.",
+        "vidro for previamente esterilizado em altas temperaturas.",
+        "reação do alumínio com gluconato de cálcio for endotérmica."
+      ],
+      "correta": 1,
+      "explicacao": "O gluconato se liga ao íon alumínio que passou para a solução e o retira de cena. Quanto mais gluconato, mais o equilíbrio vidro ⇌ solução se desloca para repor o alumínio dissolvido: é o princípio de Le Châtelier por concentração.",
+      "fonte": "ENEM 2023 · 2º dia · caderno azul · questão 104",
+      "pontos": 1
+    },
+    {
+      "id": "av-temp",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Um tubo fechado com o equilíbrio N₂O₄(g) ⇌ 2 NO₂(g), cuja reação direta é endotérmica, é mergulhado em água fervente. O gás</p>",
+      "alternativas": [
+        "clareia, porque o equilíbrio se desloca para o N₂O₄.",
+        "escurece, porque o equilíbrio se desloca para o NO₂.",
+        "não muda de cor, porque temperatura não desloca equilíbrio.",
+        "fica incolor, porque o NO₂ se decompõe."
+      ],
+      "correta": 1,
+      "explicacao": "Esquentar favorece o sentido endotérmico, que aqui é a reação direta: forma-se mais NO₂, que é castanho. O Kc aumenta.",
+      "pontos": 1
+    },
+    {
+      "id": "av-pressao",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Em qual destes equilíbrios um aumento de pressão <strong>não</strong> desloca o equilíbrio?</p>",
+      "alternativas": [
+        "N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g)",
+        "2 SO₂(g) + O₂(g) ⇌ 2 SO₃(g)",
+        "H₂(g) + I₂(g) ⇌ 2 HI(g)",
+        "N₂O₄(g) ⇌ 2 NO₂(g)"
+      ],
+      "correta": 2,
+      "explicacao": "Em H₂ + I₂ ⇌ 2 HI há 2 mols de gás de cada lado: não existe lado com menos mols para onde fugir. Nos outros, o lado dos produtos (ou dos reagentes) tem menos gás.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Enuncie o princípio de Le Châtelier.</p>",
+      "resposta": "Quando um sistema em equilíbrio sofre uma perturbação, ele se desloca no sentido que diminui essa perturbação, até chegar a um novo equilíbrio."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que o catalisador não desloca o equilíbrio?</p>",
+      "resposta": "Porque acelera igualmente a reação direta e a inversa. O equilíbrio é atingido mais depressa, com as mesmas concentrações e o mesmo Kc."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Ao comprimir a seringa com N₂O₄ e NO₂, o gás escurece e depois clareia um pouco. Explique as duas etapas.</p>",
+      "resposta": "Primeiro, o mesmo gás fica num volume menor: mais NO₂ por mL, a cor escurece. Depois, o equilíbrio se desloca para o lado com menos mols de gás (N₂O₄, incolor), e parte do NO₂ vira N₂O₄: a cor clareia um pouco."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é a única perturbação que muda o valor do Kc?</p>",
+      "resposta": "A temperatura. Mudar concentrações ou pressão desloca o equilíbrio, mas o Kc continua o mesmo."
+    }
+  ]
+}

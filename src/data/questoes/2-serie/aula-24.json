@@ -1,0 +1,127 @@
+{
+  "aula": "2-serie/aula-24",
+  "titulo": "Reações reversíveis",
+  "questoes": [
+    {
+      "id": "praticar-equilibrio",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Quando uma reação reversível atinge o equilíbrio químico,</p>",
+      "alternativas": [
+        "as reações direta e inversa param.",
+        "a velocidade da reação direta fica igual à da inversa.",
+        "a quantidade de reagente fica igual à de produto.",
+        "só a reação direta continua acontecendo."
+      ],
+      "correta": 1,
+      "explicacao": "O equilíbrio é dinâmico: as duas reações continuam, na mesma velocidade, e por isso as concentrações param de mudar. As quantidades não precisam ser iguais."
+    },
+    {
+      "id": "desafio-grafico",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>Num frasco fechado, acompanhou-se a reação A ⇌ B. O gráfico de concentração pelo tempo mostrou que, a partir de 40 s, as duas curvas ficaram horizontais, com [A] = 0,3 mol/L e [B] = 0,7 mol/L. Sobre o sistema depois de 40 s, é correto afirmar que</p>",
+      "alternativas": [
+        "as reações pararam, porque as concentrações não mudam mais.",
+        "atingiu o equilíbrio, com as reações direta e inversa ocorrendo na mesma velocidade.",
+        "não está em equilíbrio, porque [A] é diferente de [B].",
+        "só a reação inversa continua, porque há mais B que A.",
+        "a reação direta é mais rápida que a inversa, porque se formou mais B."
+      ],
+      "correta": 1,
+      "explicacao": "Curvas horizontais mostram concentrações constantes: é o equilíbrio. Ele é dinâmico, com as duas reações na mesma velocidade. Concentrações diferentes não impedem o equilíbrio."
+    },
+    {
+      "id": "av-reversivel",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Qual destes processos é uma reação reversível nas condições do dia a dia?</p>",
+      "alternativas": [
+        "A queima de uma folha de papel.",
+        "O cozimento de um ovo.",
+        "A dissolução do gás carbônico na água de uma garrafa de refrigerante fechada.",
+        "A explosão de fogos de artifício."
+      ],
+      "correta": 2,
+      "explicacao": "Na garrafa fechada, CO₂(g) ⇌ CO₂(aq): o gás se dissolve e escapa o tempo todo. Os outros processos não voltam sozinhos aos reagentes.",
+      "pontos": 1
+    },
+    {
+      "id": "av-fechado",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Por que um refrigerante aberto não fica em equilíbrio com o gás carbônico, como acontece na garrafa fechada?</p>",
+      "alternativas": [
+        "Porque o gás que escapa vai embora para o ar e não volta a se dissolver.",
+        "Porque o açúcar reage com o gás carbônico.",
+        "Porque a garrafa aberta esquenta.",
+        "Porque o gás carbônico vira oxigênio."
+      ],
+      "correta": 0,
+      "explicacao": "O equilíbrio exige sistema fechado. Aberta a garrafa, o CO₂ que sai do líquido se espalha no ar e a reação inversa (dissolver) quase não acontece mais.",
+      "pontos": 1
+    },
+    {
+      "id": "av-velocidades",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>No começo de uma reação reversível, só há reagentes. Até o equilíbrio, as velocidades da reação direta e da inversa</p>",
+      "alternativas": [
+        "ficam as duas constantes.",
+        "começam iguais e se afastam.",
+        "a direta diminui e a inversa aumenta, até ficarem iguais.",
+        "a direta aumenta e a inversa diminui, até ficarem iguais."
+      ],
+      "correta": 2,
+      "explicacao": "Com o reagente sendo gasto, a direta perde velocidade; com o produto se formando, a inversa ganha. No equilíbrio, as duas se igualam.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é a diferença entre uma reação reversível e uma irreversível? Dê um exemplo de cada.</p>",
+      "resposta": "A reversível acontece nos dois sentidos (por exemplo, CO₂(g) ⇌ CO₂(aq) na garrafa fechada). A irreversível só acontece num sentido (por exemplo, a queima do papel)."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que se diz que o equilíbrio químico é dinâmico?</p>",
+      "resposta": "Porque as reações direta e inversa continuam acontecendo, na mesma velocidade. As concentrações ficam constantes, mas as moléculas continuam reagindo."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>No equilíbrio, a concentração dos reagentes é sempre igual à dos produtos? Explique.</p>",
+      "resposta": "Não. No equilíbrio, iguais são as velocidades. As concentrações ficam constantes, mas podem ser bem diferentes entre si."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>No simulador, começar só com N₂O₄ ou só com NO₂ leva ao mesmo equilíbrio. O que isso mostra?</p>",
+      "resposta": "Que o equilíbrio pode ser alcançado pelos dois sentidos da reação: o estado final depende das condições (temperatura, quantidade total), e não de qual lado se começou."
+    }
+  ]
+}

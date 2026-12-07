@@ -1,0 +1,127 @@
+{
+  "aula": "2-serie/aula-25",
+  "titulo": "A constante de equilíbrio",
+  "questoes": [
+    {
+      "id": "praticar-kc",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Para a reação H₂(g) + I₂(g) ⇌ 2 HI(g), a expressão da constante de equilíbrio é</p>",
+      "alternativas": [
+        "Kc = [HI] ÷ ([H₂] · [I₂])",
+        "Kc = [HI]² ÷ ([H₂] · [I₂])",
+        "Kc = ([H₂] · [I₂]) ÷ [HI]²",
+        "Kc = 2 [HI] ÷ ([H₂] + [I₂])"
+      ],
+      "correta": 1,
+      "explicacao": "Produtos em cima, reagentes embaixo, cada concentração elevada ao seu coeficiente. O 2 do HI vira expoente; as concentrações se multiplicam, não se somam."
+    },
+    {
+      "id": "desafio-kc",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>Num recipiente fechado, a reação N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g) atingiu o equilíbrio com [N₂] = 0,50 mol/L, [H₂] = 1,0 mol/L e [NH₃] = 2,0 mol/L. O valor de Kc nessa temperatura, e o que ele indica, é</p>",
+      "alternativas": [
+        "8; no equilíbrio predomina a amônia.",
+        "4; no equilíbrio predominam N₂ e H₂.",
+        "0,125; no equilíbrio predominam N₂ e H₂.",
+        "2; as quantidades de reagentes e produtos são iguais.",
+        "8; a reação parou de acontecer."
+      ],
+      "correta": 0,
+      "explicacao": "Kc = [NH₃]² ÷ ([N₂] · [H₂]³) = 2,0² ÷ (0,50 · 1,0³) = 4 ÷ 0,5 = 8. Kc maior que 1: predomina o produto. E no equilíbrio as reações não param: seguem na mesma velocidade."
+    },
+    {
+      "id": "av-expressao",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Para a reação CaCO₃(s) ⇌ CaO(s) + CO₂(g), a expressão do Kc é</p>",
+      "alternativas": [
+        "Kc = [CaO] · [CO₂] ÷ [CaCO₃]",
+        "Kc = [CO₂]",
+        "Kc = [CaCO₃] ÷ [CO₂]",
+        "Kc = [CaO] ÷ [CaCO₃]"
+      ],
+      "correta": 1,
+      "explicacao": "Os sólidos (CaCO₃ e CaO) não entram na expressão. Sobra só o gás: Kc = [CO₂].",
+      "pontos": 1
+    },
+    {
+      "id": "av-q",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Numa reação reversível com Kc = 10, mediu-se, num certo instante, Q = 2. Nesse instante,</p>",
+      "alternativas": [
+        "o sistema está em equilíbrio.",
+        "a reação está avançando no sentido dos produtos.",
+        "a reação está voltando no sentido dos reagentes.",
+        "a reação parou."
+      ],
+      "correta": 1,
+      "explicacao": "Q < Kc: há menos produto do que haverá no equilíbrio. A reação direta está mais rápida que a inversa até Q chegar a 10.",
+      "pontos": 1
+    },
+    {
+      "id": "av-temperatura",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O valor da constante de equilíbrio de uma reação muda quando</p>",
+      "alternativas": [
+        "se acrescenta mais reagente.",
+        "se retira parte do produto.",
+        "se muda a temperatura.",
+        "se acrescenta um catalisador."
+      ],
+      "correta": 2,
+      "explicacao": "Mexer nas quantidades muda o Q e o sistema se reajusta, mas o Kc fica o mesmo. O catalisador só acelera. Só a temperatura muda o Kc.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Escreva a expressão do Kc para 2 SO₂(g) + O₂(g) ⇌ 2 SO₃(g).</p>",
+      "resposta": "Kc = [SO₃]² ÷ ([SO₂]² · [O₂])."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O que indica um Kc muito pequeno, como 10⁻¹²?</p>",
+      "resposta": "Que, no equilíbrio, predominam os reagentes: a reação quase não forma produto."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Calcule o Kc de A ⇌ 2 B sabendo que, no equilíbrio, [A] = 0,40 mol/L e [B] = 0,20 mol/L.</p>",
+      "resposta": "Kc = [B]² ÷ [A] = 0,20² ÷ 0,40 = 0,04 ÷ 0,40 = 0,10."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é a diferença entre Q e Kc?</p>",
+      "resposta": "A expressão é a mesma. O Kc usa as concentrações no equilíbrio e é constante numa temperatura; o Q usa as de qualquer momento. Comparando Q com Kc, sabe-se para que lado a reação vai."
+    }
+  ]
+}

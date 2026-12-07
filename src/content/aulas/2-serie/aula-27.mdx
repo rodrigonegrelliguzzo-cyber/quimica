@@ -1,0 +1,124 @@
+---
+titulo: Equilíbrio da água e pH
+numero: 27
+serie: 2-serie
+tema: equilibrio
+habilidade: EM13CNT101QUIf/ES
+duracao: 50
+resumo: A água se ioniza um pouquinho. Desse equilíbrio saem o produto iônico Kw, o pH e a classificação das soluções em ácidas, neutras e básicas.
+gancho: A escala de pH vai de 0 a 14, e a água pura fica no 7. De onde vem esse 7?
+proxima:
+  pergunta: Um elemento químico pode virar outro? Os alquimistas tentaram por séculos; certos núcleos atômicos fazem isso sozinhos.
+  tema: Radioatividade (3ª série)
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import EscalaPH from '../../../components/EscalaPH.astro';
+import AutoIonizacao from '../../../cenas/AutoIonizacao.astro';
+
+<p class="lead">A água pura não é só H₂O parada. Uma fração mínima das moléculas troca íons o tempo todo, e é desse equilíbrio que sai a escala de pH.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar a autoionização da água e o produto iônico Kw
+- Calcular o pH a partir da concentração de H⁺, em potências de 10
+- Classificar soluções em ácidas, neutras e básicas pelo pH
+</Caixa>
+
+## O gancho
+
+Na 1ª série, você viu a escala de pH: limão perto de 2, água pura no 7, água sanitária perto de 12. Mas por que 7, e não 5 ou 10? E por que a escala costuma ir até 14?
+
+A resposta está num equilíbrio que acontece dentro de qualquer copo d'água.
+
+## A água se ioniza
+
+Duas moléculas de água podem trocar um H⁺: H₂O + H₂O ⇌ H₃O⁺ + OH⁻. De forma simplificada, H₂O ⇌ H⁺ + OH⁻.
+
+<AutoIonizacao />
+
+<Caixa tipo="definicao">
+O <mark>**produto iônico da água**</mark> é Kw = [H⁺] · [OH⁻] = 1,0 × 10⁻¹⁴, a 25 °C. Na água pura, os dois íons aparecem aos pares: [H⁺] = [OH⁻] = 1,0 × 10⁻⁷ mol/L.
+</Caixa>
+
+<Nota>É pouquíssimo: na água pura, de cada 550 milhões de moléculas, mais ou menos uma está ionizada. Mas é esse pouquinho que decide se uma solução é ácida ou básica.</Nota>
+
+Num ácido, há H⁺ sobrando e o OH⁻ diminui; numa base, o contrário. O produto dos dois continua 10⁻¹⁴: é o Kw, uma constante de equilíbrio como as da aula passada.
+
+## O pH
+
+Escrever 0,0000001 mol/L dá trabalho. Os químicos preferem o expoente.
+
+<Caixa tipo="definicao">
+O <mark>**pH**</mark> é o expoente da concentração de H⁺ com o sinal trocado: se [H⁺] = 10⁻ⁿ mol/L, então pH = n. Em linguagem de matemática, pH = −log [H⁺].
+</Caixa>
+
+<div class="tw">
+
+| Concentração de H⁺ | pH | Solução |
+| --- | --- | --- |
+| 10⁻² mol/L | 2 | ácida (suco de limão) |
+| 10⁻⁵ mol/L | 5 | ácida (café) |
+| 10⁻⁷ mol/L | 7 | neutra (água pura a 25 °C) |
+| 10⁻⁸ mol/L | 8 | básica (água do mar) |
+| 10⁻¹² mol/L | 12 | básica (água sanitária, entre 11 e 13) |
+
+</div>
+
+<Caixa tipo="definicao" rotulo="Ácida, neutra ou básica">
+A 25 °C, pH menor que 7 é solução <mark class="rosa">ácida</mark>; pH igual a 7, **neutra**; pH maior que 7, <mark class="azul">básica</mark>.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Cada número vale dez">
+Cada unidade de pH é um fator 10. Uma solução de pH 3 tem dez vezes mais H⁺ que uma de pH 4 e cem vezes mais que uma de pH 5. E quanto **menor** o pH, **mais** ácida a solução.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido">
+Ácido clorídrico 0,01 mol/L: o HCl se ioniza todo, então [H⁺] = 0,01 = 10⁻² mol/L e **pH = 2**.
+
+Soda cáustica 0,001 mol/L: [OH⁻] = 10⁻³ mol/L. Pelo Kw, [H⁺] = 10⁻¹⁴ ÷ 10⁻³ = 10⁻¹¹ mol/L, então **pH = 11**.
+
+Atalho: pH + pOH = 14, sendo pOH o expoente do OH⁻ com o sinal trocado.
+</Caixa>
+
+<Quiz aula="2-serie/aula-27" id="praticar-ph" />
+
+## A escala de novo
+
+<Caixa tipo="praticar" rotulo="Confira na escala">
+Toque nas substâncias e veja o pH de cada uma. Para cada uma, diga a concentração de H⁺ em potência de 10 e quantas vezes ela é mais ácida (ou menos) que a água pura.
+</Caixa>
+
+<EscalaPH />
+
+<Caixa tipo="dia">
+O pH decide coisas do dia a dia no ES. No café, o produtor faz análise do solo e corrige a acidez com calcário, para a planta aproveitar o adubo. No sangue, o pH fica entre 7,35 e 7,45; fora disso, é caso de hospital. Na piscina, entre 7,2 e 7,8, para o cloro funcionar e não irritar os olhos.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Em uma frase |
+| --- | --- |
+| **Autoionização** | H₂O ⇌ H⁺ + OH⁻, só um pouquinho |
+| **Kw** | [H⁺] · [OH⁻] = 10⁻¹⁴ a 25 °C |
+| **pH** | o expoente do H⁺ com o sinal trocado |
+| **Classificação** | abaixo de 7 ácida, 7 neutra, acima de 7 básica |
+| **Escala** | cada unidade vale um fator 10 |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="De onde vem o 7?">
+Do equilíbrio da água. Na água pura a 25 °C, [H⁺] = [OH⁻] = 10⁻⁷ mol/L, e o pH é o expoente com o sinal trocado: 7. A escala costuma ir até 14 porque [H⁺] · [OH⁻] = 10⁻¹⁴. Ela pode passar um pouco disso em soluções muito concentradas.
+</Caixa>
+
+<Nota>Fecha aqui a 2ª série: soluções, energia, velocidade, pilhas e equilíbrio. Na 3ª série, a Química entra no núcleo do átomo.</Nota>
+
+<Verificacao aula="2-serie/aula-27" />
+
+<Quiz aula="2-serie/aula-27" id="fuvest-2024-21" rotulo="Agora uma da Fuvest" />

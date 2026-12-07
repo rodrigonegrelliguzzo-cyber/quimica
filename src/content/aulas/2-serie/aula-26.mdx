@@ -1,0 +1,124 @@
+---
+titulo: Princípio de Le Châtelier
+numero: 26
+serie: 2-serie
+tema: equilibrio
+habilidade: EM13CNT101QUIf/ES
+duracao: 50
+resumo: Mexer na concentração, na pressão ou na temperatura desloca o equilíbrio no sentido que alivia a mudança. O catalisador não desloca.
+gancho: No verão, galinha ofegante bota ovo de casca mais fina. O que a respiração da galinha tem a ver com a casca do ovo?
+proxima:
+  pergunta: A escala de pH vai de 0 a 14, e a água pura fica no 7. De onde vem esse 7?
+  tema: Equilíbrio da água e pH
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Equilibrio from '../../../components/Equilibrio.astro';
+import SeringaNO2 from '../../../cenas/SeringaNO2.astro';
+
+<p class="lead">Equilíbrio é empate. Quem mexe no empate vê o sistema reagir, e sempre do mesmo jeito: contra a mudança.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Enunciar o princípio de Le Châtelier
+- Prever o deslocamento do equilíbrio quando mudam a concentração, a pressão e a temperatura
+- Explicar por que o catalisador não desloca o equilíbrio
+</Caixa>
+
+## O gancho
+
+Santa Maria de Jetibá, na região serrana, é o município que mais produz ovos no Brasil. Os avicultores conhecem bem um problema do calor: a galinha ofega para se refrescar e, nos dias mais quentes, os ovos saem com a casca mais fina e quebradiça.
+
+A casca é carbonato de cálcio. E a respiração mexe com o gás carbônico. Tem equilíbrio químico nessa história.
+
+## O princípio
+
+<Caixa tipo="definicao">
+Pelo <mark>**princípio de Le Châtelier**</mark>, quando um sistema em equilíbrio sofre uma perturbação, ele se desloca no sentido que diminui essa perturbação, até chegar a um novo equilíbrio.
+</Caixa>
+
+<Nota>É como um ônibus lotado: se entra muita gente pela porta da frente, o povo vai andando para o fundo. O sistema "foge" do excesso.</Nota>
+
+"Deslocar para a direita" quer dizer que a reação direta fica mais rápida por um tempo e forma mais produto. "Para a esquerda", o contrário.
+
+## Concentração
+
+Acrescentar uma substância desloca o equilíbrio no sentido que a **consome**. Retirar uma substância desloca no sentido que a **repõe**.
+
+<Caixa tipo="dia">
+Abrir o refrigerante tira o CO₂ de cima do líquido. O equilíbrio CO₂(g) ⇌ CO₂(aq) se desloca para repor o gás que saiu, e o refrigerante borbulha. Na indústria, retirar o produto à medida que ele se forma faz a reação render mais.
+</Caixa>
+
+## Pressão
+
+<Caixa tipo="definicao" rotulo="Pressão">
+Aumentar a pressão (comprimir os gases) desloca o equilíbrio para o lado com **menos** mols de gás. Diminuir a pressão desloca para o lado com **mais** mols de gás.
+</Caixa>
+
+Em N₂O₄ ⇌ 2 NO₂, a esquerda tem 1 mol de gás e a direita, 2. Comprimindo a seringa:
+
+<SeringaNO2 />
+
+<Caixa tipo="cuidado" rotulo="Quando a pressão não mexe">
+Se os dois lados têm o mesmo número de mols de gás, como em H₂ + I₂ ⇌ 2 HI (2 de cada lado), a pressão não desloca o equilíbrio.
+</Caixa>
+
+## Temperatura
+
+<Caixa tipo="definicao" rotulo="Temperatura">
+Esquentar favorece o sentido <mark class="laranja">**endotérmico**</mark>, que absorve calor. Esfriar favorece o sentido <mark class="azul">**exotérmico**</mark>, que libera calor. A temperatura é a única perturbação que muda o valor do Kc.
+</Caixa>
+
+Em N₂O₄ ⇌ 2 NO₂, a reação direta é endotérmica. Mergulhe um tubo fechado com esse gás em água quente: escurece (mais NO₂). Em água com gelo: clareia (mais N₂O₄).
+
+## Catalisador
+
+<Caixa tipo="cuidado" rotulo="Catalisador não desloca">
+O <mark class="verde">catalisador</mark> acelera a reação direta e a inversa na mesma proporção. O equilíbrio chega mais cedo, mas com as mesmas concentrações e o mesmo Kc.
+</Caixa>
+
+<Quiz aula="2-serie/aula-26" id="praticar-desloca" />
+
+## Faça o teste
+
+<Caixa tipo="praticar" rotulo="Mexa no equilíbrio">
+Espere o equilíbrio. Depois teste, uma mudança de cada vez, e observe a cor, as concentrações e o Q:
+
+1. **Comprimir**: o gás escurece na hora e depois clareia um pouco. Para que lado foi?
+
+2. **Esquentar** e **Esfriar**: o que acontece com o Kc?
+
+3. **Catalisador**: o equilíbrio muda ou só chega mais rápido?
+</Caixa>
+
+<Equilibrio />
+
+<Caixa tipo="dia">
+Na síntese da amônia (N₂ + 3 H₂ ⇌ 2 NH₃, exotérmica), a indústria usa pressão alta, de 150 a 250 vezes a do ar, porque o lado da amônia tem menos mols de gás. A temperatura fica por volta de 400 a 450 °C: mais fria daria mais amônia no equilíbrio, mas a reação ficaria lenta demais. O catalisador de ferro ajuda a chegar lá mais depressa.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Mudança | O equilíbrio se desloca para |
+| --- | --- |
+| **Acrescentar uma substância** | o lado que a consome |
+| **Retirar uma substância** | o lado que a repõe |
+| **Aumentar a pressão** | o lado com menos mols de gás |
+| **Esquentar** | o sentido endotérmico (o Kc muda) |
+| **Catalisador** | lugar nenhum: só chega mais rápido |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="A galinha e a casca">
+Na galinha, há uma cadeia de equilíbrios: CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻ ⇌ 2 H⁺ + CO₃²⁻, e o carbonato se junta ao cálcio: Ca²⁺ + CO₃²⁻ ⇌ CaCO₃, a casca. Ofegando, a galinha elimina mais CO₂. Pelo princípio de Le Châtelier, a cadeia se desloca no sentido de repor o CO₂, sobra menos carbonato, e a casca sai mais fina.
+</Caixa>
+
+<Verificacao aula="2-serie/aula-26" />
+
+<Quiz aula="2-serie/aula-26" id="fuvest-2023-80" rotulo="Agora uma da Fuvest" />

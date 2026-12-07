@@ -70,9 +70,9 @@ const lc = modo === 'lechatelier';
 <script>
   type Ponto = [number, number, number];
   const TEMPS: Record<string, { K: number; k1: number; nome: string }> = {
-    fria: { K: 0.12, k1: 0.07, nome: 'fria' },
-    ambiente: { K: 0.5, k1: 0.12, nome: 'ambiente' },
-    quente: { K: 2.0, k1: 0.2, nome: 'quente' },
+    fria: { K: 0.12, k1: 0.1, nome: 'fria' },
+    ambiente: { K: 0.5, k1: 0.18, nome: 'ambiente' },
+    quente: { K: 2.0, k1: 0.3, nome: 'quente' },
   };
   const ROSA = '#e64980', AZUL = '#1c7ed6';
   const f2 = (x: number) => x.toFixed(2).replace('.', ',');
