@@ -1,0 +1,28 @@
+---
+// 2ª série, Aula 25: três reações A ⇌ B no equilíbrio, com Kc muito pequeno, perto de 1 e muito grande.
+// Todas começam só com reagente (rosa); no fim, a mistura mostra quanto virou produto (azul).
+import Cena from '../components/Cena.astro';
+const POS = [[-30, 92], [0, 92], [30, 92], [-44, 116], [-15, 116], [15, 116], [44, 116], [-55, 140], [-25, 140], [5, 140], [35, 140], [58, 140]];
+const frascos = [
+  { cx: 100, n: 1, k: 'Kc = 0,001', d: 'quase só reagente' },
+  { cx: 300, n: 6, k: 'Kc ≈ 1', d: 'mistura dos dois' },
+  { cx: 500, n: 11, k: 'Kc = 1 000', d: 'quase só produto' },
+];
+---
+<Cena nome="extensaok" viewBox="0 0 600 228" duracao={5000}
+  rotulo="Três frascos começam só com reagente, em rosa. No primeiro, de Kc muito pequeno, quase nada vira produto. No segundo, de Kc perto de 1, metade vira produto, em azul. No terceiro, de Kc muito grande, quase tudo vira produto."
+  legenda="O valor do Kc diz até onde a reação vai: pequeno, sobra reagente; grande, quase tudo vira produto.">
+  {frascos.map((f, j) => (
+    <g>
+      <path d={`M ${f.cx - 14} 20 L ${f.cx - 14} 64 L ${f.cx - 70} 158 Q ${f.cx - 74} 166 ${f.cx - 64} 166 L ${f.cx + 64} 166 Q ${f.cx + 74} 166 ${f.cx + 70} 158 L ${f.cx + 14} 64 L ${f.cx + 14} 20`} class="ink" style="stroke-width:4" fill="none" />
+      {POS.map(([x, y], i) => (
+        <g transform={`translate(${f.cx + x},${y})`}>
+          <circle r="8" fill="#e64980" class="inkf" style="stroke-width:2" />
+          <circle r="8" fill="#1c7ed6" class="inkf" style="stroke-width:2" data-el={`b${j}-${i}`} opacity={i < f.n ? 1 : 0} />
+        </g>
+      ))}
+      <text x={f.cx} y="194" text-anchor="middle" class="txt" font-size="21">{f.k}</text>
+      <text x={f.cx} y="220" text-anchor="middle" class="txt-soft" font-size="19">{f.d}</text>
+    </g>
+  ))}
+</Cena>

@@ -1,0 +1,128 @@
+{
+  "aula": "2-serie/aula-20",
+  "titulo": "A pilha de Daniell",
+  "questoes": [
+    {
+      "id": "praticar-polo",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Numa pilha de zinco e cobre funcionando, o que acontece com a placa de zinco com o passar do tempo?</p>",
+      "alternativas": [
+        "Engrossa, porque recebe cobre.",
+        "Fica igual: só a solução muda.",
+        "Se desgasta, porque o zinco vira Zn²⁺ e vai para a solução.",
+        "Vira cobre."
+      ],
+      "correta": 2,
+      "explicacao": "O zinco é o ânodo: Zn → Zn²⁺ + 2 e⁻. Os átomos da placa viram íons e passam para a solução, e a placa perde massa. Quem engrossa é a placa de cobre."
+    },
+    {
+      "id": "fuvest-2019-38",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>Considerando que baterias de Li-FeS₂ podem gerar uma voltagem nominal de 1,5 V, o que as torna úteis no cotidiano e que a primeira reação de descarga dessas baterias é 2 Li + FeS₂ → Li₂FeS₂, é correto afirmar:</p>",
+      "alternativas": [
+        "O lítio metálico é oxidado na primeira descarga.",
+        "O ferro é oxidado e o lítio é reduzido na primeira descarga.",
+        "O lítio é o cátodo dessa bateria.",
+        "A primeira reação de descarga forma lítio metálico.",
+        "O lítio metálico e o dissulfeto ferroso estão em contato direto dentro da bateria."
+      ],
+      "correta": 0,
+      "explicacao": "O lítio vai de nox 0 (metal) para +1 (no Li₂FeS₂): perde elétrons, é oxidado e funciona como ânodo, não como cátodo. A descarga consome lítio metálico, não forma. E os dois reagentes ficam separados dentro da bateria: se estivessem em contato direto, os elétrons passariam sem ir pelo circuito.",
+      "fonte": "Fuvest 2019 · 1ª fase · prova V · questão 38"
+    },
+    {
+      "id": "av-sentido",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Numa pilha em funcionamento, os elétrons percorrem o fio externo</p>",
+      "alternativas": [
+        "do cátodo para o ânodo.",
+        "do ânodo para o cátodo.",
+        "pela ponte salina, de um béquer para o outro.",
+        "nos dois sentidos, alternadamente."
+      ],
+      "correta": 1,
+      "explicacao": "Os elétrons saem do ânodo, onde a oxidação os libera, e chegam ao cátodo, onde a redução os consome. Pela ponte salina passam íons, não elétrons.",
+      "pontos": 1
+    },
+    {
+      "id": "av-ponte",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Qual é a função da ponte salina numa pilha de Daniell?</p>",
+      "alternativas": [
+        "Conduzir os elétrons de um béquer ao outro.",
+        "Fornecer o metal que se deposita no cátodo.",
+        "Manter as soluções eletricamente neutras, deixando passar íons.",
+        "Aumentar a voltagem da pilha."
+      ],
+      "correta": 2,
+      "explicacao": "Sem a ponte, sobraria carga positiva no lado do ânodo e negativa no do cátodo, e a pilha pararia. Os íons da ponte compensam essas cargas.",
+      "pontos": 1
+    },
+    {
+      "id": "av-semi",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Na pilha Ni | Ni²⁺ ‖ Ag⁺ | Ag, a semirreação que acontece no cátodo é</p>",
+      "alternativas": [
+        "Ni → Ni²⁺ + 2 e⁻",
+        "Ag → Ag⁺ + e⁻",
+        "Ni²⁺ + 2 e⁻ → Ni",
+        "Ag⁺ + e⁻ → Ag"
+      ],
+      "correta": 3,
+      "explicacao": "Na notação, o ânodo fica à esquerda (níquel) e o cátodo à direita (prata). No cátodo há redução: Ag⁺ + e⁻ → Ag.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Quais são as partes de uma pilha de Daniell?</p>",
+      "resposta": "Uma placa de zinco numa solução de sulfato de zinco, uma placa de cobre numa solução de sulfato de cobre, um fio que liga as placas por fora e uma ponte salina que liga as soluções."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Em que eletrodo acontece a oxidação? Qual é o sinal desse polo numa pilha?</p>",
+      "resposta": "No ânodo, que numa pilha é o polo negativo, de onde saem os elétrons."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Escreva as semirreações e a equação global da pilha de Daniell.</p>",
+      "resposta": "Ânodo: Zn → Zn²⁺ + 2 e⁻. Cátodo: Cu²⁺ + 2 e⁻ → Cu. Global: Zn + Cu²⁺ → Zn²⁺ + Cu."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O que acontece com a massa das placas de zinco e de cobre enquanto a pilha funciona?</p>",
+      "resposta": "A placa de zinco perde massa, porque o zinco vira Zn²⁺ e vai para a solução. A de cobre ganha massa, porque o Cu²⁺ da solução vira cobre metálico sobre ela."
+    }
+  ]
+}

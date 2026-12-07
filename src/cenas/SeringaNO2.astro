@@ -1,0 +1,22 @@
+---
+// 2ª série, Aula 26: seringa com N₂O₄ ⇌ 2 NO₂ (castanho). Ao apertar o êmbolo, o gás escurece na hora
+// (mais NO₂ por mL); depois clareia um pouco, porque o equilíbrio vai para o lado com menos moléculas.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="seringa" viewBox="0 0 600 206" duracao={6000}
+  rotulo="Seringa com gás castanho. O êmbolo é empurrado até a metade: o gás fica mais escuro de uma vez. Em seguida, aos poucos, o castanho clareia um pouco, porque parte do NO₂ castanho vira N₂O₄ incolor."
+  legenda="Apertou o gás: o equilíbrio se desloca para o lado com menos moléculas de gás (N₂O₄) e a cor clareia um pouco.">
+  <text x="330" y="26" text-anchor="middle" class="txt" font-size="22">N₂O₄ ⇌ 2 NO₂</text>
+  <path data-el="seta" d="M 352 34 L 300 34 M 312 28 L 300 34 L 312 40" stroke="#2f9e44" stroke-width="4" fill="none" stroke-linecap="round" />
+  <rect x="120" y="46" width="420" height="72" rx="6" class="paperfill" />
+  <rect data-el="gas" x="120" y="46" width="420" height="72" rx="6" fill="#b5562a" opacity="0.4" />
+  <rect x="120" y="46" width="420" height="72" rx="6" fill="none" class="ink" style="stroke-width:4" />
+  <path d="M 540 70 L 582 70 M 540 94 L 582 94 M 582 64 L 582 100" class="ink" style="stroke-width:4" fill="none" />
+  <g data-el="embolo">
+    <rect x="104" y="50" width="16" height="64" rx="3" fill="#8a94a6" class="inkf" style="stroke-width:3" />
+    <path d="M 112 82 L 40 82" class="ink" style="stroke-width:8" />
+    <rect x="24" y="54" width="16" height="56" rx="3" fill="#8a94a6" class="inkf" style="stroke-width:3" />
+  </g>
+  <text data-el="t1" x="300" y="160" text-anchor="middle" class="txt halo" font-size="20">1. apertou: mais NO₂ por mL, o gás escurece</text>
+  <text data-el="t2" x="300" y="192" text-anchor="middle" font-size="20" font-weight="700" fill="#2f9e44" class="halo">2. parte do NO₂ vira N₂O₄ e clareia um pouco</text>
+</Cena>

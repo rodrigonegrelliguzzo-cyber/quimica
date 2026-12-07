@@ -1,0 +1,129 @@
+---
+titulo: Potencial e força eletromotriz
+numero: 21
+serie: 2-serie
+tema: eletroquimica
+habilidade: EM13CNT107QUI/ES
+duracao: 50
+resumo: A tabela de potenciais padrão de redução prevê quem é o ânodo, quem é o cátodo e quantos volts a pilha dá. E explica o metal de sacrifício.
+gancho: Zinco e cobre dão uma pilha de 1,1 volt. Que dupla de metais daria uma pilha mais forte?
+proxima:
+  pergunta: Na gaveta de casa tem pilha gasta, bateria de celular velha e carregador quebrado. O que tem dentro deles, e por que não podem ir para o lixo comum?
+  tema: Pilhas, baterias e descarte
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Pilha from '../../../components/Pilha.astro';
+import MetalSacrificio from '../../../cenas/MetalSacrificio.astro';
+
+<p class="lead">Cada espécie química tem uma tendência própria a ganhar elétrons. Comparando essas tendências numa tabela, dá para prever quem vai ser o ânodo e quantos volts a pilha vai dar, sem montar nada.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Ler uma tabela de potenciais padrão de redução
+- Calcular a força eletromotriz (FEM) de uma pilha
+- Explicar como um metal de sacrifício protege o ferro da corrosão
+</Caixa>
+
+## O gancho
+
+Na aula passada, o ânodo era o zinco. Mas, quando você trocou os metais no montador, às vezes o zinco virou cátodo e a voltagem mudou. Não é sorte: existe uma tabela que decide.
+
+## Potencial de redução
+
+<Caixa tipo="definicao">
+O <mark>**potencial padrão de redução**</mark> (E°) mede a tendência de uma espécie a ganhar elétrons, comparada com a do hidrogênio, que vale zero. Quanto maior o E°, mais facilmente a espécie se reduz.
+</Caixa>
+
+<div class="tw">
+
+| Semirreação de redução | E° (volt) |
+| --- | --- |
+| Mg²⁺ + 2 e⁻ → Mg | −2,37 |
+| Al³⁺ + 3 e⁻ → Al | −1,66 |
+| Zn²⁺ + 2 e⁻ → Zn | −0,76 |
+| Fe²⁺ + 2 e⁻ → Fe | −0,44 |
+| Ni²⁺ + 2 e⁻ → Ni | −0,25 |
+| Pb²⁺ + 2 e⁻ → Pb | −0,13 |
+| 2 H⁺ + 2 e⁻ → H₂ | 0,00 |
+| Cu²⁺ + 2 e⁻ → Cu | +0,34 |
+| Ag⁺ + e⁻ → Ag | +0,80 |
+
+</div>
+
+Valores a 25 °C, com soluções de concentração 1 mol/L. Livros diferentes trazem um ou outro valor com diferença na segunda casa decimal.
+
+<Caixa tipo="cuidado" rotulo="Quem faz o quê">
+Numa pilha, a espécie de **maior** E° se reduz: é o **cátodo**. A de **menor** E° se oxida: é o **ânodo**. Na tabela, o de baixo ganha elétrons e o de cima perde.
+</Caixa>
+
+<Nota>Os metais do alto da tabela, como magnésio e zinco, "querem" perder elétrons. Os de baixo, como cobre e prata, ficam bem como metal. Por isso ouro e prata aparecem soltos na natureza e o alumínio, não.</Nota>
+
+## Força eletromotriz
+
+<Caixa tipo="definicao">
+A <mark>**força eletromotriz**</mark> (FEM, ou ΔE) de uma pilha é a diferença de potencial entre os eletrodos: ΔE = E°(cátodo) − E°(ânodo). Se a reação acontece sozinha, o ΔE é positivo.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido">
+Pilha de Daniell: o cobre (+0,34 V) é o cátodo e o zinco (−0,76 V) é o ânodo.
+
+ΔE = +0,34 − (−0,76) = **1,10 V**
+
+Pilha de magnésio e prata: ΔE = +0,80 − (−2,37) = **3,17 V**.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="Coeficiente não multiplica">
+Na pilha de zinco e prata, a equação global tem 2 Ag⁺ (Zn + 2 Ag⁺ → Zn²⁺ + 2 Ag). Mesmo assim, o potencial **não** é multiplicado por 2: ΔE = +0,80 − (−0,76) = 1,56 V.
+</Caixa>
+
+<Quiz aula="2-serie/aula-21" id="praticar-fem" />
+
+Pilhas ligadas **em série** somam as voltagens: duas pilhas de 1,5 V em série dão 3 V, como no controle remoto.
+
+<Caixa tipo="praticar" rotulo="A dupla mais forte">
+Use o montador para achar a dupla de metais que dá a maior FEM. Depois confira com a tabela: a maior FEM sai do metal de **menor** E° com o de **maior** E°.
+</Caixa>
+
+<Pilha inicial={['Fe', 'Cu']} />
+
+## Metal de sacrifício
+
+A ferrugem também é uma pilha: numa peça de ferro molhada, um ponto do ferro funciona como ânodo e se oxida, e o oxigênio dissolvido na água se reduz. A água do mar, cheia de íons, conduz melhor e acelera tudo.
+
+<Caixa tipo="definicao" rotulo="Metal de sacrifício">
+Um <mark class="rosa">**metal de sacrifício**</mark> tem E° menor que o do ferro. Ligado ao ferro, é ele que se oxida, e o ferro fica protegido. Zinco e magnésio são os mais usados.
+</Caixa>
+
+<MetalSacrificio />
+
+<Caixa tipo="dia">
+Cascos de aço de navios, como os que atracam nos portos de Vitória, levam blocos de zinco, trocados de tempos em tempos. Tubulações enterradas e aquecedores de água usam barras de magnésio. A galvanização, a camada de zinco de telhas, pregos e parafusos, protege do mesmo jeito.
+</Caixa>
+
+<Nota>Quem mora perto da praia em Vitória, Vila Velha ou Guarapari sabe o que a maresia faz com portão de ferro. O sal no ar deixa a umidade cheia de íons e a "pilha da ferrugem" anda muito mais rápido.</Nota>
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Em uma frase |
+| --- | --- |
+| **E° de redução** | tendência a ganhar elétrons; o maior vira cátodo |
+| **FEM** | ΔE = E°(cátodo) − E°(ânodo), sem multiplicar pelos coeficientes |
+| **Em série** | as voltagens das pilhas se somam |
+| **Metal de sacrifício** | E° menor que o do ferro: se oxida no lugar dele |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Qual dupla dá a pilha mais forte?">
+A que tem a maior diferença de E°. Na tabela desta aula, magnésio (−2,37 V) com prata (+0,80 V) dá 3,17 V, quase o triplo da pilha de zinco e cobre. O lítio tem um dos menores E° conhecidos (−3,04 V), e é por isso que as baterias de lítio passam de 3 V por célula.
+</Caixa>
+
+<Verificacao aula="2-serie/aula-21" />
+
+<Quiz aula="2-serie/aula-21" id="enem-2016-64" rotulo="Agora uma do ENEM" />

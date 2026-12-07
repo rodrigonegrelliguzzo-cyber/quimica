@@ -160,8 +160,25 @@ export const series: Serie[] = [
           { numero: 18, titulo: 'Superfície e catalisadores', resumo: 'Superfície de contato, catalisadores e enzimas' },
         ],
       },
-      { id: 'eletroquimica', trimestre: 3, titulo: 'Eletroquímica', paginas: [37, 38] },
-      { id: 'equilibrio', trimestre: 3, titulo: 'Equilíbrio químico', paginas: [39] },
+      {
+        id: 'eletroquimica', trimestre: 3, titulo: 'Eletroquímica', paginas: [37, 38],
+        aulas: [
+          { numero: 19, titulo: 'Oxidação e redução', resumo: 'Número de oxidação, quem perde e quem ganha elétrons, agente oxidante e redutor' },
+          { numero: 20, titulo: 'A pilha de Daniell', resumo: 'Célula galvânica: ânodo, cátodo, ponte salina e semirreações' },
+          { numero: 21, titulo: 'Potencial e força eletromotriz', resumo: 'Potenciais padrão de redução, cálculo da FEM e metal de sacrifício' },
+          { numero: 22, titulo: 'Pilhas, baterias e descarte', resumo: 'Pilha alcalina, bateria de chumbo e de íon-lítio; metais pesados, descarte e reciclagem' },
+          { numero: 23, titulo: 'Eletrólise', resumo: 'Energia elétrica forçando a reação: eletrólise ígnea e aquosa, alumínio, cloro-soda e galvanoplastia' },
+        ],
+      },
+      {
+        id: 'equilibrio', trimestre: 3, titulo: 'Equilíbrio químico', paginas: [39],
+        aulas: [
+          { numero: 24, titulo: 'Reações reversíveis', resumo: 'Reações reversíveis e irreversíveis e o equilíbrio dinâmico' },
+          { numero: 25, titulo: 'A constante de equilíbrio', resumo: 'Expressão do Kc e o que o valor dela diz sobre a extensão da reação' },
+          { numero: 26, titulo: 'Princípio de Le Châtelier', resumo: 'Concentração, temperatura e pressão deslocam o equilíbrio; o catalisador não' },
+          { numero: 27, titulo: 'Equilíbrio da água e pH', resumo: 'A água se ioniza um pouquinho: [H⁺], pH e soluções ácidas, neutras e básicas' },
+        ],
+      },
     ],
   },
   {

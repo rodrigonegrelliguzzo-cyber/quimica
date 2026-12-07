@@ -1,0 +1,26 @@
+---
+// 2ª série, Aula 20: pilha de Daniell. Elétrons saem do zinco (ânodo, polo −, rosa), passam pela
+// lâmpada e chegam ao cobre (cátodo, polo +, verde). A placa de zinco afina, a de cobre engorda e o
+// azul do lado do cobre enfraquece. Na ponte salina, ânions vão para o ânodo e cátions para o cátodo.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="daniell" viewBox="0 0 600 236" duracao={5600}
+  rotulo="Pilha de Daniell: à esquerda, placa de zinco numa solução incolor; à direita, placa de cobre numa solução azul. Um fio liga as placas passando por uma lâmpada acesa, e elétrons amarelos andam do zinco para o cobre. Com o tempo, a placa de zinco afina, a de cobre engrossa e o azul clareia. Na ponte salina, íons andam nos dois sentidos."
+  legenda="Zinco é o ânodo (oxida, polo negativo); cobre é o cátodo (reduz, polo positivo). Os elétrons andam pelo fio do zinco para o cobre.">
+  <circle cx="300" cy="34" r="30" fill="#ffe066" data-el="brilho" opacity="0" />
+  <path d="M 130 78 L 130 34 L 284 34 M 316 34 L 470 34 L 470 78" class="ink" style="stroke-width:4" fill="none" data-el="fio" />
+  <circle cx="300" cy="34" r="16" fill="#fff8c4" class="inkf" style="stroke-width:3" />
+  <path d="M 292 40 L 296 28 L 300 38 L 304 28 L 308 40" class="thin" style="stroke-width:2" fill="none" />
+  <path d="M 206 140 L 206 96 Q 206 88 214 88 L 386 88 Q 394 88 394 96 L 394 140" fill="none" stroke="#c9c2b2" stroke-width="20" stroke-linecap="round" />
+  <path d="M 206 140 L 206 96 Q 206 88 214 88 L 386 88 Q 394 88 394 96 L 394 140" fill="none" stroke="#f3efe4" stroke-width="12" stroke-linecap="round" />
+  <circle data-el="an" r="6" fill="#e64980" cx="300" cy="88" />
+  <circle data-el="ca" r="6" fill="#40c057" cx="300" cy="88" />
+  <path d="M 34 112 L 38 196 Q 39 204 48 204 L 212 204 Q 221 204 222 196 L 226 112 Z" fill="#e7f3fb" />
+  <path d="M 374 112 L 378 196 Q 379 204 388 204 L 552 204 Q 561 204 562 196 L 566 112 Z" fill="#74b4e6" data-el="azul" opacity="0.8" />
+  <rect data-el="zn" x="115" y="78" width="30" height="112" rx="3" fill="#9aa5b1" class="inkf" style="stroke-width:3" />
+  <rect data-el="cu" x="455" y="78" width="30" height="112" rx="3" fill="#c8733a" class="inkf" style="stroke-width:3" />
+  <path d="M 30 96 L 38 198 Q 39 206 50 206 L 210 206 Q 221 206 222 198 L 230 96 M 370 96 L 378 198 Q 379 206 390 206 L 550 206 Q 561 206 562 198 L 570 96" class="ink" style="stroke-width:4" fill="none" />
+  {[0, 1, 2, 3, 4].map((i) => <circle data-el={`e${i}`} r="5.5" fill="#ffd43b" stroke="#16324f" stroke-width="2" cx="130" cy="60" />)}
+  <text x="130" y="230" text-anchor="middle" font-size="20" font-weight="700" fill="#d6336c" class="halo">Zn: ânodo (−)</text>
+  <text x="470" y="230" text-anchor="middle" font-size="20" font-weight="700" fill="#2f9e44" class="halo">Cu: cátodo (+)</text>
+</Cena>

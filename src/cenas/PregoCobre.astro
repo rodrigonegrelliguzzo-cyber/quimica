@@ -1,0 +1,33 @@
+---
+// 2ª série, Aula 19: prego de ferro no sulfato de cobre. O ferro perde elétrons e vira Fe²⁺ (oxida,
+// rosa); os íons Cu²⁺ ganham elétrons e viram cobre metálico na superfície do prego (reduz, verde).
+// A solução azul vai clareando.
+import Cena from '../components/Cena.astro';
+const cu = [[214, 118], [226, 158], [204, 188]];
+const fe = [[132, 128], [132, 176]];
+---
+<Cena nome="pregocobre" viewBox="0 0 600 220" duracao={5200}
+  rotulo="Um prego de ferro mergulhado numa solução azul de sulfato de cobre. Íons de cobre azuis vão até o prego, ganham elétrons e grudam como cobre avermelhado; íons de ferro saem do prego para a solução. A cor azul da solução vai clareando. Ao lado, as duas semirreações: o ferro perde elétrons e o cobre ganha."
+  legenda="O ferro perde elétrons (oxida) e o cobre ganha (reduz): o prego fica avermelhado e o azul enfraquece.">
+  <path d="M 44 92 L 48 200 Q 49 208 58 208 L 222 208 Q 231 208 232 200 L 236 92 Z" fill="#74b4e6" data-el="sol" opacity="0.75" />
+  <g>
+    <rect x="128" y="34" width="44" height="9" rx="2" fill="#7b8188" class="inkf" style="stroke-width:2.5" />
+    <path d="M 144 43 L 156 43 L 156 184 L 150 200 L 144 184 Z" fill="#7b8188" class="inkf" style="stroke-width:2.5" />
+    <path d="M 144 94 L 156 94 L 156 184 L 150 200 L 144 184 Z" fill="#b8602f" data-el="cobre" opacity="0" />
+  </g>
+  {cu.map(([x, y], i) => (
+    <g data-el={`cu${i}`} transform={`translate(${x},${y})`}>
+      <circle r="9" fill="#1c7ed6" class="inkf" style="stroke-width:2" />
+      <circle r="9" fill="#b8602f" class="inkf" style="stroke-width:2" data-el={`cuv${i}`} opacity="0" />
+    </g>
+  ))}
+  {fe.map(([x, y], i) => <circle data-el={`fe${i}`} cx={x} cy={y} r="8" fill="#e599b6" class="inkf" style="stroke-width:2" opacity="0" />)}
+  <circle data-el="e0" r="5" fill="#ffd43b" stroke="#16324f" stroke-width="1.5" cx="152" cy="130" opacity="0" />
+  <circle data-el="e1" r="5" fill="#ffd43b" stroke="#16324f" stroke-width="1.5" cx="152" cy="170" opacity="0" />
+  <path d="M 40 70 L 48 200 Q 49 210 60 210 L 220 210 Q 231 210 232 200 L 240 70" class="ink" style="stroke-width:4" fill="none" />
+  <text x="190" y="84" class="txt halo" font-size="19">Cu²⁺</text>
+  <text data-el="t1" x="282" y="66" font-size="23" font-weight="700" fill="#d6336c">Fe → Fe²⁺ + 2 e⁻</text>
+  <text data-el="t1b" x="282" y="94" class="txt-soft" font-size="20">o ferro perde elétrons: oxida</text>
+  <text data-el="t2" x="282" y="146" font-size="23" font-weight="700" fill="#2f9e44">Cu²⁺ + 2 e⁻ → Cu</text>
+  <text data-el="t2b" x="282" y="174" class="txt-soft" font-size="20">o cobre ganha elétrons: reduz</text>
+</Cena>

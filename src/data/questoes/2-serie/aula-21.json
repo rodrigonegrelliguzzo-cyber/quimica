@@ -1,0 +1,132 @@
+{
+  "aula": "2-serie/aula-21",
+  "titulo": "Potencial e força eletromotriz",
+  "questoes": [
+    {
+      "id": "praticar-fem",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é a força eletromotriz de uma pilha de ferro (E° = −0,44 V) e cobre (E° = +0,34 V)?</p>",
+      "alternativas": [
+        "0,10 V",
+        "0,78 V",
+        "−0,78 V",
+        "1,10 V"
+      ],
+      "correta": 1,
+      "explicacao": "O cobre tem o maior E°: é o cátodo. ΔE = +0,34 − (−0,44) = 0,78 V. O 0,10 V vem de esquecer o sinal; 1,10 V é a pilha de zinco e cobre."
+    },
+    {
+      "id": "enem-2016-64",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p><strong>Texto I</strong></p><p>Biocélulas combustíveis são uma alternativa tecnológica para substituição das baterias convencionais. Em uma biocélula microbiológica, bactérias catalisam reações de oxidação de substratos orgânicos. Liberam elétrons produzidos na respiração celular para um eletrodo, onde fluem por um circuito elétrico até o cátodo do sistema, produzindo corrente elétrica. Uma reação típica que ocorre em biocélulas microbiológicas utiliza o acetato como substrato.</p><p>AQUINO NETO, S. Preparação e caracterização de bioanodos para biocélula a combustível etanol/O₂. Disponível em: www.teses.usp.br. Acesso em: 23 jun. 2015 (adaptado).</p><p><strong>Texto II</strong></p><p>Em sistemas bioeletroquímicos, os potenciais padrão (E°’) apresentam valores característicos. Para as biocélulas de acetato, considere as seguintes semirreações de redução e seus respectivos potenciais:</p><p>2 CO₂ + 7 H⁺ + 8 e⁻ → CH₃COO⁻ + 2 H₂O &nbsp; E°’ = −0,3 V<br>O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O &nbsp; E°’ = 0,8 V</p><p>SCOTT, K.; YU, E. H. Microbial electrochemical and fuel cells: fundamentals and applications. Woodhead Publishing Series in Energy, n. 88, 2016 (adaptado).</p><p>Nessas condições, qual é o número mínimo de biocélulas de acetato, ligadas em série, necessárias para se obter uma diferença de potencial de 4,4 V?</p>",
+      "alternativas": [
+        "3",
+        "4",
+        "6",
+        "9",
+        "15"
+      ],
+      "correta": 1,
+      "explicacao": "O oxigênio tem o maior potencial: é o cátodo. Cada biocélula dá ΔE = 0,8 − (−0,3) = 1,1 V. Em série, as voltagens se somam: 4,4 ÷ 1,1 = 4 biocélulas.",
+      "fonte": "ENEM 2016 · 1º dia · caderno azul · questão 64"
+    },
+    {
+      "id": "fuvest-2018-18",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Um método largamente aplicado para evitar a corrosão em estruturas de aço enterradas no solo, como tanques e dutos, é a proteção catódica com um metal de sacrifício. Esse método consiste em conectar a estrutura a ser protegida, por meio de um fio condutor, a uma barra de um metal diferente e mais facilmente oxidável, que, com o passar do tempo, vai sendo corroído até que seja necessária sua substituição.</p><p>Um experimento para identificar quais metais podem ser utilizados como metal de sacrifício consiste na adição de um pedaço de metal (metal X) a diferentes soluções contendo sais de outros metais, e cujos resultados são mostrados na tabela. O símbolo (+) indica que foi observada uma reação química e o (−) indica que não se observou qualquer reação química.</p><table><thead><tr><th>Soluções</th><th>Estanho</th><th>Alumínio</th><th>Ferro</th><th>Zinco</th></tr></thead><tbody><tr><td>SnCl₂</td><td>(não testado)</td><td>+</td><td>+</td><td>+</td></tr><tr><td>AlCl₃</td><td>−</td><td>(não testado)</td><td>−</td><td>−</td></tr><tr><td>FeCl₃</td><td>−</td><td>+</td><td>(não testado)</td><td>+</td></tr><tr><td>ZnCl₂</td><td>−</td><td>+</td><td>−</td><td>(não testado)</td></tr></tbody></table><p>Note e adote: o aço é uma liga metálica majoritariamente formada pelo elemento ferro.</p><p>Da análise desses resultados, conclui-se que pode(m) ser utilizado(s) como metal(is) de sacrifício para tanques de aço:</p>",
+      "alternativas": [
+        "Al e Zn.",
+        "somente Sn.",
+        "Al e Sn.",
+        "somente Al.",
+        "Sn e Zn."
+      ],
+      "correta": 0,
+      "explicacao": "Serve como metal de sacrifício quem se oxida com mais facilidade que o ferro, isto é, quem reage com a solução de sal de ferro (FeCl₃). Pela tabela, alumínio e zinco reagem; estanho, não.",
+      "fonte": "Fuvest 2018 · 1ª fase · prova V · questão 18 (sem a ilustração do tanque; tabela reescrita)",
+      "pontos": 1
+    },
+    {
+      "id": "enem-2022-113",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>A nanotecnologia é responsável pelo aprimoramento de diversos materiais, incluindo os que são impactados com a presença de poluentes e da umidade na atmosfera, causadores de corrosão. O processo de corrosão é espontâneo e provoca a deterioração de metais como o ferro, que, em presença de oxigênio e água, sofre oxidação.</p><p>Uma forma de garantir a durabilidade da estrutura metálica e a sua resistência à umidade consiste na deposição de filmes finos nanocerâmicos à base de zircônia (ZrO₂) e alumina (Al₂O₃) sobre a superfície do objeto que se deseja proteger.</p><p>CLEMENTE, G. A. B. F. et al. O uso de materiais híbridos ou nanocompósitos como revestimentos anticorrosivos do aço. Química Nova, n. 9, 2021 (adaptado).</p><p>Essa nanotecnologia aplicada na proteção contra a corrosão se baseia no(a)</p>",
+      "alternativas": [
+        "proteção catódica, que utiliza um metal fortemente redutor.",
+        "uso de metais de sacrifício, que se oxidam no lugar do ferro.",
+        "passivação do ferro, que fica revestido pelo seu próprio óxido.",
+        "efeito de barreira, que impede o contato com o agente oxidante.",
+        "galvanização, que usa outros metais de menor potencial de redução."
+      ],
+      "correta": 3,
+      "explicacao": "ZrO₂ e Al₂O₃ são óxidos, não metais: não se oxidam no lugar do ferro nem são o óxido do próprio ferro. O filme funciona como uma barreira que impede o oxigênio e a água de chegarem ao metal.",
+      "fonte": "ENEM 2022 · 2º dia · caderno azul · questão 113 (sem a equação da figura)",
+      "pontos": 1
+    },
+    {
+      "id": "av-catodo",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Numa pilha de níquel (E° = −0,25 V) e prata (E° = +0,80 V), qual é o cátodo e qual é a força eletromotriz?</p>",
+      "alternativas": [
+        "Níquel; 1,05 V.",
+        "Prata; 1,05 V.",
+        "Prata; 0,55 V.",
+        "Níquel; 0,55 V."
+      ],
+      "correta": 1,
+      "explicacao": "A prata tem o maior E°: se reduz e é o cátodo. ΔE = +0,80 − (−0,25) = 1,05 V. O 0,55 V vem de somar os valores com o sinal errado.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O que indica um potencial padrão de redução alto?</p>",
+      "resposta": "Que a espécie tem grande tendência a ganhar elétrons, isto é, a se reduzir. Numa pilha, ela tende a ser o cátodo."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Calcule a FEM da pilha Al | Al³⁺ ‖ Ni²⁺ | Ni (E° do Al = −1,66 V; do Ni = −0,25 V).</p>",
+      "resposta": "ΔE = E°(cátodo) − E°(ânodo) = −0,25 − (−1,66) = 1,41 V."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que o zinco protege o casco de aço de um navio?</p>",
+      "resposta": "O zinco tem potencial de redução menor que o do ferro: ligado ao casco, é ele que se oxida e manda elétrons para o ferro, que fica protegido. O bloco de zinco se desgasta e precisa ser trocado."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Quantas pilhas de 1,5 V, ligadas em série, são necessárias para alimentar um aparelho de 6 V?</p>",
+      "resposta": "Quatro: em série as voltagens se somam, 4 × 1,5 V = 6 V."
+    }
+  ]
+}

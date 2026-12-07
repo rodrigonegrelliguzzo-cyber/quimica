@@ -1,0 +1,119 @@
+---
+titulo: A pilha de Daniell
+numero: 20
+serie: 2-serie
+tema: eletroquimica
+habilidade: EM13CNT107QUI/ES
+duracao: 50
+resumo: Separando quem perde de quem ganha elétrons, a reação vira corrente elétrica. Ânodo, cátodo, ponte salina e semirreações.
+gancho: Uma pilha é um pacotinho de reação química. Como uma reação vira corrente elétrica?
+proxima:
+  pergunta: Zinco e cobre dão uma pilha de 1,1 volt. Que dupla de metais daria uma pilha mais forte?
+  tema: Potencial e força eletromotriz
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Pilha from '../../../components/Pilha.astro';
+import Daniell from '../../../cenas/Daniell.astro';
+
+<p class="lead">No prego da aula passada, os elétrons pulavam direto do ferro para o cobre. Agora a ideia é separar os dois e deixar uma única passagem para os elétrons: um fio. Elétron andando em fio é corrente elétrica.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Descrever as partes de uma pilha: eletrodos, soluções, fio e ponte salina
+- Identificar ânodo e cátodo, o polo negativo e o positivo e o sentido dos elétrons
+- Escrever as semirreações e a equação global de uma pilha
+</Caixa>
+
+## O gancho
+
+Pilha do controle remoto, bateria do celular, bateria do carro: por fora, cilindros e caixinhas. Por dentro, uma reação de oxirredução acontecendo bem devagar, só enquanto o circuito está fechado.
+
+Em 1836, o químico inglês John Daniell montou uma das primeiras pilhas confiáveis. É com ela que dá para ver tudo o que acontece lá dentro.
+
+## Separando os dois
+
+<Caixa tipo="definicao">
+Uma <mark>**pilha**</mark>, ou célula galvânica, transforma a energia de uma reação de oxirredução espontânea em energia elétrica. O segredo é separar quem perde elétrons de quem ganha e ligar os dois por um fio.
+</Caixa>
+
+A pilha de Daniell tem uma placa de zinco numa solução de sulfato de zinco e uma placa de cobre numa solução de sulfato de cobre. Um fio liga as placas por fora; uma **ponte salina** (um tubo com solução de um sal) liga as soluções.
+
+<Daniell />
+
+## Ânodo e cátodo
+
+<Caixa tipo="definicao" rotulo="Os dois eletrodos">
+No <mark class="rosa">**ânodo**</mark> acontece a oxidação: é o polo negativo, de onde saem os elétrons. No <mark class="verde">**cátodo**</mark> acontece a redução: é o polo positivo, aonde os elétrons chegam.
+</Caixa>
+
+<Nota>Truque para não trocar: **â**nodo e **o**xidação começam com vogal; **c**átodo e **r**edução, com consoante.</Nota>
+
+Na pilha de Daniell:
+
+<div class="tw">
+
+| Onde | Semirreação | O que se vê |
+| --- | --- | --- |
+| Ânodo, zinco (−) | Zn → Zn²⁺ + 2 e⁻ | a placa de zinco se desgasta |
+| Cátodo, cobre (+) | Cu²⁺ + 2 e⁻ → Cu | a placa de cobre engrossa e o azul enfraquece |
+| Global | Zn + Cu²⁺ → Zn²⁺ + Cu | a mesma reação do prego, agora com fio |
+
+</div>
+
+Em notação de química, a pilha se escreve com o ânodo à esquerda: Zn | Zn²⁺ ‖ Cu²⁺ | Cu. A barra dupla é a ponte salina.
+
+<Caixa tipo="cuidado" rotulo="Elétron não nada">
+Os elétrons andam **pelo fio**, do ânodo para o cátodo. Dentro das soluções e da ponte salina, quem anda são os **íons**.
+</Caixa>
+
+## A ponte salina
+
+Sem a ponte, a pilha para em uma fração de segundo: o lado do zinco fica cheio de cátions Zn²⁺ (carga positiva sobrando) e o lado do cobre perde Cu²⁺ (carga negativa sobrando).
+
+<Caixa tipo="definicao" rotulo="Ponte salina">
+A ponte salina mantém as soluções neutras: os ânions dela vão para o lado do ânodo e os cátions, para o lado do cátodo. As cores ajudam: ânion rosa vai ao ânodo rosa; cátion verde vai ao cátodo verde.
+</Caixa>
+
+<Quiz aula="2-serie/aula-20" id="praticar-polo" />
+
+## Monte a sua
+
+<Caixa tipo="praticar" rotulo="Monte uma pilha">
+Comece com zinco e cobre e confira tudo o que vimos: quem é o polo negativo, para onde vão os elétrons, as semirreações.
+
+Depois troque os metais. O ânodo nem sempre é o zinco: com zinco e magnésio, por exemplo, quem se oxida é o magnésio. Por quê? Isso é a próxima aula.
+</Caixa>
+
+<Pilha />
+
+<Caixa tipo="dia">
+Dá para montar uma pilha com um limão: um prego galvanizado (coberto de zinco) e um fio de cobre espetados na fruta. O suco ácido faz o papel da solução. Uma só dá menos de 1 volt; algumas ligadas em série acendem um LED.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Parte | Papel |
+| --- | --- |
+| **Ânodo (−)** | oxidação; de onde saem os elétrons |
+| **Cátodo (+)** | redução; aonde chegam os elétrons |
+| **Fio** | caminho dos elétrons: a corrente elétrica |
+| **Ponte salina** | caminho dos íons; mantém as soluções neutras |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Como uma reação vira corrente?">
+Separando a oxidação da redução. O zinco perde elétrons num béquer e o Cu²⁺ ganha elétrons no outro. O único caminho para os elétrons é o fio, e elétrons andando num fio são corrente elétrica. Enquanto houver reagente, a pilha funciona.
+</Caixa>
+
+<Nota>A pilha de Daniell dá cerca de 1,1 volt. Trocando os metais, muda a voltagem. Na próxima aula, você vai prever esse número sem montar pilha nenhuma.</Nota>
+
+<Verificacao aula="2-serie/aula-20" />
+
+<Quiz aula="2-serie/aula-20" id="fuvest-2019-38" rotulo="Agora uma da Fuvest" />

@@ -1,0 +1,119 @@
+---
+titulo: Pilhas, baterias e descarte
+numero: 22
+serie: 2-serie
+tema: eletroquimica
+habilidade: EM13CNT107QUI/ES
+duracao: 50
+resumo: Pilha alcalina, bateria de chumbo e bateria de íon-lítio por dentro; recarga; metais pesados, descarte em ponto de coleta e logística reversa.
+gancho: Na gaveta de casa tem pilha gasta, bateria de celular velha e carregador quebrado. O que tem dentro deles, e por que não podem ir para o lixo comum?
+proxima:
+  pergunta: O alumínio da latinha não existe solto na natureza; vem de um minério. Como se arranca um metal tão agarrado ao oxigênio?
+  tema: Eletrólise
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import PontoColeta from '../../../cenas/PontoColeta.astro';
+
+<p class="lead">Pilha do controle, bateria do carro, bateria do celular: todas são pilhas no sentido da Química. Mudam os materiais, a voltagem e, principalmente, o cuidado na hora de jogar fora.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Diferenciar pilhas primárias de baterias recarregáveis
+- Reconhecer o que reage na pilha alcalina, na bateria de chumbo e na de íon-lítio
+- Explicar por que pilhas e baterias vão para o ponto de coleta, e não para o lixo comum
+</Caixa>
+
+## O gancho
+
+Quase toda casa tem uma gaveta assim: pilha gasta, celular antigo, carregador que parou de funcionar. Parece lixo pequeno. Mas cada um desses objetos é uma reação química embalada, com metais que fazem estrago se forem parar no solo.
+
+## Pilha ou bateria
+
+No dia a dia, **pilha** costuma ser uma célula só, e **bateria** é um conjunto de células ligadas em série. A Química divide de outro jeito: pelo que acontece quando a carga acaba.
+
+<Caixa tipo="definicao">
+As pilhas **primárias** não voltam: a reação acabou, a pilha acabou. As <mark>**recarregáveis**</mark> (secundárias) podem ter a reação invertida por uma fonte de energia elétrica e voltam a funcionar centenas de vezes.
+</Caixa>
+
+<div class="tw">
+
+| Tipo | Onde aparece | O que reage | Por célula |
+| --- | --- | --- | --- |
+| Alcalina (primária) | controle remoto, brinquedo | o zinco se oxida; o dióxido de manganês se reduz | 1,5 V |
+| Chumbo-ácido | carro, moto, nobreak | chumbo e dióxido de chumbo em ácido sulfúrico | 2 V (6 células: 12 V) |
+| Íon-lítio | celular, notebook, carro elétrico | íons Li⁺ vão e voltam entre o grafite e um óxido metálico | cerca de 3,7 V |
+| Níquel-hidreto metálico | pilha recarregável comum | hidreto metálico e óxido de níquel | 1,2 V |
+
+</div>
+
+<Caixa tipo="dia">
+A bateria do carro é recarregada pelo próprio carro: com o motor ligado, o alternador manda corrente para a bateria e força a reação ao contrário. Forçar uma reação com corrente elétrica é a eletrólise, assunto da próxima aula.
+</Caixa>
+
+<Nota>Bateria de celular estufada não se fura, não se aperta e não vai para o lixo. Desligue o aparelho e leve a uma assistência técnica ou a um ponto de coleta.</Nota>
+
+<Quiz aula="2-serie/aula-22" id="praticar-tipo" />
+
+## Metais pesados
+
+<Caixa tipo="definicao">
+Chumbo, cádmio e mercúrio são <mark class="rosa">**metais pesados**</mark>: tóxicos mesmo em pouca quantidade, eles se acumulam nos seres vivos e passam de um para outro na cadeia alimentar.
+</Caixa>
+
+Jogadas no lixo comum, pilhas e baterias vão para o aterro. A carcaça enferruja, o conteúdo vaza e os metais chegam ao solo e à água subterrânea.
+
+<PontoColeta />
+
+<Caixa tipo="cuidado" rotulo="E a pilha comum?">
+As pilhas alcalinas de hoje têm limites legais para mercúrio, cádmio e chumbo, mas ainda carregam zinco, manganês e um líquido corrosivo. As baterias de chumbo e as de níquel-cádmio têm metal pesado de sobra. A regra vale para todas: nenhuma pilha ou bateria no lixo comum.
+</Caixa>
+
+## Coleta e reciclagem
+
+<Caixa tipo="definicao" rotulo="Logística reversa">
+Pela <mark class="verde">**logística reversa**</mark>, quem fabrica, importa e vende pilhas e baterias tem de recebê-las de volta e dar um destino adequado. É lei: a Política Nacional de Resíduos Sólidos (Lei 12.305, de 2010).
+</Caixa>
+
+<Caixa tipo="dia">
+Supermercados, lojas de eletrônicos e assistências técnicas costumam ter caixas de coleta. A bateria do carro volta na troca: a loja recebe a velha. O chumbo recuperado das baterias recicladas volta a virar bateria, e o país precisa importar menos chumbo.
+</Caixa>
+
+<Revela
+  titulo="Para onde vai?"
+  dica="Pense em quem recebe cada coisa de volta."
+  itens={[
+    { nome: 'Pilha alcalina gasta', resposta: 'ponto de coleta', cor: 'verde' },
+    { nome: 'Bateria de celular estufada', resposta: 'assistência técnica ou ponto de coleta', detalhe: 'Sem furar, sem apertar.', cor: 'verde' },
+    { nome: 'Bateria velha do carro', resposta: 'a loja, na troca', detalhe: 'É logística reversa: a loja tem de receber.', cor: 'verde' },
+    { nome: 'Carregador quebrado', resposta: 'coleta de eletrônicos', detalhe: 'Tem cobre e plástico que dá para reaproveitar.', cor: 'verde' },
+  ]}
+/>
+
+<Nota>Dá para montar um ponto de coleta na escola e combinar a retirada com uma loja que receba as pilhas. É um projeto de turma com resultado que se pesa na balança.</Nota>
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Em uma frase |
+| --- | --- |
+| **Pilha primária** | a reação não volta: usou, acabou |
+| **Recarregável** | a corrente de fora inverte a reação |
+| **Metais pesados** | chumbo, cádmio e mercúrio: tóxicos e acumulam |
+| **Logística reversa** | quem vende recebe de volta; por lei |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Por que não no lixo comum?">
+Dentro de cada pilha ou bateria há metais e reagentes de uma reação de oxirredução: zinco e manganês, chumbo e ácido sulfúrico, lítio, níquel, às vezes cádmio. No aterro, eles vazam para o solo e a água. No ponto de coleta, voltam a ser matéria-prima.
+</Caixa>
+
+<Verificacao aula="2-serie/aula-22" />
+
+<Quiz aula="2-serie/aula-22" id="desafio-bateria" rotulo="Desafio final" />

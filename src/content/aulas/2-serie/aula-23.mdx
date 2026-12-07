@@ -1,0 +1,133 @@
+---
+titulo: Eletrólise
+numero: 23
+serie: 2-serie
+tema: eletroquimica
+habilidade: EM13CNT101
+duracao: 50
+resumo: Uma fonte de energia elétrica força a reação que não acontece sozinha. Eletrólise ígnea e aquosa, alumínio, cloro-soda, galvanoplastia e a massa de metal depositada.
+gancho: O alumínio da latinha não existe solto na natureza; vem de um minério. Como se arranca um metal tão agarrado ao oxigênio?
+proxima:
+  pergunta: Garrafa de refrigerante fechada fica meses sem perder o gás; aberta, perde em poucas horas. Lá dentro, o gás estava parado?
+  tema: Reações reversíveis
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Galvanoplastia from '../../../cenas/Galvanoplastia.astro';
+
+<p class="lead">Na pilha, a reação empurra os elétrons pelo fio. Na eletrólise é o contrário: uma fonte de energia empurra os elétrons e obriga a acontecer uma reação que, sozinha, não aconteceria.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Diferenciar pilha (energia química em elétrica) de eletrólise (energia elétrica em química)
+- Indicar os produtos no cátodo e no ânodo de eletrólises simples
+- Calcular a massa de metal depositada a partir da corrente e do tempo
+</Caixa>
+
+## O gancho
+
+O alumínio é o metal mais abundante da crosta terrestre, mas nunca aparece como metal: está sempre preso ao oxigênio, na bauxita. Na tabela de potenciais, o Al³⁺ tem E° de −1,66 V. Ele "quer" ficar como íon.
+
+Para tirar o alumínio de lá, não basta esquentar com carvão, como se faz com o ferro. Precisa de eletricidade, e muita.
+
+## Pilha ao contrário
+
+<Caixa tipo="definicao">
+Na <mark>**eletrólise**</mark>, uma fonte de energia elétrica força uma reação de oxirredução que não é espontânea. A energia elétrica vira energia química.
+</Caixa>
+
+<div class="tw">
+
+| | Pilha | Eletrólise |
+| --- | --- | --- |
+| Energia | química → elétrica | elétrica → química |
+| A reação acontece sozinha? | sim | não, é forçada |
+| Ânodo (oxidação) | polo negativo | polo positivo |
+| Cátodo (redução) | polo positivo | polo negativo |
+
+</div>
+
+<Caixa tipo="cuidado" rotulo="O sinal troca, o papel não">
+Em qualquer célula, o <mark class="rosa">ânodo</mark> é onde acontece a oxidação e o <mark class="verde">cátodo</mark> é onde acontece a redução. O que muda da pilha para a eletrólise é só o sinal do polo.
+</Caixa>
+
+## Eletrólise ígnea
+
+**Ígnea** quer dizer "com fogo": o composto iônico é derretido, sem água, e os íons ficam livres para andar.
+
+No cloreto de sódio fundido (acima de 801 °C):
+
+- Cátodo (−): Na⁺ + e⁻ → Na
+- Ânodo (+): 2 Cl⁻ → Cl₂ + 2 e⁻
+- Global: 2 NaCl → 2 Na + Cl₂
+
+O alumínio sai assim: a alumina (Al₂O₃), dissolvida num mineral fundido chamado criolita, recebe uma corrente enorme, e o Al³⁺ se reduz a alumínio no cátodo.
+
+<Nota>Reciclar uma latinha gasta cerca de 5% da energia necessária para fazer o mesmo alumínio a partir da bauxita. A eletrólise é que pesa na conta de luz.</Nota>
+
+## Eletrólise em água
+
+Em água, a própria água também pode reagir. Na salmoura (água com muito sal), quem se reduz no cátodo é a água, e não o Na⁺:
+
+- Cátodo (−): 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻
+- Ânodo (+): 2 Cl⁻ → Cl₂ + 2 e⁻
+
+Saem gás cloro, gás hidrogênio e soda cáustica (NaOH) na solução. É o processo **cloro-soda**: o cloro trata a água das cidades e vira água sanitária.
+
+Na **galvanoplastia**, a peça que vai ser revestida é o cátodo, e o metal do revestimento vem da solução:
+
+<Galvanoplastia />
+
+<Caixa tipo="dia">
+Bijuteria folheada a ouro, torneira cromada, lata de alimento de aço coberta de estanho e o cobre puríssimo dos fios elétricos: tudo passa por eletrólise.
+</Caixa>
+
+<Quiz aula="2-serie/aula-23" id="praticar-polo" />
+
+## Quanto de metal
+
+A quantidade de metal depositada depende da carga elétrica que passou. Carga é corrente vezes tempo: **Q = i · t** (coulomb = ampère × segundo).
+
+<Caixa tipo="definicao" rotulo="Constante de Faraday">
+Um mol de elétrons carrega 96 500 coulombs. Esse número é a <mark>**constante de Faraday**</mark> (F).
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido">
+Uma chave é cobreada numa solução de CuSO₄ com corrente de 5 A durante 1 930 s (32 min e 10 s).
+
+Carga: Q = 5 × 1 930 = 9 650 C, que é 9 650 ÷ 96 500 = **0,1 mol de elétrons**.
+
+Cu²⁺ + 2 e⁻ → Cu: cada 2 mol de elétrons depositam 1 mol de cobre. Então 0,1 mol de elétrons deposita 0,05 mol de Cu.
+
+Massa: 0,05 × 63,5 g = **3,2 g de cobre**, aproximadamente.
+</Caixa>
+
+<Quiz aula="2-serie/aula-23" id="praticar-carga" />
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Em uma frase |
+| --- | --- |
+| **Eletrólise** | a fonte força uma reação não espontânea |
+| **Ígnea** | composto iônico derretido, sem água |
+| **Aquosa** | a água também compete no cátodo e no ânodo |
+| **Galvanoplastia** | a peça é o cátodo e recebe o metal |
+| **Faraday** | 1 mol de elétrons = 96 500 C; Q = i · t |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="Como se arranca o alumínio do oxigênio?">
+Com eletrólise ígnea. A alumina é dissolvida em criolita fundida e uma corrente elétrica muito grande força a redução: Al³⁺ + 3 e⁻ → Al, no cátodo. A energia gasta é enorme, e é por isso que reciclar latinha compensa tanto.
+</Caixa>
+
+<Nota>Fecha aqui a eletroquímica: a pilha transforma reação em corrente e a eletrólise, corrente em reação. Na próxima aula começa outro assunto: reações que andam nos dois sentidos ao mesmo tempo.</Nota>
+
+<Verificacao aula="2-serie/aula-23" />
+
+<Quiz aula="2-serie/aula-23" id="enem-2010-74" rotulo="Agora uma do ENEM" />

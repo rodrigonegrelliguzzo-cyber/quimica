@@ -1,0 +1,32 @@
+---
+// 2ª série, Aula 27: autoionização da água. Uma molécula passa um H⁺ para a vizinha: surgem um H₃O⁺
+// (ácido, rosa) e um OH⁻ (básico, azul). Na água pura isso é raro e os dois ficam em quantidades iguais.
+import Cena from '../components/Cena.astro';
+const outras = [[70, 70, 20], [150, 150, -30], [110, 190, 60], [470, 60, -15], [540, 140, 35], [430, 180, -50], [200, 52, 80], [400, 110, 10]];
+---
+<Cena nome="autoion" viewBox="0 0 600 226" duracao={5600}
+  rotulo="Moléculas de água se agitando. Duas delas, no meio, trocam um íon H mais: uma fica com três hidrogênios e vira H3O mais, marcada em rosa; a outra fica com um hidrogênio e vira OH menos, marcada em azul."
+  legenda="A água se ioniza um pouquinho: na água pura, H₃O⁺ e OH⁻ aparecem sempre aos pares, na mesma quantidade.">
+  {outras.map(([x, y, r], i) => (
+    <g data-el={`w${i}`} transform={`translate(${x},${y}) rotate(${r})`}>
+      <circle cx="-12" cy="10" r="8" fill="#fff" class="inkf" style="stroke-width:2" />
+      <circle cx="12" cy="10" r="8" fill="#fff" class="inkf" style="stroke-width:2" />
+      <circle r="14" fill="#e03131" class="inkf" style="stroke-width:2" />
+    </g>
+  ))}
+  <circle data-el="halo1" cx="262" cy="112" r="34" fill="#4dabf7" opacity="0" />
+  <circle data-el="halo2" cx="344" cy="112" r="38" fill="#f783ac" opacity="0" />
+  <g transform="translate(262,112)">
+    <circle cx="-12" cy="10" r="8" fill="#fff" class="inkf" style="stroke-width:2" />
+    <circle r="14" fill="#e03131" class="inkf" style="stroke-width:2" />
+  </g>
+  <g transform="translate(344,112)">
+    <circle cx="12" cy="10" r="8" fill="#fff" class="inkf" style="stroke-width:2" />
+    <circle cx="4" cy="-15" r="8" fill="#fff" class="inkf" style="stroke-width:2" />
+    <circle r="14" fill="#e03131" class="inkf" style="stroke-width:2" />
+  </g>
+  <circle data-el="h" cx="279" cy="104" r="8" fill="#fff" class="inkf" style="stroke-width:2" />
+  <text data-el="l1" x="252" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#1c7ed6" class="halo">OH⁻</text>
+  <text data-el="l2" x="352" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#d6336c" class="halo">H₃O⁺</text>
+  <text data-el="t" x="300" y="214" text-anchor="middle" class="txt halo" font-size="20">água pura: [H⁺] = [OH⁻] = 10⁻⁷ mol/L</text>
+</Cena>

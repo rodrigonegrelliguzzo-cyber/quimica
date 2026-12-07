@@ -1,0 +1,148 @@
+---
+// Montador de pilhas (2ª série, Eletroquímica, Aulas 20 e 21). O aluno escolhe o metal de cada
+// eletrodo e vê quem é o ânodo (polo −, oxidação, rosa) e quem é o cátodo (polo +, redução, verde),
+// o sentido dos elétrons no fio, as semirreações, a equação global balanceada e a FEM:
+// ΔE = E°(cátodo) − E°(ânodo). Potenciais padrão de redução a 25 °C, valores de tabela didática.
+// As cores seguem o par cátion verde × ânion rosa da 1ª série: cátion vai ao cátodo, ânion ao ânodo.
+//
+// <Pilha />  ·  <Pilha inicial={['Mg', 'Ag']} />  ·  <Pilha metais={['Zn', 'Cu', 'Ag']} />
+interface Props { titulo?: string; metais?: string[]; inicial?: [string, string] }
+const TODOS = ['Mg', 'Al', 'Zn', 'Fe', 'Ni', 'Pb', 'Cu', 'Ag'];
+const { titulo = 'Monte uma pilha', metais = TODOS, inicial = ['Zn', 'Cu'] } = Astro.props;
+const E: Record<string, number> = { Mg: -2.37, Al: -1.66, Zn: -0.76, Fe: -0.44, Ni: -0.25, Pb: -0.13, Cu: 0.34, Ag: 0.8 };
+const v = (x: number) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(2).replace('.', ',');
+---
+<figure class="pilha" data-pilha data-inicial={JSON.stringify(inicial)}>
+  <div class="de-cab"><span class="lbl">{titulo}</span><span class="de-dica">Escolha o metal de cada lado.</span></div>
+  <div class="pl-escolhas">
+    {['esquerda', 'direita'].map((lado, k) => (
+      <div class="pl-lado" role="group" aria-label={`Eletrodo da ${lado}`}>
+        <span class="pl-tit">Eletrodo da {lado}</span>
+        <div class="pl-botoes">
+          {metais.map((m) => (
+            <button type="button" data-lado={k} data-m={m} aria-pressed={String(m === inicial[k])}>
+              <b>{m}</b><small>{v(E[m])} V</small>
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <svg class="pl-svg" viewBox="0 0 600 312" role="img" aria-label="Pilha com dois béqueres ligados por um fio, um voltímetro e uma ponte salina." data-p="svg">
+    <path d="M 120 84 L 120 38 L 246 38 M 354 38 L 480 38 L 480 84" class="ink" style="stroke-width:4" fill="none" data-p="fio" />
+    <rect x="246" y="12" width="108" height="50" rx="9" class="paperfill inkf" style="stroke-width:3.5" />
+    <text x="300" y="46" text-anchor="middle" class="pl-volt" data-p="volt">1,10 V</text>
+    <path d="M 176 168 L 176 104 Q 176 96 184 96 L 416 96 Q 424 96 424 104 L 424 168" fill="none" stroke="#c9c2b2" stroke-width="20" stroke-linecap="round" />
+    <path d="M 176 168 L 176 104 Q 176 96 184 96 L 416 96 Q 424 96 424 104 L 424 168" fill="none" stroke="#f3efe4" stroke-width="12" stroke-linecap="round" />
+    <text x="300" y="122" text-anchor="middle" class="pl-pq">ponte salina</text>
+    {[0, 1].map((k) => {
+      const x = k ? 400 : 40;
+      return (
+        <g>
+          <path d={`M ${x + 2} 136 L ${x + 6} 250 Q ${x + 7} 258 ${x + 16} 258 L ${x + 144} 258 Q ${x + 153} 258 ${x + 154} 250 L ${x + 158} 136 Z`} data-p={`sol${k}`} fill="#e7f3fb" />
+          <path d={`M ${x} 110 L ${x + 6} 250 Q ${x + 7} 260 ${x + 18} 260 L ${x + 142} 260 Q ${x + 153} 260 ${x + 154} 250 L ${x + 160} 110`} class="ink" style="stroke-width:4" fill="none" />
+          <rect x={x + 64} y="84" width="32" height="150" rx="3" data-p={`placa${k}`} fill="#9aa5b1" class="inkf" style="stroke-width:3" />
+          <text x={x + 80} y="214" text-anchor="middle" class="pl-sim" data-p={`sim${k}`} transform={`rotate(-90 ${x + 80} 214)`}>Zn</text>
+          <circle cx={x + 80 + (k ? 26 : -26)} cy="64" r="13" data-p={`polo${k}`} class="inkf" style="stroke-width:2.5" fill="#fff" />
+          <text x={x + 80 + (k ? 26 : -26)} y="71" text-anchor="middle" class="pl-sinal" data-p={`sinal${k}`}>−</text>
+          <text x={x + 80} y="284" text-anchor="middle" class="pl-ion" data-p={`ion${k}`}>Zn | Zn²⁺</text>
+          <text x={x + 80} y="306" text-anchor="middle" class="pl-papel" data-p={`papel${k}`}>ânodo</text>
+        </g>
+      );
+    })}
+    <text x="300" y="86" text-anchor="middle" class="pl-e" data-p="eseta">e⁻ →</text>
+    {[0, 1, 2, 3, 4, 5].map((i) => <circle r="5.5" data-p={`el${i}`} fill="#ffd43b" stroke="#16324f" stroke-width="2" cx="-20" cy="-20" />)}
+  </svg>
+  <div class="pl-res" data-p="res" aria-live="polite"></div>
+  <figcaption>Potenciais padrão de redução a 25 °C. A FEM real de uma pilha muda com a concentração e a temperatura.</figcaption>
+</figure>
+<script>
+  const E: Record<string, number> = { Mg: -2.37, Al: -1.66, Zn: -0.76, Fe: -0.44, Ni: -0.25, Pb: -0.13, Cu: 0.34, Ag: 0.8 };
+  const CARGA: Record<string, number> = { Mg: 2, Al: 3, Zn: 2, Fe: 2, Ni: 2, Pb: 2, Cu: 2, Ag: 1 };
+  const PLACA: Record<string, string> = { Mg: '#c4c8cf', Al: '#d3d8de', Zn: '#9aa5b1', Fe: '#7b8188', Ni: '#a9ab9f', Pb: '#6b7180', Cu: '#c8733a', Ag: '#e3e6ea' };
+  const SOL: Record<string, string> = { Cu: '#8ec3ec', Ni: '#a9d8a0', Fe: '#d8ecd0' };
+  const SUP = ['', '⁺', '²⁺', '³⁺'];
+  const num = (x: number) => x.toFixed(2).replace('.', ',');
+  const sv = (x: number) => (x > 0 ? '+' : x < 0 ? '−' : '') + num(Math.abs(x));
+  const par = (x: number) => (x < 0 ? `(${sv(x)})` : sv(x));
+  const mdc = (a: number, b: number): number => (b ? mdc(b, a % b) : a);
+  const coef = (n: number) => (n === 1 ? '' : `${n} `);
+  const rosa = '#d6336c', verde = '#2f9e44';
+
+  document.querySelectorAll<HTMLElement>('[data-pilha]').forEach((fig) => {
+    const q = (k: string) => fig.querySelector<SVGElement & HTMLElement>(`[data-p="${k}"]`)!;
+    let esc: [string, string] = JSON.parse(fig.dataset.inicial || '["Zn","Cu"]');
+    const fio = q('fio') as unknown as SVGPathElement;
+    let anodoEsq = true, ativa = false, t0 = 0, raf = 0, visivel = false;
+    const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function mostra() {
+      const [a, b] = esc;
+      fig.querySelectorAll<HTMLButtonElement>('.pl-botoes button').forEach((bt) =>
+        bt.setAttribute('aria-pressed', String(bt.dataset.m === esc[Number(bt.dataset.lado)])));
+      [a, b].forEach((m, k) => {
+        q(`placa${k}`).setAttribute('fill', PLACA[m]);
+        q(`sol${k}`).setAttribute('fill', SOL[m] ?? '#e7f3fb');
+        q(`sim${k}`).textContent = m;
+        q(`ion${k}`).textContent = `${m} | ${m}${SUP[CARGA[m]]}`;
+      });
+      const res = q('res');
+      if (a === b) {
+        ativa = false;
+        q('volt').textContent = '0,00 V';
+        [0, 1].forEach((k) => { q(`sinal${k}`).textContent = ''; q(`papel${k}`).textContent = 'sem diferença'; q(`papel${k}`).style.fill = ''; q(`polo${k}`).setAttribute('opacity', '0'); });
+        q('eseta').textContent = '';
+        res.innerHTML = `<p>Dois eletrodos de ${a}: os dois lados têm o mesmo potencial e nenhum elétron anda pelo fio. A pilha não funciona.</p>`;
+        paraEl();
+        return;
+      }
+      anodoEsq = E[a] < E[b];
+      const an = anodoEsq ? a : b, ca = anodoEsq ? b : a;
+      const kA = anodoEsq ? 0 : 1, kC = 1 - kA;
+      const fem = E[ca] - E[an];
+      q('volt').textContent = `${num(fem)} V`;
+      q(`sinal${kA}`).textContent = '−'; q(`sinal${kC}`).textContent = '+';
+      q(`polo${kA}`).setAttribute('opacity', '1'); q(`polo${kC}`).setAttribute('opacity', '1');
+      q(`polo${kA}`).setAttribute('fill', '#fcd9e6'); q(`polo${kC}`).setAttribute('fill', '#d3f2d9');
+      q(`papel${kA}`).textContent = 'ânodo: oxida'; q(`papel${kA}`).style.fill = rosa;
+      q(`papel${kC}`).textContent = 'cátodo: reduz'; q(`papel${kC}`).style.fill = verde;
+      q('eseta').textContent = anodoEsq ? 'elétrons →' : '← elétrons';
+      const nA = CARGA[an], nC = CARGA[ca], n = (nA * nC) / mdc(nA, nC);
+      const ia = n / nA, ic = n / nC;
+      res.innerHTML =
+        `<p><span class="pl-tag pl-a">ânodo (−)</span> ${an} → ${an}${SUP[nA]} + ${coef(nA)}e⁻ <span class="pl-obs">oxidação</span></p>` +
+        `<p><span class="pl-tag pl-c">cátodo (+)</span> ${ca}${SUP[nC]} + ${coef(nC)}e⁻ → ${ca} <span class="pl-obs">redução</span></p>` +
+        `<p><span class="pl-tag">global</span> ${coef(ia)}${an} + ${coef(ic)}${ca}${SUP[nC]} → ${coef(ia)}${an}${SUP[nA]} + ${coef(ic)}${ca}</p>` +
+        `<p class="pl-fem">FEM = E°(cátodo) − E°(ânodo) = ${sv(E[ca])} − ${par(E[an])} = <b>${num(fem)} V</b></p>`;
+      ativa = true;
+      if (visivel && !calma) anda(); else posEl(0.5);
+    }
+
+    function posEl(fase: number) {
+      const L = fio.getTotalLength();
+      for (let i = 0; i < 6; i++) {
+        let f = (fase + i / 6) % 1;
+        if (!anodoEsq) f = 1 - f;
+        const pt = fio.getPointAtLength(f * L);
+        const c = q(`el${i}`);
+        c.setAttribute('cx', pt.x.toFixed(1)); c.setAttribute('cy', pt.y.toFixed(1));
+        c.setAttribute('opacity', ativa ? '1' : '0');
+      }
+    }
+    function quadro(t: number) {
+      if (!ativa || !visivel) return;
+      posEl(((t - t0) / 4000) % 1);
+      raf = requestAnimationFrame(quadro);
+    }
+    function anda() { cancelAnimationFrame(raf); t0 = performance.now(); raf = requestAnimationFrame(quadro); }
+    function paraEl() { cancelAnimationFrame(raf); for (let i = 0; i < 6; i++) q(`el${i}`).setAttribute('opacity', '0'); }
+
+    fig.querySelectorAll<HTMLButtonElement>('.pl-botoes button').forEach((bt) =>
+      bt.addEventListener('click', () => { esc[Number(bt.dataset.lado)] = bt.dataset.m!; mostra(); }));
+    new IntersectionObserver((es) => es.forEach((e) => {
+      visivel = e.isIntersecting;
+      if (visivel && ativa && !calma) anda(); else cancelAnimationFrame(raf);
+    }), { threshold: 0.1 }).observe(q('svg'));
+    mostra();
+  });
+</script>

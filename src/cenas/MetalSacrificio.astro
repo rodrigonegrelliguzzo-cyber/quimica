@@ -1,0 +1,29 @@
+---
+// 2ª série, Aula 21: blocos de zinco presos ao casco de aço de um navio. O zinco tem potencial de
+// redução menor que o ferro: ele oxida (rosa) e manda elétrons para o casco, que fica protegido.
+import Cena from '../components/Cena.astro';
+const blocos = [225, 375];
+---
+<Cena nome="sacrificio" viewBox="0 0 600 236" duracao={5200}
+  rotulo="Casco de um navio na água do mar com dois blocos de zinco presos embaixo. Os blocos vão se desgastando: soltam íons de zinco na água e mandam elétrons para o casco de aço, que continua inteiro."
+  legenda="O zinco se oxida no lugar do ferro: o bloco se gasta e é trocado de tempos em tempos; o casco fica protegido.">
+  <rect x="370" y="2" width="120" height="24" rx="3" fill="#e9ecef" class="inkf" style="stroke-width:3" />
+  <rect x="386" y="8" width="14" height="10" rx="2" fill="#74c0fc" />
+  <rect x="410" y="8" width="14" height="10" rx="2" fill="#74c0fc" />
+  <rect x="434" y="8" width="14" height="10" rx="2" fill="#74c0fc" />
+  <rect x="458" y="8" width="14" height="10" rx="2" fill="#74c0fc" />
+  <path d="M 40 26 L 560 26 L 520 134 Q 500 150 470 150 L 130 150 Q 100 150 86 134 Z" fill="#a33b2b" class="inkf" style="stroke-width:3" />
+  <path d="M 40 26 L 560 26 L 541 78 L 59 78 Z" fill="#5c6370" />
+  <path d="M 40 26 L 560 26 L 520 134 Q 500 150 470 150 L 130 150 Q 100 150 86 134 Z" fill="none" class="ink" style="stroke-width:3" />
+  {blocos.map((x, i) => (
+    <g>
+      <rect data-el={`zn${i}`} x={x - 26} y="150" width="52" height="16" rx="3" fill="#9aa5b1" class="inkf" style="stroke-width:2.5" />
+      {[0, 1].map((k) => <circle data-el={`ion${i}${k}`} r="6" fill="#e599b6" class="inkf" style="stroke-width:1.5" cx={x} cy="170" />)}
+      {[0, 1].map((k) => <circle data-el={`el${i}${k}`} r="5" fill="#ffd43b" stroke="#16324f" stroke-width="1.5" cx={x} cy="150" />)}
+    </g>
+  ))}
+  <rect x="0" y="78" width="600" height="158" fill="#4dabf7" opacity="0.22" />
+  <path d="M 0 78 Q 25 72 50 78 T 100 78 T 150 78 T 200 78 T 250 78 T 300 78 T 350 78 T 400 78 T 450 78 T 500 78 T 550 78 T 600 78" fill="none" stroke="#1c7ed6" stroke-width="3" />
+  <text data-el="t1" x="300" y="200" text-anchor="middle" font-size="20" font-weight="700" fill="#d6336c" class="halo">o zinco oxida no lugar do ferro</text>
+  <text data-el="t2" x="300" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#2f9e44" class="halo">o casco de aço fica protegido</text>
+</Cena>

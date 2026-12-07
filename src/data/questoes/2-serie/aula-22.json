@@ -1,0 +1,127 @@
+{
+  "aula": "2-serie/aula-22",
+  "titulo": "Pilhas, baterias e descarte",
+  "questoes": [
+    {
+      "id": "praticar-tipo",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual destas é uma pilha primária, que não pode ser recarregada?</p>",
+      "alternativas": [
+        "A bateria de chumbo do carro.",
+        "A bateria de íon-lítio do celular.",
+        "A pilha alcalina do controle remoto.",
+        "A pilha recarregável de níquel-hidreto metálico."
+      ],
+      "correta": 2,
+      "explicacao": "A pilha alcalina é primária: quando o zinco e o dióxido de manganês acabam, ela acabou. As outras três são recarregáveis: uma corrente de fora inverte a reação."
+    },
+    {
+      "id": "desafio-bateria",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>A bateria de 12 V de um carro é formada por células de chumbo-ácido. Cada célula fornece cerca de 2 V. Sobre essa bateria, é correto afirmar que</p>",
+      "alternativas": [
+        "tem seis células ligadas em série, porque em série as voltagens se somam.",
+        "tem uma célula só, porque o chumbo dá 12 V sozinho.",
+        "tem doze células, uma para cada volt.",
+        "pode ir para o lixo comum, porque o chumbo é um metal pouco reativo.",
+        "não pode ser recarregada, porque é uma pilha primária."
+      ],
+      "correta": 0,
+      "explicacao": "Seis células de 2 V em série dão 6 × 2 = 12 V. A bateria de chumbo é recarregável (o alternador recarrega com o carro ligado) e tem metal pesado: volta para a loja na troca, pela logística reversa."
+    },
+    {
+      "id": "av-recarga",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O que acontece quando uma bateria de celular está sendo recarregada?</p>",
+      "alternativas": [
+        "A bateria produz energia elétrica a partir de uma reação espontânea.",
+        "Uma fonte de energia elétrica força a reação a acontecer no sentido contrário ao da descarga.",
+        "Os metais da bateria são trocados por metais novos.",
+        "O lítio é retirado da bateria."
+      ],
+      "correta": 1,
+      "explicacao": "Na descarga, a reação espontânea gera corrente. Na recarga, o carregador força a reação inversa e devolve os reagentes. Reação forçada por corrente é eletrólise.",
+      "pontos": 1
+    },
+    {
+      "id": "av-metal",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Os metais pesados, como chumbo, cádmio e mercúrio, preocupam no descarte de pilhas e baterias principalmente porque</p>",
+      "alternativas": [
+        "são radioativos.",
+        "se acumulam nos seres vivos e passam pela cadeia alimentar, sendo tóxicos mesmo em pouca quantidade.",
+        "pegam fogo em contato com o ar.",
+        "se transformam em gás carbônico no aterro."
+      ],
+      "correta": 1,
+      "explicacao": "Esses metais não são eliminados pelo organismo com facilidade: acumulam-se e vão passando de presa para predador, em concentrações cada vez maiores.",
+      "pontos": 1
+    },
+    {
+      "id": "av-destino",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Pela logística reversa prevista na Política Nacional de Resíduos Sólidos, uma pilha gasta deve ser</p>",
+      "alternativas": [
+        "queimada, para destruir os metais.",
+        "enterrada no quintal.",
+        "jogada no lixo reciclável, junto com o plástico.",
+        "entregue num ponto de coleta, para voltar ao fabricante e ser reciclada ou ter destino adequado."
+      ],
+      "correta": 3,
+      "explicacao": "Quem fabrica e vende tem de receber de volta. Queimar libera metais no ar; enterrar ou misturar com o reciclável comum leva os metais para o solo e a água.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é a diferença entre uma pilha primária e uma bateria recarregável?</p>",
+      "resposta": "Na primária, a reação não pode ser revertida: acabou o reagente, acabou a pilha. Na recarregável, uma fonte de energia elétrica força a reação inversa e regenera os reagentes."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Na pilha alcalina, qual substância se oxida e qual se reduz?</p>",
+      "resposta": "O zinco se oxida (é o ânodo) e o dióxido de manganês se reduz (no cátodo)."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Cite dois metais pesados que podem estar em pilhas e baterias e um problema que causam no ambiente.</p>",
+      "resposta": "Chumbo, cádmio ou mercúrio. No aterro, vazam para o solo e para a água subterrânea e se acumulam nos seres vivos."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O que é logística reversa?</p>",
+      "resposta": "É a obrigação de fabricantes, importadores e comerciantes de receber de volta produtos como pilhas e baterias depois do uso e dar a eles destino adequado, como a reciclagem."
+    }
+  ]
+}

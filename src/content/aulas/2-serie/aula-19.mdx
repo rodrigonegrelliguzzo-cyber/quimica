@@ -1,0 +1,134 @@
+---
+titulo: Oxidação e redução
+numero: 19
+serie: 2-serie
+tema: eletroquimica
+habilidade: EM13CNT107QUI/ES
+duracao: 50
+resumo: Quem perde elétrons se oxida, quem ganha se reduz. Número de oxidação, agente oxidante e agente redutor.
+gancho: Um prego de ferro mergulhado numa solução azul de sulfato de cobre fica avermelhado, e o azul vai sumindo. O que o ferro e o cobre trocaram?
+proxima:
+  pergunta: Uma pilha é um pacotinho de reação química. Como uma reação vira corrente elétrica?
+  tema: A pilha de Daniell
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import PregoCobre from '../../../cenas/PregoCobre.astro';
+
+<p class="lead">Pilha, bateria de celular, ferrugem, água sanitária: tudo isso funciona com o mesmo truque, elétrons passando de um átomo para outro. Hoje você aprende a seguir esses elétrons.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Calcular o número de oxidação (nox) de um elemento numa substância ou num íon
+- Reconhecer, numa reação, quem se oxida e quem se reduz
+- Identificar o agente oxidante e o agente redutor
+</Caixa>
+
+## O gancho
+
+Mergulhe um prego de ferro, bem limpo, numa solução azul de sulfato de cobre. Em poucos minutos, a parte molhada do prego fica coberta por uma camada avermelhada. Depois de algumas horas, o azul da solução está mais fraco.
+
+Ninguém pintou o prego. Alguma coisa passou do ferro para o cobre.
+
+<Nota>Esse é um dos experimentos mais baratos da Química: um prego, uma colher de sulfato de cobre (vendido em loja de produtos agrícolas) e um copo de água. Luva e óculos, porque o sulfato de cobre é tóxico.</Nota>
+
+## Perde e ganha
+
+<Caixa tipo="definicao">
+Perder elétrons é <mark class="rosa">**oxidação**</mark>; ganhar elétrons é <mark class="verde">**redução**</mark>. As duas acontecem juntas: os elétrons que um perde, o outro ganha. Por isso se fala em reação de **oxirredução**.
+</Caixa>
+
+<PregoCobre />
+
+No prego, cada átomo de ferro perde 2 elétrons e vai para a solução como Fe²⁺. Cada íon Cu²⁺ ganha esses 2 elétrons e vira cobre metálico, que gruda no prego. Como o Cu²⁺ é o responsável pelo azul, a cor enfraquece.
+
+<Nota>O nome parece trocado, mas faz sentido: quem ganha elétrons (que são negativos) fica com a carga menor. A carga diminui, reduz. Por isso ganhar elétrons se chama redução.</Nota>
+
+## Número de oxidação
+
+Para saber quem perdeu e quem ganhou, a Química usa um número para cada átomo.
+
+<Caixa tipo="definicao">
+O <mark>**número de oxidação**</mark> (nox) é a carga que o átomo tem, ou que teria, se os elétrons de cada ligação ficassem todos com o átomo mais eletronegativo.
+</Caixa>
+
+<div class="tw">
+
+| Situação | Nox |
+| --- | --- |
+| Substância simples (Fe, Cu, O₂, H₂) | 0 |
+| Íon de um átomo só (Na⁺, Cu²⁺, Cl⁻) | a carga do íon |
+| Hidrogênio nos compostos | +1 (quase sempre) |
+| Oxigênio nos compostos | −2 (quase sempre) |
+| Metais do grupo 1 e do grupo 2 | +1 e +2 |
+| Soma de todos os nox | 0 numa substância; a carga, num íon |
+
+</div>
+
+<Caixa tipo="praticar" rotulo="Exemplo resolvido">
+Enxofre no ácido sulfúrico, H₂SO₄: 2 · (+1) + S + 4 · (−2) = 0, então **S = +6**.
+
+Manganês no permanganato, MnO₄⁻: Mn + 4 · (−2) = −1, então **Mn = +7**.
+
+Carbono no CO₂ é +4; no metano, CH₄, é −4. Quando o metano queima e vira CO₂, o nox do carbono sobe de −4 para +4: o carbono se oxida.
+</Caixa>
+
+<Quiz aula="2-serie/aula-19" id="praticar-nox" />
+
+## Quem oxida, quem reduz
+
+No prego: Fe + CuSO₄ → FeSO₄ + Cu.
+
+O ferro vai de nox 0 para +2: **oxidou**. O cobre vai de +2 para 0: **reduziu**. O enxofre e o oxigênio do sulfato não mudam; o íon SO₄²⁻ só assiste.
+
+<Caixa tipo="definicao" rotulo="Os agentes">
+O <mark>**agente redutor**</mark> é quem se oxida: ele cede os elétrons que reduzem o outro. O **agente oxidante** é quem se reduz. No prego, o ferro é o agente redutor e o CuSO₄ (o íon Cu²⁺) é o agente oxidante.
+</Caixa>
+
+<Caixa tipo="cuidado" rotulo="O nome cruza">
+O agente redutor se **oxida** e o agente oxidante se **reduz**. Parece pegadinha, mas pense no verbo: o redutor é quem *causa* a redução do outro.
+</Caixa>
+
+<Revela
+  titulo="Oxida ou reduz?"
+  dica="Olhe o nox do elemento destacado: subiu, oxidou; desceu, reduziu."
+  itens={[
+    { nome: 'Ferro do portão virando ferrugem (Fe → Fe³⁺)', resposta: 'oxida', detalhe: 'O nox sobe de 0 para +3.', cor: 'rosa' },
+    { nome: 'Minério de ferro no alto-forno (Fe³⁺ → Fe)', resposta: 'reduz', detalhe: 'O nox desce de +3 para 0: é a siderurgia da Aula 3.', cor: 'verde' },
+    { nome: 'Cloro da água sanitária tirando mancha (Cl⁺ → Cl⁻)', resposta: 'reduz', detalhe: 'No hipoclorito, NaClO, o cloro tem nox +1; termina como cloreto, −1.', cor: 'verde' },
+    { nome: 'Anel de prata escurecendo (Ag → Ag⁺)', resposta: 'oxida', detalhe: 'A prata forma sulfeto de prata, Ag₂S, preto.', cor: 'rosa' },
+  ]}
+/>
+
+<Caixa tipo="dia">
+Na siderurgia da Grande Vitória, o minério de ferro é reduzido a ferro metálico, e o carvão é o agente redutor. Na maçã cortada que escurece, no ferro que enferruja e no corpo que "queima" a glicose para ter energia, alguém está se oxidando.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Em uma frase |
+| --- | --- |
+| **Oxidação** | perder elétrons; o nox sobe |
+| **Redução** | ganhar elétrons; o nox desce |
+| **Nox** | a carga real ou aparente de cada átomo |
+| **Agente redutor** | quem se oxida |
+| **Agente oxidante** | quem se reduz |
+
+</div>
+
+## Voltando ao começo
+
+<Caixa tipo="definicao" rotulo="O que o ferro e o cobre trocaram?">
+Elétrons. Cada átomo de ferro do prego cedeu 2 elétrons a um íon Cu²⁺ da solução. O ferro se oxidou (nox de 0 para +2) e foi para a solução; o cobre se reduziu (de +2 para 0) e grudou no prego. Com menos Cu²⁺, o azul enfraqueceu.
+</Caixa>
+
+<Nota>No prego, os elétrons pulam direto do ferro para o cobre, e a energia da reação vira só um pouquinho de calor. E se a gente separasse o ferro do cobre e obrigasse os elétrons a passar por um fio? Próxima aula.</Nota>
+
+<Verificacao aula="2-serie/aula-19" />
+
+<Quiz aula="2-serie/aula-19" id="fuvest-2018-46" rotulo="Agora uma da Fuvest" />

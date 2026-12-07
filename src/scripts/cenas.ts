@@ -1092,6 +1092,174 @@ const CENAS: Record<string, Render> = {
     op(el('a24'), 1 - t); op(el('a48'), t);
     op(el('msg'), seg(p, 0.4, 0.46)); op(el('msg2'), seg(p, 0.4, 0.46));
   },
+
+  // 2ª série, Aula 19: prego de ferro no sulfato de cobre.
+  pregocobre(p, el) {
+    op(el('cobre'), easeOut(seg(p, 0.08, 0.45)));
+    op(el('sol'), 0.75 - 0.4 * seg(p, 0.05, 0.45));
+    const cu = [[214, 118], [226, 158], [204, 188]];
+    cu.forEach(([x, y], i) => {
+      const f = easeInOut(seg(p, 0.05 + i * 0.06, 0.3 + i * 0.06));
+      xf(el(`cu${i}`), x + (161 - x) * f, y);
+      op(el(`cuv${i}`), seg(p, 0.3 + i * 0.06, 0.36 + i * 0.06));
+    });
+    [128, 176].forEach((y, i) => {
+      const f = easeOut(seg(p, 0.1 + 0.08 * i, 0.42 + 0.08 * i));
+      const c = el(`fe${i}`);
+      at(c, 'cx', (139 - (139 - (74 + 18 * i)) * f).toFixed(1));
+      at(c, 'cy', String(y));
+      op(c, seg(p, 0.1 + 0.08 * i, 0.16 + 0.08 * i));
+    });
+    [130, 170].forEach((y, i) => {
+      const vis = seg(p, 0.1, 0.14) * (1 - seg(p, 0.4, 0.46));
+      const g = (p * 8 + i * 0.5) % 1;
+      const c = el(`e${i}`);
+      at(c, 'cx', (152 + 14 * g).toFixed(1)); at(c, 'cy', String(y));
+      op(c, vis * (1 - g));
+    });
+    op(el('t1'), seg(p, 0.18, 0.24)); op(el('t1b'), seg(p, 0.18, 0.24));
+    op(el('t2'), seg(p, 0.32, 0.38)); op(el('t2b'), seg(p, 0.32, 0.38));
+  },
+
+  // 2ª série, Aula 20: pilha de Daniell funcionando.
+  daniell(p, el) {
+    op(el('brilho'), 0.5 + 0.15 * Math.sin(p * Math.PI * 8));
+    const fio = el('fio') as SVGPathElement | null;
+    if (fio) {
+      const L = fio.getTotalLength();
+      for (let i = 0; i < 5; i++) {
+        const pt = fio.getPointAtLength((((p * 3 + i / 5) % 1) * L));
+        const c = el(`e${i}`);
+        at(c, 'cx', pt.x.toFixed(1)); at(c, 'cy', pt.y.toFixed(1));
+      }
+    }
+    const f = easeOut(seg(p, 0.04, 0.46));
+    const wz = 30 - 12 * f, wc = 30 + 10 * f;
+    at(el('zn'), 'width', wz.toFixed(1)); at(el('zn'), 'x', (130 - wz / 2).toFixed(1));
+    at(el('cu'), 'width', wc.toFixed(1)); at(el('cu'), 'x', (470 - wc / 2).toFixed(1));
+    op(el('azul'), 0.8 - 0.4 * f);
+    const g = (p * 2) % 1;
+    at(el('an'), 'cx', (386 - 172 * g).toFixed(1));
+    at(el('ca'), 'cx', (214 + 172 * ((g + 0.5) % 1)).toFixed(1));
+  },
+
+  // 2ª série, Aula 21: blocos de zinco protegendo o casco do navio.
+  sacrificio(p, el) {
+    const f = easeOut(seg(p, 0.04, 0.48));
+    const vis = seg(p, 0.03, 0.08) * (1 - seg(p, 0.46, 0.52));
+    [225, 375].forEach((cx, i) => {
+      const w = 52 - 28 * f;
+      at(el(`zn${i}`), 'width', w.toFixed(1)); at(el(`zn${i}`), 'x', (cx - w / 2).toFixed(1));
+      [0, 1].forEach((k) => {
+        const g = (p * 6 + k / 2 + i * 0.25) % 1;
+        const s = k ? 1 : -1;
+        const ion = el(`ion${i}${k}`);
+        at(ion, 'cx', (cx + s * (8 + 22 * g)).toFixed(1)); at(ion, 'cy', (170 + 34 * g).toFixed(1));
+        op(ion, vis * Math.min(1, g * 5) * (1 - g));
+        const e = el(`el${i}${k}`);
+        at(e, 'cx', (cx + s * 10).toFixed(1)); at(e, 'cy', (152 - 34 * g).toFixed(1));
+        op(e, vis * Math.min(1, g * 5) * (1 - g));
+      });
+    });
+    op(el('t1'), seg(p, 0.3, 0.36));
+    op(el('t2'), seg(p, 0.42, 0.48));
+  },
+
+  // 2ª série, Aula 22: o caminho da pilha gasta, coleta × lixo comum.
+  coleta(p, el) {
+    const a = easeInOut(seg(p, 0.04, 0.18)), b = easeInOut(seg(p, 0.2, 0.3));
+    if (p < 0.2) { xf(el('p1'), 60 + 120 * a, 66); op(el('p1'), 1 - seg(p, 0.16, 0.19)); }
+    else { xf(el('p1'), 240 + 70 * b, 66); op(el('p1'), seg(p, 0.2, 0.22) * (1 - seg(p, 0.29, 0.32))); }
+    op(el('metal'), seg(p, 0.36, 0.44));
+    op(el('t1'), seg(p, 0.38, 0.44));
+    const c = easeInOut(seg(p, 0.04, 0.18)), d = easeInOut(seg(p, 0.22, 0.32));
+    if (p < 0.21) { xf(el('p2'), 60 + 120 * c, 150); op(el('p2'), 1 - seg(p, 0.16, 0.19)); }
+    else { xf(el('p2'), 250 + 110 * d, 150 + 26 * d); op(el('p2'), seg(p, 0.21, 0.23)); }
+    const m = easeOut(seg(p, 0.32, 0.46));
+    const mancha = el('mancha');
+    at(mancha, 'rx', (20 + 110 * m).toFixed(1));
+    op(mancha, 0.45 * seg(p, 0.32, 0.36));
+    op(el('t2'), seg(p, 0.4, 0.46));
+  },
+
+  // 2ª série, Aula 23: galvanoplastia, a chave ganhando uma camada de cobre.
+  galvano(p, el) {
+    const f = easeOut(seg(p, 0.06, 0.46));
+    op(el('camada'), f);
+    const w = 28 - 12 * f;
+    at(el('placa'), 'width', w.toFixed(1)); at(el('placa'), 'x', (380 - w / 2).toFixed(1));
+    const vis = seg(p, 0.03, 0.07) * (1 - seg(p, 0.46, 0.52));
+    for (let i = 0; i < 4; i++) {
+      const g = (p * 4 + i / 4) % 1;
+      const c = el(`cu${i}`);
+      at(c, 'cx', (360 - 110 * g).toFixed(1)); at(c, 'cy', (122 + 22 * i + 6 * Math.sin(g * 6)).toFixed(1));
+      op(c, vis * Math.min(1, g * 6) * Math.min(1, (1 - g) * 6));
+    }
+    const fio = el('fio') as SVGPathElement | null;
+    if (fio) {
+      const L = fio.getTotalLength();
+      for (let i = 0; i < 4; i++) {
+        const g = (p * 4 + i / 4) % 1;
+        const pt = fio.getPointAtLength((1 - g) * L);
+        const c = el(`e${i}`);
+        at(c, 'cx', pt.x.toFixed(1)); at(c, 'cy', pt.y.toFixed(1));
+        op(c, vis);
+      }
+    }
+  },
+
+  // 2ª série, Aula 24: CO₂ dissolvendo e escapando na garrafa fechada (equilíbrio dinâmico).
+  refri(p, el) {
+    const fixos = [[262, 46], [318, 58], [286, 70], [270, 124], [322, 140], [292, 170], [258, 188], [330, 192], [300, 112]];
+    fixos.forEach(([x, y], i) => {
+      const c = el(`f${i}`);
+      at(c, 'cx', (x + 3 * Math.sin(p * Math.PI * 4 + i)).toFixed(1));
+      at(c, 'cy', (y + 3 * Math.cos(p * Math.PI * 6 + i * 2)).toFixed(1));
+    });
+    const mov = [[266, 1], [334, -1], [300, 1], [280, -1]];
+    mov.forEach(([x, dir], i) => {
+      const g = (p + i / 4) % 1;
+      const s = easeInOut(g);
+      const y = dir > 0 ? 48 + 130 * s : 178 - 130 * s;
+      const c = el(`m${i}`);
+      at(c, 'cx', (x + 6 * Math.sin(g * Math.PI * 2)).toFixed(1)); at(c, 'cy', y.toFixed(1));
+    });
+  },
+
+  // 2ª série, Aula 25: o tamanho do Kc e a mistura no equilíbrio.
+  extensaok(p, el) {
+    const ns = [1, 6, 11];
+    ns.forEach((n, j) => {
+      for (let i = 0; i < 12; i++) op(el(`b${j}-${i}`), i < n ? seg(p, 0.05 + 0.03 * i, 0.1 + 0.03 * i) : 0);
+    });
+  },
+
+  // 2ª série, Aula 26: comprimir a seringa de NO₂/N₂O₄.
+  seringa(p, el) {
+    const f = easeInOut(seg(p, 0.06, 0.16));
+    xf(el('embolo'), 210 * f, 0);
+    const g = el('gas');
+    at(g, 'x', (120 + 210 * f).toFixed(1)); at(g, 'width', (420 - 210 * f).toFixed(1));
+    const r = easeOut(seg(p, 0.2, 0.45));
+    op(g, 0.4 + 0.35 * f - 0.17 * r);
+    op(el('t1'), seg(p, 0.14, 0.2));
+    op(el('seta'), seg(p, 0.3, 0.36));
+    op(el('t2'), seg(p, 0.34, 0.4));
+  },
+
+  // 2ª série, Aula 27: duas moléculas de água trocam um H⁺.
+  autoion(p, el) {
+    const outras = [[70, 70, 20], [150, 150, -30], [110, 190, 60], [470, 60, -15], [540, 140, 35], [430, 180, -50], [200, 52, 80], [400, 110, 10]];
+    outras.forEach(([x, y, r], i) =>
+      xf(el(`w${i}`), x + 4 * Math.sin(p * Math.PI * 4 + i), y + 4 * Math.cos(p * Math.PI * 4 + i * 1.7), r + 8 * Math.sin(p * Math.PI * 2 + i)));
+    const f = easeInOut(seg(p, 0.12, 0.28));
+    const h = el('h');
+    at(h, 'cx', (279 + 48 * f).toFixed(1)); at(h, 'cy', (104 + 2 * f).toFixed(1));
+    const m = seg(p, 0.28, 0.34);
+    op(el('halo1'), 0.3 * m); op(el('halo2'), 0.3 * m);
+    op(el('l1'), m); op(el('l2'), m);
+    op(el('t'), seg(p, 0.38, 0.44));
+  },
 };
 
 // Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.

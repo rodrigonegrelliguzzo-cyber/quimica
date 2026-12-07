@@ -1,0 +1,128 @@
+{
+  "aula": "2-serie/aula-19",
+  "titulo": "Oxidação e redução",
+  "questoes": [
+    {
+      "id": "praticar-nox",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é o número de oxidação do nitrogênio no ácido nítrico, HNO₃?</p>",
+      "alternativas": [
+        "+3",
+        "+5",
+        "−3",
+        "+6"
+      ],
+      "correta": 1,
+      "explicacao": "H é +1 e cada O é −2: (+1) + N + 3 · (−2) = 0, então N = +5."
+    },
+    {
+      "id": "fuvest-2018-46",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>Considere estas três reações químicas realizadas por seres vivos:</p><p>I. Fotossíntese<br>6 H₂O + 6 CO₂ → 6 O₂ + C₆H₁₂O₆ (com luz)</p><p>II. Quimiossíntese metanogênica<br>CO₂ + 4 H₂ → CH₄ + 2 H₂O</p><p>III. Respiração celular<br>6 O₂ + C₆H₁₂O₆ → 6 H₂O + 6 CO₂</p><p>A mudança no estado de oxidação do elemento carbono em cada reação e o tipo de organismo em que a reação ocorre são:</p>",
+      "alternativas": [
+        "I: redução, autotrófico. II: redução, autotrófico. III: oxidação, heterotrófico e autotrófico.",
+        "I: oxidação, autotrófico. II: oxidação, heterotrófico. III: oxidação, autotrófico.",
+        "I: redução, autotrófico. II: redução, heterotrófico e autotrófico. III: redução, heterotrófico e autotrófico.",
+        "I: oxidação, autotrófico e heterotrófico. II: redução, autotrófico. III: oxidação, autotrófico.",
+        "I: oxidação, heterotrófico. II: oxidação, autotrófico. III: redução, heterotrófico."
+      ],
+      "correta": 0,
+      "explicacao": "Na fotossíntese, o carbono vai de +4 (no CO₂) para 0 (nox médio na glicose): redução, feita por autotróficos. Na quimiossíntese metanogênica, vai de +4 para −4 (no CH₄): redução, por microrganismos autotróficos. Na respiração, vai de 0 para +4: oxidação, que acontece em heterotróficos e também em autotróficos, como as plantas.",
+      "fonte": "Fuvest 2018 · 1ª fase · prova V · questão 46"
+    },
+    {
+      "id": "av-agente",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Na reação Zn + 2 HCl → ZnCl₂ + H₂, o agente redutor é</p>",
+      "alternativas": [
+        "o HCl.",
+        "o ZnCl₂.",
+        "o Zn.",
+        "o H₂."
+      ],
+      "correta": 2,
+      "explicacao": "O zinco vai de 0 para +2: ele se oxida e, por isso, é o agente redutor. O H⁺ do HCl se reduz a H₂: o HCl é o agente oxidante.",
+      "pontos": 1
+    },
+    {
+      "id": "av-nox-s",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Qual é o número de oxidação do enxofre no íon sulfato, SO₄²⁻?</p>",
+      "alternativas": [
+        "+4",
+        "−2",
+        "+8",
+        "+6"
+      ],
+      "correta": 3,
+      "explicacao": "S + 4 · (−2) = −2, a carga do íon. Então S = +6.",
+      "pontos": 1
+    },
+    {
+      "id": "av-ferrugem",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Quando o ferro de um portão enferruja e forma Fe₂O₃, o ferro</p>",
+      "alternativas": [
+        "se reduz, porque ganha oxigênio.",
+        "se oxida: o nox dele passa de 0 para +3.",
+        "não muda de nox.",
+        "se reduz: o nox dele passa de +3 para 0."
+      ],
+      "correta": 1,
+      "explicacao": "No ferro metálico o nox é 0; no Fe₂O₃, 2 · Fe + 3 · (−2) = 0, então Fe = +3. O nox subiu: oxidação. O oxigênio do ar é o agente oxidante.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O que é oxidação? E redução?</p>",
+      "resposta": "Oxidação é perder elétrons, e o nox aumenta. Redução é ganhar elétrons, e o nox diminui. Uma não acontece sem a outra."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Calcule o nox do cromo no dicromato de potássio, K₂Cr₂O₇.</p>",
+      "resposta": "2 · (+1) + 2 · Cr + 7 · (−2) = 0, então 2 · Cr = +12 e Cr = +6."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Em Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag, quem se oxida, quem se reduz e quem é o agente oxidante?</p>",
+      "resposta": "O cobre se oxida (0 para +2); a prata se reduz (+1 para 0). O agente oxidante é o Ag⁺, que se reduz."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que se diz que oxidação e redução sempre acontecem juntas?</p>",
+      "resposta": "Porque os elétrons não somem: os que uma espécie perde são ganhos por outra. Toda oxidação vem acompanhada de uma redução."
+    }
+  ]
+}

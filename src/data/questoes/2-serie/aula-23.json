@@ -1,0 +1,147 @@
+{
+  "aula": "2-serie/aula-23",
+  "titulo": "Eletrólise",
+  "questoes": [
+    {
+      "id": "praticar-polo",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Para cobrir uma chave de níquel por eletrólise, a chave deve ser ligada</p>",
+      "alternativas": [
+        "ao polo positivo, porque lá acontece a oxidação.",
+        "ao polo negativo, porque lá os íons Ni²⁺ ganham elétrons e viram níquel.",
+        "a qualquer polo: tanto faz.",
+        "ao polo positivo, porque o níquel é um metal."
+      ],
+      "correta": 1,
+      "explicacao": "O revestimento se forma por redução: Ni²⁺ + 2 e⁻ → Ni. A redução acontece no cátodo, que na eletrólise é o polo negativo."
+    },
+    {
+      "id": "praticar-carga",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Uma corrente de 2 A passa por uma solução durante 965 s. Quantos mols de elétrons passaram? (1 mol de elétrons = 96 500 C)</p>",
+      "alternativas": [
+        "2 mol",
+        "0,02 mol",
+        "0,01 mol",
+        "1 930 mol"
+      ],
+      "correta": 1,
+      "explicacao": "Q = i · t = 2 × 965 = 1 930 C. Em mol de elétrons: 1 930 ÷ 96 500 = 0,02 mol."
+    },
+    {
+      "id": "enem-2010-74",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>A eletrólise é muito empregada na indústria com o objetivo de reaproveitar parte dos metais sucateados. O cobre, por exemplo, é um dos metais com maior rendimento no processo de eletrólise, com uma recuperação de aproximadamente 99,9%. Por ser um metal de alto valor comercial e de múltiplas aplicações, sua recuperação torna-se viável economicamente.</p><p>Suponha que, em um processo de recuperação de cobre puro, tenha-se eletrolisado uma solução de sulfato de cobre (II) (CuSO₄) durante 3 h, empregando-se uma corrente elétrica de intensidade igual a 10 A. A massa de cobre puro recuperada é de aproximadamente</p><p>Dados: Constante de Faraday F = 96 500 C/mol; Massa molar em g/mol: Cu = 63,5.</p>",
+      "alternativas": [
+        "0,02 g",
+        "0,04 g",
+        "2,40 g",
+        "35,5 g",
+        "71,0 g"
+      ],
+      "correta": 3,
+      "explicacao": "Q = 10 A × 3 × 3 600 s = 108 000 C, ou 108 000 ÷ 96 500 ≈ 1,12 mol de elétrons. Como Cu²⁺ + 2 e⁻ → Cu, forma-se metade disso em cobre: cerca de 0,56 mol × 63,5 g/mol ≈ 35,5 g. O 71,0 g esquece de dividir por 2.",
+      "fonte": "ENEM 2010 · 1º dia · caderno azul · questão 74"
+    },
+    {
+      "id": "enem-2017-95",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>A eletrólise é um processo não espontâneo de grande importância para a indústria química. Uma de suas aplicações é a obtenção do gás cloro e do hidróxido de sódio, a partir de uma solução aquosa de cloreto de sódio. Nesse procedimento, utiliza-se uma célula eletroquímica.</p><p>No processo eletrolítico descrito, o produto secundário obtido é o</p>",
+      "alternativas": [
+        "vapor de água.",
+        "oxigênio molecular.",
+        "hipoclorito de sódio.",
+        "hidrogênio molecular.",
+        "cloreto de hidrogênio."
+      ],
+      "correta": 3,
+      "explicacao": "No ânodo, o cloreto vira Cl₂. No cátodo, quem se reduz é a água: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻. O OH⁻ forma o NaOH com o Na⁺ da solução, e sobra o gás hidrogênio como produto secundário.",
+      "fonte": "ENEM 2017 · 2º dia · caderno azul · questão 95 (sem a figura da célula)",
+      "pontos": 1
+    },
+    {
+      "id": "unicamp-2018-60",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>A galvanoplastia consiste em revestir um metal por outro a fim de protegê-lo contra a corrosão ou melhorar sua aparência. O estanho, por exemplo, é utilizado como revestimento do aço empregado em embalagens de alimentos. Na galvanoplastia, a espessura da camada pode ser controlada com a corrente elétrica e o tempo empregados. No esquema do processo, uma peça de aço está ligada ao polo negativo e uma placa de estanho ao polo positivo de um gerador, as duas mergulhadas numa solução aquosa de SnSO₄ (íons Sn²⁺ e SO₄²⁻).</p><p>Considerando a aplicação de uma corrente constante com intensidade igual a 9,65 × 10⁻³ A, a massa depositada de estanho após 1 min 40 s será de aproximadamente</p><p>Dados: 1 mol de elétrons corresponde a uma carga de 96 500 C; Sn: 119 g/mol.</p>",
+      "alternativas": [
+        "0,6 mg e ocorre, no processo, a transformação de energia química em energia elétrica.",
+        "0,6 mg e ocorre, no processo, a transformação de energia elétrica em energia química.",
+        "1,2 mg e ocorre, no processo, a transformação de energia elétrica em energia química.",
+        "1,2 mg e ocorre, no processo, a transformação de energia química em energia elétrica."
+      ],
+      "correta": 1,
+      "explicacao": "Q = 9,65 × 10⁻³ A × 100 s = 0,965 C = 1 × 10⁻⁵ mol de elétrons. Sn²⁺ + 2 e⁻ → Sn: deposita-se 0,5 × 10⁻⁵ mol × 119 g/mol ≈ 6 × 10⁻⁴ g = 0,6 mg. É eletrólise: energia elétrica vira energia química.",
+      "fonte": "Unicamp 2018 · 1ª fase · questão 60 (numeração da base BLUEX; esquema descrito em texto)",
+      "pontos": 1
+    },
+    {
+      "id": "av-pilha-eletrolise",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Comparando uma pilha com uma eletrólise, é correto afirmar que</p>",
+      "alternativas": [
+        "nas duas, a reação é espontânea.",
+        "na eletrólise, o ânodo é o polo positivo e nele acontece a oxidação.",
+        "na pilha, a energia elétrica vira energia química.",
+        "na eletrólise, a redução acontece no polo positivo."
+      ],
+      "correta": 1,
+      "explicacao": "Na eletrólise, a fonte puxa elétrons do ânodo (polo positivo), onde há oxidação, e empurra para o cátodo (polo negativo), onde há redução. A reação é forçada: energia elétrica vira química.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é a diferença entre pilha e eletrólise quanto à energia?</p>",
+      "resposta": "Na pilha, uma reação espontânea gera energia elétrica (química → elétrica). Na eletrólise, a energia elétrica de uma fonte força uma reação não espontânea (elétrica → química)."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Escreva as semirreações da eletrólise ígnea do cloreto de sódio.</p>",
+      "resposta": "Cátodo (−): Na⁺ + e⁻ → Na. Ânodo (+): 2 Cl⁻ → Cl₂ + 2 e⁻."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Na galvanoplastia, a peça a ser revestida é o cátodo ou o ânodo? Por quê?</p>",
+      "resposta": "O cátodo: o metal do revestimento se forma por redução dos íons da solução (por exemplo, Cu²⁺ + 2 e⁻ → Cu), e a redução acontece no cátodo."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Que massa de prata se deposita com 0,1 mol de elétrons? (Ag⁺ + e⁻ → Ag; Ag = 108 g/mol)</p>",
+      "resposta": "Cada mol de elétrons deposita 1 mol de prata. Com 0,1 mol de elétrons, 0,1 mol × 108 g/mol = 10,8 g."
+    }
+  ]
+}

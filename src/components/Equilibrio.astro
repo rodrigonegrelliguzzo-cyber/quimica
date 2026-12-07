@@ -1,0 +1,218 @@
+---
+// Simulador de equilíbrio (2ª série, Equilíbrio químico, Aulas 24 a 26): N₂O₄(g) ⇌ 2 NO₂(g).
+// O N₂O₄ é incolor e o NO₂ é castanho, então a cor da seringa mostra para que lado o equilíbrio foi.
+// A reação direta é endotérmica: esquentar aumenta o Kc e escurece o gás.
+// Modelo: v direta = k₁·[N₂O₄], v inversa = k₂·[NO₂]², Kc = k₁/k₂. Valores esquemáticos, escolhidos
+// para o equilíbrio aparecer em poucos segundos; não são os da reação real.
+//
+// modo="dinamico" (Aula 24): começar só com N₂O₄ ou só com NO₂, velocidades e gráfico.
+// modo="kc" (Aula 25): mais o quociente Q comparado com o Kc e botões para mexer nas quantidades.
+// modo="lechatelier" (Aula 26, padrão): mais temperatura, pressão (seringa) e catalisador.
+interface Props { titulo?: string; modo?: 'dinamico' | 'kc' | 'lechatelier' }
+const { titulo = 'Simulador de equilíbrio', modo = 'lechatelier' } = Astro.props;
+const kc = modo !== 'dinamico';
+const lc = modo === 'lechatelier';
+---
+<figure class="equilibrio" data-equilibrio data-modo={modo}>
+  <div class="de-cab"><span class="lbl">{titulo}</span><span class="eq-eq">N₂O₄ (incolor) ⇌ 2 NO₂ (castanho)</span></div>
+  <svg class="eq-svg" viewBox="0 0 600 150" role="img" aria-label="Seringa com a mistura gasosa. Quanto mais NO₂, mais castanho o gás." data-p="svg">
+    <rect x="120" y="34" width="420" height="78" rx="6" class="paperfill" />
+    <rect x="120" y="34" width="420" height="78" rx="6" fill="#b5562a" data-p="gas" opacity="0.4" />
+    <rect x="120" y="34" width="420" height="78" rx="6" fill="none" class="ink" style="stroke-width:4" />
+    <path d="M 540 60 L 582 60 M 540 86 L 582 86 M 582 54 L 582 92" class="ink" style="stroke-width:4" fill="none" />
+    <g data-p="embolo">
+      <rect x="104" y="38" width="16" height="70" rx="3" fill="#8a94a6" class="inkf" style="stroke-width:3" />
+      <path d="M 112 73 L 40 73" class="ink" style="stroke-width:8" />
+      <rect x="24" y="44" width="16" height="58" rx="3" fill="#8a94a6" class="inkf" style="stroke-width:3" />
+    </g>
+    <text x="330" y="138" text-anchor="middle" class="eq-rot" data-p="cond">ambiente · volume normal</text>
+  </svg>
+  <div class="eq-ctrl">
+    <div class="eq-botoes" role="group" aria-label="Começar">
+      <button type="button" data-a="so-n2o4">Começar só com N₂O₄</button>
+      <button type="button" data-a="so-no2">Começar só com NO₂</button>
+    </div>
+    {kc && (
+      <div class="eq-botoes" role="group" aria-label="Mexer nas quantidades">
+        <button type="button" data-a="mais-n2o4">Acrescentar N₂O₄</button>
+        <button type="button" data-a="menos-no2">Retirar NO₂</button>
+      </div>
+    )}
+    {lc && (
+      <div class="eq-botoes" role="group" aria-label="Temperatura e pressão">
+        <button type="button" data-a="fria">Esfriar</button>
+        <button type="button" data-a="ambiente" aria-pressed="true">Ambiente</button>
+        <button type="button" data-a="quente">Esquentar</button>
+        <button type="button" data-a="comprimir">Comprimir</button>
+        <button type="button" data-a="expandir">Expandir</button>
+        <label class="eq-cat"><input type="checkbox" data-a="cat" /> Catalisador</label>
+      </div>
+    )}
+  </div>
+  <div class="eq-painel">
+    <dl class="eq-conc">
+      <div><dt>[N₂O₄]</dt><dd data-p="a">1,00</dd></div>
+      <div><dt>[NO₂]</dt><dd data-p="b">0,00</dd></div>
+      {kc && <div><dt>Q</dt><dd data-p="q">0,00</dd></div>}
+      {kc && <div><dt>Kc</dt><dd data-p="k">0,50</dd></div>}
+    </dl>
+    <div class="eq-vel">
+      <div class="eq-vrot">velocidade direta <small>N₂O₄ → 2 NO₂</small></div>
+      <div class="eq-barra"><i data-p="v1"></i></div>
+      <div class="eq-vrot">velocidade inversa <small>2 NO₂ → N₂O₄</small></div>
+      <div class="eq-barra"><i data-p="v2" class="eq-inv"></i></div>
+    </div>
+  </div>
+  <p class="eq-msg" data-p="msg" aria-live="polite"></p>
+  <canvas class="eq-graf" data-p="graf" width="600" height="160" role="img" aria-label="Gráfico das concentrações de N₂O₄ e de NO₂ pelo tempo."></canvas>
+  <figcaption>Concentrações em mol/L e constantes num modelo esquemático, fora de escala. A reação direta absorve calor.</figcaption>
+</figure>
+<script>
+  type Ponto = [number, number, number];
+  const TEMPS: Record<string, { K: number; k1: number; nome: string }> = {
+    fria: { K: 0.12, k1: 0.07, nome: 'fria' },
+    ambiente: { K: 0.5, k1: 0.12, nome: 'ambiente' },
+    quente: { K: 2.0, k1: 0.2, nome: 'quente' },
+  };
+  const ROSA = '#e64980', AZUL = '#1c7ed6';
+  const f2 = (x: number) => x.toFixed(2).replace('.', ',');
+
+  document.querySelectorAll<HTMLElement>('[data-equilibrio]').forEach((fig) => {
+    const modo = fig.dataset.modo;
+    const q = (k: string) => fig.querySelector<HTMLElement>(`[data-p="${k}"]`);
+    const graf = q('graf') as HTMLCanvasElement;
+    const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let a = 1, b = 0, t = 0, temp = 'ambiente', V = 1, cat = false;
+    let hist: Ponto[] = [[0, a, b]];
+    let marcas: [number, string][] = [];
+    let visivel = false, raf = 0, ultimo = 0, eqAvisado = false;
+
+    const K = () => TEMPS[temp].K;
+    const k1 = () => TEMPS[temp].k1 * (cat ? 4 : 1);
+    const k2 = () => k1() / K();
+
+    function passo(dt: number) {
+      const v1 = k1() * a, v2 = k2() * b * b;
+      a += (-v1 + v2) * dt;
+      b += 2 * (v1 - v2) * dt;
+      if (a < 0) a = 0; if (b < 0) b = 0;
+      t += dt;
+      if (t - hist[hist.length - 1][0] >= 0.1) hist.push([t, a, b]);
+      if (hist.length > 900) hist.shift();
+    }
+    function avanca(seg: number) { const n = Math.ceil(seg / 0.01); for (let i = 0; i < n; i++) passo(seg / n); }
+
+    let cores = { ink: '#16324f', soft: '#5a7184', surf: '#fff' };
+    function leTema() {
+      const cs = getComputedStyle(fig);
+      cores = { ink: cs.getPropertyValue('--ink').trim() || cores.ink, soft: cs.getPropertyValue('--ink-soft').trim() || cores.soft, surf: cs.getPropertyValue('--surface').trim() || cores.surf };
+    }
+    function desenhaGraf() {
+      const GW = 600, GH = 160, x0 = 56, x1 = 586, y0 = 34, y1 = 124;
+      const k = (graf.clientWidth || GW) * (devicePixelRatio || 1);
+      const W = Math.round(k), H = Math.round((k * GH) / GW);
+      if (graf.width !== W || graf.height !== H) { graf.width = W; graf.height = H; }
+      const c = graf.getContext('2d')!;
+      c.setTransform(W / GW, 0, 0, W / GW, 0, 0);
+      c.clearRect(0, 0, GW, GH);
+      const jan = 30, ti = Math.max(0, t - jan);
+      const ymax = Math.max(2, ...hist.map((h) => Math.max(h[1], h[2])));
+      const X = (s: number) => x0 + ((x1 - x0) * (s - ti)) / jan;
+      const Y = (v: number) => y1 - ((y1 - y0) * v) / ymax;
+      c.lineWidth = 2; c.strokeStyle = cores.soft; c.setLineDash([]);
+      c.beginPath(); c.moveTo(x0, y0 - 6); c.lineTo(x0, y1); c.lineTo(x1, y1); c.stroke();
+      c.font = '600 19px "Source Sans 3", sans-serif'; c.fillStyle = cores.soft;
+      c.textAlign = 'right'; c.fillText('0', x0 - 8, y1 + 6); c.fillText(f2(ymax).replace(',00', ''), x0 - 8, y0 + 6);
+      c.textAlign = 'right'; c.fillText('tempo →', x1, y1 + 26);
+      for (const [mt, txt] of marcas) {
+        if (mt < ti) continue;
+        c.setLineDash([5, 5]); c.strokeStyle = cores.soft; c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(X(mt), y0); c.lineTo(X(mt), y1); c.stroke(); c.setLineDash([]);
+        c.textAlign = 'left'; c.fillStyle = cores.soft; c.font = '600 17px "Source Sans 3", sans-serif';
+        c.fillText(txt, Math.min(X(mt) + 4, x1 - 90), y0 + 2);
+      }
+      const linha = (i: 1 | 2, cor: string) => {
+        c.beginPath(); let ini = false;
+        for (const h of hist) { if (h[0] < ti) continue; const px = X(h[0]), py = Y(h[i]); if (!ini) { c.moveTo(px, py); ini = true; } else c.lineTo(px, py); }
+        c.lineWidth = 3.5; c.strokeStyle = cor; c.lineJoin = 'round'; c.stroke();
+      };
+      linha(1, ROSA); linha(2, AZUL);
+      c.font = '600 19px "Source Sans 3", sans-serif'; c.textAlign = 'left';
+      const item = (x: number, cor: string, txt: string) => {
+        c.beginPath(); c.moveTo(x, 14); c.lineTo(x + 24, 14); c.lineWidth = 3.5; c.strokeStyle = cor; c.stroke();
+        c.fillStyle = cores.ink; c.fillText(txt, x + 31, 20);
+      };
+      item(x0 + 6, ROSA, 'N₂O₄'); item(x0 + 120, AZUL, 'NO₂');
+    }
+    function painel() {
+      const v1 = k1() * a, v2 = k2() * b * b;
+      q('a')!.textContent = f2(a); q('b')!.textContent = f2(b);
+      const Q = a > 1e-6 ? (b * b) / a : Infinity;
+      if (q('q')) q('q')!.textContent = Q === Infinity ? '∞' : f2(Q);
+      if (q('k')) q('k')!.textContent = f2(K());
+      const vm = Math.max(v1, v2, 0.02);
+      (q('v1') as HTMLElement).style.width = `${(100 * v1) / vm}%`;
+      (q('v2') as HTMLElement).style.width = `${(100 * v2) / vm}%`;
+      (fig.querySelector('[data-p="gas"]') as SVGElement).setAttribute('opacity', Math.min(0.95, b / 1.6).toFixed(3));
+      const emb = fig.querySelector('[data-p="embolo"]') as SVGElement;
+      emb.setAttribute('transform', `translate(${V < 1 ? 210 : 0},0)`);
+      const gas = fig.querySelector('[data-p="gas"]') as SVGElement;
+      gas.setAttribute('x', V < 1 ? '330' : '120'); gas.setAttribute('width', V < 1 ? '210' : '420');
+      q('cond')!.textContent = `${TEMPS[temp].nome} · volume ${V < 1 ? 'pela metade' : 'normal'}${cat ? ' · com catalisador' : ''}`;
+      const perto = Math.abs(v1 - v2) < 0.012 * Math.max(v1, v2, 0.05) + 0.002;
+      const msg = q('msg')!;
+      if (perto) {
+        if (!eqAvisado) { msg.textContent = modo === 'dinamico' ? 'Equilíbrio: as duas velocidades ficaram iguais e as concentrações pararam de mudar. As reações continuam acontecendo.' : 'Equilíbrio: Q = Kc e as duas velocidades estão iguais.'; eqAvisado = true; }
+      } else if (modo !== 'dinamico') {
+        msg.textContent = Q < K() ? 'Q < Kc: a reação direta está mais rápida e forma NO₂.' : 'Q > Kc: a reação inversa está mais rápida e forma N₂O₄.';
+        eqAvisado = false;
+      } else { msg.textContent = 'Fora do equilíbrio: uma das velocidades é maior que a outra.'; eqAvisado = false; }
+    }
+    function desenha() { painel(); desenhaGraf(); }
+    function quadro(agora: number) {
+      if (!visivel) return;
+      const dt = Math.min(0.05, (agora - ultimo) / 1000); ultimo = agora;
+      avanca(dt);
+      desenha();
+      raf = requestAnimationFrame(quadro);
+    }
+    function roda() { cancelAnimationFrame(raf); ultimo = performance.now(); raf = requestAnimationFrame(quadro); }
+    function mexeu(txt: string) {
+      marcas.push([t, txt]); eqAvisado = false;
+      if (calma) { avanca(20); desenha(); }
+      else desenha();
+    }
+    function botaoTemp() {
+      fig.querySelectorAll<HTMLButtonElement>('[data-a="fria"],[data-a="ambiente"],[data-a="quente"]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.a === temp)));
+    }
+    fig.querySelectorAll<HTMLElement>('[data-a]').forEach((bt) => {
+      const ac = bt.dataset.a!;
+      const ev = ac === 'cat' ? 'change' : 'click';
+      bt.addEventListener(ev, () => {
+        if (ac === 'so-n2o4' || ac === 'so-no2') {
+          a = ac === 'so-n2o4' ? 1 : 0; b = ac === 'so-n2o4' ? 0 : 2; t = 0; V = 1;
+          hist = [[0, a, b]]; marcas = []; eqAvisado = false;
+          if (calma) avanca(20);
+          desenha(); return;
+        }
+        if (ac === 'mais-n2o4') { a += 0.6; mexeu('+N₂O₄'); }
+        if (ac === 'menos-no2') { b *= 0.4; mexeu('−NO₂'); }
+        if (ac === 'fria' || ac === 'ambiente' || ac === 'quente') { if (temp !== ac) { temp = ac; botaoTemp(); mexeu(TEMPS[ac].nome); } }
+        if (ac === 'comprimir' && V === 1) { V = 0.5; a *= 2; b *= 2; mexeu('comprimiu'); }
+        if (ac === 'expandir' && V < 1) { V = 1; a /= 2; b /= 2; mexeu('expandiu'); }
+        if (ac === 'cat') { cat = (bt as HTMLInputElement).checked; mexeu(cat ? 'catalisador' : 'sem catalisador'); }
+      });
+    });
+    new IntersectionObserver((es) => es.forEach((e) => {
+      visivel = e.isIntersecting;
+      if (visivel && !calma) roda(); else cancelAnimationFrame(raf);
+    }), { threshold: 0.1 }).observe(fig);
+    new ResizeObserver(() => desenhaGraf()).observe(graf);
+    const reTema = () => { leTema(); desenha(); };
+    new MutationObserver(reTema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', reTema);
+    leTema();
+    if (calma) avanca(20);
+    desenha();
+  });
+</script>
