@@ -1,0 +1,55 @@
+---
+// Uma aula de Físico-Química: src/content/fisico-quimica/aula-NN.mdx sai em /fisico-quimica/aula-NN/.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Mascote from '../../components/Mascote.astro';
+import { areaFQ, temaFQ, temasFQ } from '../../data/fisico-quimica';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const aulas = await getCollection('fisicoQuimica');
+  return aulas.map((aula) => ({ params: { aula: aula.id }, props: { aula } }));
+}
+
+const { aula } = Astro.props;
+const { Content } = await render(aula);
+const d = aula.data;
+const t = temaFQ(d.tema);
+const nTema = temasFQ.indexOf(t) + 1;
+const voltar = url(`fisico-quimica/#${t.id}`);
+---
+<Base titulo={`Aula ${d.numero} — ${d.titulo} · ${areaFQ.nome}`} descricao={d.resumo}>
+  <div class="cover">
+    <div class="wrap capa">
+      <div class="capa-topo">
+        <nav class="trilha" aria-label="Onde você está">
+          <a href={url('fisico-quimica/')}>{areaFQ.nome}</a>
+          <a href={voltar}>Tema {nTema}</a>
+          <span>Aula {d.numero}</span>
+        </nav>
+        <h1>{d.titulo}</h1>
+        <p class="capa-tema">{t.titulo}</p>
+        <div class="meta">
+          <span>Ensino superior</span>
+          <span>{d.duracao} minutos de estudo</span>
+        </div>
+      </div>
+      <Mascote fala={d.gancho} />
+    </div>
+  </div>
+  <main class="wrap aula-corpo fq">
+    <Content />
+  </main>
+  {d.proxima && (
+    <section class="prox">
+      <div class="wrap capa">
+        <div class="capa-topo"><div class="eyebrow">Na próxima aula</div></div>
+        <Mascote fala={d.proxima.pergunta} />
+        <p class="meta">{d.proxima.tema}</p>
+      </div>
+    </section>
+  )}
+  <div class="wrap volta-serie">
+    <a href={voltar}>Voltar para {areaFQ.nome}, tema {nTema}</a>
+  </div>
+</Base>

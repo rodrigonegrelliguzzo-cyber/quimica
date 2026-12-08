@@ -1,0 +1,106 @@
+---
+// Físico-Química, Aula 1: o trabalho de expansão no diagrama p–V.
+// 1,00 mol de gás ideal a 298,15 K vai de 10,0 L a 20,0 L por quatro caminhos: contra o vácuo,
+// contra 1 bar constante, isotérmico reversível e adiabático reversível (argônio, γ = 5/3).
+// A área sob a pressão EXTERNA é |w|. Números calculados aqui, no build.
+interface Props { titulo?: string; inicial?: number }
+const { titulo = 'Trabalho no diagrama p–V', inicial = 2 } = Astro.props;
+
+const R = 8.314, n = 1, T1 = 298.15, V1 = 10, V2 = 20; // V em L
+const p = (T: number, V: number) => (n * R * T) / (V / 1000) / 1000; // kPa
+const X = (V: number) => 70 + (V - 5) * 25;   // 5 L → 70 ; 25 L → 570
+const Y = (pk: number) => 262 - pk * 0.86;     // 0 kPa → 262
+const gama = 5 / 3;
+const Tad = T1 * Math.pow(V1 / V2, gama - 1);
+const p1 = p(T1, V1);
+const curva = (f: (V: number) => number) => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 40; i++) { const V = V1 + ((V2 - V1) * i) / 40; pts.push(`${X(V).toFixed(1)} ${Y(f(V)).toFixed(1)}`); }
+  return pts;
+};
+const iso = curva((V) => p(T1, V));
+const adi = curva((V) => p1 * Math.pow(V1 / V, gama));
+const area = (pts: string[]) => `M ${X(V1)} ${Y(0)} L ${pts.join(' L ')} L ${X(V2)} ${Y(0)} Z`;
+const kJ = (J: number) => (J / 1000).toFixed(2).replace('.', ',').replace('-', '−');
+const wIso = -n * R * T1 * Math.log(V2 / V1);
+const wAd = n * 1.5 * R * (Tad - T1);
+const casos = [
+  { nome: 'Contra o vácuo', area: '', linha: '', w: 0, q: 0, du: 0, tf: T1, pf: p(T1, V2),
+    nota: 'Expansão livre: não há nada para empurrar, então não há trabalho.' },
+  { nome: 'Contra 1 bar', area: `M ${X(V1)} ${Y(0)} L ${X(V1)} ${Y(100)} L ${X(V2)} ${Y(100)} L ${X(V2)} ${Y(0)} Z`,
+    linha: `M ${X(V1)} ${Y(100)} L ${X(V2)} ${Y(100)}`, w: -100 * 10, q: 1000, du: 0, tf: T1, pf: p(T1, V2),
+    nota: 'Pressão externa constante (com um batente em 20 L): w = −pext·ΔV, o retângulo.' },
+  { nome: 'Isotérmico reversível', area: area(iso), linha: `M ${iso.join(' L ')}`, w: wIso, q: -wIso, du: 0, tf: T1, pf: p(T1, V2),
+    nota: 'pext acompanha a pressão do gás: a área é a maior possível entre esses estados.' },
+  { nome: 'Adiabático reversível', area: area(adi), linha: `M ${adi.join(' L ')}`, w: wAd, q: 0, du: wAd, tf: Tad, pf: p(Tad, V2),
+    nota: 'Sem calor, o gás paga o trabalho com a própria energia interna e esfria (argônio, γ = 5/3).' },
+].map((c) => ({ ...c, wt: kJ(c.w), qt: kJ(c.q), dut: kJ(c.du), tft: c.tf.toFixed(1).replace('.', ','), pft: c.pf.toFixed(0) }));
+const isoRef = `M ${curva((V) => p(T1, V)).join(' L ')}`;
+const ticksV = [5, 10, 15, 20, 25];
+const ticksP = [0, 100, 200];
+---
+<figure class="diagrama-energia pv" data-pv data-casos={JSON.stringify(casos.map(({ nome, area, linha, wt, qt, dut, tft, pft, nota }) => ({ nome, area, linha, wt, qt, dut, tft, pft, nota })))} data-inicial={inicial}>
+  <div class="de-cab"><span class="lbl">{titulo}</span><span class="de-dica">1,00 mol de gás ideal, 298 K, de 10 L para 20 L. Escolha o caminho.</span></div>
+  <div class="de-botoes" role="group" aria-label="Caminho">
+    {casos.map((c, i) => <button type="button" data-i={i} aria-pressed={i === inicial ? 'true' : 'false'}>{c.nome}</button>)}
+  </div>
+  <svg class="de-svg" viewBox="0 0 600 300" role="img" aria-label="Diagrama pressão por volume com a área do trabalho">
+    <defs><clipPath id="pv-varre"><rect data-p="varre" x="0" y="0" width="600" height="300" /></clipPath></defs>
+    <path data-p="area" d="" fill="#2e86de" fill-opacity=".28" clip-path="url(#pv-varre)" />
+    <path d={isoRef} fill="none" stroke="#9aa7b4" stroke-width="2" stroke-dasharray="4 5" />
+    <text x={X(15.5)} y={Y(p(T1, 15.5)) - 12} class="de-eixo">isoterma de 298 K</text>
+    <path data-p="linha" d="" fill="none" stroke="#2e86de" stroke-width="4" stroke-linecap="round" clip-path="url(#pv-varre)" />
+    <path d={`M ${X(5)} 18 L ${X(5)} ${Y(0)} L 584 ${Y(0)}`} class="thin" style="stroke-width:2.5" />
+    {ticksV.map((v) => <text x={X(v)} y={Y(0) + 22} text-anchor="middle" class="de-eixo">{v}</text>)}
+    {ticksP.map((k) => <text x={X(5) - 8} y={Y(k) + 6} text-anchor="end" class="de-eixo">{k}</text>)}
+    <text x="584" y={Y(0) - 8} text-anchor="end" class="de-eixo">V (L)</text>
+    <text x={X(5) + 8} y="30" class="de-eixo">p (kPa)</text>
+    <circle cx={X(V1)} cy={Y(p1)} r="7" fill="#e8743b" />
+    <text x={X(V1) + 12} y={Y(p1) + 6} class="de-rot">início</text>
+    <circle data-p="fim" cx={X(V2)} cy={Y(p(T1, V2))} r="7" fill="#2f9e44" />
+    <text data-p="fim-txt" x={X(V2) + 12} y={Y(p(T1, V2)) + 6} class="de-rot">fim</text>
+  </svg>
+  <div class="pv-placar" aria-live="polite">
+    <span><b>w</b> <span data-p="w"></span> kJ</span>
+    <span><b>q</b> <span data-p="q"></span> kJ</span>
+    <span><b>ΔU</b> <span data-p="du"></span> kJ</span>
+    <span><b>T final</b> <span data-p="tf"></span> K</span>
+  </div>
+  <p class="de-res" data-p="nota"></p>
+  <figcaption>A área azul, sob a pressão externa, é |w|. Mesmo início e, nos três primeiros caminhos, mesmo fim: o trabalho muda, o ΔU não. Convenção IUPAC: w &lt; 0 quando o gás realiza trabalho.</figcaption>
+</figure>
+<script>
+  type Caso = { nome: string; area: string; linha: string; wt: string; qt: string; dut: string; tft: string; pft: string; nota: string };
+  const Y = (pk: number) => 262 - pk * 0.86;
+  const X20 = 70 + 15 * 25;
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-pv]')) {
+    const casos: Caso[] = JSON.parse(fig.dataset.casos!);
+    const el = (k: string) => fig.querySelector<SVGElement & HTMLElement>(`[data-p="${k}"]`)!;
+    const botoes = [...fig.querySelectorAll<HTMLButtonElement>('.de-botoes button')];
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let anim = 0;
+    const mostra = (i: number, animar: boolean) => {
+      const c = casos[i];
+      botoes.forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+      el('area').setAttribute('d', c.area);
+      el('linha').setAttribute('d', c.linha);
+      const yf = Y(Number(c.pft));
+      el('fim').setAttribute('cy', String(yf));
+      el('fim-txt').setAttribute('y', String(yf + 6));
+      el('w').textContent = c.wt; el('q').textContent = c.qt; el('du').textContent = c.dut; el('tf').textContent = c.tft;
+      el('nota').textContent = c.nota;
+      const varre = el('varre');
+      cancelAnimationFrame(anim);
+      if (!animar || calmo) { varre.setAttribute('width', '600'); return; }
+      const x0 = 70 + 5 * 25, t0 = performance.now();
+      const passo = (t: number) => {
+        const k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
+        varre.setAttribute('width', String(x0 + (X20 - x0 + 4) * e));
+        if (k < 1) anim = requestAnimationFrame(passo); else varre.setAttribute('width', '600');
+      };
+      anim = requestAnimationFrame(passo);
+    };
+    botoes.forEach((b, i) => b.addEventListener('click', () => mostra(i, true)));
+    mostra(Number(fig.dataset.inicial ?? 0), false);
+  }
+</script>

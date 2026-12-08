@@ -1,0 +1,10 @@
+---
+// Equação em destaque, numa linha só (Físico-Química). O KaTeX gera o HTML no build, sem script no
+// navegador; a folha de estilo e as fontes saem do próprio site.
+// Uso no MDX: <Eq tex="\Delta U = q + w" />  (em atributo JSX a barra invertida fica como está)
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+interface Props { tex: string }
+const html = katex.renderToString(Astro.props.tex, { displayMode: true, throwOnError: true, strict: 'ignore', output: 'html' });
+---
+<div class="eq" set:html={html} />

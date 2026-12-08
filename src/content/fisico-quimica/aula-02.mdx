@@ -1,0 +1,305 @@
+---
+titulo: Termoquímica
+numero: 2
+tema: primeira-lei
+duracao: 55
+resumo: Estado padrão, lei de Hess, entalpias de formação, de combustão e de ligação, ΔH × ΔU e a lei de Kirchhoff.
+gancho: A bomba calorimétrica mede ΔU, mas as tabelas trazem ΔH. Por que, e quanto eles diferem?
+proxima:
+  pergunta: A energia se conserva sempre. Então por que o café esfria e nunca esquenta sozinho?
+  tema: Segunda lei da termodinâmica (em preparação)
+---
+
+import Caixa from '../../components/Caixa.astro';
+import Nota from '../../components/Nota.astro';
+import Quiz from '../../components/Quiz.astro';
+import Verificacao from '../../components/Verificacao.astro';
+import Eq from '../../components/Eq.astro';
+import M from '../../components/M.astro';
+import CaminhosHess from '../../cenas/CaminhosHess.astro';
+import NivelZero from '../../cenas/NivelZero.astro';
+import QuebraForma from '../../cenas/QuebraForma.astro';
+
+<p class="lead">Termoquímica é a primeira lei aplicada ao calor das reações. Como H é função de estado, dá para somar, subtrair e tabelar entalpias, sem medir cada reação no laboratório.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Calcular a entalpia padrão de uma reação pela lei de Hess e por entalpias de formação
+- Relacionar ΔH e ΔU de uma reação com gases, e dizer quando os dois quase coincidem
+- Estimar ΔH por entalpias de ligação e corrigi-lo para outra temperatura (lei de Kirchhoff)
+</Caixa>
+
+## O gancho
+
+Para medir o calor de uma combustão com precisão, queima-se a amostra numa **bomba calorimétrica**: um vaso de aço fechado, imerso em água. O volume é fixo, então o calor medido é Δ<sub>c</sub>U.
+
+Só que as tabelas dos livros e da indústria trazem Δ<sub>c</sub>H, o calor a pressão constante. Alguém converteu. Como, e quanto muda?
+
+<Nota>Spoiler parcial: para o gás de cozinha, a diferença cabe no erro de muita balança. Mas o porquê é que cai na prova.</Nota>
+
+## Estado padrão
+
+<Caixa tipo="definicao">
+O <mark>**estado padrão**</mark> de uma substância é a sua forma pura a 1 bar: sólido ou líquido puro, ou gás com comportamento ideal a 1 bar. Para solutos, a referência é 1 mol/kg.
+</Caixa>
+
+A temperatura **não faz parte** da definição. As tabelas costumam usar 298,15 K, mas é preciso dizer. O símbolo ° marca a grandeza padrão: Δ<sub>r</sub>H°.
+
+### Transições de fase
+
+<div class="tw">
+
+| Transição da água | Δ<sub>trs</sub>H |
+| --- | --- |
+| Fusão, a 273 K | +6,01 kJ/mol |
+| Vaporização, a 373 K | +40,7 kJ/mol |
+| Vaporização, a 298 K | +44,0 kJ/mol |
+
+</div>
+
+O processo inverso tem o mesmo valor com sinal trocado: Δ<sub>cond</sub>H = −Δ<sub>vap</sub>H. E, na mesma temperatura, Δ<sub>sub</sub>H = Δ<sub>fus</sub>H + Δ<sub>vap</sub>H, porque H é função de estado: sublimar direto ou fundir e depois vaporizar leva ao mesmo lugar.
+
+## Lei de Hess
+
+<Caixa tipo="definicao">
+<mark>**Lei de Hess**</mark>: a entalpia de uma reação global é a soma das entalpias das etapas em que ela pode ser dividida, quaisquer que sejam essas etapas.
+</Caixa>
+
+Não é uma lei nova: é consequência direta de H ser função de estado. A utilidade é calcular o que não se consegue medir. A formação do CO a partir do carbono, por exemplo, sempre produz um pouco de CO₂. Mas as duas combustões são fáceis de medir:
+
+<div class="tw">
+
+| Reação | Δ<sub>r</sub>H° (kJ/mol) |
+| --- | --- |
+| C(grafite) + O₂(g) → CO₂(g) | −393,5 |
+| CO(g) + ½ O₂(g) → CO₂(g) | −283,0 |
+
+</div>
+
+Somando a primeira com a inversa da segunda, CO₂ e meio O₂ se cancelam:
+
+<Eq tex="\text{C(grafite)} + \tfrac{1}{2}\,\text{O}_2(\text{g}) \longrightarrow \text{CO(g)}" />
+
+<Eq tex="\Delta_r H^\circ = -393{,}5 - (-283{,}0) = -110{,}5\ \text{kJ/mol}" />
+
+<CaminhosHess />
+
+<Quiz aula="fisico-quimica/aula-02" id="hess" />
+
+## Entalpia de formação
+
+<Caixa tipo="definicao">
+A <mark>**entalpia padrão de formação**</mark>, Δ<sub>f</sub>H°, é a entalpia da reação que forma 1 mol da substância a partir dos seus elementos nos **estados de referência**: a forma mais estável a 1 bar e na temperatura de interesse (C grafite, O₂ gasoso, Br₂ líquido).
+
+Por definição, Δ<sub>f</sub>H° dos elementos nos estados de referência é zero.
+</Caixa>
+
+As substâncias simples ficam no "nível zero", e cada composto fica pendurado na sua entalpia de formação:
+
+<NivelZero />
+
+Qualquer reação pode ser pensada como desmontar os reagentes até os elementos e remontar os produtos. Pela lei de Hess:
+
+<Eq tex="\Delta_r H^\circ = \sum_{\text{produtos}} \nu\,\Delta_f H^\circ - \sum_{\text{reagentes}} \nu\,\Delta_f H^\circ" />
+
+<div class="tw">
+
+| Substância | Δ<sub>f</sub>H° (kJ/mol) | Substância | Δ<sub>f</sub>H° (kJ/mol) |
+| --- | --- | --- | --- |
+| CH₄(g) | −74,8 | CO(g) | −110,5 |
+| CO₂(g) | −393,5 | NH₃(g) | −46,1 |
+| H₂O(l) | −285,8 | HCl(g) | −92,3 |
+| H₂O(g) | −241,8 | CH₃Cl(g) | −81,9 |
+| C₂H₅OH(l) | −277,7 | CaCO₃(s) | −1206,9 |
+| C₃H₈(g) | −103,85 | CaO(s) | −635,1 |
+
+</div>
+
+Valores a 298 K. Pequenas diferenças na última casa entre tabelas são normais.
+
+<Caixa tipo="dia" rotulo="Exemplo resolvido: o gás natural">
+CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(l)
+
+<Eq tex="\Delta_c H^\circ = [-393{,}5 + 2(-285{,}8)] - (-74{,}8)" />
+
+<Eq tex="\Delta_c H^\circ = -890{,}3\ \text{kJ/mol}" />
+
+O O₂ não entra na conta: Δ<sub>f</sub>H° = 0. Por quilograma de metano (16,04 g/mol), são cerca de 55,5 MJ liberados.
+</Caixa>
+
+<Quiz aula="fisico-quimica/aula-02" id="zero" />
+
+## ΔH e ΔU
+
+Agora o gancho. Para sólidos e líquidos, pV é pequeno e ΔH ≈ ΔU. Com gases, a diferença vem da variação da quantidade de gás:
+
+<ol class="passos">
+<li>
+
+Pela definição de entalpia:
+
+<Eq tex="\Delta H = \Delta U + \Delta(pV)" />
+
+</li>
+<li>
+
+Para os gases ideais, pV = n<sub>gás</sub>RT. A temperatura constante:
+
+<Eq tex="\Delta(pV) = \Delta n_{\text{gás}}\,RT" />
+
+</li>
+<li>
+
+Logo:
+
+<Eq tex="\Delta H = \Delta U + \Delta n_{\text{gás}}\,RT" />
+
+</li>
+</ol>
+
+Na combustão do metano, Δn<sub>gás</sub> = 1 − 3 = −2 (a água sai líquida):
+
+<Eq tex="\Delta_c U = \Delta_c H - \Delta n_{\text{gás}}\,RT" />
+
+<Eq tex="\Delta_c U = -890{,}3 + 2\,(8{,}314\times10^{-3})(298{,}15)" />
+
+<Eq tex="\Delta_c U = -885{,}3\ \text{kJ/mol}" />
+
+A diferença é de 5 kJ em 890, menos de 1%. O sinal faz sentido: a pressão constante, a atmosfera **empurra** o sistema que encolhe, e esse trabalho entra como energia a mais liberada no calor.
+
+<Caixa tipo="cuidado">
+Δn<sub>gás</sub> conta **só os gases**, com os coeficientes da equação. Água líquida, sólidos e soluções ficam de fora. Se Δn<sub>gás</sub> = 0, ΔH = ΔU, mesmo havendo gases.
+</Caixa>
+
+## Entalpia de combustão
+
+Δ<sub>c</sub>H° é a entalpia da reação completa de 1 mol da substância com O₂, formando CO₂(g) e H₂O(l) nos compostos de C, H e O. É a grandeza que compara combustíveis:
+
+<div class="tw">
+
+| Combustível | Δ<sub>c</sub>H° (kJ/mol) | Por massa (kJ/g) |
+| --- | --- | --- |
+| Hidrogênio, H₂ | −285,8 | 141,8 |
+| Metano (gás natural) | −890,3 | 55,5 |
+| Propano (GLP) | −2219,9 | 50,3 |
+| Etanol | −1366,7 | 29,7 |
+
+</div>
+
+Por mol, o propano ganha. Por grama, o hidrogênio dá mais que o dobro de qualquer outro, e o etanol perde porque já vem parcialmente oxidado: o oxigênio da molécula não queima de novo.
+
+<Nota>O etanol entrega pouco mais da metade da energia do metano por grama. Contra a gasolina acontece o mesmo, e é por isso que o carro a álcool faz menos quilômetros por litro.</Nota>
+
+## Entalpias de ligação
+
+Quando faltam dados de formação, dá para estimar Δ<sub>r</sub>H de reações em fase gasosa pelas entalpias médias de ligação: quebrar ligações absorve energia, formar libera.
+
+<Eq tex="\Delta_r H \approx \textstyle\sum H_{\text{rompidas}} - \sum H_{\text{formadas}}" />
+
+<QuebraForma />
+
+Exemplo: CH₄(g) + Cl₂(g) → CH₃Cl(g) + HCl(g). Rompem-se C–H (412) e Cl–Cl (242); formam-se C–Cl (338) e H–Cl (431), em kJ/mol.
+
+<Eq tex="(412 + 242) - (338 + 431) = -115\ \text{kJ/mol}" />
+
+Pelas entalpias de formação, o valor é −99,4 kJ/mol. A diferença vem de as entalpias de ligação serem **médias** sobre muitas moléculas: a C–H do metano não é igual à C–H do clorometano.
+
+## Lei de Kirchhoff
+
+As tabelas estão a 298 K, mas a reação pode acontecer a outra temperatura. Como H depende de T por C<sub>p</sub>, derivando a diferença entre produtos e reagentes:
+
+<Eq tex="\frac{d\,\Delta_r H^\circ}{dT} = \Delta_r C_p^\circ" />
+
+<Eq tex="\Delta_r C_p^\circ = \sum_{\text{prod.}} \nu\,C_{p,m} - \sum_{\text{reag.}} \nu\,C_{p,m}" />
+
+Com Δ<sub>r</sub>C<sub>p</sub>° constante no intervalo:
+
+<Eq tex="\Delta_r H^\circ(T_2) = \Delta_r H^\circ(T_1) + \Delta_r C_p^\circ\,(T_2 - T_1)" />
+
+Exemplo: H₂(g) + ½ O₂(g) → H₂O(g), com Δ<sub>r</sub>H°(298 K) = −241,82 kJ/mol. C<sub>p,m</sub> em J/(K·mol): H₂O(g) 33,58; H₂ 28,82; O₂ 29,36.
+
+<Eq tex="\Delta_r C_p^\circ = 33{,}58 - 28{,}82 - \tfrac{1}{2}(29{,}36)" />
+
+<Eq tex="\Delta_r C_p^\circ = -9{,}92\ \text{J/(K}\cdot\text{mol)}" />
+
+<Eq tex="\Delta_r H^\circ(373\ \text{K}) = -241{,}82 + (-9{,}92\times10^{-3})(75)" />
+
+<Eq tex="\Delta_r H^\circ(373\ \text{K}) = -242{,}56\ \text{kJ/mol}" />
+
+Uma correção pequena, de 0,3%. Ela pesa mais em intervalos largos de temperatura, quando também é preciso integrar C<sub>p</sub>(T).
+
+<Caixa tipo="dia" rotulo="No Espírito Santo">
+O sul do estado tira do chão mármore e calcário, carbonato de cálcio. No forno de cal, o calcário vira cal virgem: CaCO₃(s) → CaO(s) + CO₂(g). É uma decomposição **endotérmica**, que só anda a temperaturas altas, perto de 900 °C. Com a tabela de formação, você já consegue calcular quanto calor ela pede por mol.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Equação | Quando usar |
+| --- | --- |
+| Δ<sub>r</sub>H° = Σν Δ<sub>f</sub>H°(prod.) − Σν Δ<sub>f</sub>H°(reag.) | Qualquer reação com dados de formação |
+| Soma das etapas (Hess) | Reação que não se mede diretamente |
+| ΔH = ΔU + Δn<sub>gás</sub> RT | Reações com gases ideais |
+| Δ<sub>r</sub>H ≈ Σ rompidas − Σ formadas | Estimativa, só fase gasosa |
+| Δ<sub>r</sub>H°(T₂) = Δ<sub>r</sub>H°(T₁) + Δ<sub>r</sub>C<sub>p</sub>° (T₂ − T₁) | Outra temperatura, Δ<sub>r</sub>C<sub>p</sub>° constante |
+
+</div>
+
+## Voltando ao começo
+
+A bomba calorimétrica mede ΔU porque o volume é fixo. As tabelas trazem ΔH porque quase toda reação real acontece aberta para a atmosfera, a pressão constante. A conversão é uma linha:
+
+<Eq tex="\Delta H = \Delta U + \Delta n_{\text{gás}}\,RT" />
+
+No metano, a diferença é de 5 kJ em 890: menos de 1%. Na glicose, que troca 6 O₂ por 6 CO₂, Δn<sub>gás</sub> = 0, e ΔH = ΔU. A diferença só pesa quando a reação cria ou consome muito gás, e mesmo assim costuma ser pequena perto do calor da reação.
+
+<Verificacao aula="fisico-quimica/aula-02" />
+
+## Exercícios resolvidos
+
+Use R = 8,314 J/(K·mol) e os dados da tabela de formação.
+
+**R1.** Numa bomba calorimétrica com constante C = 9,28 kJ/K, 0,7500 g de glicose (M = 180,16 g/mol) queimam e a temperatura sobe 1,26 K. Calcule Δ<sub>c</sub>U e Δ<sub>c</sub>H da glicose.
+
+<details>
+<summary>Ver resolução</summary>
+
+Calor liberado: q = C ΔT = 9,28 × 1,26 = 11,69 kJ.
+
+Δ<sub>c</sub>U = −11,69 ÷ 0,7500 = −15,59 kJ/g, ou −15,59 × 180,16 ≈ −2,81 × 10³ kJ/mol.
+
+C₆H₁₂O₆(s) + 6 O₂(g) → 6 CO₂(g) + 6 H₂O(l): Δn<sub>gás</sub> = 6 − 6 = 0. Logo Δ<sub>c</sub>H = Δ<sub>c</sub>U.
+
+</details>
+
+**R2.** A formação direta C(grafite) + 2 H₂(g) → CH₄(g) não é prática de medir. Calcule Δ<sub>f</sub>H°(CH₄) a partir das entalpias de combustão: C(grafite), −393,5; H₂(g), −285,8; CH₄(g), −890,3 kJ/mol.
+
+<details>
+<summary>Ver resolução</summary>
+
+Some a combustão do C, duas vezes a do H₂ e a inversa da do CH₄. CO₂, H₂O e O₂ se cancelam.
+
+Δ<sub>f</sub>H° = −393,5 + 2(−285,8) − (−890,3) = −74,8 kJ/mol.
+
+</details>
+
+<Caixa tipo="cuidado" rotulo="Perguntas que costumam cair">
+**Por que Δ<sub>f</sub>H° do O₂(g) é zero, mas o do O₃(g) não?** Porque o O₂ é a forma de referência do oxigênio; o ozônio precisa ser formado a partir dele.
+
+**A lei de Hess é uma lei independente?** Não: é consequência da primeira lei e de H ser função de estado.
+
+**Quando ΔH ≈ ΔU?** Quando Δn<sub>gás</sub> = 0, ou em reações só com sólidos e líquidos.
+
+**Por que a estimativa por entalpias de ligação é aproximada?** Porque usa valores médios e só vale para a fase gasosa.
+
+**O que é o estado padrão?** Substância pura a 1 bar, na forma indicada; a temperatura é informada à parte, geralmente 298,15 K.
+</Caixa>
+
+## Para ir além
+
+- ATKINS, P.; DE PAULA, J. *Físico-Química*. 9. ed. LTC, 2012. v. 1, cap. 2, seções de termoquímica.
+- CASTELLAN, G. W. *Fundamentos de Físico-Química*. LTC. Cap. 7.
+- LEVINE, I. N. *Físico-Química*. 6. ed. LTC, 2012. v. 1, cap. 5, "Funções termodinâmicas padrão de reação".
+- ATKINS, P.; JONES, L. *Princípios de Química*. 5. ed. Bookman, 2012. Para revisar a termoquímica da Química Geral.
+
+A numeração dos capítulos pode mudar entre edições.

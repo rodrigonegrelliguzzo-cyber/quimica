@@ -33,4 +33,19 @@ const moleculas = defineCollection({
   }),
 });
 
-export const collections = { aulas, moleculas };
+// Físico-Química (ensino superior): src/content/fisico-quimica/aula-NN.mdx sai em /fisico-quimica/aula-NN/.
+// Os temas e as aulas planejadas ficam em src/data/fisico-quimica.ts.
+const fisicoQuimica = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/fisico-quimica' }),
+  schema: z.object({
+    titulo: z.string(),
+    numero: z.number(),
+    tema: z.string(),             // id do tema em src/data/fisico-quimica.ts
+    duracao: z.number(),          // minutos de estudo
+    resumo: z.string(),
+    gancho: z.string(),           // pergunta de abertura, sai no balão do mascote
+    proxima: z.object({ pergunta: z.string(), tema: z.string() }).optional(),
+  }),
+});
+
+export const collections = { aulas, moleculas, fisicoQuimica };

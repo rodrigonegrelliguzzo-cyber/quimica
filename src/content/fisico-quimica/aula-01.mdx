@@ -1,0 +1,501 @@
+---
+titulo: A primeira lei da termodinâmica
+numero: 1
+tema: primeira-lei
+duracao: 60
+resumo: Calor, trabalho e energia interna; o trabalho de expansão por caminhos diferentes; ΔU, ΔH e as capacidades caloríficas.
+gancho: Por que a bomba de bicicleta esquenta, se ninguém acendeu fogo?
+proxima:
+  pergunta: A bomba calorimétrica mede ΔU, mas as tabelas trazem ΔH. Por que, e quanto eles diferem?
+  tema: Termoquímica
+---
+
+import Caixa from '../../components/Caixa.astro';
+import Nota from '../../components/Nota.astro';
+import Quiz from '../../components/Quiz.astro';
+import Verificacao from '../../components/Verificacao.astro';
+import Curiosidade from '../../components/Curiosidade.astro';
+import VerCuriosidade from '../../components/VerCuriosidade.astro';
+import TrabalhoPV from '../../components/TrabalhoPV.astro';
+import Eq from '../../components/Eq.astro';
+import M from '../../components/M.astro';
+
+<p class="lead">A primeira lei é a conservação da energia escrita para quem mexe com gases, chamas e reações. Ela cabe numa linha, e quase toda a termodinâmica química sai dela.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Distinguir calor, trabalho e energia interna, aplicando a convenção de sinais
+- Calcular o trabalho de expansão de um gás por caminhos diferentes: livre, contra pressão constante, reversível e adiabático
+- Relacionar ΔU com o calor a volume constante e ΔH com o calor a pressão constante, e explicar por que C<sub>p</sub> > C<sub>V</sub>
+</Caixa>
+
+## O gancho
+
+Três cenas comuns:
+
+- **Bomba de bicicleta.** Depois de encher o pneu, o cano está quente. Ninguém acendeu fogo.
+- **Panela de pressão.** A chama aquece o vapor, e o vapor empurra a válvula.
+- **Motor do carro.** A queima expande o gás, e o gás empurra o pistão.
+
+Em todas há <mark class="laranja">**calor**</mark> e há <mark class="azul">**trabalho**</mark>. Como os dois se relacionam com a energia do gás? E o que, afinal, é calor?
+
+<Nota>Guarde a bomba de bicicleta. Ela volta no fim da aula, com número e tudo.</Nota>
+
+## Do calórico à energia
+
+Até o começo do século XIX, o calor era um fluido invisível, o **calórico**, que passava do corpo quente para o frio. A primeira lei nasceu de um século de briga com essa ideia, e quase sempre ao lado de máquinas que já funcionavam.
+
+<div class="tw">
+
+| Quando | Quem | O que mudou |
+| --- | --- | --- |
+| ~1760 | Joseph Black | Separa temperatura (intensidade) de calor (quantidade); calor específico e calor latente |
+| 1798 | Conde Rumford | A broca que perfura canhões aquece o metal sem parar. Se o calor fosse um fluido guardado no metal, acabaria |
+| 1824 | Sadi Carnot | Estuda o rendimento das máquinas a vapor, ainda pensando no calórico |
+| 1842 | Julius Mayer | Usa a diferença C<sub>p</sub> − C<sub>V</sub> dos gases para calcular o equivalente mecânico do calor |
+| 1845–1850 | James Joule | Pás girando na água: trabalho e aquecimento têm uma taxa de câmbio fixa |
+| 1850 | Rudolf Clausius | Cria a energia interna U e escreve a primeira lei |
+
+</div>
+
+O experimento de Joule é o coração da história. Um peso desce, gira um eixo com pás dentro da água, e a água esquenta. O recipiente é isolado: não entra calor. Toda a energia veio como trabalho, que se calcula pelo peso vezes a altura. O resultado: cerca de 4,18 J para cada caloria de aquecimento.
+
+O ponto-chave é outro. Com o recipiente isolado, **o mesmo trabalho leva sempre do mesmo estado inicial ao mesmo estado final**, seja por pás, por resistência elétrica ou por atrito. Então existe uma grandeza que só depende do estado. Clausius a chamou de **energia interna**, U.
+
+<Caixa tipo="cuidado">
+"Joule provou que o calor é uma forma de energia" é uma frase enganosa. Calor é um **processo** de transferência de energia. Joule mostrou que o mesmo aquecimento pode ser produzido por trabalho.
+</Caixa>
+
+### De Joule à equação
+
+<ol class="passos">
+<li>
+
+**Caminho adiabático (o de Joule).** Sem calor, o trabalho mede a variação de uma função de estado:
+
+<Eq tex="\Delta U = w_{\text{ad}}" />
+
+</li>
+<li>
+
+**Mesmo início e fim, outro caminho.** Agora parte do aquecimento vem de uma chama. O ΔU é o mesmo, porque U é função de estado, mas o trabalho foi menor: <M tex="w \neq \Delta U" />.
+
+</li>
+<li>
+
+**O que falta entrou como calor.** O calor fica definido por essa diferença:
+
+<Eq tex="q = \Delta U - w \quad\Longrightarrow\quad \Delta U = q + w" />
+
+</li>
+</ol>
+
+<Nota>Rumford levanta a dúvida, as máquinas criam a necessidade e Joule dá a prova. Clausius só junta as peças.</Nota>
+
+## Sistema e estado
+
+<Caixa tipo="definicao">
+<mark>**Sistema**</mark> é a parte do universo que estudamos; a **vizinhança** é todo o resto, e a **fronteira** separa os dois.
+
+**Aberto** troca matéria e energia (panela destampada). **Fechado** troca só energia (ampola selada). **Isolado** não troca nada (garrafa térmica fechada, aproximadamente).
+
+Fronteira **diatérmica** deixa passar calor; **adiabática** não deixa.
+</Caixa>
+
+O estado de um sistema em equilíbrio fica definido por poucas variáveis: p, V, T e a quantidade de cada substância. Uma <mark>**função de estado**</mark> depende só do estado atual, e não de como o sistema chegou nele: U, H, p, V e T.
+
+- **Extensivas** dependem do tamanho do sistema: V, U, H, massa.
+- **Intensivas** não dependem: p, T, densidade e as grandezas molares, como V<sub>m</sub>.
+
+## Calor e trabalho
+
+<Caixa tipo="definicao">
+<mark class="laranja">**Calor**</mark> (q) é a energia transferida por causa de uma diferença de temperatura. No nível molecular, usa o movimento desordenado das moléculas.
+
+<mark class="azul">**Trabalho**</mark> (w) é qualquer outra transferência de energia: algo que poderia levantar um peso. No nível molecular, usa movimento organizado, como um pistão que avança ou elétrons correndo num fio.
+</Caixa>
+
+Calor e trabalho **não são propriedades do sistema**. Só existem na fronteira, durante um processo. O sistema tem energia interna; não "tem calor" nem "tem trabalho". Por isso não existe "variação de calor" nem Δq.
+
+E temperatura não é calor. A **temperatura** é uma propriedade do estado: diz se dois corpos estão em equilíbrio térmico (a lei zero) e para onde o calor vai fluir. Para o gás ideal, é proporcional à energia cinética média de translação das moléculas.
+
+<Caixa tipo="cuidado">
+Esfregar as mãos e aquecer água no micro-ondas aumentam a temperatura, mas a energia entra como **trabalho**. Não há uma diferença de temperatura empurrando a transferência.
+</Caixa>
+
+## A primeira lei
+
+<Caixa tipo="definicao" rotulo="A primeira lei">
+A <mark>**energia interna**</mark> de um sistema fechado só muda pelo que entra ou sai como calor e como trabalho:
+
+<Eq tex="\Delta U = q + w" />
+
+Enunciados equivalentes: a energia de um sistema isolado é constante; não existe moto-perpétuo de primeira espécie.
+</Caixa>
+
+A convenção de sinais é a da IUPAC, usada por Atkins e Levine: q e w são **positivos quando a energia entra** no sistema. O Castellan, e a engenharia de máquinas, contam o trabalho **produzido** pelo sistema:
+
+<div class="tw">
+
+| Livro | Primeira lei | Trabalho positivo quando… |
+| --- | --- | --- |
+| Atkins, Levine, IUPAC | ΔU = q + w | a vizinhança faz trabalho sobre o sistema |
+| Castellan, Clausius | ΔU = Q − W | o sistema produz trabalho |
+
+</div>
+
+É a mesma física; só muda o sinal do trabalho. Numa expansão, w < 0 pela IUPAC e W > 0 pelo Castellan. Em prova, diga no começo qual convenção vai usar.
+
+### Forma diferencial
+
+<Eq tex="dU = \text{đ}q + \text{đ}w" />
+
+- **dU é uma diferencial exata.** A integral só depende do início e do fim: <M tex="\int_1^2 dU = U_2 - U_1" />.
+- **đq e đw são inexatas.** O traço no d avisa que a integral depende do caminho. Escrevemos q e w, nunca Δq ou Δw.
+
+Num ciclo, o sistema volta ao estado inicial:
+
+<Eq tex="\oint dU = 0 \qquad\text{mas}\qquad \oint \text{đ}q \neq 0" />
+
+Logo, num ciclo, o trabalho líquido produzido é igual ao calor líquido absorvido (w = −q). É assim que uma máquina térmica converte calor em trabalho, volta após volta.
+
+<Caixa tipo="dia" rotulo="Aplicando">
+Um gás num cilindro recebe 500 J do fogão (q = +500 J) e, ao se expandir, empurra o êmbolo com 200 J de trabalho. A energia sai, então w = −200 J.
+
+<Eq tex="\Delta U = (+500) + (-200) = +300\ \text{J}" />
+
+Dos 500 J, 300 ficam no gás e o aquecem; 200 saem como movimento. É a lógica de um motor.
+</Caixa>
+
+<Quiz aula="fisico-quimica/aula-01" id="sinal" />
+
+## Trabalho de expansão
+
+O trabalho mais comum na química é o de um gás que se expande ou é comprimido. A dedução vem da mecânica: trabalho é força vezes deslocamento.
+
+<ol class="passos">
+<li>
+
+A vizinhança empurra o êmbolo, de área A, com a força
+
+<Eq tex="F = p_{\text{ext}}\,A" />
+
+</li>
+<li>
+
+Se o êmbolo se desloca dz, o trabalho feito contra a vizinhança é F dz. Pela convenção IUPAC, ele entra com sinal negativo, porque na expansão o sistema perde energia:
+
+<Eq tex="\text{đ}w = -p_{\text{ext}}\,A\,dz" />
+
+</li>
+<li>
+
+Como A dz = dV:
+
+<Eq tex="\text{đ}w = -p_{\text{ext}}\,dV" />
+
+Integrando do volume inicial ao final:
+
+<Eq tex="w = -\int_{V_i}^{V_f} p_{\text{ext}}\,dV" />
+
+</li>
+</ol>
+
+<Caixa tipo="cuidado">
+A pressão que entra no trabalho é a <mark class="azul">**externa**</mark>, e não a do gás. As duas só coincidem no caminho reversível. Um gás a 5 atm que empurra 1 atm externa faz trabalho só contra 1 atm; o resto vira turbulência e, no fim, calor.
+</Caixa>
+
+### Três casos
+
+<div class="tw">
+
+| Processo | Condição | Trabalho |
+| --- | --- | --- |
+| Expansão livre | p<sub>ext</sub> = 0 (contra o vácuo) | w = 0 |
+| Pressão externa constante | p<sub>ext</sub> fixa durante todo o processo | w = −p<sub>ext</sub> ΔV |
+| Reversível e isotérmico, gás ideal | p<sub>ext</sub> = p do gás em cada etapa; T constante | w = −nRT ln(V<sub>f</sub>/V<sub>i</sub>) |
+
+</div>
+
+No caminho **reversível**, a pressão externa fica só infinitesimalmente abaixo da pressão do gás em cada instante. O gás passa por uma sequência de estados de equilíbrio, e um empurrão infinitesimal ao contrário inverteria o sentido. Com p = nRT/V e T constante:
+
+<Eq tex="w_{\text{rev}} = -\int_{V_i}^{V_f} \frac{nRT}{V}\,dV = -nRT\ln\frac{V_f}{V_i}" />
+
+Compare os caminhos no diagrama. A área sob a pressão externa é o trabalho:
+
+<TrabalhoPV />
+
+Mesmo estado inicial, mesmo estado final, e o trabalho vai de zero a 1,72 kJ. É a prova de que **w depende do caminho**. Como a temperatura não mudou, ΔU = 0 nos três primeiros casos, e o calor absorvido é q = −w.
+
+Na expansão, o caminho reversível dá o **trabalho máximo**, porque o gás empurra a maior pressão externa possível em cada etapa. Na compressão, o reversível exige o **trabalho mínimo**. Nenhum processo real é reversível; ele é o limite de mudanças muito lentas.
+
+<Nota>Unidades que derrubam em prova: 1 L·bar = 100 J e 1 L·atm = 101,325 J. Contra 1 bar, de 10 L para 20 L, são 10 L·bar, ou seja, 1,00 kJ.</Nota>
+
+<Quiz aula="fisico-quimica/aula-01" id="pext" />
+
+## Volume constante
+
+Se o único trabalho possível é o de expansão e o volume não muda, đw = 0. Então
+
+<Eq tex="dU = \text{đ}q_V \qquad\Longrightarrow\qquad \Delta U = q_V" />
+
+O calor depende do caminho, mas, fixado o volume, ele fica igual à variação de uma função de estado. O índice V só registra a condição.
+
+<Caixa tipo="definicao">
+A <mark>**capacidade calorífica a volume constante**</mark> mede quanto U cresce com a temperatura:
+
+<Eq tex="C_V = \left(\frac{\partial U}{\partial T}\right)_V" />
+
+Com C<sub>V</sub> constante na faixa de temperatura:
+
+<Eq tex="\Delta U = C_V\,\Delta T" />
+</Caixa>
+
+Para o gás ideal monoatômico, a equipartição dá <M tex="U_m = U_m(0) + \tfrac{3}{2}RT" />, e por isso <M tex="C_{V,m} = \tfrac{3}{2}R \approx 12{,}47" /> J/(K·mol). Moléculas lineares, como N₂ e O₂, somam a rotação: cerca de 5/2 R, ou 20,8 J/(K·mol), à temperatura ambiente.
+
+### A energia interna do gás ideal
+
+Joule também deixou um gás se expandir contra o vácuo dentro de um banho de água e não viu a temperatura mudar. Expansão livre: w = 0. Banho sem variação: q = 0. Logo ΔU = 0, mesmo com o volume mudando.
+
+Conclusão: **para o gás ideal, U depende só de T**. Daí duas consequências que se usam o tempo todo:
+
+- Em qualquer processo isotérmico do gás ideal, ΔU = 0 e q = −w.
+- ΔU = n C<sub>V,m</sub> ΔT vale para **qualquer** processo do gás ideal, e não só a volume constante.
+
+Gases reais têm uma pequena "pressão interna", (∂U/∂V)<sub>T</sub> ≠ 0, que o termômetro de Joule não era sensível o bastante para ver. É ela que faz o gás real esfriar numa válvula, no efeito <VerCuriosidade id="joule-thomson">Joule-Thomson</VerCuriosidade>.
+
+<Caixa tipo="dia" rotulo="Bomba calorimétrica">
+A amostra queima em O₂ sob pressão, dentro de um vaso de aço de volume fixo, imerso em água. Como V é constante, o calor medido é ΔU.
+
+**Calibração:** 0,825 g de ácido benzoico (Δ<sub>c</sub>U = −26,43 kJ/g) libera 21,80 kJ e aquece o conjunto em 2,35 K. A constante do calorímetro é C = 21,80 ÷ 2,35 = 9,28 kJ/K.
+
+**Medida:** queima-se a amostra, mede-se ΔT, e q = C·ΔT dá o ΔU da combustão. É assim que se mede o valor energético dos alimentos.
+</Caixa>
+
+## Pressão constante
+
+Quase toda reação de bancada acontece aberta para a atmosfera. Aí parte da energia sai como trabalho de expansão, e o calor medido já não é ΔU.
+
+<ol class="passos">
+<li>
+
+Com p<sub>ext</sub> = p constante, o trabalho volta: w = −p ΔV. Então
+
+<Eq tex="q_p = \Delta U + p\,\Delta V" />
+
+</li>
+<li>
+
+Como p é constante, p ΔV = Δ(pV):
+
+<Eq tex="q_p = \Delta U + \Delta(pV) = \Delta(U + pV)" />
+
+</li>
+<li>
+
+A combinação U + pV aparece tanto que ganhou nome:
+
+<Eq tex="H \equiv U + pV \qquad\Longrightarrow\qquad \Delta H = q_p" />
+
+</li>
+</ol>
+
+<Caixa tipo="definicao">
+A <mark>**entalpia**</mark>, H = U + pV, é função de estado, porque U, p e V são. A pressão constante, ΔH é o calor trocado: ΔH < 0 no processo exotérmico e ΔH > 0 no endotérmico.
+</Caixa>
+
+É a mesma ideia do volume constante: fixar a condição transforma o calor na variação de uma função de estado. A entalpia já desconta sozinha o "pedágio" do trabalho de expansão; basta medir o calor. Por isso a química tabela ΔH.
+
+<Caixa tipo="cuidado">
+ΔH = q<sub>p</sub> só vale se o único trabalho for o de expansão. Numa pilha, que faz trabalho elétrico, ΔH ≠ q.
+</Caixa>
+
+## Capacidades caloríficas
+
+<Caixa tipo="definicao">
+A <mark>**capacidade calorífica a pressão constante**</mark> é
+
+<Eq tex="C_p = \left(\frac{\partial H}{\partial T}\right)_p" />
+
+Com C<sub>p</sub> constante:
+
+<Eq tex="\Delta H = C_p\,\Delta T" />
+</Caixa>
+
+Por que C<sub>p</sub> é maior? Dê os mesmos 100 J a dois cilindros com o mesmo gás. No de êmbolo travado, tudo vira energia interna. No de êmbolo livre, o gás se expande e parte da energia sai como trabalho contra a atmosfera: ele aquece menos. Para o gás ideal, a diferença sai de uma linha:
+
+<ol class="passos">
+<li>
+
+<Eq tex="H = U + pV = U + nRT" />
+
+</li>
+<li>
+
+Derivando em relação a T:
+
+<Eq tex="\frac{dH}{dT} = \frac{dU}{dT} + nR" />
+
+</li>
+<li>
+
+Como dH/dT = C<sub>p</sub> e dU/dT = C<sub>V</sub>:
+
+<Eq tex="C_p - C_V = nR" />
+
+</li>
+</ol>
+
+Aquecendo 1,00 mol de argônio de 298 K para 398 K:
+
+<div class="tw">
+
+| Condição | q | ΔU | w |
+| --- | --- | --- | --- |
+| Volume constante | +1,25 kJ | +1,25 kJ | 0 |
+| Pressão constante | +2,08 kJ (= ΔH) | +1,25 kJ | −0,83 kJ |
+
+</div>
+
+O ΔU é o mesmo, porque para o gás ideal só depende de T. A diferença no calor é exatamente o trabalho de expansão, nRΔT. Para líquidos, que quase não se expandem, C<sub>p</sub> e C<sub>V</sub> ficam muito próximos: na água, cerca de 75 e 74 J/(K·mol).
+
+<Nota>Mayer calculou o equivalente mecânico do calor em 1842 usando justamente C<sub>p</sub> − C<sub>V</sub>, antes de Joule. A história gosta de quem mede, e Joule mediu melhor.</Nota>
+
+## Processos adiabáticos
+
+Num processo adiabático, q = 0. Toda a energia trocada passa como trabalho, e a temperatura muda: cai na expansão, sobe na compressão.
+
+<Eq tex="\Delta U = w_{\text{ad}} = n\,C_{V,m}\,\Delta T" />
+
+Essa expressão vale para qualquer adiabático do gás ideal, reversível ou não, porque U só depende de T. O que muda é a temperatura final.
+
+No caminho reversível, cada etapa obedece a n C<sub>V,m</sub> dT = −p dV, com p = nRT/V. Separando as variáveis e integrando, com γ = C<sub>p,m</sub>/C<sub>V,m</sub>:
+
+<Eq tex="T\,V^{\gamma-1} = \text{constante} \qquad p\,V^{\gamma} = \text{constante}" />
+
+Para gás monoatômico, γ = 5/3; para diatômico à temperatura ambiente, 7/5. Como γ > 1, a adiabática cai mais depressa que a isoterma no diagrama p–V: o gás também esfria. Volte ao diagrama e escolha o caminho adiabático. O argônio termina a 187,8 K e produz só 1,38 kJ, contra 1,72 kJ do isotérmico.
+
+<Caixa tipo="dia">
+**Motor diesel:** a compressão rápida do ar é quase adiabática e eleva tanto a temperatura que o combustível se inflama sem vela.
+
+**Nuvens:** o ar que sobe na atmosfera se expande quase sem trocar calor, esfria, e o vapor condensa.
+
+**Gás natural:** na expansão por uma válvula, o gás real esfria por outro efeito, o de Joule-Thomson.
+
+Quer saber por quê? <VerCuriosidade id="joule-thomson">Abra a curiosidade sobre a válvula que congela</VerCuriosidade>
+</Caixa>
+
+<Curiosidade id="joule-thomson" titulo="A válvula que congela">
+Quando um gás real passa por uma restrição, de uma pressão alta para uma baixa, num tubo isolado, a **entalpia se conserva**. A temperatura pode mudar, e o coeficiente de Joule-Thomson mede quanto:
+
+<Eq tex="\mu_{\text{JT}} = \left(\frac{\partial T}{\partial p}\right)_H" />
+
+- μ > 0: o gás esfria ao se expandir, porque predominam as atrações entre as moléculas. É o caso da maioria dos gases à temperatura ambiente.
+- μ < 0: o gás esquenta. H₂ e He fazem isso à temperatura ambiente, acima da sua temperatura de inversão.
+- Gás ideal: μ = 0, porque não há atração nenhuma.
+
+É o princípio da geladeira e da liquefação de gases (processo de Linde). Na indústria de petróleo e gás, como a do litoral capixaba, o resfriamento nas válvulas de expansão do gás natural pode formar **hidratos**: cristais de gelo com metano preso dentro, que entopem as linhas.
+
+Uma pergunta: por que o gás ideal não esfria na válvula?
+
+<details><summary>Ver resposta</summary>Porque a energia interna do gás ideal só depende de T. Sem atrações para vencer, a expansão não "gasta" energia cinética das moléculas, e a temperatura fica igual.</details>
+</Curiosidade>
+
+## O mapa
+
+<div class="tw">
+
+| Equação | Quando usar |
+| --- | --- |
+| ΔU = q + w | Sempre (sistema fechado) |
+| w = −p<sub>ext</sub> ΔV | Pressão externa constante |
+| w = 0 | Expansão livre ou volume constante |
+| w = −nRT ln(V<sub>f</sub>/V<sub>i</sub>) | Gás ideal, isotérmico e reversível |
+| ΔU = 0 e q = −w | Gás ideal, qualquer isotérmico |
+| q<sub>V</sub> = ΔU | Volume constante, só trabalho de expansão |
+| q<sub>p</sub> = ΔH, com H = U + pV | Pressão constante, só trabalho de expansão |
+| ΔU = n C<sub>V,m</sub> ΔT e ΔH = n C<sub>p,m</sub> ΔT | Gás ideal, qualquer processo |
+| C<sub>p,m</sub> − C<sub>V,m</sub> = R | Gás ideal |
+| TV<sup>γ−1</sup> e pV<sup>γ</sup> constantes | Gás ideal, adiabático e reversível |
+
+</div>
+
+A coluna da direita é onde a prova costuma testar: cada fórmula tem a sua condição.
+
+## Voltando ao começo
+
+A bomba de bicicleta esquenta porque o **trabalho** de compressão entra no ar como energia interna. A compressão é rápida, e quase não dá tempo de o calor sair: o processo é quase adiabático, e ΔU ≈ w > 0.
+
+Quanto? No limite ideal, comprimindo o ar (γ = 1,4) de 1 para 3 bar a partir de 25 °C:
+
+<Eq tex="T_2 = T_1\left(\frac{p_2}{p_1}\right)^{(\gamma-1)/\gamma}" />
+
+<Eq tex="T_2 = 298\ \text{K} \times 3^{0{,}286} \approx 408\ \text{K}" />
+
+Cerca de 135 °C no ar que acabou de ser comprimido. Esse ar logo passa calor para o cano de metal, e é o cano quente que a sua mão sente. Nenhuma chama: só trabalho virando energia interna.
+
+<Verificacao aula="fisico-quimica/aula-01" />
+
+## Exercícios resolvidos
+
+Use R = 8,314 J/(K·mol) e trate os gases como ideais.
+
+**R1.** 2,00 mol de N₂ são aquecidos de 300 K para 400 K a pressão constante, com C<sub>p,m</sub> = 29,1 J/(K·mol). Calcule q, w, ΔU e ΔH.
+
+<details>
+<summary>Ver resolução</summary>
+
+q = ΔH = n C<sub>p,m</sub> ΔT = 2,00 × 29,1 × 100 = +5,82 kJ.
+
+ΔU = n (C<sub>p,m</sub> − R) ΔT = 2,00 × 20,79 × 100 = +4,16 kJ.
+
+w = −p ΔV = −nRΔT = −2,00 × 8,314 × 100 = −1,66 kJ.
+
+Conferência: q + w = 5,82 − 1,66 = 4,16 kJ = ΔU.
+
+</details>
+
+**R2.** 1,00 mol de N₂ (γ = 1,40) a 298,15 K é comprimido reversivelmente e sem troca de calor de 1,00 bar para 10,0 bar. Calcule a temperatura final e o trabalho.
+
+<details>
+<summary>Ver resolução</summary>
+
+Combinando pV<sup>γ</sup> = constante com pV = nRT: T₂ = T₁ (p₂/p₁)<sup>(γ−1)/γ</sup> = 298,15 × 10<sup>0,2857</sup> = 575,6 K, cerca de 302 °C.
+
+w = n C<sub>V,m</sub> ΔT = 1,00 × 20,79 × 277,5 = +5,77 kJ.
+
+É por isso que compressores industriais precisam de resfriamento entre os estágios.
+
+</details>
+
+**R3.** 1,00 mol de água vaporiza a 373 K e 1 atm, com Δ<sub>vap</sub>H = 40,7 kJ/mol. Calcule q, w e ΔU, tratando o vapor como gás ideal e desprezando o volume do líquido.
+
+<details>
+<summary>Ver resolução</summary>
+
+q = ΔH = +40,7 kJ (pressão constante).
+
+w = −p ΔV ≈ −nRT = −8,314 × 373,15 = −3,10 kJ.
+
+ΔU = q + w = 40,7 − 3,10 = +37,6 kJ. Cerca de 8% da energia vai para empurrar a atmosfera.
+
+</details>
+
+<Caixa tipo="cuidado" rotulo="Perguntas que costumam cair">
+**Por que o calor não é função de estado?** Porque depende do caminho: o mesmo ΔU pode vir de muito calor e pouco trabalho, ou o contrário.
+
+**Adiabático e isotérmico são a mesma coisa?** Não. No isotérmico há calor e T fica constante; no adiabático não há calor e T muda.
+
+**Por que a bomba calorimétrica mede ΔU e não ΔH?** Porque o volume é constante, e q<sub>V</sub> = ΔU.
+
+**Por que inventar H, se já temos U?** Porque a pressão constante é a condição mais comum, e H torna o calor medido nela igual à variação de uma função de estado.
+</Caixa>
+
+## Para ir além
+
+- ATKINS, P.; DE PAULA, J. *Físico-Química*. 9. ed. LTC, 2012. v. 1, cap. 2, "A Primeira Lei".
+- CASTELLAN, G. W. *Fundamentos de Físico-Química*. LTC. Cap. 7. Atenção: usa W como o trabalho produzido pelo sistema.
+- LEVINE, I. N. *Físico-Química*. 6. ed. LTC, 2012. v. 1, cap. 2.
+- FEYNMAN, R. P. *Lições de Física*. v. 1, cap. 4, "Conservação da energia".
+- Videoaulas do canal TermodinâmicaUFF: "Aula 1 – Introdução à Termodinâmica" e "Aula 2 – Primeira Lei da Termodinâmica".
+
+A numeração dos capítulos pode mudar entre edições.

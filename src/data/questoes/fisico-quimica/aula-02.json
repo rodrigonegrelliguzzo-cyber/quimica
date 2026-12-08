@@ -1,0 +1,89 @@
+{
+  "aula": "fisico-quimica/aula-02",
+  "titulo": "Termoquímica",
+  "questoes": [
+    {
+      "id": "hess",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Dadas, a 298 K: S(s) + O₂(g) → SO₂(g), ΔH° = −296,8 kJ/mol; e 2 SO₂(g) + O₂(g) → 2 SO₃(g), ΔH° = −197,8 kJ. Quanto vale ΔH° de S(s) + 3/2 O₂(g) → SO₃(g)?</p>",
+      "alternativas": ["−494,6 kJ/mol", "−395,7 kJ/mol", "−99,0 kJ/mol", "−197,8 kJ/mol"],
+      "correta": 1,
+      "explicacao": "Some a primeira com metade da segunda: −296,8 + ½(−197,8) = −296,8 − 98,9 = −395,7 kJ/mol. O SO₂ se cancela."
+    },
+    {
+      "id": "zero",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual destas substâncias tem entalpia padrão de formação igual a zero a 298 K?</p>",
+      "alternativas": ["O₃(g)", "C(diamante)", "Br₂(l)", "H₂O(l)"],
+      "correta": 2,
+      "explicacao": "Só os elementos no estado de referência (a forma mais estável a 1 bar) têm ΔfH° = 0. O bromo é líquido nessas condições. Ozônio e diamante são formas menos estáveis do oxigênio e do carbono."
+    },
+    {
+      "id": "av-propano",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Com os ΔfH° a 298 K (kJ/mol): C₃H₈(g) −103,85; CO₂(g) −393,5; H₂O(l) −285,8, calcule ΔcH° do propano: C₃H₈(g) + 5 O₂(g) → 3 CO₂(g) + 4 H₂O(l).</p>",
+      "alternativas": ["−575,4 kJ/mol", "−2012,2 kJ/mol", "−2219,9 kJ/mol", "−2427,6 kJ/mol"],
+      "correta": 2,
+      "explicacao": "ΔcH° = 3(−393,5) + 4(−285,8) − (−103,85) = −1180,5 − 1143,2 + 103,85 = −2219,9 kJ/mol. O O₂ tem ΔfH° = 0.",
+      "pontos": 1
+    },
+    {
+      "id": "av-calcario",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>No forno de cal, o calcário se decompõe: CaCO₃(s) → CaO(s) + CO₂(g). Com os ΔfH° a 298 K (kJ/mol): CaCO₃(s) −1206,9; CaO(s) −635,1; CO₂(g) −393,5, quanto vale ΔrH°?</p>",
+      "alternativas": ["−178,3 kJ/mol", "+178,3 kJ/mol", "+571,8 kJ/mol", "−2235,5 kJ/mol"],
+      "correta": 1,
+      "explicacao": "ΔrH° = (−635,1) + (−393,5) − (−1206,9) = +178,3 kJ/mol. Positivo: a decomposição é endotérmica e precisa do calor do forno.",
+      "pontos": 1
+    },
+    {
+      "id": "av-calcario-du",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Para a mesma decomposição, CaCO₃(s) → CaO(s) + CO₂(g), com ΔrH° = +178,3 kJ/mol a 298 K, quanto vale ΔrU°? Use R = 8,314 J/(K·mol) e trate o CO₂ como gás ideal.</p>",
+      "alternativas": ["+180,8 kJ/mol", "+178,3 kJ/mol", "+175,8 kJ/mol", "+153,5 kJ/mol"],
+      "correta": 2,
+      "explicacao": "Δn(gás) = +1. ΔU = ΔH − Δn·RT = 178,3 − (8,314 × 10⁻³)(298,15) = 178,3 − 2,48 = +175,8 kJ/mol. Parte do calor a pressão constante vai para empurrar a atmosfera com o CO₂ que se forma.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Calcule ΔcH° e ΔcU° da combustão do etanol líquido a 298 K, formando CO₂(g) e H₂O(l). ΔfH° (kJ/mol): C₂H₅OH(l) −277,7; CO₂(g) −393,5; H₂O(l) −285,8.</p>",
+      "resposta": "C₂H₅OH(l) + 3 O₂(g) → 2 CO₂(g) + 3 H₂O(l). ΔcH° = 2(−393,5) + 3(−285,8) − (−277,7) = −1366,7 kJ/mol. Δn(gás) = 2 − 3 = −1, então ΔcU° = ΔcH° − Δn·RT = −1366,7 + 2,48 = −1364,2 kJ/mol."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Dada a reação 4 NH₃(g) + 3 O₂(g) → 2 N₂(g) + 6 H₂O(l), com ΔrH° = −1530,4 kJ, calcule ΔfH°(NH₃, g). Use ΔfH°(H₂O, l) = −285,8 kJ/mol.</p>",
+      "resposta": "−1530,4 = 6(−285,8) − 4·ΔfH°(NH₃), porque N₂ e O₂ têm ΔfH° = 0. Logo 4·ΔfH°(NH₃) = −1714,8 + 1530,4 = −184,4, e ΔfH°(NH₃) = −46,1 kJ/mol."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Estime ΔrH de H₂(g) + Cl₂(g) → 2 HCl(g) com as entalpias de ligação H–H 436, Cl–Cl 242 e H–Cl 431 kJ/mol. Compare com o valor das entalpias de formação, ΔfH°(HCl, g) = −92,3 kJ/mol.</p>",
+      "resposta": "Estimativa: (436 + 242) − 2(431) = −184 kJ. Pelas tabelas: 2(−92,3) = −184,6 kJ. Concordância muito boa, porque as três moléculas são diatômicas e as entalpias de ligação delas não são médias de vários compostos."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Para N₂(g) + 3 H₂(g) → 2 NH₃(g), ΔrH°(298 K) = −92,22 kJ/mol. Com Cp,m em J/(K·mol): NH₃ 35,06; N₂ 29,13; H₂ 28,82, estime ΔrH° a 500 K.</p>",
+      "resposta": "ΔrCp° = 2(35,06) − 29,13 − 3(28,82) = −45,47 J/(K·mol). ΔrH°(500 K) = −92,22 + (−45,47 × 10⁻³)(500 − 298,15) = −92,22 − 9,18 = −101,4 kJ/mol."
+    },
+    {
+      "id": "v5",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que, por grama, o etanol libera bem menos energia na combustão que o metano?</p>",
+      "resposta": "Porque o etanol já vem parcialmente oxidado: o átomo de oxigênio da molécula não queima de novo, mas pesa na massa. O metano é só carbono e hidrogênio, que se oxidam por inteiro. Resultado: cerca de 29,7 kJ/g contra 55,5 kJ/g."
+    }
+  ]
+}

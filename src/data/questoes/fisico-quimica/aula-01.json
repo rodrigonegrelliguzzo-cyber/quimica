@@ -1,0 +1,89 @@
+{
+  "aula": "fisico-quimica/aula-01",
+  "titulo": "A primeira lei da termodinâmica",
+  "questoes": [
+    {
+      "id": "sinal",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Um gás recebe 800 J de calor e, ao se expandir, realiza 350 J de trabalho sobre a vizinhança. Pela convenção IUPAC, quanto vale ΔU do gás?</p>",
+      "alternativas": ["+1150 J", "+450 J", "−450 J", "−1150 J"],
+      "correta": 1,
+      "explicacao": "O calor entra (q = +800 J) e o trabalho sai (w = −350 J). ΔU = q + w = 800 − 350 = +450 J."
+    },
+    {
+      "id": "pext",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Um gás se expande de 10,0 L para 30,0 L contra uma pressão externa constante de 1,50 bar. Quanto vale o trabalho, pela convenção IUPAC?</p>",
+      "alternativas": ["−1,50 kJ", "−3,00 kJ", "+3,00 kJ", "−4,50 kJ"],
+      "correta": 1,
+      "explicacao": "w = −pext ΔV = −(1,50 × 10⁵ Pa)(0,0200 m³) = −3,00 kJ. Ou, de cabeça: 1,50 bar × 20,0 L = 30 L·bar = 3,00 kJ, com sinal negativo porque o gás perde energia."
+    },
+    {
+      "id": "av-compressao",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>1,00 mol de gás ideal a 300 K é comprimido isotérmica e reversivelmente de 1,00 bar para 5,00 bar. Com R = 8,314 J/(K·mol), quanto vale o trabalho?</p>",
+      "alternativas": ["−4,01 kJ", "+4,01 kJ", "+1,74 kJ", "0"],
+      "correta": 1,
+      "explicacao": "Isotérmico reversível: w = −nRT ln(Vf/Vi) = nRT ln(pf/pi) = 8,314 × 300 × ln 5 = +4,01 kJ. Positivo porque a vizinhança faz trabalho sobre o gás. Como T é constante, ΔU = 0 e q = −4,01 kJ.",
+      "pontos": 1
+    },
+    {
+      "id": "av-adiabatico",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um gás ideal monoatômico dobra de volume numa expansão adiabática reversível. Qual é a razão entre a temperatura final e a inicial, Tf/Ti?</p>",
+      "alternativas": ["0,500", "0,630", "0,794", "1,00"],
+      "correta": 1,
+      "explicacao": "TV^(γ−1) = constante, com γ = 5/3. Tf/Ti = (Vi/Vf)^(γ−1) = (1/2)^(2/3) = 0,630.",
+      "pontos": 1
+    },
+    {
+      "id": "av-helio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>3,00 mol de hélio (gás ideal monoatômico) são aquecidos de 300 K para 380 K a pressão constante. Com R = 8,314 J/(K·mol), quanto vale o trabalho w?</p>",
+      "alternativas": ["−2,00 kJ", "+2,00 kJ", "−4,99 kJ", "−2,99 kJ"],
+      "correta": 0,
+      "explicacao": "w = −p ΔV = −nRΔT = −3,00 × 8,314 × 80 = −2,00 kJ. O calor é q = n Cp,m ΔT = 3,00 × (5/2)(8,314) × 80 = +4,99 kJ, e ΔU = n Cv,m ΔT = +2,99 kJ. Conferência: 4,99 − 2,00 = 2,99.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Aquecer água no micro-ondas e esfregar as mãos aumentam a temperatura. Em cada caso, a energia entra como calor ou como trabalho? Justifique.</p>",
+      "resposta": "Como trabalho, nos dois casos. Calor é a transferência causada por uma diferença de temperatura, e não há um corpo mais quente empurrando a energia: no micro-ondas é a radiação agitando as moléculas de água; nas mãos, o atrito."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Um gás ideal se expande contra o vácuo dentro de um recipiente isolado. Quanto valem q, w, ΔU e ΔT?</p>",
+      "resposta": "q = 0 (recipiente isolado), w = 0 (não há pressão externa para empurrar), logo ΔU = 0. Como a energia interna do gás ideal só depende de T, ΔT = 0."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que, entre os mesmos estados inicial e final, a expansão reversível produz mais trabalho que a expansão contra pressão externa constante?</p>",
+      "resposta": "Porque o trabalho é a área sob a pressão externa. No caminho reversível, a pressão externa acompanha a do gás, a maior possível em cada etapa sem parar a expansão; no diagrama p–V, a isoterma fica acima do retângulo da pressão constante."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que C<sub>p</sub> é sempre maior que C<sub>V</sub> num gás? E por que, para a água líquida, quase não há diferença?</p>",
+      "resposta": "A pressão constante, parte da energia fornecida sai como trabalho de expansão contra a vizinhança, e o gás aquece menos com o mesmo calor; para o gás ideal, Cp − Cv = nR. A água líquida quase não se expande ao ser aquecida, então esse trabalho é desprezível e Cp ≈ Cv."
+    },
+    {
+      "id": "v5",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Num ciclo completo, uma máquina absorve 1200 J de calor líquido. Quanto vale o ΔU do ciclo e quanto trabalho ela produziu?</p>",
+      "resposta": "ΔU = 0, porque U é função de estado e o sistema volta ao estado inicial. Então w = −q = −1200 J: a máquina produziu 1200 J de trabalho."
+    }
+  ]
+}

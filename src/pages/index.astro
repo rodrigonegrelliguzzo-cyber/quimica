@@ -4,11 +4,13 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Mascote from '../components/Mascote.astro';
 import { series, TRIMESTRES } from '../data/curso';
+import { temasFQ } from '../data/fisico-quimica';
 import { url } from '../lib/url';
 
 const aulas = await getCollection('aulas');
 const prontas = (serie: string) => aulas.filter((a) => a.data.serie === serie).length;
 const eps = (await getCollection('moleculas')).length;
+const fq = (await getCollection('fisicoQuimica')).length;
 ---
 <Base titulo="Caderno de Química">
   <div class="cover">
@@ -43,6 +45,18 @@ const eps = (await getCollection('moleculas')).length;
         </a>
       );
     })}
+
+    <p class="extra-titulo">Ensino superior</p>
+    <a class="serie-card extra" href={url('fisico-quimica/')} data-cor="2">
+      <span class="serie-nome"><span class="numeral">FQ</span> graduação</span>
+      <span class="tri-resumo">
+        <span class="linha">
+          <b>Físico-Química</b>
+          <span>{temasFQ.map((t) => t.titulo).join(', ')}.</span>
+        </span>
+      </span>
+      <span class={`status ${fq ? 'tem' : ''}`}>{fq === 0 ? 'Aulas em preparação' : fq === 1 ? '1 aula disponível' : `${fq} aulas disponíveis`}</span>
+    </a>
 
     <p class="extra-titulo">Para ler por curiosidade</p>
     <a class="serie-card extra" href={url('moleculas/')} data-cor="4">

@@ -1,0 +1,8 @@
+---
+// Equação no meio da frase (Físico-Química). Uso no MDX: <M tex="C_{V,m} = \tfrac{3}{2}R" />
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+interface Props { tex: string }
+const html = katex.renderToString(Astro.props.tex, { displayMode: false, throwOnError: true, strict: 'ignore', output: 'html' });
+---
+<span class="eqi" set:html={html} />
