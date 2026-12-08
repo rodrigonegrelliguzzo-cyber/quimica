@@ -902,3 +902,20 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; 
 .pv-placar > span { font-size: .98rem; }
 .pv-placar b { font-family: var(--display); font-weight: 600; color: var(--pen); margin-right: .2rem; }
 @media (max-width: 480px) { .eq .katex { font-size: 1.04em; } }
+
+/* ---------- Modo apresentação (projetor) — src/components/Apresentacao.astro ---------- */
+.topo-botoes { display: flex; gap: .5rem; }
+@media (max-width: 700px) { #apresentar { display: none; } }
+.apresentando .topo, .apresentando footer, .apresentando .volta-serie { display: none; }
+.apresentando .pa-oculto { display: none !important; }
+.apresentando .aula-corpo, .apresentando .cover .wrap, .apresentando .prox .wrap { zoom: var(--pa-zoom, 1); }
+.apresentando .aula-corpo { padding-top: 1.6rem; padding-bottom: 3rem; }
+.apresentando .cover, .apresentando .prox { min-height: 100vh; display: flex; align-items: center; }
+.apresentando .cover > .wrap, .apresentando .prox > .wrap { width: 100%; }
+.pa-barra { position: fixed; right: .8rem; bottom: .7rem; z-index: 40; display: flex; align-items: center; gap: .35rem;
+  font-family: var(--display); font-size: .95rem; color: var(--ink-soft); opacity: .45; transition: opacity .2s; }
+.pa-barra:hover, .pa-barra:focus-within { opacity: 1; }
+.pa-barra[hidden], .pa-preto[hidden] { display: none; }
+.pa-barra button { min-width: 2.2rem; padding: .2rem .55rem; }
+.pa-barra span { min-width: 4.2rem; text-align: center; font-variant-numeric: tabular-nums; }
+.pa-preto { position: fixed; inset: 0; z-index: 50; background: #000; cursor: pointer; }

@@ -8,12 +8,14 @@ import '@fontsource/caveat/latin-500.css';
 import '@fontsource/caveat/latin-700.css';
 import '../styles/caderno.css';
 import { url } from '../lib/url';
+import Apresentacao from '../components/Apresentacao.astro';
 
 interface Props {
   titulo: string;
   descricao?: string;
+  apresentar?: boolean; // página de aula: botão do modo apresentação (projetor)
 }
-const { titulo, descricao = 'Caderno de Química do Prof. Dr. Rodrigo Guzzo — aulas do Ensino Médio alinhadas ao Currículo SEDU-ES.' } = Astro.props;
+const { titulo, apresentar = false, descricao = 'Caderno de Química do Prof. Dr. Rodrigo Guzzo — aulas do Ensino Médio alinhadas ao Currículo SEDU-ES.' } = Astro.props;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -31,10 +33,14 @@ const { titulo, descricao = 'Caderno de Química do Prof. Dr. Rodrigo Guzzo — 
     <header class="topo">
       <div class="wrap topo-in">
         <a class="marca" href={url('')}>Caderno de Química</a>
-        <button id="tema" type="button">Tema</button>
+        <span class="topo-botoes">
+          {apresentar && <button id="apresentar" type="button" title="Tela cheia, por telas; funciona com o passador de slides">Apresentar</button>}
+          <button id="tema" type="button">Tema</button>
+        </span>
       </div>
     </header>
     <slot />
+    {apresentar && <Apresentacao />}
     <footer>
       <div class="wrap">Caderno de Química · Prof. Dr. Rodrigo Guzzo · conteúdo aberto para uso em sala</div>
     </footer>

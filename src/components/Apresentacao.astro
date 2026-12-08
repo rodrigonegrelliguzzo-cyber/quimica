@@ -1,0 +1,154 @@
+---
+// Modo apresentação da aula, para o projetor. O botão "Apresentar" (no topo da página da aula) abre
+// em tela cheia e divide a aula em telas: a capa, depois os blocos da aula agrupados até encher a
+// altura da tela (cada título de seção começa uma tela nova) e, por fim, a próxima aula.
+// Passador de slides: avança com Page Down, seta para a direita/baixo ou espaço; volta com Page Up ou
+// seta para a esquerda/cima. Se um bloco for mais alto que a tela, o passador primeiro rola até o fim
+// dele. "B" ou "." apaga a tela (como no PowerPoint); Esc sai.
+---
+<div class="pa-barra" hidden>
+  <button type="button" data-pa="ant" aria-label="Tela anterior">‹</button>
+  <span data-pa="cont" aria-live="polite"></span>
+  <button type="button" data-pa="prox" aria-label="Próxima tela">›</button>
+  <button type="button" data-pa="sair">Sair</button>
+</div>
+<div class="pa-preto" hidden></div>
+<script>
+  const botao = document.getElementById('apresentar');
+  const main = document.querySelector<HTMLElement>('main.aula-corpo');
+  const capa = document.querySelector<HTMLElement>('.cover');
+  const prox = document.querySelector<HTMLElement>('.prox');
+  const barra = document.querySelector<HTMLElement>('.pa-barra');
+  const preto = document.querySelector<HTMLElement>('.pa-preto');
+  const cont = barra?.querySelector<HTMLElement>('[data-pa="cont"]');
+  const raiz = document.documentElement;
+  let telas: HTMLElement[][] = [];
+  let atual = 0;
+  let ligado = false;
+
+  const blocos = () =>
+    main ? [...main.children].filter((e): e is HTMLElement => e instanceof HTMLElement && !(e instanceof HTMLDialogElement) && e.tagName !== 'SCRIPT' && e.tagName !== 'STYLE') : [];
+  const todos = () => telas.flat();
+
+  function zoom() {
+    const z = Math.max(1, Math.min(1.6, innerWidth / 900, innerHeight / 640));
+    raiz.style.setProperty('--pa-zoom', z.toFixed(3));
+  }
+
+  // Agrupa os blocos em telas, medindo cada um com o estilo da apresentação já aplicado.
+  function monta() {
+    todos().forEach((e) => e.classList.remove('pa-oculto'));
+    if (capa) capa.classList.add('pa-oculto');
+    if (prox) prox.classList.add('pa-oculto');
+    const bs = blocos();
+    bs.forEach((e) => e.classList.remove('pa-oculto'));
+    // altura útil: a tela menos o respiro do alto e o espaço da barra no pé (os dois crescem com o zoom)
+    const cs = getComputedStyle(main!);
+    const z = parseFloat(raiz.style.getPropertyValue('--pa-zoom')) || 1;
+    const limite = innerHeight - (parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) * z - 12;
+    const novas: HTMLElement[][] = [];
+    if (capa) novas.push([capa]);
+    let tela: HTMLElement[] = [];
+    let alt = 0;
+    bs.forEach((b, k) => {
+      const r = b.getBoundingClientRect();
+      const prox_ = bs[k + 1];
+      const h = prox_ ? prox_.getBoundingClientRect().top - r.top : r.height;
+      if (tela.length && (b.tagName === 'H2' || alt + h > limite)) {
+        // não deixa um subtítulo sozinho no pé da tela
+        const ult = tela[tela.length - 1];
+        const leva = b.tagName !== 'H2' && ult.tagName === 'H3' && tela.length > 1 ? [tela.pop()!] : [];
+        novas.push(tela);
+        tela = leva;
+        alt = leva.reduce((s, e) => s + e.getBoundingClientRect().height, 0);
+      }
+      tela.push(b);
+      alt += h;
+    });
+    if (tela.length) novas.push(tela);
+    if (prox) novas.push([prox]);
+    telas = novas;
+  }
+
+  function mostra(n: number) {
+    atual = Math.max(0, Math.min(telas.length - 1, n));
+    todos().forEach((e) => e.classList.add('pa-oculto'));
+    telas[atual].forEach((e) => e.classList.remove('pa-oculto'));
+    if (main) main.classList.toggle('pa-oculto', telas[atual].every((e) => e === capa || e === prox));
+    scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    if (cont) cont.textContent = `${atual + 1} / ${telas.length}`;
+  }
+
+  function liga() {
+    if (!main || ligado) return;
+    ligado = true;
+    zoom();
+    raiz.classList.add('apresentando');
+    if (barra) barra.hidden = false;
+    // a primeira tela da aula é a que estava mais perto do alto da página
+    const ref = scrollY;
+    monta();
+    let n = 0;
+    if (ref > (capa?.offsetHeight ?? 0)) {
+      const alvo = blocos().find((b) => b.offsetTop + b.offsetHeight > ref + 80);
+      n = Math.max(0, telas.findIndex((t) => alvo && t.includes(alvo)));
+    }
+    mostra(n);
+    raiz.requestFullscreen?.().catch(() => {});
+  }
+
+  function desliga() {
+    if (!ligado) return;
+    ligado = false;
+    const marco = telas[atual]?.[0];
+    raiz.classList.remove('apresentando');
+    raiz.style.removeProperty('--pa-zoom');
+    todos().forEach((e) => e.classList.remove('pa-oculto'));
+    main?.classList.remove('pa-oculto');
+    if (barra) barra.hidden = true;
+    if (preto) preto.hidden = true;
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    marco?.scrollIntoView({ block: 'start' });
+  }
+
+  function anda(d: 1 | -1) {
+    if (preto && !preto.hidden) { preto.hidden = true; return; }
+    const fim = document.documentElement.scrollHeight - innerHeight;
+    // tela mais alta que o projetor: rola antes de trocar
+    if (d === 1 && scrollY < fim - 4) { scrollBy({ top: innerHeight * 0.8, behavior: 'smooth' }); return; }
+    if (d === -1 && scrollY > 4) { scrollBy({ top: -innerHeight * 0.8, behavior: 'smooth' }); return; }
+    mostra(atual + d);
+  }
+
+  botao?.addEventListener('click', liga);
+  barra?.querySelector('[data-pa="ant"]')?.addEventListener('click', () => anda(-1));
+  barra?.querySelector('[data-pa="prox"]')?.addEventListener('click', () => anda(1));
+  barra?.querySelector('[data-pa="sair"]')?.addEventListener('click', desliga);
+  preto?.addEventListener('click', () => { preto.hidden = true; });
+
+  document.addEventListener('keydown', (ev) => {
+    if (!ligado || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const t = ev.target as HTMLElement;
+    if (t.closest('input, textarea, select, [contenteditable="true"]') || document.querySelector('dialog[open]')) return;
+    const k = ev.key;
+    if (k === 'PageDown' || k === 'ArrowRight' || k === 'ArrowDown' || k === ' ') { ev.preventDefault(); anda(1); }
+    else if (k === 'PageUp' || k === 'ArrowLeft' || k === 'ArrowUp') { ev.preventDefault(); anda(-1); }
+    else if (k === 'Home') { ev.preventDefault(); mostra(0); }
+    else if (k === 'End') { ev.preventDefault(); mostra(telas.length - 1); }
+    else if (k === 'b' || k === 'B' || k === '.') { ev.preventDefault(); if (preto) preto.hidden = !preto.hidden; }
+    else if (k === 'Escape') desliga();
+  });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && ligado) desliga(); });
+
+  let espera = 0;
+  addEventListener('resize', () => {
+    if (!ligado) return;
+    clearTimeout(espera);
+    espera = window.setTimeout(() => {
+      const marco = telas[atual]?.[0];
+      zoom();
+      monta();
+      mostra(Math.max(0, telas.findIndex((t) => marco && t.includes(marco))));
+    }, 150);
+  });
+</script>
