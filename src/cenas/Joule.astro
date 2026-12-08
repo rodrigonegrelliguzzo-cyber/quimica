@@ -1,0 +1,27 @@
+---
+// Físico-Química, Aula 1: o experimento de Joule. O peso desce, a corda gira o eixo, as pás agitam a
+// água num recipiente isolado e o termômetro sobe. Sem calor: todo o aquecimento veio do trabalho.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="joule" viewBox="0 0 600 240" duracao={6000}
+  rotulo="Um recipiente isolado com água tem um eixo com pás dentro. Uma corda sai do alto do eixo, passa por uma roldana e segura um peso. O peso desce, as pás giram, e o termômetro na água sobe. Embaixo, a legenda: parede isolada, q igual a zero; ao lado do peso, w igual a m g h."
+  legenda="O peso desce, as pás giram e a água esquenta sem receber calor: o trabalho fez o que o calor faria.">
+  <rect x="78" y="78" width="244" height="142" rx="6" fill="none" stroke="#9aa7b4" stroke-width="3" stroke-dasharray="9 6" />
+  <rect x="92" y="92" width="216" height="116" rx="4" fill="#c9d2dc" stroke="#16324f" stroke-width="2.5" />
+  <rect data-el="agua" x="96" y="104" width="208" height="100" fill="#8ec8ee" />
+  <path d="M 190 26 L 190 186" class="ink" style="stroke-width:5" />
+  <g data-el="pas1"><rect x="-52" y="-7" width="104" height="14" rx="3" fill="#16324f" /></g>
+  <g data-el="pas2"><rect x="-52" y="-7" width="104" height="14" rx="3" fill="#16324f" /></g>
+  <path d="M 190 30 L 440 30" class="thin" style="stroke-width:2.5" />
+  <circle cx="450" cy="40" r="12" class="paperfill" stroke="#16324f" stroke-width="2.5" />
+  <line data-el="corda" x1="462" y1="40" x2="462" y2="80" stroke="#16324f" stroke-width="2.5" />
+  <g data-el="peso">
+    <rect x="-26" y="0" width="52" height="44" rx="4" fill="#e8743b" stroke="#16324f" stroke-width="2" />
+    <text x="0" y="29" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">m</text>
+  </g>
+  <text data-el="wmgh" x="540" y="120" text-anchor="middle" class="txt" font-size="21" font-weight="700">w = mgh</text>
+  <rect x="262" y="58" width="12" height="118" rx="6" fill="#ffffff" stroke="#16324f" stroke-width="2" />
+  <circle cx="268" cy="176" r="9" fill="#e0483e" stroke="#16324f" stroke-width="1.6" />
+  <rect data-el="merc" x="265" y="140" width="6" height="34" fill="#e0483e" />
+  <text x="200" y="238" text-anchor="middle" class="txt-soft" font-size="19">parede isolada: q = 0</text>
+</Cena>

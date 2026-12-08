@@ -1,0 +1,28 @@
+---
+// Físico-Química, Aula 2: bomba calorimétrica. A amostra queima dentro do vaso de aço fechado (volume
+// fixo), o calor passa para a água e o termômetro sobe. Como V não muda, o calor medido é ΔU.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="bombacal" viewBox="0 0 600 230" duracao={5600}
+  rotulo="Um vaso de aço fechado fica mergulhado num banho de água. Dentro dele, uma faísca acende a amostra, que queima com uma chama laranja. Ondas de calor saem do vaso para a água, e o termômetro sobe. Ao lado aparece: volume fixo, logo q igual a delta U."
+  legenda="O vaso de aço não muda de volume: sem trabalho de expansão, o calor que esquenta a água é o ΔU da combustão.">
+  <rect x="70" y="40" width="300" height="180" rx="6" fill="#c9d2dc" stroke="#16324f" stroke-width="2.5" />
+  <rect x="76" y="56" width="288" height="158" fill="#8ec8ee" />
+  <rect x="150" y="80" width="130" height="120" rx="18" fill="#7d8a97" stroke="#16324f" stroke-width="3" />
+  <rect x="190" y="66" width="50" height="16" rx="4" fill="#5c6875" stroke="#16324f" stroke-width="2" />
+  <path d="M 196 180 L 234 180 L 228 192 L 202 192 Z" fill="#c9d2dc" stroke="#16324f" stroke-width="2" />
+  <ellipse data-el="amostra" cx="215" cy="176" rx="14" ry="5" fill="#f4f1de" stroke="#16324f" stroke-width="1.5" />
+  <path data-el="chama" d="M 215 174 C 200 156, 212 142, 215 122 C 220 142, 232 156, 215 174 Z" fill="#ff9f1c" stroke="#e8743b" stroke-width="2" />
+  <path data-el="faisca" d="M 200 150 L 208 158 L 204 160 L 214 170" stroke="#ffd75a" stroke-width="4" fill="none" stroke-linecap="round" />
+  {[0, 1, 2, 3].map((k) => (
+    <path data-el={`onda${k}`} d={k < 2 ? `M ${146 - k * 0} ${110 + k * 50} q -10 -6 -20 0 q -10 6 -20 0` : `M ${284} ${110 + (k - 2) * 50} q 10 -6 20 0 q 10 6 20 0`} stroke="#e8743b" stroke-width="3" fill="none" stroke-linecap="round" />
+  ))}
+  <rect x="330" y="20" width="12" height="150" rx="6" fill="#ffffff" stroke="#16324f" stroke-width="2" />
+  <circle cx="336" cy="170" r="9" fill="#e0483e" stroke="#16324f" stroke-width="1.6" />
+  <rect data-el="merc" x="333" y="130" width="6" height="38" fill="#e0483e" />
+  <g data-el="contas">
+    <text x="490" y="96" text-anchor="middle" class="txt" font-size="21" font-weight="700">volume fixo</text>
+    <text x="490" y="128" text-anchor="middle" class="txt" font-size="21">w = 0</text>
+    <text x="490" y="168" text-anchor="middle" class="txt-ok" font-size="25">q = ΔU</text>
+  </g>
+</Cena>

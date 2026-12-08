@@ -19,6 +19,7 @@ import M from '../../components/M.astro';
 import CaminhosHess from '../../cenas/CaminhosHess.astro';
 import NivelZero from '../../cenas/NivelZero.astro';
 import QuebraForma from '../../cenas/QuebraForma.astro';
+import BombaCalorimetrica from '../../cenas/BombaCalorimetrica.astro';
 
 <p class="lead">Termoquímica é a primeira lei aplicada ao calor das reações. Como H é função de estado, dá para somar, subtrair e tabelar entalpias, sem medir cada reação no laboratório.</p>
 
@@ -31,6 +32,8 @@ import QuebraForma from '../../cenas/QuebraForma.astro';
 ## O gancho
 
 Para medir o calor de uma combustão com precisão, queima-se a amostra numa **bomba calorimétrica**: um vaso de aço fechado, imerso em água. O volume é fixo, então o calor medido é Δ<sub>c</sub>U.
+
+<BombaCalorimetrica />
 
 Só que as tabelas dos livros e da indústria trazem Δ<sub>c</sub>H, o calor a pressão constante. Alguém converteu. Como, e quanto muda?
 

@@ -1260,6 +1260,61 @@ const CENAS: Record<string, Render> = {
     op(el('l1'), m); op(el('l2'), m);
     op(el('t'), seg(p, 0.38, 0.44));
   },
+  // Físico-Química, Aula 1: experimento de Joule. O peso desce, as pás giram, o termômetro sobe.
+  joule(p, el) {
+    const f = easeInOut(seg(p, 0.05, 0.45));
+    const yPeso = 70 + 80 * f;
+    xf(el('peso'), 462, yPeso);
+    at(el('corda'), 'y2', yPeso.toFixed(1));
+    const th = f * Math.PI * 2 * 6;
+    xf(el('pas1'), 190, 132, 0, Math.cos(th), 1);
+    xf(el('pas2'), 190, 172, 0, Math.cos(th + Math.PI / 2), 1);
+    const y = 140 - 62 * f;
+    at(el('merc'), 'y', y.toFixed(1)); at(el('merc'), 'height', (174 - y).toFixed(1));
+    op(el('wmgh'), seg(p, 0.45, 0.5));
+  },
+
+  // Físico-Química, Aula 1: bomba de bicicleta. Compressão rápida, ar mais agitado e mais quente.
+  bombabici(p, el) {
+    const f = easeIn(seg(p, 0.06, 0.4));
+    const d = 100 * f;
+    xf(el('pistao'), 0, d);
+    const topo = 70 + d;
+    at(el('ar'), 'y', topo.toFixed(1)); at(el('ar'), 'height', (220 - topo).toFixed(1));
+    const r = Math.round(207 + 48 * f), g = Math.round(230 - 70 * f), b = Math.round(247 - 170 * f);
+    at(el('ar'), 'fill', `rgb(${r},${g},${b})`);
+    const amp = 2 + 6 * f;
+    for (let i = 0; i < 10; i++) {
+      const pt = el(`p${i}`);
+      if (!pt) continue;
+      const bx = Number(pt.getAttribute('data-bx')), by = Number(pt.getAttribute('data-by'));
+      const jx = Math.sin(p * Math.PI * 2 * (8 + i) + i) * amp, jy = Math.cos(p * Math.PI * 2 * (7 + i) + i * 2) * amp;
+      xf(pt, 142 + bx * 76 + jx, topo + 8 + by * (220 - topo - 16) + jy);
+    }
+    const t = el('temp');
+    if (t) t.textContent = `${Math.round(25 + 110 * f)} °C`;
+    op(el('contas'), seg(p, 0.42, 0.48));
+  },
+
+  // Físico-Química, Aula 2: bomba calorimétrica. Faísca, queima, calor para a água, termômetro sobe.
+  bombacal(p, el) {
+    op(el('faisca'), p > 0.04 && p < 0.1 ? 1 : 0);
+    const queima = p > 0.08 && p < 0.42 ? 1 : 0;
+    const s = 0.85 + 0.15 * Math.sin(p * Math.PI * 30);
+    at(el('chama'), 'transform', `translate(215 174) scale(${s.toFixed(3)}) translate(-215 -174)`);
+    op(el('chama'), queima);
+    op(el('amostra'), 1 - seg(p, 0.1, 0.42));
+    for (let k = 0; k < 4; k++) {
+      const w = el(`onda${k}`);
+      const g = (p * 5 + k / 4) % 1;
+      xf(w, (k < 2 ? -1 : 1) * 14 * g, 0);
+      op(w, seg(p, 0.12, 0.16) * (1 - seg(p, 0.42, 0.48)) * Math.sin(Math.PI * g));
+    }
+    const f = easeOut(seg(p, 0.12, 0.45));
+    const y = 130 - 60 * f;
+    at(el('merc'), 'y', y.toFixed(1)); at(el('merc'), 'height', (168 - y).toFixed(1));
+    op(el('contas'), seg(p, 0.45, 0.5));
+  },
 };
 
 // Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.

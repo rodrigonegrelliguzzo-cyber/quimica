@@ -47,6 +47,7 @@ ferramentas/gerar-forms.gs               Apps Script que cria o Google Forms ava
 - Aula: `src/content/fisico-quimica/aula-NN.mdx` (coleção `fisicoQuimica`; imports partem de `../../`); questões em `src/data/questoes/fisico-quimica/aula-NN.json` (`aula`: `"fisico-quimica/aula-NN"`).
 - Mesmo padrão visual das séries (capa com mascote e gancho, caixas, notas, marca-texto, quiz, verificação). No lugar da questão de vestibular: exercícios resolvidos em `<details>` e a caixa "Perguntas que costumam cair". Equações com `<Eq>` e `<M>`; deduções em `<ol class="passos">` (um `<li>` por passo, com linha em branco dentro).
 - Notação: subscritos em HTML no texto (p<sub>ext</sub>, C<sub>p,m</sub>, Δ<sub>f</sub>H°); convenção IUPAC (ΔU = q + w), sempre avisando a do Castellan.
+- O professor pediu: sempre que possível, imagem vira animação (cena animada), para prender a atenção.
 - Cores: **calor laranja × trabalho azul** (as mesmas dos slides do professor e da área do `<TrabalhoPV />`).
 - Material-fonte do Tema 1: e-book "Primeira Lei e Termoquímica", Plano de aula 1 e os slides do professor (conversa "Processo seletivo IFES"). O Tema 2 (Segunda lei) tem e-book e slides lá, ainda sem aula no site.
 
@@ -139,6 +140,7 @@ Firmado com o professor na Aula 1. Toda aula nova segue:
 | `<Refrigerante />`, `<ExtensaoK />`, `<SeringaNO2 />`, `<AutoIonizacao />` | 2ª série, Aulas 24 a 27: CO₂ dissolvendo (rosa) e escapando (azul) na garrafa fechada; três frascos com Kc = 0,001, ≈ 1 e 1 000; seringa comprimida que escurece e depois clareia um pouco; duas moléculas de água trocando um H⁺ (OH⁻ azul, H₃O⁺ rosa). A Aula 27 reaproveita a `<EscalaPH />` da 1ª série |
 
 | `<Eq tex="..." />`, `<M tex="..." />` | Físico-Química: equação em destaque (`Eq`) ou no meio da frase (`M`), em LaTeX. O KaTeX gera o HTML no build e as fontes saem do próprio site. Em atributo JSX a barra invertida fica como está (`tex="\Delta U = q + w"`). Vírgula decimal: `12{,}47`. Não use `·` dentro do `tex` (use `\cdot`). Equação longa estoura no celular: quebre em duas `<Eq>` |
+| `<Joule />`, `<BombaBicicleta />`, `<BombaCalorimetrica />` | Físico-Química, Aulas 1 e 2: peso descendo e girando as pás na água isolada, termômetro subindo; êmbolo da bomba de bicicleta comprimindo o ar (25 → 135 °C, w > 0, q ≈ 0, ΔU > 0); amostra queimando no vaso de aço fechado dentro da água (volume fixo, q = ΔU) |
 | `<TrabalhoPV inicial? titulo? />` | Físico-Química, Aula 1: diagrama p–V de 1 mol de gás ideal de 10 L a 20 L a 298 K, com quatro caminhos (vácuo, 1 bar, isotérmico e adiabático reversíveis); a área azul sob a pressão externa é \|w\| e o placar mostra w, q, ΔU e T final |
 
 Curiosidade é para aprofundar, não para conteúdo que cai na prova: a aula tem que funcionar sem abrir o cartão. Cada uma tem dois gatilhos — um onde o termo aparece (ex.: a linha da tabela) e um explícito numa caixa ("Abra a curiosidade…"). Resposta escondida dentro dela usa `<details><summary>Ver resposta</summary>…</details>`.

@@ -18,6 +18,8 @@ import Curiosidade from '../../components/Curiosidade.astro';
 import VerCuriosidade from '../../components/VerCuriosidade.astro';
 import TrabalhoPV from '../../components/TrabalhoPV.astro';
 import Eq from '../../components/Eq.astro';
+import Joule from '../../cenas/Joule.astro';
+import BombaBicicleta from '../../cenas/BombaBicicleta.astro';
 import M from '../../components/M.astro';
 
 <p class="lead">A primeira lei é a conservação da energia escrita para quem mexe com gases, chamas e reações. Ela cabe numa linha, e quase toda a termodinâmica química sai dela.</p>
@@ -58,6 +60,8 @@ Até o começo do século XIX, o calor era um fluido invisível, o **calórico**
 </div>
 
 O experimento de Joule é o coração da história. Um peso desce, gira um eixo com pás dentro da água, e a água esquenta. O recipiente é isolado: não entra calor. Toda a energia veio como trabalho, que se calcula pelo peso vezes a altura. O resultado: cerca de 4,18 J para cada caloria de aquecimento.
+
+<Joule />
 
 O ponto-chave é outro. Com o recipiente isolado, **o mesmo trabalho leva sempre do mesmo estado inicial ao mesmo estado final**, seja por pás, por resistência elétrica ou por atrito. Então existe uma grandeza que só depende do estado. Clausius a chamou de **energia interna**, U.
 
@@ -424,6 +428,8 @@ A coluna da direita é onde a prova costuma testar: cada fórmula tem a sua cond
 ## Voltando ao começo
 
 A bomba de bicicleta esquenta porque o **trabalho** de compressão entra no ar como energia interna. A compressão é rápida, e quase não dá tempo de o calor sair: o processo é quase adiabático, e ΔU ≈ w > 0.
+
+<BombaBicicleta />
 
 Quanto? No limite ideal, comprimindo o ar (γ = 1,4) de 1 para 3 bar a partir de 25 °C:
 

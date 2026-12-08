@@ -1,0 +1,26 @@
+---
+// Físico-Química, Aula 1: a bomba de bicicleta. O êmbolo desce depressa, o ar se espreme, as partículas
+// se agitam mais e esquentam. Quase adiabático: w > 0, q ≈ 0, ΔU > 0.
+import Cena from '../components/Cena.astro';
+const PART = [[0.2, 0.25], [0.55, 0.15], [0.8, 0.4], [0.35, 0.55], [0.65, 0.7], [0.15, 0.8], [0.5, 0.9], [0.85, 0.85], [0.3, 0.35], [0.7, 0.5]];
+---
+<Cena nome="bombabici" viewBox="0 0 600 240" duracao={5000}
+  rotulo="Uma bomba de encher pneu, vista em corte. O êmbolo desce rápido e espreme o ar dentro do cilindro. As partículas de ar ficam mais juntas e mais agitadas, e a cor do ar passa de azul-claro a laranja. O termômetro vai de 25 a 135 graus. Ao lado aparece: w maior que zero, q quase zero, logo delta U maior que zero."
+  legenda="Compressão rápida, quase sem tempo para o calor sair: o trabalho vira energia interna, e o ar esquenta.">
+  <rect data-el="ar" x="134" y="70" width="92" height="150" fill="#cfe6f7" />
+  {PART.map(([x, y], i) => <circle data-el={`p${i}`} data-bx={x} data-by={y} cx="0" cy="0" r="6" fill="#16324f" />)}
+  <path d="M 130 50 L 130 224 L 230 224 L 230 50" class="ink" style="stroke-width:4" />
+  <g data-el="pistao">
+    <rect x="134" y="58" width="92" height="12" fill="#16324f" />
+    <rect x="175" y="20" width="10" height="38" fill="#16324f" />
+    <rect x="120" y="8" width="120" height="14" rx="7" fill="#e8743b" stroke="#16324f" stroke-width="2" />
+  </g>
+  <path d="M 230 210 C 290 210, 300 150, 350 150" fill="none" stroke="#16324f" stroke-width="6" stroke-linecap="round" />
+  <text data-el="temp" x="300" y="70" text-anchor="middle" font-size="38" font-weight="700" fill="#e0483e">25 °C</text>
+  <text x="300" y="100" text-anchor="middle" class="txt-soft" font-size="19">ar no cilindro</text>
+  <g data-el="contas">
+    <text x="470" y="100" text-anchor="middle" font-size="22" font-weight="700" fill="#2e86de">w &gt; 0</text>
+    <text x="470" y="134" text-anchor="middle" font-size="22" font-weight="700" fill="#e8743b">q ≈ 0</text>
+    <text x="470" y="172" text-anchor="middle" class="txt-ok" font-size="24">ΔU &gt; 0</text>
+  </g>
+</Cena>
