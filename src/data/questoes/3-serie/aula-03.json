@@ -1,0 +1,88 @@
+{
+  "aula": "3-serie/aula-03",
+  "titulo": "Meia-vida",
+  "questoes": [
+    {
+      "id": "praticar-iodo",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Uma amostra tem 100 g de iodo-131, cuja meia-vida é de 8 dias. Quanto iodo-131 resta depois de 40 dias?</p>",
+      "alternativas": ["50 g", "20 g", "6,25 g", "3,125 g"],
+      "correta": 3,
+      "explicacao": "40 ÷ 8 = 5 meias-vidas. 100 ÷ 2⁵ = 100 ÷ 32 = 3,125 g. (20 g seria dividir por 5, como se a queda fosse em linha reta.)"
+    },
+    {
+      "id": "enem-2013-49",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Glicose marcada com nuclídeos de carbono-11 é utilizada na medicina para se obter imagens tridimensionais do cérebro, por meio de tomografia de emissão de pósitrons. A desintegração do carbono-11 gera um pósitron, com tempo de meia-vida de 20,4 min, de acordo com a equação da reação nuclear:</p><p>¹¹₆C → ¹¹₅B + ⁰₁e (pósitron)</p><p>A partir da injeção de glicose marcada com esse nuclídeo, o tempo de aquisição de uma imagem de tomografia é de cinco meias-vidas.</p><p>Considerando que o medicamento contém 1,00 g do carbono-11, a massa, em miligramas, do nuclídeo restante, após a aquisição da imagem, é mais próxima de</p>",
+      "alternativas": ["0,200.", "0,969.", "9,80.", "31,3.", "200."],
+      "correta": 3,
+      "explicacao": "Cinco meias-vidas: 1,00 g ÷ 2⁵ = 1 000 mg ÷ 32 = 31,25 mg ≈ 31,3 mg. O tempo de 20,4 min não entra na conta, porque a questão já diz quantas meias-vidas se passaram.",
+      "fonte": "ENEM 2013 · 1º dia · caderno azul · questão 49 (equação da figura escrita no enunciado)"
+    },
+    {
+      "id": "av-tecnecio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Para uma cintilografia, um paciente recebe uma dose de tecnécio-99m com atividade de 800 unidades. A meia-vida do tecnécio-99m é de 6 horas. Qual será a atividade 24 horas depois?</p>",
+      "alternativas": ["400 unidades", "200 unidades", "100 unidades", "50 unidades"],
+      "correta": 3,
+      "explicacao": "24 ÷ 6 = 4 meias-vidas: 800 ÷ 2⁴ = 800 ÷ 16 = 50 unidades.",
+      "pontos": 1
+    },
+    {
+      "id": "av-estroncio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O estrôncio-90, presente em rejeitos de usinas nucleares, tem meia-vida de 29 anos. Quanto tempo leva para uma amostra cair a 25% da quantidade inicial?</p>",
+      "alternativas": ["14,5 anos", "29 anos", "58 anos", "116 anos"],
+      "correta": 2,
+      "explicacao": "25% é 1/4 = 1/2². São 2 meias-vidas: 2 × 29 = 58 anos.",
+      "pontos": 1
+    },
+    {
+      "id": "av-temperatura",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma amostra de césio-137 é aquecida a 500 °C. O que acontece com a meia-vida dela?</p>",
+      "alternativas": [
+        "Diminui, porque o calor acelera as reações.",
+        "Aumenta, porque o césio se vaporiza.",
+        "Não muda: a meia-vida não depende de temperatura, pressão ou ligações químicas.",
+        "Cai pela metade a cada 10 °C, como nas reações químicas."
+      ],
+      "correta": 2,
+      "explicacao": "O decaimento acontece no núcleo, que não é afetado pela temperatura nem pelas ligações químicas. A regra de que o calor acelera vale para as reações químicas, não para o decaimento radioativo.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Explique por que não dá para prever quando um núcleo vai decair, mas dá para prever quanto de uma amostra sobra depois de uma meia-vida.</p>",
+      "resposta": "Para cada núcleo, o decaimento é aleatório, como um sorteio. Numa amostra com bilhões de núcleos, a estatística faz a fração que decai em cada intervalo ser praticamente fixa: metade a cada meia-vida."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Um colega diz: “Se a meia-vida do radônio-222 é 3,8 dias, em 7,6 dias ele acaba”. O que está errado?</p>",
+      "resposta": "Em 7,6 dias passam 2 meias-vidas, e sobra 1/4 da amostra. A cada meia-vida cai pela metade do que havia; a amostra nunca acaba de uma vez."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a medicina nuclear prefere isótopos com meia-vida de horas ou dias?</p>",
+      "resposta": "Porque eles duram o suficiente para o exame ou o tratamento e logo perdem a atividade, diminuindo a dose que o paciente recebe depois. Com meia-vida de anos, o paciente continuaria irradiado por muito tempo."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Uma amostra tinha 640 contagens por minuto e, 15 dias depois, 80. Qual é a meia-vida do isótopo?</p>",
+      "resposta": "640 → 320 → 160 → 80: são 3 meias-vidas em 15 dias, então a meia-vida é 5 dias."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+---
+// 3ª série, Aula 4: o carbono-14 nasce no alto da atmosfera, entra na planta viva pelo CO₂ e, depois
+// da morte, para de ser reposto: metade some a cada 5 730 anos.
+import Cena from '../components/Cena.astro';
+const pontos = [[-26, -30], [0, -44], [26, -30], [-14, -12], [14, -12], [-30, 0], [30, 0], [0, -24]];
+---
+<Cena nome="carbono14" viewBox="0 0 600 220" duracao={8000}
+  rotulo="No alto, um nêutron dos raios cósmicos bate num átomo de nitrogênio-14 e forma carbono-14. O carbono-14 vira gás carbônico e desce até uma árvore viva, que fica com oito pontinhos verdes de carbono-14. À direita, um tronco cortado: os pontinhos vão sumindo, e um relógio marca que, a cada 5 730 anos, sobra a metade."
+  legenda="Vivo, o organismo repõe o carbono-14 o tempo todo. Morto, para de repor, e o que tinha vai decaindo: metade a cada 5 730 anos.">
+  <circle data-el="neutron" cx="0" cy="0" r="7" fill="#9aa7b4" stroke="#16324f" stroke-width="1.5" />
+  <circle cx="150" cy="44" r="15" data-el="n14" fill="#7aa6d6" stroke="#16324f" stroke-width="2" />
+  <text data-el="t-n14" x="150" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#16324f">N</text>
+  <text data-el="t-reacao" x="250" y="30" class="txt" font-size="19">¹⁴N + n → ¹⁴C + p</text>
+  <circle data-el="c14" cx="150" cy="44" r="9" fill="#2f9e44" stroke="#16324f" stroke-width="1.8" />
+  <rect x="118" y="160" width="20" height="50" fill="#8a5a3b" stroke="#16324f" stroke-width="2" />
+  <circle cx="128" cy="138" r="46" fill="#7cc36a" stroke="#16324f" stroke-width="2" />
+  <g transform="translate(128,150)">
+    {pontos.map(([x, y]) => <circle cx={x} cy={y} r="5" fill="#2f9e44" stroke="#16324f" stroke-width="1" />)}
+  </g>
+  <text x="128" y="78" text-anchor="middle" class="txt-soft" font-size="19">viva</text>
+  <rect x="380" y="150" width="130" height="40" rx="18" fill="#b07a52" stroke="#16324f" stroke-width="2" />
+  <ellipse cx="380" cy="170" rx="12" ry="20" fill="#d9a77c" stroke="#16324f" stroke-width="2" />
+  <g transform="translate(450,180)">
+    {pontos.map(([x, y], k) => <circle data-el={`m${k}`} cx={x * 1.5} cy={y * 0.45 - 10} r="5" fill="#2f9e44" stroke="#16324f" stroke-width="1" />)}
+  </g>
+  <text x="445" y="132" text-anchor="middle" class="txt-soft" font-size="19">morta</text>
+  <text data-el="relogio" x="445" y="104" text-anchor="middle" class="txt" font-size="21" font-weight="700">0 anos</text>
+</Cena>

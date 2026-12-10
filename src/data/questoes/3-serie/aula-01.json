@@ -1,0 +1,99 @@
+{
+  "aula": "3-serie/aula-01",
+  "titulo": "O núcleo que se desfaz",
+  "questoes": [
+    {
+      "id": "praticar-penetra",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Uma amostra radioativa é colocada na frente de um contador Geiger. Com uma folha de papel entre os dois, a contagem não muda. Com uma placa de alumínio de 5 mm, ela cai quase a zero. Que radiação a amostra emite?</p>",
+      "alternativas": ["Só alfa.", "Beta.", "Só gama.", "Nenhuma: o contador estava desligado."],
+      "correta": 1,
+      "explicacao": "Se fosse alfa, o papel já teria derrubado a contagem. Se fosse gama, o alumínio fino não seguraria. Atravessa o papel e para no alumínio: é beta."
+    },
+    {
+      "id": "fuvest-2023-72",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>“De acordo com o órgão responsável pela área de telecomunicações e radiodifusão dos Estados Unidos, considera-se ionizante qualquer radiação eletromagnética que transporte energia maior que 10 eV (elétron-volts). Essa energia é equivalente àquela transportada pelo ultravioleta longínquo, uma das faixas mais energéticas do ultravioleta, que se estende entre 122 nm e 200 nm de comprimento de onda.” (Disponível em https://mundoeducacao.uol.com.br/. Adaptado.)</p><p>“De acordo com a professora Patricia Nicolucci, da USP, há dois tipos de radiação: a ionizante e a não ionizante. Mas elas possuem características diferentes de interação com o corpo humano. ‘[Alguns tipos de radiação] são consideradas não ionizantes porque a energia não é suficiente para liberar elétrons quando interagem com o tecido do corpo humano ou qualquer outro material. Já a radiação ionizante, utilizada em medicina nuclear e em radioterapia, tem uma energia maior, o que lhe confere essa característica de tirar elétrons dos átomos da matéria com a qual interage’.” (Disponível em https://www5.usp.br/noticias/. Adaptado.)</p><p>Com base nos textos e nos seus conhecimentos, assinale a alternativa correta.</p>",
+      "alternativas": [
+        "A luz de lâmpadas brancas, as micro-ondas e o laser vermelho podem ser considerados exemplos de radiação não ionizante.",
+        "Radiação eletromagnética de comprimentos de onda maiores tem um efeito ionizante mais acentuado do que a de comprimentos de onda menores.",
+        "Luz visível não pode ser considerada uma forma de radiação, uma vez que tem efeitos desprezíveis sobre tecidos do corpo humano.",
+        "O efeito fotoelétrico é um exemplo de interação de radiação não ionizante com a matéria.",
+        "A liberação de elétrons de moléculas de tecidos do corpo humano por radiações ionizantes não afeta as propriedades químicas dessas moléculas."
+      ],
+      "correta": 0,
+      "explicacao": "Luz visível, micro-ondas e laser vermelho têm comprimento de onda bem maior que o do ultravioleta longínquo, e por isso energia menor que 10 eV: não ionizam. Quanto menor o comprimento de onda, maior a energia (B está invertida); luz visível é radiação, sim (C); e arrancar elétrons muda as propriedades químicas das moléculas, que é justamente o perigo (E).",
+      "fonte": "Fuvest 2023 · 1ª fase · prova V · questão 72"
+    },
+    {
+      "id": "av-desvio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um feixe com radiações alfa, beta e gama passa entre duas placas eletrizadas, uma positiva e uma negativa. O que acontece com cada uma?</p>",
+      "alternativas": [
+        "Alfa desvia para a placa negativa, beta para a positiva e gama segue reta.",
+        "Alfa desvia para a placa positiva, beta para a negativa e gama segue reta.",
+        "As três desviam para a placa positiva.",
+        "Gama desvia mais que as outras, por ser a mais energética."
+      ],
+      "correta": 0,
+      "explicacao": "Alfa tem carga +2 e é atraída pela placa negativa; beta é um elétron, carga −1, atraído pela positiva. Gama é onda eletromagnética, sem carga: não desvia.",
+      "pontos": 1
+    },
+    {
+      "id": "av-radonio",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O gás radônio, que vem do solo e pode se acumular em porões fechados, emite radiação alfa. Por que ele é perigoso, se a radiação alfa é barrada por uma folha de papel?</p>",
+      "alternativas": [
+        "Porque o radônio transforma a radiação alfa em gama ao entrar no corpo.",
+        "Porque, respirado, ele emite alfa direto sobre o tecido dos pulmões, que não tem a proteção da pele.",
+        "Porque a radiação alfa atravessa paredes de concreto.",
+        "Porque o radônio é um gás tóxico, que reage com o oxigênio do sangue."
+      ],
+      "correta": 1,
+      "explicacao": "Fora do corpo, a alfa para na camada morta da pele. Respirado, o emissor fica dentro do pulmão e despeja toda a energia em poucos milímetros de tecido vivo. O radônio é um gás nobre, quimicamente pouco reativo: o perigo é nuclear, não químico.",
+      "pontos": 1
+    },
+    {
+      "id": "av-ionizante",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual destas radiações é ionizante?</p>",
+      "alternativas": ["Ondas de rádio de uma emissora FM.", "Micro-ondas de um forno de cozinha.", "Raios X de um exame de dente.", "Luz vermelha de um controle remoto."],
+      "correta": 2,
+      "explicacao": "Raios X têm energia para arrancar elétrons, como a gama. Rádio, micro-ondas e luz vermelha ou infravermelha têm energia muito menor: aquecem, mas não ionizam.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que Becquerel concluiu que a radiação vinha do urânio, e não da luz do Sol?</p>",
+      "resposta": "Porque as chapas fotográficas ficaram manchadas mesmo guardadas no escuro, embrulhadas em papel preto. Alguma coisa saía do próprio urânio e atravessava o papel."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Coloque alfa, beta e gama em ordem crescente de poder de penetração e explique o motivo dessa ordem.</p>",
+      "resposta": "Alfa, beta, gama. A alfa é pesada e tem carga +2: esbarra muito nos átomos do caminho e perde energia logo. A beta é leve e tem carga −1: vai mais longe. A gama não tem massa nem carga e atravessa quase tudo."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Aquecer ou dissolver um sal de urânio não muda a radiação que ele emite. O que isso mostra sobre a origem da radioatividade?</p>",
+      "resposta": "Que ela não vem da eletrosfera, onde acontecem as reações químicas e as mudanças de estado, mas do núcleo, que essas transformações não alteram."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que quer dizer que uma radiação é ionizante, e por que isso pode fazer mal a uma célula?</p>",
+      "resposta": "Ela tem energia para arrancar elétrons de átomos e moléculas. A molécula que perde elétrons pode se quebrar; se for o DNA, o dano pode matar a célula ou causar uma mutação."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+---
+// 3ª série, Aula 7: proteção pela distância. A radiação se espalha em todas as direções: no dobro da
+// distância, a mesma janela recebe 1/4 dos raios. E o chumbo segura o que sobra.
+import Cena from '../components/Cena.astro';
+const N = 12;
+const ang = Array.from({ length: N }, (_, k) => -0.66 + (1.32 * k) / (N - 1));
+---
+<Cena nome="distancia" viewBox="0 0 600 220" duracao={4200}
+  rotulo="Uma fonte radioativa à esquerda solta raios que se abrem em leque. Uma janelinha perto da fonte é atravessada por muitos raios; outra do mesmo tamanho, no dobro da distância, por poucos. Acima de cada janela, um contador: perto, 4 vezes; no dobro da distância, 1 vez."
+  legenda="Dobrar a distância divide a dose por quatro. Tempo curto, distância e blindagem: as três defesas contra a radiação.">
+  <circle cx="40" cy="112" r="16" fill="#ffd75a" stroke="#16324f" stroke-width="2.5" />
+  {ang.map((a, k) => (
+    <line x1="40" y1="112" x2={40 + 560 * Math.cos(a)} y2={112 + 560 * Math.sin(a)} stroke="#7b4fc9" stroke-width="1.4" stroke-opacity=".35" />
+  ))}
+  {ang.map((a, k) => <circle data-el={`r${k}`} data-a={a} cx="40" cy="112" r="4.5" fill="#7b4fc9" />)}
+  <rect x="175" y="84" width="10" height="56" fill="#2f9e44" stroke="#16324f" stroke-width="2" />
+  <rect x="315" y="84" width="10" height="56" fill="#2f9e44" stroke="#16324f" stroke-width="2" />
+  <text x="180" y="210" text-anchor="middle" class="txt-soft" font-size="19">1 m</text>
+  <text x="320" y="210" text-anchor="middle" class="txt-soft" font-size="19">2 m</text>
+  <text data-el="c1" x="180" y="34" text-anchor="middle" class="txt" font-size="22" font-weight="700">dose 4×</text>
+  <text data-el="c2" x="320" y="34" text-anchor="middle" class="txt" font-size="22" font-weight="700">dose 1×</text>
+</Cena>

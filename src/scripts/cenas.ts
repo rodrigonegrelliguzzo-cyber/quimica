@@ -1315,6 +1315,105 @@ const CENAS: Record<string, Render> = {
     at(el('merc'), 'y', y.toFixed(1)); at(el('merc'), 'height', (168 - y).toFixed(1));
     op(el('contas'), seg(p, 0.45, 0.5));
   },
+  // 3ª série, Aula 1: alfa para no papel, beta no alumínio, gama atravessa e enfraquece no chumbo.
+  penetracao(p, el) {
+    const f = seg(p, 0.05, 0.42);
+    const xa = 80 + Math.min(f / 0.45, 1) * (186 - 80);
+    xf(el('alfa'), xa, 62);
+    const xb = 80 + Math.min(f / 0.7, 1) * (308 - 80);
+    xf(el('beta'), xb, 112);
+    const xg = 80 + f * (548 - 80);
+    xf(el('gama'), xg - 24, 162);
+    op(el('gama'), xg > 472 ? 0.45 : 1);
+    op(el('t-alfa'), seg(p, 0.22, 0.28)); op(el('t-beta'), seg(p, 0.32, 0.38)); op(el('t-gama'), seg(p, 0.42, 0.48));
+  },
+
+  // 3ª série, Aula 2: alfa sai do núcleo; na direita, um nêutron vira próton e o elétron sai.
+  decaimento(p, el) {
+    const a = easeOut(seg(p, 0.06, 0.3));
+    xf(el('alfa'), 130 + 130 * a, 118 - 70 * a);
+    op(el('alfa'), seg(p, 0.04, 0.08));
+    op(el('eq-a'), seg(p, 0.28, 0.34));
+    op(el('vira'), seg(p, 0.36, 0.42));
+    const b = easeOut(seg(p, 0.4, 0.58));
+    at(el('eletron'), 'cx', (440 + 125 * b).toFixed(1)); at(el('eletron'), 'cy', (118 - 70 * b).toFixed(1));
+    op(el('eletron'), seg(p, 0.38, 0.42));
+    op(el('eq-b'), seg(p, 0.56, 0.62));
+  },
+
+  // 3ª série, Aula 4: nêutron cósmico forma C-14, que entra na árvore; no tronco morto, os C-14 somem.
+  carbono14(p, el) {
+    const n = easeIn(seg(p, 0.02, 0.12));
+    xf(el('neutron'), 40 + 110 * n, -10 + 54 * n);
+    op(el('neutron'), p < 0.12 ? 1 : 0);
+    const vira = seg(p, 0.12, 0.15);
+    op(el('n14'), 1 - vira); op(el('t-n14'), 1 - vira);
+    op(el('t-reacao'), seg(p, 0.13, 0.18));
+    const d = easeInOut(seg(p, 0.16, 0.32));
+    at(el('c14'), 'cx', (150 - 22 * d).toFixed(1)); at(el('c14'), 'cy', (44 + 80 * d).toFixed(1));
+    op(el('c14'), vira * (1 - seg(p, 0.3, 0.33)));
+    // tronco: 8 → 4 → 2 → 1 ao longo de três meias-vidas
+    const t = seg(p, 0.36, 0.86);
+    const meias = Math.floor(t * 3 + 1e-6);
+    const restam = [8, 4, 2, 1][Math.min(meias, 3)];
+    for (let k = 0; k < 8; k++) op(el(`m${k}`), k < restam ? 1 : 0.08);
+    const r = el('relogio');
+    if (r) r.textContent = `${String(5730 * Math.min(meias, 3)).replace(/\B(?=(\d{3})+$)/g, '\u202f')} anos`;
+  },
+
+  // 3ª série, Aula 5: fissão do U-235 e reação em cadeia.
+  fissao(p, el) {
+    const a = easeIn(seg(p, 0.02, 0.14));
+    xf(el('n0'), 20 + 140 * a, 112);
+    op(el('n0'), p < 0.14 ? 1 : 0);
+    const quebra = seg(p, 0.14, 0.16);
+    op(el('u'), 1 - quebra); op(el('t-u'), 1 - quebra);
+    const s = easeOut(seg(p, 0.15, 0.3));
+    xf(el('ba'), 190 + 40 * s, 112 - 66 * s); op(el('ba'), quebra);
+    xf(el('kr'), 190 + 40 * s, 112 + 64 * s); op(el('kr'), quebra);
+    const c = seg(p, 0.14, 0.26);
+    at(el('clarao'), 'transform', `translate(190 112) scale(${(0.4 + 1.2 * c).toFixed(2)})`);
+    op(el('clarao'), Math.sin(Math.PI * c));
+    const alvos = [[420, 48], [440, 112], [420, 176]];
+    const v = easeIn(seg(p, 0.18, 0.36));
+    alvos.forEach(([x, y], k) => {
+      at(el(`n${k + 1}`), 'cx', (190 + (x - 24 - 190) * v).toFixed(1));
+      at(el(`n${k + 1}`), 'cy', (112 + (y - 112) * v).toFixed(1));
+      op(el(`n${k + 1}`), quebra * (p < 0.37 ? 1 : 0));
+      const brilho = seg(p, 0.36, 0.4) * (1 - seg(p, 0.48, 0.56));
+      at(el(`a${k}`), 'fill', brilho > 0.5 ? '#ffd75a' : '#e8743b');
+    });
+    op(el('cadeia'), seg(p, 0.4, 0.46));
+  },
+
+  // 3ª série, Aula 6: D + T → He + n.
+  fusao(p, el) {
+    const a = easeIn(seg(p, 0.04, 0.24));
+    xf(el('d'), 70 + 214 * a, 104); xf(el('t'), 530 - 214 * a, 104);
+    const junta = seg(p, 0.24, 0.26);
+    op(el('d'), 1 - junta); op(el('t'), 1 - junta);
+    op(el('t-d'), 1 - junta); op(el('t-t'), 1 - junta);
+    const c = seg(p, 0.24, 0.38);
+    at(el('clarao'), 'transform', `translate(300 104) scale(${(0.3 + 1.3 * c).toFixed(2)})`);
+    op(el('clarao'), Math.sin(Math.PI * c));
+    xf(el('he'), 280, 104); op(el('he'), junta); op(el('t-he'), seg(p, 0.32, 0.38));
+    const n = easeOut(seg(p, 0.26, 0.42));
+    at(el('nf'), 'cx', (300 + 240 * n).toFixed(1)); op(el('nf'), junta);
+    op(el('t-n'), seg(p, 0.38, 0.44));
+    op(el('eq'), seg(p, 0.4, 0.46));
+  },
+
+  // 3ª série, Aula 7: os raios se abrem em leque; a janela no dobro da distância recebe menos.
+  distancia(p, el) {
+    for (let k = 0; k < 12; k++) {
+      const r = el(`r${k}`);
+      if (!r) continue;
+      const a = Number(r.getAttribute('data-a'));
+      const d = 24 + ((p * 3 + k * 0.37) % 1) * 560;
+      at(r, 'cx', (40 + d * Math.cos(a)).toFixed(1)); at(r, 'cy', (112 + d * Math.sin(a)).toFixed(1));
+    }
+    op(el('c1'), seg(p, 0.1, 0.2)); op(el('c2'), seg(p, 0.25, 0.35));
+  },
 };
 
 // Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.

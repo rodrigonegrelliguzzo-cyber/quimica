@@ -1,0 +1,125 @@
+---
+titulo: Meia-vida
+numero: 3
+serie: 3-serie
+tema: radioatividade
+habilidade: EM13CNT101QUIh/ES
+duracao: 50
+resumo: Cada núcleo decai num momento imprevisível, mas uma amostra inteira segue uma regra certinha. A meia-vida diz quanto tempo leva para sobrar a metade.
+gancho: Um núcleo de urânio pode esperar bilhões de anos para decair; outro, ao lado, decai hoje. Dá para saber qual vai ser o próximo?
+proxima:
+  pergunta: Um osso achado numa caverna ainda tem um quarto do carbono-14 que tinha em vida. Há quanto tempo o animal morreu?
+  tema: Datação por carbono-14
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import MeiaVida from '../../../components/MeiaVida.astro';
+
+<p class="lead">Um núcleo radioativo não tem relógio. Mesmo assim, uma amostra com bilhões deles se comporta como um relógio de precisão.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar por que o decaimento de um núcleo é imprevisível e o de uma amostra, não
+- Definir meia-vida e ler o gráfico do decaimento
+- Calcular quanto de uma amostra sobra depois de um tempo, e quanto tempo leva para sobrar uma fração
+</Caixa>
+
+## O gancho
+
+Pense numa panela de pipoca. Você não consegue dizer qual grão vai estourar primeiro. Mas, com o fogo constante, consegue dizer mais ou menos quanto tempo leva para metade da panela estourar.
+
+Núcleos radioativos são parecidos, com uma diferença: o "fogo" deles não depende de nada de fora. Nem de temperatura, nem de pressão, nem de reação química.
+
+## Um sorteio a cada instante
+
+Cada núcleo instável tem, a cada instante, uma chance de decair. Ele não "envelhece": um núcleo que já esperou mil anos tem a mesma chance de decair no próximo minuto que um recém-formado. É um sorteio, repetido sem parar.
+
+Com poucos núcleos, o resultado oscila muito, como jogar uma moeda dez vezes. Com bilhões, a estatística manda, e a regra fica precisa.
+
+<Caixa tipo="definicao">
+<mark>**Meia-vida**</mark> (t½) é o tempo para que **metade** dos núcleos radioativos de uma amostra decaia. Ela é característica de cada isótopo e não depende da quantidade, da temperatura nem da pressão.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Faça o sorteio">
+Escolha um isótopo e aperte "Passar uma meia-vida" várias vezes. Compare "Restam" com "Esperado". Depois aperte "Recomeçar" e rode de novo: dá o mesmo resultado?
+</Caixa>
+
+<MeiaVida />
+
+<Nota>Com 100 núcleos, o sorteio sai torto de vez em quando: 47, 53, 22. Num grama de iodo-131 há uns 4,6 × 10²¹ núcleos. Com esse tanto de moedas, a metade sai metade mesmo.</Nota>
+
+## O gráfico
+
+A cada meia-vida, a amostra cai pela metade: 100%, 50%, 25%, 12,5%… A curva desce rápido no começo e cada vez mais devagar, sem nunca chegar exatamente a zero.
+
+<div class="tw">
+
+| Meias-vidas passadas | 0 | 1 | 2 | 3 | 4 | 5 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Fração que resta | 1 | 1/2 | 1/4 | 1/8 | 1/16 | 1/32 | 1/1024 |
+| Em porcentagem | 100% | 50% | 25% | 12,5% | 6,25% | 3,1% | ≈ 0,1% |
+
+</div>
+
+Em fórmula, depois de **n** meias-vidas:
+
+<Caixa tipo="definicao" rotulo="Quanto sobra">
+massa que resta = massa inicial ÷ 2ⁿ, com n = tempo decorrido ÷ meia-vida
+</Caixa>
+
+O mesmo vale para o número de núcleos e para a **atividade**, o número de decaimentos por segundo que um contador Geiger mede: metade dos núcleos, metade dos cliques.
+
+<Caixa tipo="cuidado">
+Depois de duas meias-vidas, **não** acabou: sobra 1/4. A meia-vida não é "metade do tempo de vida" da amostra. Também não se soma: em duas meias-vidas sai 1/2 + 1/4 = 3/4 do total, e não 100%.
+</Caixa>
+
+<Quiz aula="3-serie/aula-03" id="praticar-iodo" rotulo="Vamos praticar" />
+
+## Do segundo ao bilhão de anos
+
+<div class="tw">
+
+| Isótopo | Meia-vida | Onde aparece |
+| --- | --- | --- |
+| Flúor-18 | 110 minutos | exame de PET na medicina |
+| Tecnécio-99m | 6 horas | cintilografia, o exame mais comum da medicina nuclear |
+| Radônio-222 | 3,8 dias | gás que sai do solo |
+| Iodo-131 | 8 dias | tratamento da tireoide; vazou em Chernobyl e Fukushima |
+| Césio-137 | 30 anos | acidente de Goiânia |
+| Carbono-14 | 5 730 anos | datação de fósseis |
+| Urânio-238 | 4,5 bilhões de anos | rochas; a Terra tem mais ou menos essa idade |
+
+</div>
+
+Na medicina, procura-se meia-vida curta: o isótopo faz o serviço e some do corpo em poucos dias. No lixo radioativo, a meia-vida longa é o problema: há rejeitos que precisam ficar guardados por milhares de anos.
+
+<Caixa tipo="dia" rotulo="Exemplo resolvido">
+Um paciente recebe 80 mg de iodo-131 (meia-vida de 8 dias). Quanto resta depois de 24 dias?
+
+n = 24 ÷ 8 = 3 meias-vidas. Massa = 80 ÷ 2³ = 80 ÷ 8 = **10 mg**.
+
+E quanto tempo para sobrar 5 mg? 80 → 40 → 20 → 10 → 5: são 4 meias-vidas, ou **32 dias**.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Resumo |
+| --- | --- |
+| Um núcleo | decai num instante imprevisível |
+| Muitos núcleos | metade decai a cada meia-vida |
+| Fração que resta | 1/2ⁿ, com n = t ÷ t½ |
+| O que muda a meia-vida | nada: nem calor, nem pressão, nem quantidade |
+
+</div>
+
+## Voltando ao começo
+
+Não dá para saber qual núcleo de urânio vai decair agora: para cada um, é sorteio. Mas, numa pedra com trilhões de núcleos de urânio-238, sabe-se que metade terá decaído em 4,5 bilhões de anos. A imprevisibilidade de cada um vira precisão no conjunto. É isso que permite usar a radioatividade como relógio, o assunto da próxima aula.
+
+<Verificacao aula="3-serie/aula-03" />
+
+<Quiz aula="3-serie/aula-03" id="enem-2013-49" rotulo="Agora uma do ENEM" />

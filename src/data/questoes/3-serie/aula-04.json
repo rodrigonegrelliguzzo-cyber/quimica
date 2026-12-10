@@ -1,0 +1,102 @@
+{
+  "aula": "3-serie/aula-04",
+  "titulo": "Datação por carbono-14",
+  "questoes": [
+    {
+      "id": "praticar-fossil",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Uma semente achada num sítio arqueológico tem 12,5% do carbono-14 de uma semente atual. Considerando a meia-vida de 5 730 anos, a idade da semente é de cerca de</p>",
+      "alternativas": ["5 730 anos.", "11 460 anos.", "17 190 anos.", "22 920 anos."],
+      "correta": 2,
+      "explicacao": "12,5% = 1/8 = 1/2³: são 3 meias-vidas, 3 × 5 730 = 17 190 anos."
+    },
+    {
+      "id": "enem-2017-104",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>A técnica do carbono-14 permite a datação de fósseis pela medição dos valores de emissão beta desse isótopo presente no fóssil. Para um ser em vida, o máximo são 15 emissões beta/(min g). Após a morte, a quantidade de ¹⁴C se reduz pela metade a cada 5 730 anos.</p><p>(A prova do carbono 14. Disponível em: http://noticias.terra.com.br. Acesso em: 9 nov. 2013. Adaptado.)</p><p>Considere que um fragmento fóssil de massa igual a 30 g foi encontrado em um sítio arqueológico, e a medição de radiação apresentou 6 750 emissões beta por hora. A idade desse fóssil, em anos, é</p>",
+      "alternativas": ["450.", "1 433.", "11 460.", "17 190.", "27 000."],
+      "correta": 2,
+      "explicacao": "Em vida, 30 g dariam 15 × 30 = 450 emissões por minuto. O fóssil dá 6 750 por hora = 112,5 por minuto, que é 1/4 de 450. Um quarto = 2 meias-vidas: 2 × 5 730 = 11 460 anos.",
+      "fonte": "ENEM 2017 · 2º dia · caderno azul · questão 104"
+    },
+    {
+      "id": "enem-2016-70",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Pesquisadores recuperaram DNA de ossos de mamute (<i>Mammuthus primigenius</i>) encontrados na Sibéria, que tiveram sua idade de cerca de 28 mil anos confirmada pela técnica do carbono-14.</p><p>(FAPESP. DNA de mamute é revelado. Disponível em: http://agencia.fapesp.br. Acesso em: 13 ago. 2012. Adaptado.)</p><p>A técnica de datação apresentada no texto só é possível devido à</p>",
+      "alternativas": [
+        "proporção conhecida entre carbono-14 e carbono-12 na atmosfera ao longo dos anos.",
+        "decomposição de todo o carbono-12 presente no organismo após a morte.",
+        "fixação maior do carbono-14 nos tecidos de organismos após a morte.",
+        "emissão de carbono-12 pelos tecidos de organismos após a morte.",
+        "transformação do carbono-12 em carbono-14 ao longo dos anos."
+      ],
+      "correta": 0,
+      "explicacao": "A datação compara o carbono-14 que restou com o que o organismo tinha em vida, igual ao da atmosfera. Sem conhecer essa proporção do ar, não haveria ponto de partida. O carbono-12 é estável: não se decompõe nem vira carbono-14.",
+      "fonte": "ENEM 2016 · 1º dia · caderno azul · questão 70",
+      "pontos": 1
+    },
+    {
+      "id": "fuvest-2023-57",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O carbono 14, um isótopo radioativo com meia-vida de 5700 anos, é gerado de forma constante na atmosfera a partir da interação de nêutrons com o nitrogênio atmosférico. Esse ¹⁴C reage com o O₂ e produz ¹⁴CO₂. Em função de seu decaimento e de suas taxas de deposição e formação, a proporção de ¹⁴CO₂ e de ¹²CO₂ na atmosfera é razoavelmente constante ao longo da história geológica da Terra. Esses gases são absorvidos por produtores primários pela fotossíntese, e os isótopos de C são transferidos aos organismos heterotróficos pela teia alimentar.</p><p>Com a queima de combustíveis fósseis, produzidos há milhões de anos, quantidades significativas de CO₂ têm sido lançadas na atmosfera, aumentando a concentração desse gás.</p><p>Com base no exposto, o CO₂ emitido a partir da queima de combustíveis fósseis</p>",
+      "alternativas": [
+        "mantém constante a proporção ¹²C/¹⁴C na atmosfera em relação à encontrada no período pré-industrial.",
+        "apresenta maior concentração de ¹⁴CO₂ em relação à concentração de CO₂ atmosférico encontrado no período pré-industrial.",
+        "contém quantidades iguais de ¹⁴C e ¹²C, dado que as taxas de formação e deposição de ambos são as mesmas.",
+        "aumenta a proporção ¹²C/¹⁴C na atmosfera em relação à encontrada no período pré-industrial.",
+        "contém apenas ¹⁴CO₂, que é o real causador do aquecimento global por ser um gás de efeito estufa mais eficiente que o ¹²CO₂."
+      ],
+      "correta": 3,
+      "explicacao": "Os combustíveis fósseis vêm de seres que morreram há milhões de anos: são milhares de meias-vidas, e o carbono-14 deles já decaiu todo. O CO₂ da queima é praticamente só ¹²CO₂ e dilui o ¹⁴C do ar, aumentando a proporção ¹²C/¹⁴C.",
+      "fonte": "Fuvest 2023 · 1ª fase · prova V · questão 57",
+      "pontos": 1
+    },
+    {
+      "id": "av-limite",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Qual destes objetos pode ser datado pela técnica do carbono-14?</p>",
+      "alternativas": [
+        "Uma lâmina de machado de pedra polida.",
+        "Um tecido de algodão de um túmulo antigo.",
+        "Uma moeda de bronze.",
+        "O osso de um dinossauro de 70 milhões de anos."
+      ],
+      "correta": 1,
+      "explicacao": "O algodão veio de uma planta, que absorveu carbono-14 enquanto viva. Pedra e bronze nunca foram vivos. O dinossauro é velho demais: em 70 milhões de anos passaram mais de 12 mil meias-vidas e não sobra carbono-14 mensurável.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a quantidade de carbono-14 de um ser vivo fica constante enquanto ele vive e começa a cair quando ele morre?</p>",
+      "resposta": "Em vida, o organismo troca carbono com o ambiente (fotossíntese, alimentação, respiração), e o carbono-14 que decai é reposto. Depois da morte, a troca para; o carbono-14 continua decaindo e não é reposto."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Uma amostra de madeira antiga tem 1/16 do carbono-14 de uma madeira viva. Qual é a idade dela?</p>",
+      "resposta": "1/16 = 1/2⁴: 4 meias-vidas, 4 × 5 730 = 22 920 anos."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Escreva a equação de formação do carbono-14 na atmosfera e a do seu decaimento.</p>",
+      "resposta": "Formação: ¹⁴₇N + ¹₀n → ¹⁴₆C + ¹₁p. Decaimento: ¹⁴₆C → ¹⁴₇N + ⁰₋₁β. O carbono-14 nasce do nitrogênio e volta a ser nitrogênio."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que o carbono-14 não serve para datar uma rocha vulcânica de 2 milhões de anos? Que tipo de relógio radioativo serviria?</p>",
+      "resposta": "A rocha nunca foi viva e não incorporou carbono-14; além disso, 2 milhões de anos são centenas de meias-vidas. Servem relógios de meia-vida longa, como o potássio-40, que vira argônio, ou o urânio, que vira chumbo."
+    }
+  ]
+}

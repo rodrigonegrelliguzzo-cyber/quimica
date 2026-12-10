@@ -1,0 +1,108 @@
+---
+titulo: Datação por carbono-14
+numero: 4
+serie: 3-serie
+tema: radioatividade
+habilidade: EM13CNT103
+duracao: 50
+resumo: O carbono-14 nasce no alto da atmosfera, entra em todo ser vivo e para de ser reposto quando ele morre. Medindo o que sobrou, calcula-se há quanto tempo foi.
+gancho: Um osso achado numa caverna ainda tem um quarto do carbono-14 que tinha em vida. Há quanto tempo o animal morreu?
+proxima:
+  pergunta: Um único grama de urânio pode liberar tanta energia quanto três toneladas de carvão queimando. De onde sai tanta energia?
+  tema: Fissão nuclear e usinas
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Nuclideo from '../../../components/Nuclideo.astro';
+import MeiaVida from '../../../components/MeiaVida.astro';
+import CarbonoQuatorze from '../../../cenas/CarbonoQuatorze.astro';
+
+<p class="lead">Todo ser vivo carrega um relógio radioativo. Ele fica parado enquanto o organismo vive e começa a andar no dia em que ele morre.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar como o carbono-14 se forma e por que sua proporção nos seres vivos é constante
+- Calcular a idade de um material pela fração de carbono-14 que restou
+- Reconhecer os limites da técnica: o que dá e o que não dá para datar
+</Caixa>
+
+## O gancho
+
+Arqueólogos acham ossos, sementes e restos de fogueira em cavernas e sítios antigos. Não há etiqueta com a data. Mesmo assim, os artigos científicos dizem: "cerca de 11 mil anos". Como se chega a esse número?
+
+## Um carbono que se renova
+
+Quase todo carbono é carbono-12, estável. Uma parte minúscula, cerca de 1 átomo em cada trilhão, é **carbono-14**, radioativo. Ele nasce no alto da atmosfera, quando nêutrons dos raios cósmicos atingem o nitrogênio do ar:
+
+<Nuclideo a={14} z={7} s="N" /> + <Nuclideo a={1} z={0} s="n" /> → <Nuclideo a={14} z={6} s="C" /> + <Nuclideo a={1} z={1} s="p" />
+
+O carbono-14 reage com o oxigênio e vira CO₂, igual ao CO₂ comum. As plantas o absorvem na fotossíntese, os animais comem as plantas, e assim ele entra em todo ser vivo.
+
+<CarbonoQuatorze />
+
+Enquanto o organismo vive, ele troca carbono com o ambiente o tempo todo: o carbono-14 que decai é reposto. Por isso a proporção entre carbono-14 e carbono-12 fica igual à do ar.
+
+<Caixa tipo="definicao">
+Na <mark>**datação por carbono-14**</mark>, mede-se quanto carbono-14 resta num material que já foi vivo e compara-se com a proporção de um ser vivo hoje. Como, depois da morte, o carbono-14 não é mais reposto e cai pela metade a cada **5 730 anos**, a fração que sobrou dá o tempo desde a morte.
+</Caixa>
+
+O carbono-14 decai por emissão beta e volta a ser nitrogênio:
+
+<Nuclideo a={14} z={6} s="C" /> → <Nuclideo a={14} z={7} s="N" /> + <Nuclideo a={0} z={-1} s="β" />
+
+<Nota>Os primeiros laboratórios contavam as emissões beta com detectores. Hoje, com um espectrômetro de massa acoplado a um acelerador, contam-se os átomos de carbono-14 um a um, com amostras de miligramas.</Nota>
+
+## Fazendo a conta
+
+<Caixa tipo="dia" rotulo="Exemplo resolvido">
+O carvão de uma fogueira antiga tem 1/8 do carbono-14 de uma madeira atual. Há quanto tempo a árvore foi cortada?
+
+1/8 = 1/2³: passaram **3 meias-vidas**. Tempo = 3 × 5 730 = **17 190 anos**.
+</Caixa>
+
+Às vezes a questão traz a **atividade**, em emissões por minuto. A lógica é a mesma: a atividade cai pela metade a cada meia-vida, junto com o número de núcleos. O cuidado é deixar as duas na mesma unidade e para a mesma massa de carbono.
+
+<Caixa tipo="praticar" rotulo="Veja o relógio andar">
+Escolha o carbono-14 no simulador e passe 3 meias-vidas. Confira o tempo e a fração que restou.
+</Caixa>
+
+<MeiaVida inicial="carbono" titulo="O relógio do carbono-14" />
+
+<Quiz aula="3-serie/aula-04" id="praticar-fossil" rotulo="Vamos praticar" />
+
+## Até onde vai
+
+Depois de umas 9 ou 10 meias-vidas, cerca de 50 mil anos, sobra menos de 1/500 do carbono-14 original, e a medida fica imprecisa. Para coisas mais velhas, usam-se outros relógios: o potássio-40, que vira argônio, e o urânio, que vira chumbo, datam rochas de milhões e bilhões de anos.
+
+<Caixa tipo="cuidado">
+Carbono-14 só data o que **já foi vivo**: ossos, madeira, sementes, tecidos, conchas. Não serve para uma ponta de flecha de pedra nem para uma moeda de bronze. E não data o fóssil de um dinossauro: 66 milhões de anos são mais de 11 mil meias-vidas, e não sobra carbono-14 nenhum para medir.
+</Caixa>
+
+A técnica também precisa saber quanto carbono-14 havia no ar na época. Essa proporção variou um pouco ao longo dos milênios, e por isso os laboratórios corrigem as datas com curvas de calibração, feitas a partir dos anéis de árvores muito antigas.
+
+<Caixa tipo="dia">
+Os **sambaquis**, montes de conchas e restos deixados por povos que viveram no litoral brasileiro, foram datados por carbono-14: muitos têm milhares de anos. A técnica também ajuda a desmascarar falsificações de obras de arte e a conferir a idade de vinhos e de marfim apreendido.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Etapa | O que acontece com o carbono-14 |
+| --- | --- |
+| Atmosfera | nasce do nitrogênio atingido por nêutrons |
+| Ser vivo | entra pela fotossíntese e pela alimentação; proporção igual à do ar |
+| Depois da morte | para de ser reposto; metade decai a cada 5 730 anos |
+| No laboratório | fração que resta → número de meias-vidas → idade |
+
+</div>
+
+## Voltando ao começo
+
+Um quarto do carbono-14 é 1/4 = 1/2²: passaram **2 meias-vidas**, ou 2 × 5 730 = **11 460 anos** desde a morte do animal. O relógio começou a andar no dia em que ele parou de comer e de respirar.
+
+<Verificacao aula="3-serie/aula-04" />
+
+<Quiz aula="3-serie/aula-04" id="enem-2017-104" rotulo="Agora uma do ENEM" />

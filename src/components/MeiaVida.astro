@@ -1,0 +1,110 @@
+---
+// 3ª série, Aulas 3 e 4: simulador de meia-vida. 100 núcleos radioativos; a cada "meia-vida", cada
+// núcleo que ainda não decaiu tem 50% de chance de decair (é um sorteio). O aluno vê quantos restam,
+// o esperado (100, 50, 25…) e o gráfico das contagens. O isótopo só muda a escala de tempo.
+interface Props { titulo?: string; inicial?: 'iodo' | 'cesio' | 'carbono' }
+const { titulo = 'Simulador de meia-vida', inicial = 'iodo' } = Astro.props;
+const ISOS = [
+  { id: 'iodo', nome: 'Iodo-131', t: 8, un: 'dias', uso: 'medicina nuclear (tireoide)' },
+  { id: 'cesio', nome: 'Césio-137', t: 30, un: 'anos', uso: 'o do acidente de Goiânia' },
+  { id: 'carbono', nome: 'Carbono-14', t: 5730, un: 'anos', uso: 'datação de fósseis' },
+];
+---
+<figure class="diagrama-energia mv" data-meiavida data-isos={JSON.stringify(ISOS)} data-inicial={inicial}>
+  <div class="de-cab"><span class="lbl">{titulo}</span><span class="de-dica">100 núcleos radioativos. Cada meia-vida é um sorteio: cada núcleo tem 50% de chance de decair.</span></div>
+  <div class="de-botoes" role="group" aria-label="Isótopo">
+    {ISOS.map((i) => <button type="button" data-iso={i.id} aria-pressed={i.id === inicial ? 'true' : 'false'}>{i.nome}</button>)}
+  </div>
+  <div class="mv-corpo">
+    <div class="mv-grade" aria-hidden="true">{Array.from({ length: 100 }, () => <span class="mv-n" />)}</div>
+    <div class="mv-lado">
+      <p class="mv-iso" data-mv="iso"></p>
+      <dl class="mv-placar" aria-live="polite">
+        <div><dt>Tempo</dt><dd data-mv="tempo"></dd></div>
+        <div><dt>Meias-vidas</dt><dd data-mv="n"></dd></div>
+        <div><dt>Restam</dt><dd data-mv="restam"></dd></div>
+        <div><dt>Esperado</dt><dd data-mv="esperado"></dd></div>
+      </dl>
+      <div class="mv-acoes">
+        <button type="button" data-mv="passo">Passar uma meia-vida</button>
+        <button type="button" data-mv="zera">Recomeçar</button>
+      </div>
+      <svg class="mv-graf" viewBox="0 0 260 120" role="img" aria-label="Gráfico: núcleos que restam a cada meia-vida">
+        <line x1="24" y1="104" x2="254" y2="104" class="thin" style="stroke-width:1.5" />
+        <line x1="24" y1="8" x2="24" y2="104" class="thin" style="stroke-width:1.5" />
+        <text x="18" y="14" text-anchor="end" class="txt-soft" font-size="10">100</text>
+        <text x="18" y="58" text-anchor="end" class="txt-soft" font-size="10">50</text>
+        <text x="18" y="106" text-anchor="end" class="txt-soft" font-size="10">0</text>
+        <path data-mv="curva" d="" fill="none" stroke="#9aa7b4" stroke-width="2" stroke-dasharray="4 4" />
+        <g data-mv="barras"></g>
+      </svg>
+    </div>
+  </div>
+  <figcaption>Laranja: núcleo radioativo. Cinza: já decaiu. Rode de novo e compare: com poucos núcleos o sorteio oscila; com bilhões de átomos, a metade sai certinha.</figcaption>
+</figure>
+<script>
+  type Iso = { id: string; nome: string; t: number; un: string; uso: string };
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-meiavida]')) {
+    const isos: Iso[] = JSON.parse(fig.dataset.isos!);
+    const q = (k: string) => fig.querySelector<HTMLElement>(`[data-mv="${k}"]`)!;
+    const nucs = [...fig.querySelectorAll<HTMLElement>('.mv-n')];
+    const botoes = [...fig.querySelectorAll<HTMLButtonElement>('[data-iso]')];
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const svgNS = 'http://www.w3.org/2000/svg';
+    let iso = isos.find((i) => i.id === fig.dataset.inicial) ?? isos[0];
+    let vivos = nucs.map(() => true);
+    let hist = [100];
+    const fmt = (x: number) => x.toLocaleString('pt-BR');
+    const X = (k: number) => 24 + 14 + k * 26;
+    const Y = (v: number) => 104 - v * 0.96;
+    function desenha() {
+      const n = hist.length - 1;
+      q('iso').textContent = `${iso.nome}: meia-vida de ${fmt(iso.t)} ${iso.un} (${iso.uso})`;
+      q('tempo').textContent = `${fmt(n * iso.t)} ${iso.un}`;
+      q('n').textContent = String(n);
+      q('restam').textContent = String(hist[n]);
+      q('esperado').textContent = fmt(Math.round((100 / 2 ** n) * 10) / 10);
+      const g = q('barras'); g.replaceChildren();
+      hist.forEach((v, k) => {
+        const r = document.createElementNS(svgNS, 'rect');
+        r.setAttribute('x', String(X(k) - 8)); r.setAttribute('width', '16');
+        r.setAttribute('y', String(Y(v))); r.setAttribute('height', String(104 - Y(v)));
+        r.setAttribute('fill', '#e8743b'); r.setAttribute('rx', '2');
+        g.appendChild(r);
+        const t = document.createElementNS(svgNS, 'text');
+        t.setAttribute('x', String(X(k))); t.setAttribute('y', '117'); t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('font-size', '10'); t.setAttribute('class', 'txt-soft'); t.textContent = String(k);
+        g.appendChild(t);
+      });
+      const pts: string[] = [];
+      for (let k = 0; k <= 8; k++) pts.push(`${X(k)},${Y(100 / 2 ** k).toFixed(1)}`);
+      q('curva').setAttribute('d', 'M ' + pts.join(' L '));
+      (q('passo') as HTMLButtonElement).disabled = n >= 8 || hist[n] === 0;
+    }
+    function zera() {
+      vivos = nucs.map(() => true); hist = [100];
+      nucs.forEach((e) => e.classList.remove('foi', 'pisca'));
+      desenha();
+    }
+    function passo() {
+      const caem: number[] = [];
+      vivos.forEach((v, k) => { if (v && Math.random() < 0.5) caem.push(k); });
+      caem.forEach((k) => { vivos[k] = false; });
+      hist.push(vivos.filter(Boolean).length);
+      caem.forEach((k, j) => {
+        const e = nucs[k];
+        if (calmo) { e.classList.add('foi'); return; }
+        setTimeout(() => { e.classList.add('pisca'); setTimeout(() => { e.classList.remove('pisca'); e.classList.add('foi'); }, 260); }, (j / Math.max(1, caem.length)) * 700);
+      });
+      desenha();
+    }
+    botoes.forEach((b) => b.addEventListener('click', () => {
+      iso = isos.find((i) => i.id === b.dataset.iso)!;
+      botoes.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      zera();
+    }));
+    q('passo').addEventListener('click', passo);
+    q('zera').addEventListener('click', zera);
+    zera();
+  }
+</script>

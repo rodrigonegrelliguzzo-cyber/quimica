@@ -919,3 +919,18 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; 
 .pa-barra button { min-width: 2.2rem; padding: .2rem .55rem; }
 .pa-barra span { min-width: 4.2rem; text-align: center; font-variant-numeric: tabular-nums; }
 .pa-preto { position: fixed; inset: 0; z-index: 50; background: #000; cursor: pointer; }
+
+/* ---------- simulador de meia-vida (MeiaVida, 3ª série) ---------- */
+.mv-corpo { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; margin: .6rem .85rem 0; }
+.mv-grade { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; width: min(100%, 250px); flex: none; }
+.mv-n { aspect-ratio: 1; border-radius: 50%; background: #e8743b; border: 1.5px solid var(--ink); transition: background .25s, transform .25s; }
+.mv-n.pisca { background: #ffd75a; transform: scale(1.35); }
+.mv-n.foi { background: #c9d2dc; border-color: #9aa7b4; transform: scale(.8); }
+.mv-lado { flex: 1 1 220px; min-width: 0; }
+.mv-iso { margin: 0 0 .4rem; font-size: .95rem; color: var(--ink-soft); }
+.mv-placar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem 1rem; margin: 0 0 .6rem; }
+.mv-placar dt { font-family: var(--display); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.mv-placar dd { margin: 0; font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mv-acoes { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem; }
+.mv-acoes button:disabled { opacity: .4; cursor: default; }
+.mv-graf { width: 100%; max-width: 320px; display: block; }

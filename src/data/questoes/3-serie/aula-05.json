@@ -1,0 +1,99 @@
+{
+  "aula": "3-serie/aula-05",
+  "titulo": "Fissão nuclear e usinas",
+  "questoes": [
+    {
+      "id": "praticar-completa",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Complete a fissão: ¹₀n + ²³⁵₉₂U → ¹⁴⁰₅₄Xe + ᴬ₃₈Sr + 2 ¹₀n. Qual é o número de massa A do estrôncio?</p>",
+      "alternativas": ["94", "95", "96", "93"],
+      "correta": 0,
+      "explicacao": "Massa antes: 1 + 235 = 236. Depois: 140 + A + 2 × 1 = 236, então A = 94. (Carga: 92 = 54 + 38, confere.)"
+    },
+    {
+      "id": "enem-2015-73",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>A bomba<br>reduz neutros e neutrinos, e abana-se com o leque da reação em cadeia</p><p>(ANDRADE, C. D. Poesia completa e prosa. Rio de Janeiro: Aguilar, 1973. Fragmento.)</p><p>Nesse fragmento de poema, o autor refere-se à bomba atômica de urânio. Essa reação é dita “em cadeia” porque na</p>",
+      "alternativas": [
+        "fissão do ²³⁵U ocorre liberação de grande quantidade de calor, que dá continuidade à reação.",
+        "fissão do ²³⁵U ocorre liberação de energia, que vai desintegrando o isótopo ²³⁸U, enriquecendo-o em mais ²³⁵U.",
+        "fissão do ²³⁵U ocorre uma liberação de nêutrons, que bombardearão outros núcleos.",
+        "fusão do ²³⁵U com ²³⁸U ocorre formação de neutrino, que bombardeará outros núcleos radioativos.",
+        "fusão do ²³⁵U com ²³⁸U ocorre formação de outros elementos radioativos mais pesados, que desencadeiam novos processos de fusão."
+      ],
+      "correta": 2,
+      "explicacao": "Cada fissão do urânio-235 libera 2 ou 3 nêutrons, e cada um pode partir outro núcleo: é isso que faz a cadeia. O calor não provoca novas fissões (A), e a bomba de urânio é de fissão, não de fusão (D e E).",
+      "fonte": "ENEM 2015 · 1º dia · caderno azul · questão 73"
+    },
+    {
+      "id": "av-barras",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Num reator nuclear, os operadores baixam as barras de controle para dentro do núcleo do reator. O efeito é</p>",
+      "alternativas": [
+        "aumentar a potência, porque as barras liberam mais nêutrons.",
+        "diminuir a potência, porque as barras absorvem nêutrons e menos fissões acontecem.",
+        "esfriar a água por contato, sem mudar o número de fissões.",
+        "trocar o urânio-235 por urânio-238 mais rapidamente."
+      ],
+      "correta": 1,
+      "explicacao": "As barras de controle são de materiais que absorvem nêutrons, como boro e cádmio. Com menos nêutrons livres, há menos fissões e a reação em cadeia desacelera.",
+      "pontos": 1
+    },
+    {
+      "id": "av-massa",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Numa fissão, os produtos têm um pouco menos massa que os reagentes. Qual é a energia correspondente a 1,0 × 10⁻³ kg de massa transformada? Use E = mc², com c = 3,0 × 10⁸ m/s.</p>",
+      "alternativas": ["3,0 × 10⁵ J", "9,0 × 10⁸ J", "9,0 × 10¹³ J", "9,0 × 10¹⁶ J"],
+      "correta": 2,
+      "explicacao": "E = 1,0 × 10⁻³ × (3,0 × 10⁸)² = 1,0 × 10⁻³ × 9,0 × 10¹⁶ = 9,0 × 10¹³ J.",
+      "pontos": 1
+    },
+    {
+      "id": "av-enriquecimento",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O urânio natural tem cerca de 0,7% de urânio-235. Para ser usado nas usinas de Angra, ele é enriquecido até cerca de 3% a 5%. Por que é preciso enriquecer?</p>",
+      "alternativas": [
+        "Porque o urânio-238 é o que sofre fissão com nêutrons lentos, e ele precisa ser retirado.",
+        "Porque, com tão pouco urânio-235, a maioria dos nêutrons não encontra núcleos físseis e a reação em cadeia não se mantém nesse tipo de reator.",
+        "Porque o urânio-235 é mais pesado e afunda no reator.",
+        "Porque o enriquecimento transforma urânio-238 em urânio-235 por fissão."
+      ],
+      "correta": 1,
+      "explicacao": "Quem sofre fissão com nêutrons lentos é o urânio-235. Com só 0,7% dele, os nêutrons se perdem antes de achar outro núcleo físsil. O enriquecimento separa os isótopos (por centrifugação, pela diferença de massa) e aumenta a fração de urânio-235; não transforma um isótopo no outro.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que é massa crítica, e por que um pedaço pequeno de urânio-235 não sustenta uma reação em cadeia?</p>",
+      "resposta": "É a quantidade mínima de material físsil para a reação em cadeia se manter. Num pedaço pequeno, a superfície é grande em relação ao volume, e a maioria dos nêutrons escapa antes de provocar nova fissão."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que se diz que uma usina nuclear é, no fundo, uma termelétrica?</p>",
+      "resposta": "Porque a energia da fissão é usada como calor para ferver água; o vapor gira a turbina e o gerador, como numa usina a carvão ou a gás. Muda só a fonte de calor."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Na fissão, a soma dos números de massa se conserva, mas a massa medida dos produtos é um pouco menor. Como isso é possível?</p>",
+      "resposta": "O número de massa conta prótons e nêutrons, que se conservam. A massa real de um núcleo depende também da energia de ligação entre eles: os produtos estão mais fortemente ligados e pesam um pouco menos. A diferença de massa saiu como energia, E = mc²."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Cite uma vantagem e uma desvantagem da energia nuclear em comparação com uma termelétrica a carvão.</p>",
+      "resposta": "Vantagem: não emite CO₂ na operação e gera muita energia com pouco combustível. Desvantagem: produz rejeito radioativo de meia-vida longa e tem risco de acidente grave (também vale citar o custo e o tempo de construção)."
+    }
+  ]
+}

@@ -187,7 +187,18 @@ export const series: Serie[] = [
     numeral: '3ª',
     lema: 'Radioatividade e química orgânica',
     temas: [
-      { id: 'radioatividade', trimestre: 1, titulo: 'Radioatividade', paginas: [41, 42] },
+      {
+        id: 'radioatividade', trimestre: 1, titulo: 'Radioatividade', paginas: [41, 42],
+        aulas: [
+          { numero: 1, titulo: 'O núcleo que se desfaz', resumo: 'Becquerel e os Curie; radiação alfa, beta e gama: natureza, carga, penetração e blindagem' },
+          { numero: 2, titulo: 'Leis da radioatividade', resumo: 'Emissão alfa e beta (leis de Soddy e Fajans), equações nucleares e séries de decaimento' },
+          { numero: 3, titulo: 'Meia-vida', resumo: 'O decaimento como sorteio: meia-vida, gráfico e contas de quanto sobra' },
+          { numero: 4, titulo: 'Datação por carbono-14', resumo: 'Como o C-14 se forma, por que para de ser reposto e como se calcula a idade de um fóssil' },
+          { numero: 5, titulo: 'Fissão nuclear e usinas', resumo: 'O nêutron que quebra o urânio, a reação em cadeia, E = mc² e a usina de Angra' },
+          { numero: 6, titulo: 'Fusão nuclear e bombas', resumo: 'A fusão que acende o Sol, a promessa dos reatores de fusão e as bombas atômicas' },
+          { numero: 7, titulo: 'Radiação: usos e riscos', resumo: 'Medicina, alimentos, agricultura e indústria; proteção (tempo, distância, blindagem) e os acidentes de Goiânia, Chernobyl e Fukushima' },
+        ],
+      },
       { id: 'compostos-organicos', trimestre: 2, titulo: 'Estrutura dos compostos orgânicos', paginas: [43] },
       { id: 'hidrocarbonetos', trimestre: 2, titulo: 'Hidrocarbonetos', paginas: [44, 45] },
       { id: 'funcoes-organicas', trimestre: 3, titulo: 'Funções orgânicas', paginas: [46] },

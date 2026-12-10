@@ -1,0 +1,128 @@
+---
+titulo: Fissão nuclear e usinas
+numero: 5
+serie: 3-serie
+tema: radioatividade
+habilidade: EM13CNT101QUIh/ES
+duracao: 50
+resumo: Um nêutron parte o urânio-235 em dois núcleos menores, solta mais nêutrons e uma energia enorme. Controlada, essa reação em cadeia gera eletricidade em Angra dos Reis.
+gancho: Um único grama de urânio pode liberar tanta energia quanto três toneladas de carvão queimando. De onde sai tanta energia?
+proxima:
+  pergunta: O Sol queima há 4,6 bilhões de anos e não tem urânio nenhum para isso. Qual é o combustível dele?
+  tema: Fusão nuclear e bombas
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Nuclideo from '../../../components/Nuclideo.astro';
+import Fissao from '../../../cenas/Fissao.astro';
+
+<p class="lead">Partir um núcleo pesado ao meio libera milhões de vezes mais energia por átomo que qualquer combustão. Bem controlado, isso acende cidades.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar a fissão nuclear e a reação em cadeia
+- Relacionar a energia liberada com a perda de massa (E = mc²)
+- Descrever como funciona uma usina nuclear e pesar vantagens e riscos
+</Caixa>
+
+## O gancho
+
+Numa termelétrica a carvão, a energia vem de ligações químicas: carbono e oxigênio formando CO₂. Numa usina nuclear, a energia vem de dentro do núcleo do urânio, onde as forças são muito mais intensas que as das ligações químicas. A diferença de escala é de milhões de vezes, por átomo.
+
+## Partir o núcleo
+
+Em 1938, os químicos alemães Otto Hahn e Fritz Strassmann bombardearam urânio com nêutrons e acharam bário no resultado, um elemento com quase metade do tamanho. Lise Meitner e Otto Frisch explicaram: o núcleo tinha se partido.
+
+<Caixa tipo="definicao">
+<mark class="laranja">**Fissão nuclear**</mark> é a quebra de um núcleo pesado em dois núcleos menores, provocada pela absorção de um nêutron. Ela libera grande quantidade de energia e 2 ou 3 nêutrons novos.
+</Caixa>
+
+Uma das fissões possíveis do urânio-235:
+
+<Nuclideo a={1} z={0} s="n" /> + <Nuclideo a={235} z={92} s="U" /> → <Nuclideo a={141} z={56} s="Ba" /> + <Nuclideo a={92} z={36} s="Kr" /> + 3 <Nuclideo a={1} z={0} s="n" /> + energia
+
+Confira: 1 + 235 = 141 + 92 + 3 e 0 + 92 = 56 + 36.
+
+<Fissao />
+
+## A reação em cadeia
+
+Cada fissão solta 2 ou 3 nêutrons, e cada um deles pode partir outro núcleo de urânio-235. Uma fissão vira 3, que viram 9, depois 27…
+
+<Caixa tipo="definicao">
+Na <mark>**reação em cadeia**</mark>, os nêutrons liberados por uma fissão provocam novas fissões. Para ela se manter, é preciso uma quantidade mínima de material físsil, a **massa crítica**: com menos, nêutrons demais escapam pela superfície.
+</Caixa>
+
+Se cada fissão provoca, em média, exatamente uma nova, a reação fica estável: é o que um reator faz. Se provoca mais de uma, ela dispara em frações de segundo: é a bomba, assunto da próxima aula.
+
+<Nota>Pense numa fila de dominós em que cada peça, ao cair, derruba três. A usina tira peças do caminho para que cada uma derrube só uma.</Nota>
+
+<Quiz aula="3-serie/aula-05" id="praticar-completa" rotulo="Vamos praticar" />
+
+## Massa que vira energia
+
+Se você pesasse com precisão os produtos da fissão, eles teriam um pouquinho **menos massa** que o urânio e o nêutron iniciais: cerca de 0,1% a menos. Essa massa sumida virou energia, pela equação de Einstein:
+
+<Caixa tipo="definicao" rotulo="E = mc²">
+A energia liberada (E) é igual à massa que desaparece (m) vezes a velocidade da luz ao quadrado (c² = 9 × 10¹⁶ m²/s²). Como c² é enorme, um tiquinho de massa vira muita energia.
+</Caixa>
+
+Um grama de massa transformada inteira daria 9 × 10¹³ J, mais ou menos a energia de 21 mil toneladas de TNT. Na fissão, só 0,1% da massa vira energia, e ainda assim é o bastante para que 1 g de urânio-235 equivalha a umas três toneladas de carvão.
+
+<Caixa tipo="cuidado">
+Na reação **química**, a massa se conserva (Lavoisier) dentro do que qualquer balança consegue medir. Na reação **nuclear**, a diferença de massa é pequena, mas mensurável, e é ela que vira energia. O que se conserva sempre são o número de massa e a carga.
+</Caixa>
+
+## A usina
+
+Uma usina nuclear é uma termelétrica: o calor ferve água, o vapor gira uma turbina, a turbina gira o gerador. A diferença é a fonte do calor.
+
+<div class="tw">
+
+| Parte | Função |
+| --- | --- |
+| **Combustível** | pastilhas de urânio enriquecido, com 3% a 5% de urânio-235 (o natural tem 0,7%) |
+| **Moderador** | água, que freia os nêutrons: nêutron lento parte o urânio-235 com mais facilidade |
+| **Barras de controle** | materiais que absorvem nêutrons (como boro e cádmio): descem para frear a reação, sobem para acelerar |
+| **Circuito de vapor** | o calor do reator ferve água; o vapor move a turbina e é condensado de novo |
+| **Contenção** | prédio de aço e concreto que segura material radioativo em caso de acidente |
+
+</div>
+
+<Caixa tipo="dia">
+O Brasil tem duas usinas nucleares em funcionamento, **Angra 1** e **Angra 2**, em Angra dos Reis (RJ), a poucas horas do Espírito Santo. Juntas, geram cerca de 2% a 3% da eletricidade do país. **Angra 3** começou a ser construída nos anos 1980 e ainda não foi concluída. O urânio vem de Caetité, na Bahia, e é enriquecido em Resende (RJ), em centrífugas desenvolvidas no Brasil.
+</Caixa>
+
+<div class="tw">
+
+| A favor | Contra |
+| --- | --- |
+| não emite CO₂ na operação | rejeito radioativo que dura milhares de anos |
+| produz muita energia em pouco espaço | risco de acidente grave, ainda que raro |
+| não depende de chuva nem de vento | construção cara e demorada |
+
+</div>
+
+## O mapa
+
+<div class="tw">
+
+| Conceito | Ideia central |
+| --- | --- |
+| Fissão | núcleo pesado + nêutron → dois núcleos menores + 2 ou 3 nêutrons + energia |
+| Reação em cadeia | os nêutrons liberados provocam novas fissões |
+| Massa crítica | quantidade mínima para a cadeia se manter |
+| Energia | vem da massa que desaparece: E = mc² |
+| Usina | o calor da fissão ferve água; barras de controle regulam a cadeia |
+
+</div>
+
+## Voltando ao começo
+
+A energia do carvão vem do rearranjo de elétrons nas ligações químicas. A do urânio vem do rearranjo de prótons e nêutrons no núcleo, onde as forças são muito mais fortes: na fissão, uma parte da massa desaparece e vira energia, E = mc². Por isso um grama de urânio-235 vale toneladas de carvão.
+
+<Verificacao aula="3-serie/aula-05" />
+
+<Quiz aula="3-serie/aula-05" id="enem-2015-73" rotulo="Agora uma do ENEM" />

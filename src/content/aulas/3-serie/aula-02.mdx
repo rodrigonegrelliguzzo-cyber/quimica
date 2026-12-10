@@ -1,0 +1,149 @@
+---
+titulo: Leis da radioatividade
+numero: 2
+serie: 3-serie
+tema: radioatividade
+habilidade: EM13CNT101QUIh/ES
+duracao: 50
+resumo: Ao emitir alfa ou beta, o núcleo vira outro elemento. As leis de Soddy e Fajans dizem como mudam o número atômico e o número de massa, e a série do urânio termina no chumbo.
+gancho: Os alquimistas passaram séculos tentando transformar um elemento em outro. O urânio faz isso sozinho. Em que ele vira?
+proxima:
+  pergunta: Um núcleo de urânio pode esperar bilhões de anos para decair; outro, ao lado, decai hoje. Dá para saber qual vai ser o próximo?
+  tema: Meia-vida
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Nuclideo from '../../../components/Nuclideo.astro';
+import Decaimento from '../../../cenas/Decaimento.astro';
+
+<p class="lead">Na química comum, os átomos trocam de parceiro, mas cada um continua sendo o mesmo elemento. Na radioatividade, o núcleo muda, e o elemento vira outro.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Aplicar as leis da emissão alfa e da emissão beta
+- Escrever e completar equações nucleares, conservando número de massa e carga
+- Contar quantas partículas alfa e beta aparecem numa série de decaimento
+</Caixa>
+
+## O gancho
+
+Ouro a partir de chumbo: esse foi o sonho dos alquimistas por mais de mil anos. Nenhuma receita funcionou, e a química moderna explicou por quê: reação química mexe nos elétrons, e o elemento é definido pelo núcleo.
+
+Só que o urânio, guardado num canto, vai virando outro elemento sem ninguém mexer. Em qual?
+
+## Como escrever
+
+Para acompanhar o núcleo, usa-se o número de massa (A) em cima e o número atômico (Z) embaixo, como na 1ª série: <Nuclideo a={238} z={92} s="U" /> tem 92 prótons e 238 − 92 = 146 nêutrons.
+
+As radiações ganham a mesma notação:
+
+<div class="tw">
+
+| Radiação | Símbolo | A | Z |
+| --- | --- | --- | --- |
+| <mark class="laranja">alfa</mark> | <Nuclideo a={4} z={2} s="α" /> | 4 | +2 |
+| <mark class="azul">beta</mark> | <Nuclideo a={0} z={-1} s="β" /> | 0 | −1 |
+| gama | γ | 0 | 0 |
+
+</div>
+
+<Caixa tipo="definicao">
+Numa <mark>**equação nuclear**</mark>, a soma dos números de massa e a soma dos números atômicos são iguais dos dois lados. É a conservação de prótons e nêutrons, e da carga.
+</Caixa>
+
+## Emissão alfa
+
+O núcleo solta um bloco de 2 prótons e 2 nêutrons. Perde 4 de massa e 2 de número atômico.
+
+<Caixa tipo="definicao" rotulo="Primeira lei (Soddy)">
+Ao emitir uma partícula <mark class="laranja">**alfa**</mark>, o núcleo fica com o número de massa **4 unidades menor** e o número atômico **2 unidades menor**.
+</Caixa>
+
+Exemplo: o rádio vira radônio, o gás da Aula 1.
+
+<Nuclideo a={226} z={88} s="Ra" /> → <Nuclideo a={222} z={86} s="Rn" /> + <Nuclideo a={4} z={2} s="α" />
+
+Confira: 226 = 222 + 4 e 88 = 86 + 2.
+
+## Emissão beta
+
+Aqui está a parte estranha: o núcleo não tem elétrons. De onde sai o elétron da emissão beta?
+
+Dentro do núcleo, um **nêutron se transforma num próton**, e o elétron criado nessa transformação é lançado para fora. (Sai também uma partícula quase sem massa, o antineutrino, que não muda as contas.)
+
+<Caixa tipo="definicao" rotulo="Segunda lei (Soddy, Fajans e Russell)">
+Ao emitir uma partícula <mark class="azul">**beta**</mark>, o núcleo fica com o **mesmo número de massa** e o número atômico **1 unidade maior**: um nêutron virou próton.
+</Caixa>
+
+Exemplo: o césio-137 do acidente de Goiânia vira bário.
+
+<Nuclideo a={137} z={55} s="Cs" /> → <Nuclideo a={137} z={56} s="Ba" /> + <Nuclideo a={0} z={-1} s="β" />
+
+<Decaimento />
+
+A emissão gama não muda nem A nem Z. Ela costuma vir junto com alfa ou beta: o núcleo recém-formado ainda tem energia sobrando e a solta como radiação.
+
+<Nota>Um bom jeito de lembrar: alfa "emagrece" o núcleo, beta só troca a etiqueta de um nêutron. Na tabela periódica, alfa anda duas casas para trás e beta, uma para a frente.</Nota>
+
+<Caixa tipo="cuidado">
+O elétron da emissão beta **não vem da eletrosfera**. Ele é criado no núcleo, quando um nêutron vira próton. Por isso o número atômico aumenta.
+</Caixa>
+
+<Quiz aula="3-serie/aula-02" id="praticar-completa" rotulo="Vamos praticar" />
+
+## Séries radioativas
+
+Muitas vezes o núcleo novo também é instável e decai de novo, numa fila de transformações até chegar a um núcleo estável. O urânio-238 passa por 14 etapas e termina no chumbo-206.
+
+Para saber quantas partículas saíram, não é preciso seguir a fila inteira: basta comparar o começo e o fim.
+
+<ol>
+<li>
+
+**Massa:** só a alfa muda o A. De 238 para 206 são 32 unidades: 32 ÷ 4 = **8 alfas**.
+
+</li>
+<li>
+
+**Número atômico:** 8 alfas tiram 16, então o Z iria de 92 para 76. Mas o chumbo tem Z = 82: faltam 6, que vieram de **6 betas**.
+
+</li>
+</ol>
+
+<Nuclideo a={238} z={92} s="U" /> → <Nuclideo a={206} z={82} s="Pb" /> + 8 α + 6 β
+
+Confira: 238 = 206 + 8 × 4 e 92 = 82 + 8 × 2 + 6 × (−1).
+
+<Caixa tipo="dia">
+É por isso que toda rocha com urânio tem um pouco de chumbo-206 e hélio dentro dela: as alfas, ao parar, pegam dois elétrons e viram átomos de hélio. Boa parte do hélio que enche balões de festa saiu de decaimentos assim, preso no subsolo junto com o gás natural.
+</Caixa>
+
+## Transmutação artificial
+
+Em 1919, Rutherford bombardeou nitrogênio com partículas alfa e obteve oxigênio: a primeira transformação de um elemento em outro feita de propósito.
+
+<Nuclideo a={14} z={7} s="N" /> + <Nuclideo a={4} z={2} s="α" /> → <Nuclideo a={17} z={8} s="O" /> + <Nuclideo a={1} z={1} s="p" />
+
+O sonho dos alquimistas se realizou, mas não com receitas: com aceleradores de partículas e reatores. É assim que se produzem hoje os isótopos usados na medicina.
+
+## O mapa
+
+<div class="tw">
+
+| Emissão | Número de massa (A) | Número atômico (Z) | Na tabela |
+| --- | --- | --- | --- |
+| alfa | − 4 | − 2 | duas casas para trás |
+| beta | não muda | + 1 | uma casa para a frente |
+| gama | não muda | não muda | mesmo lugar |
+
+</div>
+
+## Voltando ao começo
+
+O urânio-238 vira tório, que vira protactínio, que vira urânio-234, e assim por diante, numa série de 8 alfas e 6 betas que só para no **chumbo-206**, estável. Os alquimistas queriam o caminho contrário, chumbo virando ouro, e ainda por cima rápido. A natureza faz a transmutação, mas devagar: metade do urânio-238 da Terra levou 4,5 bilhões de anos para decair. Esse tempo é o assunto da próxima aula.
+
+<Verificacao aula="3-serie/aula-02" />
+
+<Quiz aula="3-serie/aula-02" id="enem-2020ppl-120" rotulo="Agora uma do ENEM" />

@@ -1,0 +1,24 @@
+---
+// 3ª série, Aula 5: fissão do urânio-235. O nêutron entra, o núcleo se parte em dois menores e solta
+// 3 nêutrons, que vão quebrar outros núcleos: a reação em cadeia.
+import Cena from '../components/Cena.astro';
+const alvos = [[420, 48], [440, 112], [420, 176]];
+---
+<Cena nome="fissao" viewBox="0 0 600 220" duracao={5200}
+  rotulo="Um nêutron cinza vem da esquerda e atinge um núcleo grande de urânio-235. O núcleo se parte em dois núcleos menores, bário e criptônio, solta um clarão de energia e três nêutrons novos. Os três nêutrons voam até outros três núcleos de urânio, que também brilham ao se partir: é a reação em cadeia."
+  legenda="Cada fissão solta 2 ou 3 nêutrons, que podem partir outros núcleos: a reação em cadeia.">
+  <circle data-el="n0" cx="0" cy="0" r="7" fill="#9aa7b4" stroke="#16324f" stroke-width="1.5" />
+  <circle data-el="u" cx="190" cy="112" r="30" fill="#e8743b" stroke="#16324f" stroke-width="2.5" />
+  <text data-el="t-u" x="190" y="119" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">²³⁵U</text>
+  <g data-el="ba"><circle r="21" fill="#e8743b" stroke="#16324f" stroke-width="2" /><text y="6" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Ba</text></g>
+  <g data-el="kr"><circle r="17" fill="#e8743b" stroke="#16324f" stroke-width="2" /><text y="6" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Kr</text></g>
+  <path data-el="clarao" d="M 0 -34 L 8 -10 L 32 -12 L 12 4 L 22 28 L 0 14 L -22 28 L -12 4 L -32 -12 L -8 -10 Z" fill="#ffd75a" stroke="#e8743b" stroke-width="2" />
+  {alvos.map(([x, y], k) => (
+    <g>
+      <circle data-el={`a${k}`} cx={x} cy={y} r="24" fill="#e8743b" stroke="#16324f" stroke-width="2" />
+      <text x={x} y={y + 6} text-anchor="middle" font-size="15" font-weight="700" fill="#fff">²³⁵U</text>
+      <circle data-el={`n${k + 1}`} cx="190" cy="112" r="7" fill="#9aa7b4" stroke="#16324f" stroke-width="1.5" />
+    </g>
+  ))}
+  <text data-el="cadeia" x="520" y="214" text-anchor="middle" class="txt" font-size="20" font-weight="700">reação em cadeia</text>
+</Cena>

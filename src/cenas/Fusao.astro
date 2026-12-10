@@ -1,0 +1,31 @@
+---
+// 3ª série, Aula 6: fusão de deutério e trítio. Os dois núcleos se aproximam, se fundem num clarão e
+// sobram um núcleo de hélio-4 e um nêutron muito rápido.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="fusao" viewBox="0 0 600 220" duracao={5000}
+  rotulo="Um deutério, com um próton e um nêutron, vem da esquerda; um trítio, com um próton e dois nêutrons, vem da direita. Eles se encontram no meio num clarão amarelo. Fica um núcleo de hélio-4, com dois prótons e dois nêutrons, e um nêutron sai disparado para a direita."
+  legenda="Dois núcleos leves viram um mais pesado, e um pouquinho de massa vira muita energia.">
+  <g data-el="d">
+    <circle cx="-9" cy="0" r="11" fill="#e05d5d" stroke="#16324f" stroke-width="1.6" />
+    <circle cx="9" cy="0" r="11" fill="#9aa7b4" stroke="#16324f" stroke-width="1.6" />
+  </g>
+  <g data-el="t">
+    <circle cx="-10" cy="-8" r="11" fill="#9aa7b4" stroke="#16324f" stroke-width="1.6" />
+    <circle cx="10" cy="-8" r="11" fill="#e05d5d" stroke="#16324f" stroke-width="1.6" />
+    <circle cx="0" cy="10" r="11" fill="#9aa7b4" stroke="#16324f" stroke-width="1.6" />
+  </g>
+  <path data-el="clarao" d="M 0 -46 L 11 -14 L 44 -16 L 17 5 L 30 38 L 0 19 L -30 38 L -17 5 L -44 -16 L -11 -14 Z" fill="#ffd75a" stroke="#e8743b" stroke-width="2" />
+  <g data-el="he">
+    <circle cx="-9" cy="-9" r="11" fill="#e05d5d" stroke="#16324f" stroke-width="1.6" />
+    <circle cx="9" cy="-9" r="11" fill="#9aa7b4" stroke="#16324f" stroke-width="1.6" />
+    <circle cx="-9" cy="9" r="11" fill="#9aa7b4" stroke="#16324f" stroke-width="1.6" />
+    <circle cx="9" cy="9" r="11" fill="#e05d5d" stroke="#16324f" stroke-width="1.6" />
+  </g>
+  <circle data-el="nf" cx="300" cy="104" r="11" fill="#9aa7b4" stroke="#16324f" stroke-width="1.6" />
+  <text data-el="t-d" x="90" y="60" text-anchor="middle" class="txt" font-size="20">deutério ²H</text>
+  <text data-el="t-t" x="510" y="60" text-anchor="middle" class="txt" font-size="20">trítio ³H</text>
+  <text data-el="t-he" x="280" y="168" text-anchor="middle" class="txt" font-size="20">hélio ⁴He</text>
+  <text data-el="t-n" x="540" y="140" text-anchor="middle" class="txt" font-size="20">nêutron</text>
+  <text data-el="eq" x="300" y="208" text-anchor="middle" class="txt" font-size="21" font-weight="700">²H + ³H → ⁴He + n + energia</text>
+</Cena>

@@ -1,0 +1,24 @@
+---
+// 3ª série, Aula 1: poder de penetração. Alfa para no papel, beta no alumínio, gama atravessa e só
+// enfraquece no chumbo. Alfa laranja, beta azul, gama roxo (as cores dos grifos da aula).
+import Cena from '../components/Cena.astro';
+const ondas = 'M 0 0 q 6 -9 12 0 t 12 0 t 12 0 t 12 0';
+---
+<Cena nome="penetracao" viewBox="0 0 600 220" duracao={4600}
+  rotulo="Uma fonte radioativa à esquerda solta três radiações. A alfa, uma bolinha laranja, para na folha de papel. A beta, uma bolinha azul menor, atravessa o papel e para na placa de alumínio. A gama, uma onda roxa, atravessa papel e alumínio e sai do outro lado do bloco de chumbo mais fraca."
+  legenda="Alfa para numa folha de papel; beta, numa placa de alumínio; gama atravessa e só perde força no chumbo grosso.">
+  <rect x="18" y="78" width="54" height="64" rx="6" fill="#ffd75a" stroke="#16324f" stroke-width="2.5" />
+  <text x="45" y="168" text-anchor="middle" class="txt-soft" font-size="19">fonte</text>
+  <rect x="196" y="34" width="7" height="160" fill="#fdf6e3" stroke="#16324f" stroke-width="2" />
+  <rect x="314" y="34" width="14" height="160" fill="#c9d2dc" stroke="#16324f" stroke-width="2" />
+  <rect x="438" y="34" width="34" height="160" fill="#5c6875" stroke="#16324f" stroke-width="2" />
+  <text x="199" y="24" text-anchor="middle" class="txt" font-size="19">papel</text>
+  <text x="321" y="24" text-anchor="middle" class="txt" font-size="19">alumínio</text>
+  <text x="455" y="24" text-anchor="middle" class="txt" font-size="19">chumbo</text>
+  <circle data-el="alfa" cx="0" cy="0" r="10" fill="#e8743b" stroke="#16324f" stroke-width="2" />
+  <circle data-el="beta" cx="0" cy="0" r="5.5" fill="#2e86de" stroke="#16324f" stroke-width="1.6" />
+  <path data-el="gama" d={ondas} fill="none" stroke="#7b4fc9" stroke-width="4" stroke-linecap="round" />
+  <text data-el="t-alfa" x="166" y="76" text-anchor="middle" font-size="24" font-weight="700" fill="#e8743b">α</text>
+  <text data-el="t-beta" x="290" y="126" text-anchor="middle" font-size="24" font-weight="700" fill="#2e86de">β</text>
+  <text data-el="t-gama" x="560" y="146" text-anchor="middle" font-size="24" font-weight="700" fill="#7b4fc9">γ</text>
+</Cena>

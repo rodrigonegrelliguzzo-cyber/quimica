@@ -1,0 +1,111 @@
+---
+titulo: Fusão nuclear e bombas
+numero: 6
+serie: 3-serie
+tema: radioatividade
+habilidade: EM13CNT103
+duracao: 50
+resumo: No Sol, núcleos de hidrogênio se juntam e viram hélio. A fusão é a promessa de energia do futuro; fissão e fusão descontroladas são as bombas atômicas.
+gancho: O Sol queima há 4,6 bilhões de anos e não tem urânio nenhum para isso. Qual é o combustível dele?
+proxima:
+  pergunta: Em 1987, uma cápsula de um aparelho de radioterapia foi aberta num ferro-velho em Goiânia. O que deu errado, e o que a radiação faz de bom quando bem usada?
+  tema: Radiação, usos e riscos
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Nuclideo from '../../../components/Nuclideo.astro';
+import Fusao from '../../../cenas/Fusao.astro';
+
+<p class="lead">A fissão parte núcleos pesados. A fusão faz o contrário: junta núcleos leves. É ela que acende todas as estrelas do céu.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar a fusão nuclear e por que ela exige temperaturas de milhões de graus
+- Comparar fissão e fusão quanto aos núcleos, à energia e aos resíduos
+- Discutir como funcionam as bombas atômicas e o que elas causaram
+</Caixa>
+
+## O gancho
+
+Se o Sol fosse uma fogueira de carvão do tamanho dele, teria se apagado em poucos milhares de anos. Ele brilha há 4,6 bilhões. A fonte não é química, e também não é urânio.
+
+## Juntar núcleos
+
+<Caixa tipo="definicao">
+<mark class="azul">**Fusão nuclear**</mark> é a união de dois núcleos leves num núcleo mais pesado, com liberação de energia. Como na fissão, uma pequena parte da massa desaparece e vira energia, E = mc².
+</Caixa>
+
+No Sol, em várias etapas, quatro núcleos de hidrogênio viram um de hélio. Nos laboratórios, a reação mais estudada junta dois isótopos do hidrogênio, o deutério e o trítio:
+
+<Nuclideo a={2} z={1} s="H" /> + <Nuclideo a={3} z={1} s="H" /> → <Nuclideo a={4} z={2} s="He" /> + <Nuclideo a={1} z={0} s="n" /> + energia
+
+<Fusao />
+
+Por que não acontece aqui fora? Os núcleos são positivos e se repelem. Só chegam perto o bastante para se fundir se estiverem rapidíssimos, ou seja, muito quentes: no centro do Sol, cerca de 15 milhões de graus Celsius, com uma pressão enorme. Nos reatores experimentais, em que a pressão é bem menor, chega-se a 150 milhões de graus.
+
+<Nota>Para segurar um gás a 150 milhões de graus, nenhuma parede serve. Os reatores do tipo tokamak prendem o gás quente com campos magnéticos, num anel, sem encostar em nada.</Nota>
+
+<Caixa tipo="dia">
+O Sol transforma cerca de 600 milhões de toneladas de hidrogênio em hélio **por segundo**, e cerca de 4 milhões de toneladas de massa somem a cada segundo, convertidas em energia. Uma parte minúscula dela chega aqui como a luz que faz a fotossíntese e a chuva.
+</Caixa>
+
+## Fissão × fusão
+
+<div class="tw">
+
+| | <mark class="laranja">Fissão</mark> | <mark class="azul">Fusão</mark> |
+| --- | --- | --- |
+| O que acontece | um núcleo pesado se parte | dois núcleos leves se juntam |
+| Combustível | urânio-235, plutônio-239 | deutério e trítio (isótopos do hidrogênio) |
+| Como começa | um nêutron atinge o núcleo | temperatura de milhões de graus |
+| Energia por grama | muito alta | ainda maior, umas 4 vezes |
+| Resíduos | radioativos, de vida longa | muito menores e de vida mais curta |
+| Uso hoje | usinas e bombas | estrelas, bombas de hidrogênio e reatores experimentais |
+
+</div>
+
+O deutério se extrai da água do mar, e o trítio pode ser produzido a partir do lítio. Por isso a fusão é chamada de energia do futuro. O problema é tirar dela mais energia do que se gasta para aquecer e segurar o gás. Em 2022, um laboratório dos Estados Unidos conseguiu isso pela primeira vez, por uma fração de segundo. Na França, o reator internacional ITER, construído por dezenas de países, deve testar a fusão em escala maior.
+
+<Quiz aula="3-serie/aula-06" id="praticar-qual" rotulo="Vamos praticar" />
+
+## As bombas
+
+Numa usina, a reação em cadeia é mantida estável. Numa bomba, ela dispara de propósito: duas peças de urânio-235 ou de plutônio-239, cada uma abaixo da massa crítica, são juntadas de repente por explosivos comuns, e a cadeia cresce em frações de milionésimo de segundo.
+
+<Caixa tipo="dia" rotulo="Hiroshima e Nagasaki">
+Em 6 de agosto de 1945, os Estados Unidos lançaram sobre Hiroshima, no Japão, uma bomba de fissão de urânio. Três dias depois, outra, de plutônio, sobre Nagasaki. Até o fim daquele ano, mais de 200 mil pessoas tinham morrido, pela explosão, pelo calor e pela radiação. Sobreviventes, os **hibakusha**, sofreram por décadas com doenças causadas pela radiação.
+</Caixa>
+
+Depois vieram as bombas de hidrogênio, ou termonucleares: uma bomba de fissão serve de detonador e cria a temperatura para a fusão. São centenas de vezes mais potentes que as de 1945.
+
+Além da explosão, sobra a **precipitação radioativa**: poeira com produtos de fissão, como o césio-137 e o estrôncio-90, que o vento espalha e a chuva traz de volta ao chão.
+
+<Caixa tipo="cuidado">
+Bomba atômica de urânio ou de plutônio é de **fissão**. Bomba de hidrogênio é de **fusão**, acesa por uma fissão. E nenhuma das duas funciona por "decaimento radioativo": o decaimento é lento e espontâneo; a bomba é uma cadeia provocada.
+</Caixa>
+
+<Nota>A Constituição brasileira de 1988 diz que toda atividade nuclear no país só pode ter fins pacíficos. O Brasil também assinou o Tratado de Não Proliferação de Armas Nucleares.</Nota>
+
+## O mapa
+
+<div class="tw">
+
+| Processo | Núcleos | Controle | Exemplo |
+| --- | --- | --- | --- |
+| Fissão controlada | pesados se partem | barras de controle | Angra 1 e 2 |
+| Fissão descontrolada | pesados se partem | nenhum | bombas de 1945 |
+| Fusão natural | leves se juntam | a gravidade da estrela | o Sol |
+| Fusão descontrolada | leves se juntam | nenhum | bomba de hidrogênio |
+| Fusão controlada | leves se juntam | campos magnéticos ou lasers | reatores experimentais |
+
+</div>
+
+## Voltando ao começo
+
+O combustível do Sol é o **hidrogênio**, que ele funde em hélio. A gravidade enorme da estrela aperta e esquenta o centro até 15 milhões de graus, o bastante para os núcleos vencerem a repulsão. A cada fusão, uma pitada de massa vira energia. Como o Sol tem hidrogênio de sobra, deve brilhar por mais uns 5 bilhões de anos.
+
+<Verificacao aula="3-serie/aula-06" />
+
+<Quiz aula="3-serie/aula-06" id="fuvest-2023-71" rotulo="Agora uma da Fuvest" />

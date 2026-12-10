@@ -1,0 +1,130 @@
+---
+titulo: O núcleo que se desfaz
+numero: 1
+serie: 3-serie
+tema: radioatividade
+habilidade: EM13CNT101QUIh/ES
+duracao: 50
+resumo: Becquerel e os Curie descobrem a radioatividade. As radiações alfa, beta e gama diferem na natureza, na carga e no poder de penetração.
+gancho: Em Guarapari, a areia preta da praia é radioativa, e tem gente que vai lá justamente por isso. De onde vem essa radiação?
+proxima:
+  pergunta: Se o núcleo perde dois prótons, ele continua sendo o mesmo elemento?
+  tema: Leis da radioatividade
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Curiosidade from '../../../components/Curiosidade.astro';
+import VerCuriosidade from '../../../components/VerCuriosidade.astro';
+import Penetracao from '../../../cenas/Penetracao.astro';
+
+<p class="lead">Até agora, toda a química aconteceu na eletrosfera: elétrons trocados, compartilhados, perdidos. Nesta série, a ação desce até o núcleo, e lá as regras são outras.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Contar como a radioatividade foi descoberta e o que ela é
+- Diferenciar as radiações alfa, beta e gama pela natureza, pela carga e pelo poder de penetração
+- Explicar o que é uma radiação ionizante e por que ela pode fazer mal
+</Caixa>
+
+## O gancho
+
+Guarapari ganhou o apelido de "cidade saúde" por causa da praia da Areia Preta. A areia escura tem **monazita**, um mineral com tório e um pouco de urânio, e emite mais radiação que uma areia comum. Há décadas, turistas se enterram nela acreditando que faz bem.
+
+Radiação saindo de uma areia, sem tomada, sem bateria, sem fogo. De onde vem essa energia?
+
+## Uma descoberta por acaso
+
+Em 1896, o francês Henri Becquerel guardou sais de urânio numa gaveta, em cima de chapas fotográficas embrulhadas em papel preto. Quando revelou as chapas, elas estavam manchadas, sem nunca terem visto a luz. Alguma coisa saía do urânio e atravessava o papel.
+
+Marie Curie e Pierre Curie foram atrás. Mediram a radiação de vários minérios e acharam dois elementos novos, muito mais ativos que o urânio: o **polônio** e o **rádio**. Marie deu nome ao fenômeno.
+
+<Caixa tipo="definicao">
+<mark>**Radioatividade**</mark> é a emissão espontânea de partículas ou de energia por núcleos atômicos instáveis. Ao emitir, o núcleo se transforma e fica mais estável.
+</Caixa>
+
+O ponto que intrigou todo mundo: aquecer, moer ou dissolver o urânio não mudava nada na radiação. Não era uma reação química. A origem estava dentro do núcleo.
+
+<Nota>Marie Curie ganhou dois prêmios Nobel, um de Física e um de Química. Os cadernos dela ainda são guardados em caixas de chumbo, porque continuam radioativos.</Nota>
+
+## Alfa, beta e gama
+
+Passando a radiação entre placas eletrizadas, Ernest Rutherford e outros pesquisadores viram que ela se dividia em três tipos. Rutherford deu a eles as primeiras letras do alfabeto grego.
+
+<div class="tw">
+
+| | <mark class="laranja">**Alfa (α)**</mark> | <mark class="azul">**Beta (β)**</mark> | <mark class="roxo">**Gama (γ)**</mark> |
+| --- | --- | --- | --- |
+| O que é | 2 prótons + 2 nêutrons (um núcleo de hélio) | um elétron lançado pelo núcleo | onda eletromagnética, como a luz, muito energética |
+| Carga | +2 | −1 | nenhuma |
+| Massa | 4 | quase zero | nenhuma |
+| Alcance no ar | poucos centímetros | alguns metros | centenas de metros |
+| O que segura | uma folha de papel, a pele | alguns milímetros de alumínio | chumbo grosso ou concreto |
+
+</div>
+
+<Penetracao />
+
+Quanto maior e mais carregada a partícula, mais ela esbarra nos átomos do caminho, e mais cedo para. A alfa, pesada e com carga +2, gasta a energia em poucos centímetros. A gama, sem massa e sem carga, atravessa quase tudo.
+
+<Caixa tipo="cuidado">
+"A alfa é a menos perigosa" vale só **fora** do corpo, porque a pele segura. Se um emissor alfa for engolido ou respirado, ele solta toda a energia em poucos milímetros de tecido vivo. Por isso o gás radônio, que emite alfa, é perigoso quando se acumula em porões fechados.
+</Caixa>
+
+<Quiz aula="3-serie/aula-01" id="praticar-penetra" rotulo="Vamos praticar" />
+
+## Radiação ionizante
+
+Por que a radiação faz mal? Alfa, beta e gama carregam energia suficiente para **arrancar elétrons** dos átomos por onde passam. Isso é ionizar.
+
+<Caixa tipo="definicao">
+<mark>**Radiação ionizante**</mark> é a que tem energia para arrancar elétrons de átomos e moléculas. Além de alfa, beta e gama, os raios X e o ultravioleta mais energético também são ionizantes. Luz visível, micro-ondas e ondas de rádio não são.
+</Caixa>
+
+Uma molécula que perde um elétron vira um íon reativo e pode se quebrar. Se essa molécula for o DNA de uma célula, o estrago pode virar mutação. Dose alta e rápida mata células; doses repetidas aumentam o risco de câncer.
+
+A mesma propriedade tem um lado útil: a radioterapia usa radiação justamente para matar células de tumor. A Aula 7 volta a esse assunto.
+
+<Caixa tipo="dia">
+**Radiação de fundo:** todo mundo recebe um pouco de radiação natural o tempo todo, dos raios cósmicos, do solo, das rochas e até do próprio corpo, que tem potássio-40. O granito que o Espírito Santo exporta também tem traços de urânio e tório, em quantidade pequena demais para fazer mal.
+
+**Detector de fumaça:** muitos usam um emissor alfa, o amerício-241. A fumaça atrapalha as partículas, e o alarme dispara.
+</Caixa>
+
+<Nota>Para medir a radiação, usa-se o contador Geiger: cada partícula que entra no tubo ioniza o gás e dá um "clique". Quanto mais cliques por minuto, mais radiação. Na <VerCuriosidade id="geiger">curiosidade</VerCuriosidade> você vê como ele funciona.</Nota>
+
+<Curiosidade id="geiger" titulo="O contador Geiger">
+O tubo do contador tem um gás e dois eletrodos com uma tensão alta entre eles. Normalmente, o gás não conduz. Quando uma partícula de radiação entra, arranca elétrons de algumas moléculas do gás. Esses elétrons aceleram, arrancam outros, e forma-se uma avalanche: um pulso de corrente que o aparelho transforma em clique.
+
+O contador não diz que radiação é. Para saber, põe-se uma folha de papel e depois uma placa de alumínio na frente do tubo, e vê-se quando os cliques caem.
+
+<details><summary>Ver resposta</summary>Se o papel derruba a contagem, havia alfa. Se só o alumínio derruba, era beta. O que continua passando é gama.</details>
+</Curiosidade>
+
+## O mapa
+
+<div class="tw">
+
+| Pergunta | Alfa | Beta | Gama |
+| --- | --- | --- | --- |
+| É partícula? | sim, pesada | sim, leve | não, é onda |
+| Desvia no campo elétrico? | sim, para o polo − | sim, para o polo + | não |
+| Penetração | baixa | média | alta |
+| Perigo maior | se for ingerida ou inalada | pele e olhos; ingerida | exposição externa |
+
+</div>
+
+## Voltando ao começo
+
+A areia preta de Guarapari tem monazita, com tório-232 e um pouco de urânio. Esses núcleos são instáveis e se desfazem aos poucos, emitindo alfa, beta e gama, como os sais de urânio de Becquerel. A energia vem de dentro do núcleo, e é por isso que não precisa de tomada nem de fogo.
+
+Faz bem? Não há prova de que a radiação da areia cure alguma coisa. A dose de uma tarde na praia é baixa, mas o princípio da proteção vale aqui também: não há motivo para buscar radiação a mais.
+
+<Caixa tipo="verifique">
+Abra de novo a <VerCuriosidade id="geiger">curiosidade do contador Geiger</VerCuriosidade> e diga como você descobriria, só com papel e alumínio, que tipo de radiação sai de uma amostra.
+</Caixa>
+
+<Verificacao aula="3-serie/aula-01" />
+
+<Quiz aula="3-serie/aula-01" id="fuvest-2023-72" rotulo="Agora uma da Fuvest" />

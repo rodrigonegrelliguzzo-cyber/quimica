@@ -1,0 +1,105 @@
+{
+  "aula": "3-serie/aula-06",
+  "titulo": "Fusão nuclear e bombas",
+  "questoes": [
+    {
+      "id": "praticar-qual",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual destas equações representa uma fusão nuclear?</p>",
+      "alternativas": [
+        "²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3 n",
+        "²H + ²H → ³He + n",
+        "²²⁶Ra → ²²²Rn + α",
+        "¹⁴C → ¹⁴N + β"
+      ],
+      "correta": 1,
+      "explicacao": "Dois núcleos leves (deutério) se juntam num mais pesado (hélio-3): é fusão. A primeira é fissão; a terceira e a quarta são decaimentos alfa e beta."
+    },
+    {
+      "id": "fuvest-2023-71",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Uma das apostas para a produção de energia limpa, sem emissão de gases de efeito estufa e sem geração de resíduos radioativos, é a fusão nuclear, como a que ocorre nas estrelas. Em laboratório, são utilizados os isótopos de hidrogênio deutério (²₁H) e trítio (³₁H), que, dentro de um intenso campo magnético, são aquecidos a 150 milhões de graus Celsius. Nessas condições, ²₁H e ³₁H fundem-se formando ⁴₂He e um outro subproduto, além de liberar uma grande quantidade de energia.</p><p>Com base nessas informações, assinale a alternativa que traz as informações corretas sobre qual é o subproduto formado e sobre a variação de entalpia desse processo.</p>",
+      "alternativas": ["Próton; ΔH < 0", "Próton; ΔH > 0", "Nêutron; ΔH < 0", "Nêutron; ΔH > 0", "Elétron; ΔH < 0"],
+      "correta": 2,
+      "explicacao": "Massa: 2 + 3 = 4 + 1. Carga: 1 + 1 = 2 + 0. Sobra uma partícula de massa 1 e carga 0: um nêutron. A fusão libera energia, então ΔH < 0.",
+      "fonte": "Fuvest 2023 · 1ª fase · prova V · questão 71"
+    },
+    {
+      "id": "enem-2020-126",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Embora a energia nuclear possa ser utilizada para fins pacíficos, recentes conflitos geopolíticos têm trazido preocupações em várias partes do planeta e estimulado discussões visando o combate ao uso de armas de destruição em massa. Além do potencial destrutivo da bomba atômica, uma grande preocupação associada ao emprego desse artefato bélico é a poeira radioativa deixada após a bomba ser detonada.</p><p>Qual é o processo envolvido na detonação dessa bomba?</p>",
+      "alternativas": [
+        "Fissão nuclear do urânio, provocada por nêutrons.",
+        "Fusão nuclear do hidrogênio, provocada por prótons.",
+        "Desintegração nuclear do plutônio, provocada por elétrons.",
+        "Associação em cadeia de chumbo, provocada por pósitrons.",
+        "Decaimento radioativo do carbono, provocado por partículas beta."
+      ],
+      "correta": 0,
+      "explicacao": "A bomba atômica é uma reação em cadeia de fissão: nêutrons partem núcleos de urânio-235 (ou de plutônio), que soltam mais nêutrons. A poeira radioativa vem dos produtos dessa fissão.",
+      "fonte": "ENEM 2020 · 2º dia · caderno azul · questão 126",
+      "pontos": 1
+    },
+    {
+      "id": "av-temperatura",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Por que a fusão nuclear exige temperaturas de milhões de graus Celsius?</p>",
+      "alternativas": [
+        "Para derreter os elétrons e liberar os núcleos.",
+        "Porque os núcleos, positivos, se repelem, e só se aproximam o suficiente se estiverem muito rápidos.",
+        "Porque a fusão é endotérmica e precisa absorver esse calor todo.",
+        "Para transformar o hidrogênio em urânio antes da reação."
+      ],
+      "correta": 1,
+      "explicacao": "A repulsão elétrica entre núcleos positivos é enorme a curta distância. Temperatura alta é velocidade alta: só núcleos muito rápidos vencem a repulsão e chegam perto o bastante para a força nuclear juntá-los. Depois de começar, a fusão libera muito mais energia do que consome.",
+      "pontos": 1
+    },
+    {
+      "id": "av-sol",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Sobre a energia do Sol, é correto afirmar:</p>",
+      "alternativas": [
+        "Vem da fissão de urânio no núcleo solar.",
+        "Vem da combustão do hidrogênio com o oxigênio.",
+        "Vem da fusão de núcleos de hidrogênio em hélio, com perda de uma pequena fração da massa.",
+        "Vem do decaimento alfa do hélio."
+      ],
+      "correta": 2,
+      "explicacao": "No Sol, núcleos de hidrogênio se fundem em hélio. O hélio formado tem um pouco menos massa que os hidrogênios de partida, e essa massa vira energia (E = mc²). Não há oxigênio queimando nem urânio partindo.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Dê duas diferenças entre fissão e fusão nuclear.</p>",
+      "resposta": "Na fissão, um núcleo pesado se parte; na fusão, núcleos leves se juntam. A fissão começa com um nêutron; a fusão exige temperatura de milhões de graus. A fusão libera mais energia por grama e deixa menos resíduo radioativo."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que ainda não há usinas de fusão gerando eletricidade?</p>",
+      "resposta": "Porque é muito difícil aquecer o gás a cerca de 150 milhões de graus e mantê-lo preso, sem encostar em nada, por tempo suficiente para tirar mais energia do que se gasta. Só recentemente experimentos conseguiram um ganho, por frações de segundo."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Numa bomba de fissão, o material físsil fica dividido em partes antes da detonação. Por quê?</p>",
+      "resposta": "Cada parte fica abaixo da massa crítica, e a reação em cadeia não se sustenta. Na detonação, explosivos comuns juntam as partes de repente, a massa passa da crítica e a cadeia dispara."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O que é a precipitação radioativa de uma explosão nuclear, e por que ela é perigosa mesmo longe da explosão?</p>",
+      "resposta": "É a poeira com produtos de fissão radioativos, como césio-137 e estrôncio-90, que sobe com a explosão, é levada pelo vento e cai com a chuva. Ela contamina solo, água e alimentos longe do local, e alguns desses isótopos têm meia-vida de décadas."
+    }
+  ]
+}

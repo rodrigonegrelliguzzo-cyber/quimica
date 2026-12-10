@@ -3,5 +3,6 @@
 // <Nuclideo a={23} z={11} s="Na" />  →  ²³₁₁Na, com os números empilhados.
 interface Props { a: number; z: number; s: string }
 const { a, z, s } = Astro.props;
+const zt = z < 0 ? `−${-z}` : String(z); // sinal de menos de verdade (partícula beta: Z = −1)
 ---
-<span class="nuc" aria-label={`${s}, número de massa ${a}, número atômico ${z}`}><span class="nuc-n" aria-hidden="true"><span>{a}</span><span>{z}</span></span><span aria-hidden="true">{s}</span></span>
+<span class="nuc" aria-label={`${s}, número de massa ${a}, número atômico ${z}`}><span class="nuc-n" aria-hidden="true"><span>{a}</span><span>{zt}</span></span><span aria-hidden="true">{s}</span></span>

@@ -1,0 +1,88 @@
+{
+  "aula": "3-serie/aula-02",
+  "titulo": "Leis da radioatividade",
+  "questoes": [
+    {
+      "id": "praticar-completa",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>O polônio-210 (Z = 84) emite uma partícula alfa. Que núcleo se forma?</p>",
+      "alternativas": ["Chumbo-206 (Z = 82)", "Polônio-206 (Z = 84)", "Bismuto-210 (Z = 83)", "Astato-210 (Z = 85)"],
+      "correta": 0,
+      "explicacao": "Alfa tira 4 da massa e 2 do número atômico: 210 − 4 = 206 e 84 − 2 = 82, que é o chumbo."
+    },
+    {
+      "id": "enem-2020ppl-120",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>Com a descoberta de emissões de energia do rádio-226, por Marie Curie e Pierre Curie, o fenômeno foi denominado radiação α (alfa) ou emissão α. Posteriormente, verificou-se que a emissão α na verdade são partículas correspondentes a núcleos de hélio formados por dois prótons e dois nêutrons. Assim, no decaimento α, um núcleo instável emite partículas α, tornando-se um núcleo mais estável (núcleo filho).</p><p>Se um núcleo de rádio-226 emitir duas partículas α, o número de massa do núcleo filho será</p>",
+      "alternativas": ["226.", "224.", "222.", "220.", "218."],
+      "correta": 4,
+      "explicacao": "Cada alfa leva 4 unidades de massa: 226 − 2 × 4 = 218. (O número atômico cairia de 88 para 84: é o polônio-218.)",
+      "fonte": "ENEM 2020 · PPL · 2º dia · caderno azul · questão 120"
+    },
+    {
+      "id": "av-beta",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O bismuto-210 (Z = 83) emite uma partícula beta. O núcleo formado tem</p>",
+      "alternativas": ["A = 206 e Z = 81.", "A = 210 e Z = 82.", "A = 210 e Z = 84.", "A = 209 e Z = 83."],
+      "correta": 2,
+      "explicacao": "Na emissão beta, um nêutron vira próton: a massa não muda (210) e o número atômico sobe 1 (84). É o polônio-210.",
+      "pontos": 1
+    },
+    {
+      "id": "av-serie",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O urânio-235 (Z = 92) decai, numa série de etapas, até o chumbo-207 (Z = 82). Quantas partículas alfa e quantas beta são emitidas no total?</p>",
+      "alternativas": ["7 alfa e 4 beta.", "7 alfa e 2 beta.", "5 alfa e 4 beta.", "8 alfa e 6 beta."],
+      "correta": 0,
+      "explicacao": "Massa: 235 − 207 = 28, e 28 ÷ 4 = 7 alfas. Elas tiram 14 do número atômico: 92 − 14 = 78. Para chegar a 82 faltam 4, que vêm de 4 betas.",
+      "pontos": 1
+    },
+    {
+      "id": "av-gama",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um núcleo de tecnécio-99m, usado em exames de medicina nuclear, emite apenas radiação gama. Depois da emissão, o núcleo</p>",
+      "alternativas": [
+        "vira outro elemento, com Z uma unidade maior.",
+        "continua sendo tecnécio-99, com menos energia.",
+        "perde 4 unidades de massa.",
+        "vira um isótopo do tecnécio com massa 98."
+      ],
+      "correta": 1,
+      "explicacao": "A radiação gama é energia, sem massa e sem carga: A e Z não mudam. O núcleo continua tecnécio-99, só que no estado de menor energia.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que uma reação química nunca transforma um elemento em outro, e a emissão radioativa transforma?</p>",
+      "resposta": "O elemento é definido pelo número de prótons do núcleo. A reação química só mexe nos elétrons; a emissão alfa ou beta muda o número de prótons."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Complete: ²³⁴Th (Z = 90) → ²³⁴Pa (Z = 91) + ___. Que partícula saiu?</p>",
+      "resposta": "Uma partícula beta: a massa ficou igual (234) e o número atômico subiu 1 (de 90 para 91)."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Se o núcleo não tem elétrons, de onde vem o elétron da emissão beta?</p>",
+      "resposta": "Ele é criado no próprio núcleo, quando um nêutron se transforma num próton. O elétron é lançado para fora, e o número atômico aumenta 1."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>O tório-232 (Z = 90) decai até o chumbo-208 (Z = 82). Quantas partículas alfa e beta são emitidas?</p>",
+      "resposta": "Massa: 232 − 208 = 24, então 6 alfas. Elas tiram 12 do número atômico: 90 − 12 = 78. Para chegar a 82, faltam 4: são 4 betas."
+    }
+  ]
+}

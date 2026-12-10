@@ -1,0 +1,115 @@
+---
+titulo: 'Radiação: usos e riscos'
+numero: 7
+serie: 3-serie
+tema: radioatividade
+habilidade: EM13CNT103
+duracao: 50
+resumo: A radiação diagnostica e trata doenças, esteriliza materiais, conserva alimentos e inspeciona soldas. Também fere quando escapa do controle, como em Goiânia, Chernobyl e Fukushima.
+gancho: Em 1987, uma cápsula de um aparelho de radioterapia foi aberta num ferro-velho em Goiânia. O que deu errado, e o que a radiação faz de bom quando bem usada?
+proxima:
+  pergunta: O carbono forma mais de 90% das substâncias conhecidas. O que ele tem de tão especial?
+  tema: Estrutura dos compostos orgânicos
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Distancia from '../../../cenas/Distancia.astro';
+
+<p class="lead">A mesma propriedade que torna a radiação perigosa, a energia para quebrar moléculas, é a que a torna útil. A diferença está na dose, no alvo e no controle.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Identificar aplicações da radiação na saúde, na indústria, na agricultura e nos alimentos
+- Diferenciar irradiação de contaminação e aplicar as três regras de proteção
+- Analisar os acidentes de Goiânia, Chernobyl e Fukushima e o que eles ensinaram
+</Caixa>
+
+## O gancho
+
+Setembro de 1987, Goiânia. Dois catadores entram num prédio abandonado de uma clínica de radioterapia e levam uma peça pesada de metal. Vendem para um ferro-velho. Lá, a cápsula é aberta, e aparece um pó que brilha azul no escuro: cloreto de césio-137.
+
+O pó encantou quem viu. Foi passado de mão em mão, levado para casa, mostrado aos vizinhos.
+
+## Radiação que cura e protege
+
+<Revela titulo="Para que serve? Pense antes de abrir" itens={[
+  { nome: 'Medicina: diagnóstico', resposta: 'O paciente recebe um isótopo de meia-vida curta, como o tecnécio-99m. Ele se acumula num órgão, e uma câmera capta a radiação gama que sai: é a cintilografia. O PET usa flúor-18.' },
+  { nome: 'Medicina: tratamento', resposta: 'A radioterapia mira feixes de radiação no tumor para matar as células doentes. O iodo-131, engolido, vai direto para a tireoide e trata alguns tipos de câncer e de hipertireoidismo.' },
+  { nome: 'Esterilização', resposta: 'Seringas, luvas e material cirúrgico já embalados passam por radiação gama, que mata bactérias e vírus sem esquentar o plástico.' },
+  { nome: 'Alimentos', resposta: 'A irradiação mata microrganismos e impede batatas e cebolas de brotar. O alimento não fica radioativo, porque não recebe nenhum átomo radioativo: só é atravessado pela radiação.' },
+  { nome: 'Indústria', resposta: 'A gamagrafia é um "raio X" com raios gama: mostra falhas em soldas de dutos de petróleo e gás, cascos de navios e caldeiras, sem precisar cortar a peça.' },
+  { nome: 'Agricultura', resposta: 'Na técnica do inseto estéril, machos de pragas são esterilizados com radiação e soltos: as fêmeas não têm filhotes, e a praga diminui sem inseticida. Isótopos também servem de rastreadores para ver como a planta aproveita o adubo.' },
+]} dica="Toque no ? de cada área para ver a resposta." />
+
+<Nota>O Espírito Santo tem indústria de petróleo e gás, siderurgia e portos. Soldas de dutos e de tanques são conferidas com gamagrafia por técnicos com licença da Comissão Nacional de Energia Nuclear.</Nota>
+
+## Irradiar não é contaminar
+
+<Caixa tipo="definicao">
+<mark>**Irradiação**</mark> é a exposição à radiação vinda de uma fonte externa: acaba quando a fonte é afastada, e quem foi irradiado não fica radioativo. **Contaminação** é ter material radioativo sobre a pele, nas roupas ou dentro do corpo: a pessoa continua recebendo radiação e pode espalhar o material.
+</Caixa>
+
+Um raio X é irradiação: você sai da sala e acabou. O morango irradiado também não fica radioativo. Em Goiânia, as pessoas tocaram, comeram e espalharam o pó de césio: isso é contaminação, muito mais grave.
+
+<Quiz aula="3-serie/aula-07" id="praticar-irradia" rotulo="Vamos praticar" />
+
+## Dose e proteção
+
+A radiação ionizante quebra moléculas, inclusive o DNA. O efeito depende da **dose**, medida em sievert (Sv). Todo mundo recebe uma dose pequena de radiação natural, por volta de 2 a 3 milissieverts por ano. Doses de vários sieverts, recebidas de uma vez, causam queimaduras, vômito, queda de cabelo e podem matar em semanas. Doses baixas e repetidas aumentam o risco de câncer anos depois.
+
+<Caixa tipo="definicao" rotulo="As três defesas">
+**Tempo:** quanto menos tempo perto da fonte, menor a dose.
+
+**Distância:** a radiação se espalha em todas as direções; no dobro da distância, a dose cai a um quarto.
+
+**Blindagem:** chumbo, concreto e água entre você e a fonte seguram a radiação.
+</Caixa>
+
+<Distancia />
+
+<Caixa tipo="cuidado">
+O avental de chumbo do dentista não é exagero: ele protege órgãos sensíveis de uma radiação que não precisa chegar lá. E o técnico sai da sala na hora do raio X porque ele faz centenas de exames por mês: tempo e distância, todo dia.
+</Caixa>
+
+## Quando dá errado
+
+<div class="tw">
+
+| Acidente | O que aconteceu | Consequências |
+| --- | --- | --- |
+| **Goiânia** (Brasil, 1987) | Cápsula de césio-137 de um aparelho de radioterapia abandonado foi aberta num ferro-velho. | 4 pessoas morreram nas semanas seguintes, entre elas uma menina de 6 anos; centenas foram contaminadas. Milhares de toneladas de rejeito estão guardadas em Abadia de Goiás. |
+| **Chernobyl** (Ucrânia, então URSS, 1986) | Um teste mal conduzido fez o reator 4 disparar e explodir, sem prédio de contenção. | Iodo-131 e césio-137 espalhados por boa parte da Europa; área de 30 km evacuada até hoje. |
+| **Fukushima** (Japão, 2011) | Um terremoto e um tsunami cortaram a refrigeração de três reatores, que superaqueceram. | Mais de 100 mil pessoas retiradas de casa; o tratamento da água contaminada continua até hoje. |
+
+</div>
+
+Goiânia foi o pior acidente radiológico do mundo fora de uma usina, e ele não começou num reator: começou com uma fonte médica abandonada, sem fiscalização, e com a falta de informação de quem a encontrou. Depois dele, o Brasil endureceu as regras de controle de fontes radioativas.
+
+<Nota>Os meninos e as meninas que brincaram com o pó azul não sabiam o que era. Por isso o símbolo da radiação, o trifólio, e as aulas como esta importam: informação também é proteção.</Nota>
+
+## O mapa
+
+<div class="tw">
+
+| Área | Exemplo de uso | Cuidado principal |
+| --- | --- | --- |
+| Medicina | cintilografia, PET, radioterapia | menor dose possível; meia-vida curta |
+| Indústria | gamagrafia, esterilização | fonte guardada e licenciada |
+| Alimentos | irradiação contra microrganismos | o alimento não fica radioativo |
+| Energia | usinas nucleares | contenção e destino dos rejeitos |
+| Proteção | tempo, distância, blindagem | não confundir irradiação com contaminação |
+
+</div>
+
+## Voltando ao começo
+
+Em Goiânia, deu errado quase tudo: uma fonte médica foi abandonada sem vigilância, ninguém reconheceu o perigo, e o césio-137, um pó solúvel, se espalhou por contato. Foi contaminação, e não só irradiação. Como a meia-vida do césio-137 é de 30 anos, o rejeito ainda vai precisar de cuidado por séculos.
+
+Bem usada, a mesma radiação faz exames que salvam vidas, trata câncer, esteriliza o material de cirurgia e confere a solda de um gasoduto. A diferença está no controle.
+
+<Verificacao aula="3-serie/aula-07" />
+
+<Quiz aula="3-serie/aula-07" id="fuvest-2018-8" rotulo="Agora uma da Fuvest" />

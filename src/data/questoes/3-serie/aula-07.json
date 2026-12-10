@@ -1,0 +1,100 @@
+{
+  "aula": "3-serie/aula-07",
+  "titulo": "Radiação: usos e riscos",
+  "questoes": [
+    {
+      "id": "praticar-irradia",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Uma caixa de morangos passa por um irradiador de raios gama para durar mais na prateleira. Depois disso, os morangos</p>",
+      "alternativas": [
+        "ficam radioativos por alguns dias e precisam esperar antes da venda.",
+        "não ficam radioativos, porque só foram atravessados pela radiação, sem receber material radioativo.",
+        "ficam contaminados com césio e devem ser lavados.",
+        "perdem todas as vitaminas e não servem mais para comer."
+      ],
+      "correta": 1,
+      "explicacao": "Irradiação não é contaminação. A radiação gama atravessa o alimento e mata microrganismos, mas nenhum átomo radioativo fica nele. Os morangos podem ser vendidos na hora."
+    },
+    {
+      "id": "fuvest-2018-8",
+      "tipo": "multipla",
+      "uso": ["pratica", "avaliativa"],
+      "enunciado": "<p>O ano de 2017 marca o trigésimo aniversário de um grave acidente de contaminação radioativa, ocorrido em Goiânia em 1987. Na ocasião, uma fonte radioativa, utilizada em um equipamento de radioterapia, foi retirada do prédio abandonado de um hospital e, posteriormente, aberta no ferro velho para onde fora levada. O brilho azulado do pó de césio 137 fascinou o dono do ferro-velho, que compartilhou porções do material altamente radioativo com sua família e amigos, o que teve consequências trágicas. O tempo necessário para que metade da quantidade de césio-137 existente em uma fonte se transforme no elemento não radioativo bário-137 é trinta anos.</p><p>Em relação a 1987, a fração de césio-137, em %, que existirá na fonte radioativa 120 anos após o acidente, será, aproximadamente,</p>",
+      "alternativas": ["3,1.", "6,3.", "12,5.", "25,0.", "50,0."],
+      "correta": 1,
+      "explicacao": "120 ÷ 30 = 4 meias-vidas. 100% → 50% → 25% → 12,5% → 6,25%, cerca de 6,3%.",
+      "fonte": "Fuvest 2018 · 1ª fase · prova V · questão 8"
+    },
+    {
+      "id": "unicamp-2019-chernobyl",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>O acidente radioativo na usina de Chernobyl, na Ucrânia, em 1986, exigiu a evacuação de mais de 100 mil pessoas em um raio de 30 km. Até hoje, a região é isolada e o acesso público, restrito. Pouco tempo após o acidente, muitos estudos indicaram que vários organismos, entre os quais aranhas e insetos, haviam sofrido efeitos negativos da radiação. Porém, estudos recentes, utilizando armadilhas fotográficas e imagens aéreas, mostraram que a cidade-fantasma foi ocupada por diversas espécies de plantas e animais, cuja abundância tem aumentado na região.</p><p>(Roland Oliphant, 30 years after Chernobyl disaster, wildlife is flourishing in radioactive wasteland, The Telegraph, 24/04/2016.)</p><p>Assinale a alternativa que fornece uma explicação correta para o fenômeno descrito no texto anterior.</p>",
+      "alternativas": [
+        "A radiação diminui a taxa fotossintética de plantas, porém a ação de descontaminação do ambiente pelo homem permite o retorno de populações de plantas e, portanto, dos organismos que delas se alimentam.",
+        "A radiação aumenta a taxa de mutação e acelera o metabolismo de plantas, favorecendo sua taxa reprodutiva, o que leva a aumento de suas populações e, consequentemente, das populações de herbívoros.",
+        "A radiação reduz os tumores de animais e plantas, aumentando a taxa de sobrevivência desses seres vivos e, consequentemente, o tamanho de suas populações e das de seus consumidores.",
+        "A radiação tem impactos negativos sobre animais e plantas, porém a ausência de atividade humana no ambiente contaminado por radiação favorece o crescimento das populações desses organismos."
+      ],
+      "correta": 3,
+      "explicacao": "A radiação continua fazendo mal aos organismos, mas a saída das pessoas acabou com a caça, a agricultura e a urbanização na região. O saldo, para muitas espécies, foi positivo. A radiação não acelera a reprodução nem reduz tumores.",
+      "fonte": "Unicamp 2019 · 1ª fase · questão 51 (numeração da base BLUEX)",
+      "pontos": 1
+    },
+    {
+      "id": "unicamp-2020-tchernobil",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A catástrofe de Tchernóbil (1986) foi o mais grave desastre tecnológico do século XX. As explosões lançaram na atmosfera diversos elementos radioativos. Hoje, uma em cada cinco pessoas nas fronteiras da Bielorússia vive em território contaminado. Em consequência da ação constante de pequenas doses de radiação, a cada ano, cresce no país o número de doentes de câncer, de deficientes mentais, de pessoas com disfunções neuropsicológicas e com mutações genéticas.</p><p>(Adaptado de Svetlana Aleksiévitch, Vozes de Tchernóbil. São Paulo: Companhia das Letras, 1997, p. 10.)</p><p>A partir do documento acima e de seus conhecimentos, assinale a alternativa correta.</p>",
+      "alternativas": [
+        "A construção da Central Elétrica Atômica de Tchernóbil ocorreu em um momento de embate da URSS com o mundo ocidental capitalista. Tendo em vista que os elementos lançados ao ambiente têm tempos de meia-vida curtos, novas tecnologias químicas conseguiram sanar os danos ambientais e humanos gerados pelo acidente.",
+        "O acidente de Tchernóbil é um marco do desmantelamento da URSS. O acidente gerou danos ambientais e humanos que não foram solucionados até hoje, uma vez que os elementos lançados ao ambiente têm tempos de meia-vida longos.",
+        "O acidente de Tchernóbil é um marco do fortalecimento da URSS. Ele gerou danos ambientais e humanos que não foram solucionados até hoje, uma vez que os elementos lançados ao ambiente têm tempos de meia-vida longos.",
+        "A construção da Central Elétrica Atômica de Tchernóbil ocorreu em um contexto de expansão das relações da URSS com a Coreia do Norte e a China. Tendo em vista que os elementos lançados ao ambiente têm tempos de meia-vida curtos, novas tecnologias químicas conseguiram sanar os danos ambientais e humanos gerados pelo acidente."
+      ],
+      "correta": 1,
+      "explicacao": "Elementos como o césio-137 e o estrôncio-90 têm meia-vida de cerca de 30 anos, e nenhuma tecnologia química acelera o decaimento: os danos persistem. E o acidente, em 1986, abalou o governo soviético, que se dissolveu em 1991. A questão junta química e história.",
+      "fonte": "Unicamp 2020 · 1ª fase · questão 55 (numeração da base BLUEX)",
+      "pontos": 1
+    },
+    {
+      "id": "av-distancia",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Um técnico recebe certa dose de radiação trabalhando a 1 m de uma fonte gama. Se ele passar a trabalhar a 3 m da mesma fonte, pelo mesmo tempo, a dose será</p>",
+      "alternativas": ["1/3 da anterior.", "1/6 da anterior.", "1/9 da anterior.", "a mesma, porque a fonte é a mesma."],
+      "correta": 2,
+      "explicacao": "A radiação se espalha em todas as direções, e a dose cai com o quadrado da distância: 3 vezes mais longe dá 1/3² = 1/9 da dose.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Qual é a diferença entre irradiação e contaminação? Qual das duas aconteceu com as vítimas de Goiânia?</p>",
+      "resposta": "Na irradiação, a pessoa é exposta a uma fonte externa e não fica radioativa; afastada a fonte, acaba. Na contaminação, o material radioativo fica na pele, nas roupas ou dentro do corpo. Em Goiânia houve contaminação: as pessoas tocaram, comeram e espalharam o pó de césio-137."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Quais são as três regras de proteção contra a radiação? Dê um exemplo de cada no dia a dia de um hospital.</p>",
+      "resposta": "Tempo (o técnico fica o mínimo possível perto da fonte), distância (ele sai da sala ou se afasta na hora do exame) e blindagem (paredes com chumbo, avental de chumbo no paciente)."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a medicina usa radiação para tratar câncer, se a radiação também pode causar câncer?</p>",
+      "resposta": "Na radioterapia, a dose é alta e concentrada no tumor, para destruir as células doentes; o feixe é planejado para poupar o tecido sadio. O risco de câncer vem de doses baixas repetidas em tecido sadio. É a mesma propriedade, usada com alvo e controle."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Cite duas aplicações da radiação fora da medicina e explique o que a radiação faz em cada uma.</p>",
+      "resposta": "Exemplos: esterilização de seringas e luvas (a radiação gama mata microrganismos sem esquentar o plástico); irradiação de alimentos (mata microrganismos e impede o brotamento); gamagrafia de soldas (os raios gama atravessam o metal e revelam falhas); técnica do inseto estéril (a radiação esteriliza machos de pragas)."
+    }
+  ]
+}
