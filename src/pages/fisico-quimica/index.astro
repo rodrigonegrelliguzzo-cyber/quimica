@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Mascote from '../../components/Mascote.astro';
+import Alquimista from '../../components/Alquimista.astro';
 import Podcast from '../../components/Podcast.astro';
 import { areaFQ, temasFQ } from '../../data/fisico-quimica';
 import { url } from '../../lib/url';
@@ -62,6 +63,7 @@ const n = aulas.length;
         </article>
       </section>
     ))}
+    <div class="alq-fim"><Alquimista /></div>
   </main>
   <div class="wrap volta-serie">
     <a href={url('')}>Voltar para o início</a>

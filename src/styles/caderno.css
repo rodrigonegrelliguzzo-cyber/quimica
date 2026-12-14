@@ -956,3 +956,36 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; 
 .podcast .play { font-size: .95rem; padding: .6rem 1rem; background: var(--surface); max-width: 100%; }
 .podcast figcaption { display: flex; flex-wrap: wrap; gap: .3rem 1rem; padding: .55rem .8rem; border-top: 1.5px solid var(--line); font-size: .86rem; color: var(--ink-soft); }
 .podcast figcaption a { margin-left: auto; }
+
+/* ---------- chamada para o jogo Alquimista ---------- */
+.alq {
+  --alq-lima: #bdf04f; --alq-linha: #7f8fb5;
+  position: relative; display: grid; grid-template-columns: 6.8rem minmax(0, 1fr); gap: 1rem 1.4rem; align-items: center;
+  padding: 1.3rem 1.3rem 1.4rem; border: 2px solid var(--alq-linha); border-radius: 4px; color: #eef2fb; text-decoration: none;
+  background: radial-gradient(120% 140% at 0% 0%, #26347a 0%, rgba(38, 52, 122, 0) 55%), linear-gradient(135deg, #0b1020 0%, #151d42 100%);
+  box-shadow: 6px 6px 0 var(--alq-lima); transform: rotate(-.5deg);
+  transition: transform .18s ease-out, box-shadow .18s ease-out;
+}
+.alq:hover { transform: rotate(0deg) translate(-2px, -2px); box-shadow: 9px 9px 0 var(--alq-lima); }
+.alq:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
+.alq-simbolo { display: block; width: 6.8rem; padding: .35rem; border-radius: 12px; background: #121a30; border: 1.5px solid #3a4a78; }
+.alq-simbolo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.alq-texto { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; min-width: 0; }
+.alq-nome { font-family: var(--hand); font-weight: 700; font-size: 1.55rem; line-height: 1; color: #fff; }
+.alq-titulo { font-family: var(--display); font-weight: 600; font-size: clamp(1.55rem, 6.2vw, 2.3rem); line-height: 1.08; color: var(--alq-lima); text-wrap: balance; }
+.alq-desc { font-size: .98rem; line-height: 1.4; color: #c4cde4; max-width: 38em; }
+.alq-botao {
+  display: inline-flex; align-items: center; gap: .5rem; margin-top: .5rem; padding: .5rem 1.05rem .5rem .85rem;
+  background: #ffe94a; color: #16324f; font-family: var(--display); font-weight: 600; font-size: 1.05rem; letter-spacing: .03em;
+  border: 2px solid #16324f; border-radius: 3px; box-shadow: 3px 3px 0 #16324f;
+}
+.alq-botao svg { width: .95rem; height: .95rem; fill: #16324f; }
+.alq:hover .alq-botao { background: #fff27a; }
+.alq-brilho { opacity: .08; }
+@media (prefers-reduced-motion: no-preference) { .alq-brilho { animation: alq-pulsa 3.2s ease-in-out infinite; } }
+@keyframes alq-pulsa { 0%, 100% { opacity: .08; } 50% { opacity: .42; } }
+@media (max-width: 540px) {
+  .alq { grid-template-columns: 1fr; padding-inline: 1.1rem; }
+  .alq-simbolo { width: 4.4rem; }
+}
+.alq-fim { margin-top: .6rem; }

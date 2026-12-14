@@ -1,0 +1,42 @@
+---
+// Chamada para a plataforma de jogo Alquimista (fora deste repositório).
+// O site só aponta para ela: nenhum dado de aluno passa por aqui.
+const endereco = 'https://alquimista-blue.vercel.app/';
+---
+<a class="alq" href={endereco} target="_blank" rel="noopener">
+  <span class="alq-simbolo" aria-hidden="true">
+    <svg viewBox="0 0 96 104" focusable="false">
+      <defs>
+        <linearGradient id="alq-capa" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#27345f" />
+          <stop offset="1" stop-color="#0c1022" />
+        </linearGradient>
+      </defs>
+      <!-- ombros -->
+      <path d="M2.5 102 C2.5 80 10 62 24 52 L72 52 C86 62 93.5 80 93.5 102 Z" fill="url(#alq-capa)" stroke="#7f8fb5" stroke-width="2.4" stroke-linejoin="round" />
+      <!-- capuz -->
+      <path d="M48 2 C32 14 22 31 23 54 L73 54 C74 31 64 14 48 2 Z" fill="url(#alq-capa)" stroke="#7f8fb5" stroke-width="2.4" stroke-linejoin="round" />
+      <!-- vazio dentro do capuz -->
+      <path d="M48 27 C37 31 31 41 32 56 L64 56 C65 41 59 31 48 27 Z" fill="#04050d" />
+      <!-- máscara -->
+      <path d="M23.5 54 C23.5 80 34 88 48 88 C62 88 72.5 80 72.5 54 C62 62 34 62 23.5 54 Z" fill="#0a0e20" stroke="#7f8fb5" stroke-width="2.4" stroke-linejoin="round" />
+      <!-- olhos -->
+      <circle class="alq-brilho" cx="38.5" cy="52" r="13" fill="#bdf04f" />
+      <circle class="alq-brilho" cx="57" cy="52" r="13" fill="#bdf04f" />
+      <circle cx="38.5" cy="52" r="10" fill="#1d2542" />
+      <circle cx="57" cy="52" r="10" fill="#1d2542" />
+      <circle cx="38.5" cy="52" r="8" fill="#aab4d6" />
+      <circle cx="57" cy="52" r="8" fill="#aab4d6" />
+    </svg>
+  </span>
+  <span class="alq-texto">
+    <span class="alq-nome">Alquimista</span>
+    <span class="alq-titulo">Agora vamos gamificar o conteúdo</span>
+    <span class="alq-desc">Trilhas, desafios e conquistas para praticar o que você viu nas aulas.</span>
+    <span class="alq-botao">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5 13 8 4 13.5Z" /></svg>
+      Jogar agora
+    </span>
+    <span class="sr-only">(abre em outra aba)</span>
+  </span>
+</a>
