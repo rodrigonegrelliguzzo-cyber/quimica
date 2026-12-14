@@ -1,0 +1,33 @@
+---
+// 3ª série, Aula 15: destilação fracionada do petróleo. O óleo aquecido vira vapor e sobe pela torre;
+// cada fração condensa numa altura e sai por um lado: em cima as leves, embaixo as pesadas.
+import Cena from '../components/Cena.astro';
+const fr = [
+  { y: 46, nome: 'gás (GLP)', cor: '#c9d2dc' },
+  { y: 84, nome: 'gasolina', cor: '#ffe08a' },
+  { y: 122, nome: 'querosene', cor: '#f5c35a' },
+  { y: 160, nome: 'diesel', cor: '#d99a3e' },
+];
+---
+<Cena nome="torre" viewBox="0 0 600 230" duracao={6000}
+  rotulo="Uma torre alta. Embaixo, um forno aquece o petróleo, e bolhas de vapor sobem pela torre. Em quatro alturas saem canos para a direita: no alto o gás de cozinha, depois a gasolina, o querosene e o diesel. Do fundo sai o resíduo pesado. Gotas de cada fração escorrem pelos canos."
+  legenda="Quanto menor a molécula, mais baixo o ponto de ebulição e mais alto ela sobe na torre antes de condensar.">
+  <rect x="210" y="26" width="90" height="180" rx="14" fill="#e4e9ef" stroke="#16324f" stroke-width="3" />
+  {fr.map((f) => <line x1="214" y1={f.y + 14} x2="296" y2={f.y + 14} stroke="#9aa7b4" stroke-width="2" stroke-dasharray="6 5" />)}
+  {fr.map((f, k) => (
+    <g>
+      <rect x="300" y={f.y - 6} width="120" height="12" fill="#c9d2dc" stroke="#16324f" stroke-width="2" />
+      <circle data-el={`g${k}`} cx="310" cy={f.y} r="6" fill={f.cor} stroke="#16324f" stroke-width="1.5" />
+      <text x="432" y={f.y + 7} class="txt" font-size="19">{f.nome}</text>
+    </g>
+  ))}
+  <rect x="300" y="194" width="120" height="12" fill="#c9d2dc" stroke="#16324f" stroke-width="2" />
+  <circle data-el="g4" cx="310" cy="200" r="6" fill="#5a3b1e" stroke="#16324f" stroke-width="1.5" />
+  <text x="432" y="207" class="txt" font-size="19">resíduo</text>
+  <path d="M 120 200 L 210 200" stroke="#16324f" stroke-width="10" />
+  <text x="110" y="180" text-anchor="middle" class="txt" font-size="19">petróleo</text>
+  <path data-el="chama" d="M 150 222 C 140 210, 152 202, 156 192 C 162 204, 172 212, 160 222 Z" fill="#ff9f1c" stroke="#e8743b" stroke-width="2" />
+  {[0, 1, 2, 3, 4, 5].map((k) => <circle data-el={`v${k}`} cx="255" cy="190" r="5" fill="#ffffff" stroke="#9aa7b4" stroke-width="2" />)}
+  <text x="150" y="40" text-anchor="middle" class="txt-soft" font-size="19">mais frio</text>
+  <text x="150" y="148" text-anchor="middle" class="txt-soft" font-size="19">mais quente</text>
+</Cena>

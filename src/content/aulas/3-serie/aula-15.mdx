@@ -1,0 +1,121 @@
+---
+titulo: Petróleo e combustíveis
+numero: 15
+serie: 3-serie
+tema: hidrocarbonetos
+habilidade: EM13CNT309
+duracao: 50
+resumo: Do poço capixaba à refinaria. Destilação fracionada, as frações do petróleo, gás natural, octanagem e craqueamento.
+gancho: O petróleo sai do poço como um óleo preto e grosso. Como ele vira gás de cozinha, gasolina e diesel?
+proxima:
+  pergunta: Por que a chama do fogão deve ser azul, e uma chama amarela soltando fumaça preta é sinal de problema?
+  tema: Combustíveis e ambiente
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import TorreDestilacao from '../../../cenas/TorreDestilacao.astro';
+
+<p class="lead">O petróleo é uma mistura de milhares de hidrocarbonetos. A refinaria é a cozinha que separa, quebra e remonta essas moléculas até virarem os combustíveis que usamos.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar como a destilação fracionada separa o petróleo em frações
+- Relacionar o tamanho das moléculas com o ponto de ebulição e o uso de cada fração
+- Explicar o que é octanagem e para que servem o craqueamento e a reforma
+</Caixa>
+
+## O gancho
+
+O Espírito Santo está entre os maiores produtores de petróleo e gás natural do Brasil. Boa parte sai do mar, de campos como os do Parque das Baleias, no litoral sul do estado, alguns deles na camada do pré-sal.
+
+O que sobe pelo poço é um óleo escuro, viscoso, com cheiro forte. Não dá para pôr no tanque do carro. Entre o poço e a bomba do posto, há uma refinaria.
+
+<Nota>Petróleo vem do latim: *petra*, pedra, e *oleum*, óleo. "Óleo de pedra", porque fica preso nos poros de rochas, a quilômetros de profundidade.</Nota>
+
+## O que é o petróleo
+
+<Caixa tipo="definicao">
+O <mark>**petróleo**</mark> é uma mistura de hidrocarbonetos, de 1 a mais de 40 carbonos, formada há milhões de anos a partir de restos de plâncton soterrados no fundo do mar, sob calor e pressão.
+</Caixa>
+
+É um combustível **fóssil**: levou milhões de anos para se formar e não se renova na escala de tempo humana. Junto com ele, sai **gás natural**, quase todo metano.
+
+## A torre de destilação
+
+A primeira etapa da refinaria separa a mistura por ponto de ebulição, como a destilação fracionada que você viu na 1ª série.
+
+<TorreDestilacao />
+
+<Caixa tipo="definicao">
+Na <mark>**destilação fracionada**</mark>, o petróleo aquecido vira vapor e sobe por uma torre que é mais quente embaixo e mais fria em cima. Cada grupo de moléculas condensa na altura em que a temperatura fica abaixo do seu ponto de ebulição e é retirado ali: uma **fração**.
+</Caixa>
+
+<div class="tw">
+
+| Fração | Carbonos (aprox.) | Uso |
+| --- | --- | --- |
+| gás | 1 a 4 | GLP (botijão), gás combustível |
+| gasolina e nafta | 5 a 12 | carros; nafta para a indústria de plásticos |
+| querosene | 10 a 16 | combustível de avião |
+| diesel | 14 a 20 | caminhões, ônibus, geradores |
+| óleo combustível e lubrificante | 20 a 40 | navios, caldeiras, óleo de motor |
+| resíduo | mais de 40 | asfalto, piche |
+
+</div>
+
+<Caixa tipo="cuidado">
+Destilação é uma **separação física**: as moléculas saem iguais ao que entraram, só separadas por tamanho. Ninguém "fabrica" gasolina na torre; ela já estava no petróleo.
+</Caixa>
+
+<Quiz aula="3-serie/aula-15" id="praticar-torre" rotulo="Vamos praticar" />
+
+## Octanagem
+
+Você viu na aula passada que o motor "bate pino" quando o combustível explode antes da faísca.
+
+<Caixa tipo="definicao">
+A <mark class="azul">**octanagem**</mark> mede a resistência da gasolina à compressão sem explodir. É uma escala: o heptano (cadeia normal) vale 0 e o 2,2,4-trimetilpentano (iso-octano, ramificado) vale 100.
+</Caixa>
+
+Gasolina de octanagem 87 resiste como uma mistura de 87% de iso-octano e 13% de heptano. Cadeias ramificadas, cíclicas e aromáticas aumentam a octanagem; o etanol misturado à gasolina também.
+
+## Quebrar e remontar
+
+A destilação dá pouca gasolina e muito óleo pesado, e o mercado quer o contrário. Aí entram os processos **químicos**, que mudam as moléculas:
+
+<Caixa tipo="definicao">
+No <mark class="laranja">**craqueamento**</mark>, moléculas grandes das frações pesadas são **quebradas** em moléculas menores, com calor e catalisador. Sai mais gasolina e GLP do mesmo barril.
+
+Na **reforma catalítica**, moléculas de cadeia normal são rearranjadas em cadeias **ramificadas** e **aromáticas**, que aumentam a octanagem.
+</Caixa>
+
+<Nota>Craquear vem do inglês *to crack*, rachar. É literalmente rachar a molécula: um C₁₆ vira, por exemplo, um C₈ e outro C₈. Repare que, para fechar a conta dos hidrogênios, um dos pedaços sai com uma dupla. É assim que a refinaria também produz eteno para os plásticos.</Nota>
+
+<Caixa tipo="dia" rotulo="Exemplo">
+C₁₆H₃₄ → C₈H₁₈ + C₈H₁₆
+
+Um alcano de 16 carbonos (diesel pesado) vira um alcano de 8 (gasolina) e um alceno de 8.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Etapa | Tipo | O que faz |
+| --- | --- | --- |
+| destilação fracionada | física | separa por ponto de ebulição |
+| craqueamento | química | quebra moléculas grandes em menores |
+| reforma catalítica | química | gera cadeias ramificadas e aromáticas |
+| octanagem | medida | resistência à compressão; iso-octano = 100 |
+
+</div>
+
+## Voltando ao começo
+
+O óleo preto do poço já contém o gás de cozinha, a gasolina e o diesel, misturados. A **destilação fracionada** separa as frações pelo ponto de ebulição: as moléculas pequenas sobem e saem no alto da torre, as grandes ficam embaixo. Depois, o **craqueamento** quebra as moléculas pesadas para render mais gasolina e gás, e a **reforma** ramifica as cadeias para a gasolina ter mais octanagem.
+
+<Verificacao aula="3-serie/aula-15" />
+
+<Quiz aula="3-serie/aula-15" id="enem-2018-124" rotulo="Agora uma do ENEM" />

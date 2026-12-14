@@ -1,0 +1,123 @@
+---
+titulo: Aromáticos
+numero: 14
+serie: 3-serie
+tema: hidrocarbonetos
+habilidade: EM13CNT101QUIi/ES
+duracao: 50
+resumo: O anel de Kekulé, a ressonância do benzeno, tolueno, xilenos e naftaleno, e o cuidado com o BTX nos postos de combustível.
+gancho: Um anel de seis carbonos tem cheiro, é estável demais e já foi chamado de "aromático" por isso. O que o benzeno tem de diferente?
+proxima:
+  pergunta: O petróleo sai do poço como um óleo preto e grosso. Como ele vira gás de cozinha, gasolina e diesel?
+  tema: Petróleo e combustíveis
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Benzeno from '../../../cenas/Benzeno.astro';
+
+<p class="lead">Seis carbonos, seis hidrogênios e três duplas que não param no lugar. O benzeno é o anel mais famoso da química.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Desenhar o anel benzênico e explicar o que é ressonância
+- Reconhecer e dar nome a aromáticos simples: tolueno, xilenos e naftaleno
+- Citar usos e riscos dos aromáticos do dia a dia
+</Caixa>
+
+## O gancho
+
+Em 1825, Michael Faraday separou do gás de iluminação de Londres um líquido de cheiro forte. A fórmula era C₆H₆: seis carbonos e só seis hidrogênios. Um alcano de seis carbonos tem 14.
+
+Pela conta, a molécula devia ter várias duplas, e alcenos reagem com facilidade. Mas aquele líquido era teimoso: quase não reagia. Durante 40 anos, ninguém conseguiu desenhar a molécula.
+
+<Nota>Dizem que a ideia veio num cochilo: Kekulé teria sonhado com uma cobra mordendo o próprio rabo. Verdade ou lenda, o desenho que ele propôs em 1865 era um anel.</Nota>
+
+## O anel de Kekulé
+
+August Kekulé propôs um anel de seis carbonos, cada um com um hidrogênio, e três duplas **alternadas** com três simples. Assim cada carbono fica com 4 ligações.
+
+<Benzeno />
+
+O problema é que, se fosse assim, as ligações duplas seriam mais curtas que as simples, e o hexágono seria torto. Medindo, os químicos acharam um hexágono perfeito: as seis ligações têm o mesmo tamanho, um meio-termo entre simples e dupla.
+
+<Caixa tipo="definicao">
+Na <mark>**ressonância**</mark>, os elétrons das duplas não ficam presos entre dois carbonos: eles se espalham pelo anel inteiro. Por isso o benzeno também é desenhado como um hexágono com um **círculo** dentro.
+</Caixa>
+
+Esse espalhamento deixa o anel muito estável. É por isso que o benzeno não reage como os alcenos.
+
+<Caixa tipo="definicao">
+Os <mark class="roxo">**aromáticos**</mark> são compostos com pelo menos um anel benzênico.
+</Caixa>
+
+<Caixa tipo="cuidado">
+"Aromático" hoje quer dizer **ter o anel benzênico**, não ter cheiro. Muitos aromáticos não têm cheiro nenhum, e muitas substâncias cheirosas não são aromáticas. O nome ficou dos primeiros que foram achados, que cheiravam.
+</Caixa>
+
+## A família
+
+<div class="tw">
+
+| Nome | Fórmula | O que é | Onde aparece |
+| --- | --- | --- | --- |
+| benzeno | C₆H₆ | o anel sozinho | gasolina, indústria química |
+| tolueno (metilbenzeno) | C₇H₈ | anel + um –CH₃ | solvente de tintas, colas e esmaltes |
+| xilenos (dimetilbenzenos) | C₈H₁₀ | anel + dois –CH₃ | solventes, matéria-prima do PET |
+| naftaleno | C₁₀H₈ | dois anéis colados | naftalina; também na gasolina e no diesel |
+
+</div>
+
+## Orto, meta e para
+
+Com dois ramos no anel, há três posições possíveis. Numerando o anel de 1 a 6:
+
+<div class="tw">
+
+| Posição dos ramos | Prefixo | Exemplo |
+| --- | --- | --- |
+| 1,2 (vizinhos) | orto (o-) | o-xileno |
+| 1,3 (um carbono no meio) | meta (m-) | m-xileno |
+| 1,4 (frente a frente) | para (p-) | p-xileno |
+
+</div>
+
+<Nota>O p-xileno é o começo de muitas garrafas PET. O "T" do PET vem do ácido tereftálico, feito a partir dele.</Nota>
+
+<Quiz aula="3-serie/aula-14" id="praticar-xileno" rotulo="Vamos praticar" />
+
+## O cuidado com o BTX
+
+Benzeno, tolueno e xilenos, juntos, são chamados de **BTX**. Estão na gasolina e evaporam com facilidade.
+
+<Caixa tipo="cuidado" rotulo="Saúde">
+O **benzeno** é cancerígeno: a exposição repetida está ligada à leucemia. Por isso há limites para ele na gasolina e no ar dos postos, e os frentistas não devem encher o tanque "até a boca", quando o vapor escapa mais. Tolueno e xilenos afetam o sistema nervoso quando inalados por muito tempo.
+</Caixa>
+
+<Caixa tipo="dia">
+Um vazamento de tanque de posto contamina o solo e a água com BTX e naftaleno. Por isso os órgãos ambientais exigem monitoramento do solo e dos poços em volta dos postos de combustível.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Resumo |
+| --- | --- |
+| Benzeno | C₆H₆, anel de 6 carbonos |
+| Kekulé | duplas alternadas |
+| Ressonância | elétrons espalhados no anel; hexágono com círculo |
+| Aromático | tem anel benzênico (não quer dizer cheiroso) |
+| Dois ramos | orto (1,2), meta (1,3), para (1,4) |
+| BTX | benzeno, tolueno, xilenos: úteis e tóxicos |
+
+</div>
+
+## Voltando ao começo
+
+O benzeno não reage como um alceno porque suas duplas não estão em lugar nenhum em particular: os elétrons se espalham pelo anel todo, a **ressonância**, e esse anel "redondo" é muito estável. O nome "aromático" veio do cheiro dos primeiros compostos achados, mas hoje quer dizer só uma coisa: ter o anel benzênico.
+
+<Verificacao aula="3-serie/aula-14" />
+
+<Quiz aula="3-serie/aula-14" id="desafio-naftaleno" rotulo="Desafio" />

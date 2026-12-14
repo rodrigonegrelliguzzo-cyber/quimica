@@ -1,0 +1,116 @@
+{
+  "aula": "3-serie/aula-11",
+  "titulo": "Alcanos e a regra dos nomes",
+  "questoes": [
+    {
+      "id": "praticar-formula",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é a fórmula molecular do heptano?</p>",
+      "alternativas": [
+        "C₇H₁₄",
+        "C₇H₁₆",
+        "C₆H₁₄",
+        "C₇H₁₂"
+      ],
+      "correta": 1,
+      "explicacao": "Hept = 7 carbonos; an = só simples. CₙH₂ₙ₊₂: 2 × 7 + 2 = 16. C₇H₁₆."
+    },
+    {
+      "id": "desafio-vela",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Um alcano de cadeia normal tem massa molar 282 g/mol (C = 12; H = 1). Quantos carbonos ele tem, e em que estado ele está a 25 °C?</p>",
+      "alternativas": [
+        "20 carbonos; sólido, como a parafina.",
+        "10 carbonos; líquido, como a gasolina.",
+        "20 carbonos; gás, como o butano.",
+        "23 carbonos; líquido."
+      ],
+      "correta": 0,
+      "explicacao": "CₙH₂ₙ₊₂ pesa 12n + 2n + 2 = 14n + 2. 14n + 2 = 282 dá n = 20: C₂₀H₄₂, o icosano. A partir de 18 carbonos, os alcanos são sólidos à temperatura ambiente."
+    },
+    {
+      "id": "av-nome",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>CH₃–CH₂–CH₂–CH₂–CH₂–CH₃ é o</p>",
+      "alternativas": [
+        "pentano.",
+        "hexano.",
+        "hexeno.",
+        "heptano."
+      ],
+      "correta": 1,
+      "explicacao": "6 carbonos (hex), só simples (an), hidrocarboneto (o): hexano.",
+      "pontos": 1
+    },
+    {
+      "id": "av-geral",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Um alcano tem 18 átomos de hidrogênio. Quantos carbonos ele tem?</p>",
+      "alternativas": [
+        "7",
+        "8",
+        "9",
+        "16"
+      ],
+      "correta": 1,
+      "explicacao": "2n + 2 = 18 → n = 8. É o octano, C₈H₁₈.",
+      "pontos": 1
+    },
+    {
+      "id": "av-propriedade",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Por que o hexano é usado para extrair o óleo dos grãos de soja?</p>",
+      "alternativas": [
+        "Porque é polar e dissolve a água dos grãos.",
+        "Porque é apolar e dissolve gorduras, que também são apolares.",
+        "Porque reage com o óleo e forma sabão.",
+        "Porque é sólido e absorve o óleo."
+      ],
+      "correta": 1,
+      "explicacao": "Semelhante dissolve semelhante: alcanos apolares dissolvem gorduras.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O que dizem o prefixo, o infixo e o sufixo de \"propano\"?</p>",
+      "resposta": "Prop: 3 carbonos. An: só ligações simples entre carbonos. O: é um hidrocarboneto."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Escreva a fórmula condensada e a molecular do pentano.</p>",
+      "resposta": "CH₃–CH₂–CH₂–CH₂–CH₃; C₅H₁₂."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que o metano é gás e a parafina é sólida, se os dois são alcanos?</p>",
+      "resposta": "Porque as moléculas da parafina são muito maiores (20 a 40 carbonos). Moléculas maiores se atraem mais e precisam de mais energia para se separar: ponto de ebulição e de fusão mais altos."
+    }
+  ]
+}

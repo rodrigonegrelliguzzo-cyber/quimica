@@ -1,0 +1,116 @@
+{
+  "aula": "3-serie/aula-12",
+  "titulo": "Alcenos e alcinos",
+  "questoes": [
+    {
+      "id": "praticar-nome",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é o nome IUPAC de CH₃–CH₂–CH=CH–CH₃?</p>",
+      "alternativas": [
+        "pent-3-eno",
+        "pent-2-eno",
+        "pent-2-ino",
+        "but-2-eno"
+      ],
+      "correta": 1,
+      "explicacao": "5 carbonos (pent), uma dupla (en). Numerando pela direita, a ponta mais perto da dupla, ela começa no carbono 2: pent-2-eno. Pela esquerda daria 3, que é maior."
+    },
+    {
+      "id": "desafio-dieno",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O buta-1,3-dieno, usado para fazer a borracha sintética dos pneus, tem duas duplas: CH₂=CH–CH=CH₂. Qual é a fórmula molecular dele e ela segue a fórmula geral dos alcenos?</p>",
+      "alternativas": [
+        "C₄H₈; sim, segue CₙH₂ₙ.",
+        "C₄H₆; não: cada dupla tira 2 H, então é CₙH₂ₙ₋₂, como a de um alcino.",
+        "C₄H₁₀; segue a dos alcanos.",
+        "C₄H₄; não segue nenhuma."
+      ],
+      "correta": 1,
+      "explicacao": "Contando: 2 + 1 + 1 + 2 = 6 H. Duas duplas tiram 4 H do butano (C₄H₁₀). A fórmula geral CₙH₂ₙ vale só para quem tem uma dupla; com duas, fica igual à dos alcinos."
+    },
+    {
+      "id": "av-eteno",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O gás que as frutas maduras liberam e que acelera o amadurecimento de outras frutas é o</p>",
+      "alternativas": [
+        "metano.",
+        "eteno (etileno).",
+        "etino (acetileno).",
+        "gás carbônico."
+      ],
+      "correta": 1,
+      "explicacao": "O eteno, H₂C=CH₂, é um hormônio vegetal.",
+      "pontos": 1
+    },
+    {
+      "id": "av-alcino",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Um hidrocarboneto de cadeia aberta tem fórmula C₅H₈ e uma só insaturação. Ele é um</p>",
+      "alternativas": [
+        "alcano.",
+        "alceno.",
+        "alcino.",
+        "cicloalcano."
+      ],
+      "correta": 2,
+      "explicacao": "CₙH₂ₙ₋₂ com n = 5 dá C₅H₈. Com uma insaturação só e cadeia aberta, é uma tripla: alcino.",
+      "pontos": 1
+    },
+    {
+      "id": "av-numeracao",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>CH≡C–CH₂–CH₃ se chama</p>",
+      "alternativas": [
+        "but-1-ino",
+        "but-3-ino",
+        "but-1-eno",
+        "butano"
+      ],
+      "correta": 0,
+      "explicacao": "Tripla (in), 4 carbonos (but). Numerando pela ponta da tripla, ela fica no carbono 1.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que o alceno de 4 carbonos precisa de um número no nome e o eteno não?</p>",
+      "resposta": "No eteno a dupla só pode estar entre os dois carbonos. No buteno, ela pode estar no carbono 1 ou no 2, e são substâncias diferentes: o número diz qual."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Dê um uso do eteno e um do etino.</p>",
+      "resposta": "Eteno: amadurecer frutas e fabricar polietileno. Etino: chama do maçarico de solda e corte."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>C₆H₁₂ pode ser um alceno ou um cicloalcano. Explique por quê.</p>",
+      "resposta": "Os dois têm a fórmula geral CₙH₂ₙ: tanto uma dupla quanto o fechamento do anel tiram 2 hidrogênios do alcano. Ex.: hex-1-eno e ciclo-hexano."
+    }
+  ]
+}

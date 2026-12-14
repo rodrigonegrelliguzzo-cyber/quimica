@@ -1,0 +1,25 @@
+---
+// 3ª série, Aula 12: o eteno (etileno) que sai de uma banana madura entra no saco e amadurece o mamão
+// verde ao lado, que vai ficando amarelo.
+import Cena from '../components/Cena.astro';
+const mol = [[230, 90], [260, 130], [300, 70], [330, 120], [370, 95]];
+---
+<Cena nome="amadurece" viewBox="0 0 600 220" duracao={6000}
+  rotulo="Dentro de um saco de papel, uma banana madura à esquerda solta moléculas de eteno, desenhadas como dois carbonos com uma ligação dupla. Elas flutuam até um mamão verde à direita, que vai mudando de cor até ficar amarelo-alaranjado."
+  legenda="A banana madura solta eteno, um hormônio vegetal: no saco fechado, ele acelera o amadurecimento do mamão.">
+  <path d="M 40 40 L 560 40 L 545 205 L 55 205 Z" fill="#e8d3a8" fill-opacity=".45" stroke="#b08a5a" stroke-width="3" />
+  <path d="M 70 170 C 90 110, 150 80, 200 92 C 160 100, 115 130, 98 182 Z" fill="#f2cf3c" stroke="#16324f" stroke-width="2.5" />
+  <circle cx="120" cy="140" r="4" fill="#7a5a2a" /><circle cx="150" cy="118" r="4" fill="#7a5a2a" /><circle cx="105" cy="160" r="3.5" fill="#7a5a2a" />
+  <ellipse data-el="mamao" cx="470" cy="135" rx="62" ry="44" fill="#6aa84f" stroke="#16324f" stroke-width="2.5" />
+  <path d="M 528 125 q 14 -6 20 -14" fill="none" stroke="#5a7a3a" stroke-width="4" stroke-linecap="round" />
+  {mol.map(([x, y], k) => (
+    <g data-el={`e${k}`} data-x={x} data-y={y}>
+      <line x1="-9" y1="-3" x2="9" y2="-3" stroke="#16324f" stroke-width="2.5" />
+      <line x1="-9" y1="3" x2="9" y2="3" stroke="#16324f" stroke-width="2.5" />
+      <circle cx="-11" cy="0" r="6" fill="#16324f" /><circle cx="11" cy="0" r="6" fill="#16324f" />
+    </g>
+  ))}
+  <text x="300" y="30" text-anchor="middle" class="txt" font-size="21" font-weight="700">eteno: H₂C=CH₂</text>
+  <text x="130" y="200" text-anchor="middle" class="txt-soft" font-size="19">banana madura</text>
+  <text data-el="t-mamao" x="470" y="200" text-anchor="middle" class="txt-soft" font-size="19">mamão verde</text>
+</Cena>

@@ -934,3 +934,17 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; 
 .mv-acoes { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem; }
 .mv-acoes button:disabled { opacity: .4; cursor: default; }
 .mv-graf { width: 100%; max-width: 320px; display: block; }
+
+/* ---------- montador de hidrocarbonetos (Hidrocarboneto, 3ª série) ---------- */
+.hc-controles { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin: .5rem .85rem 0; align-items: center; }
+.hc-grupo { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
+.hc-grupo b { min-width: 1.6rem; text-align: center; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.hc-rot { font-family: var(--display); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.hc-grupo button { min-width: 2.2rem; }
+.hc-grupo button[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--pen); }
+.hc-grupo button:disabled { opacity: .35; cursor: default; }
+.hc-dados { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .35rem 1rem; margin: .3rem .85rem 0; }
+.hc-dados dt { font-family: var(--display); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.hc-dados dd { margin: 0; font-size: 1.12rem; font-weight: 600; overflow-wrap: anywhere; }
+.hc-larga { grid-column: 1 / -1; }
+.hc-svg { max-height: 190px; }

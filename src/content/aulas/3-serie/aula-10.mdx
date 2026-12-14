@@ -1,0 +1,126 @@
+---
+titulo: Classificação das cadeias
+numero: 10
+serie: 3-serie
+tema: compostos-organicos
+habilidade: EM13CNT101QUIi/ES
+duracao: 50
+resumo: Carbonos primários, secundários, terciários e quaternários; cadeias abertas e fechadas, normais e ramificadas, saturadas e insaturadas, homogêneas e heterogêneas.
+gancho: Por que alguns detergentes deixam espuma nos rios por semanas e outros somem em poucos dias?
+proxima:
+  pergunta: O gás do botijão, a gasolina e a parafina da vela são da mesma família. Como se dá nome a cada um deles?
+  tema: Alcanos e a regra dos nomes
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import FechaCadeia from '../../../cenas/FechaCadeia.astro';
+
+<p class="lead">Uma cadeia carbônica é como uma linha de trem: pode ir reta, ter desvios, fechar um círculo, ter trilho duplo ou passar por uma estação de outra companhia. Cada detalhe tem um nome.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Classificar cada carbono como primário, secundário, terciário ou quaternário
+- Classificar uma cadeia em quatro critérios: forma, ramificação, saturação e tipo de átomo
+- Ligar a forma da cadeia a uma propriedade, como ser biodegradável ou não
+</Caixa>
+
+## O gancho
+
+Nos anos 1950 e 60, rios da Europa e dos Estados Unidos amanheciam cobertos de montanhas de espuma. A espuma vinha dos detergentes das casas, que passavam pelo esgoto e chegavam ao rio quase inteiros.
+
+Os detergentes de hoje também vão pelo esgoto. Mas não fazem aquela espuma toda. O que mudou na molécula?
+
+<Nota>Dica: a mudança foi bem pequena. Tem a ver com o formato da "cauda" da molécula, que é uma cadeia de carbonos.</Nota>
+
+## Primário a quaternário
+
+Cada carbono é classificado pelo número de **outros carbonos** ligados a ele.
+
+<div class="tw">
+
+| Carbono | Ligado a | Exemplo no 2-metilbutano |
+| --- | --- | --- |
+| primário | 1 carbono (ou nenhum) | os CH₃ das pontas |
+| secundário | 2 carbonos | o CH₂ |
+| terciário | 3 carbonos | o CH que segura o ramo |
+| quaternário | 4 carbonos | não tem; aparece no 2,2-dimetilpropano |
+
+</div>
+
+<Caixa tipo="cuidado">
+Conta-se o número de **carbonos** vizinhos, não o número de ligações. Um carbono com dupla ligada a um único outro carbono continua sendo primário.
+</Caixa>
+
+## Aberta ou fechada
+
+<FechaCadeia />
+
+<Caixa tipo="definicao">
+Cadeia <mark class="azul">**aberta**</mark> (acíclica) tem pelo menos duas pontas livres. Cadeia <mark class="rosa">**fechada**</mark> (cíclica) forma um anel.
+</Caixa>
+
+Uma cadeia fechada pode ter um anel especial, o do **benzeno**, com seis carbonos e duplas alternadas. Quem tem esse anel é chamado de **aromático**. Ele ganha uma aula só para ele mais adiante.
+
+## Normal ou ramificada
+
+<Caixa tipo="definicao">
+Cadeia <mark class="verde">**normal**</mark> tem só duas pontas: os carbonos estão em fila. Cadeia <mark class="laranja">**ramificada**</mark> tem três ou mais pontas: há carbonos "pendurados" fora da fila.
+</Caixa>
+
+Uma regra prática: se a cadeia aberta tem um carbono terciário ou quaternário, ela é ramificada.
+
+<Nota>Pense num varal. Normal é o varal com as roupas penduradas. Ramificada é o varal em que alguém amarrou outro pedaço de corda no meio.</Nota>
+
+## Saturada ou insaturada
+
+<Caixa tipo="definicao">
+Cadeia **saturada** tem só ligações simples entre carbonos. Cadeia **insaturada** tem pelo menos uma dupla ou tripla entre carbonos.
+</Caixa>
+
+"Saturada" porque o carbono está cheio de hidrogênios, no máximo que cabe. A dupla e a tripla "tiram" hidrogênios. É o mesmo nome da gordura saturada e insaturada do rótulo dos alimentos.
+
+## Homogênea ou heterogênea
+
+<Caixa tipo="definicao">
+Cadeia **homogênea** tem só carbonos no "trilho". Cadeia **heterogênea** tem um **heteroátomo** (O, N, S…) entre dois carbonos.
+</Caixa>
+
+<Caixa tipo="cuidado">
+O heteroátomo tem que estar **entre** dois carbonos. No etanol, CH₃–CH₂–OH, o oxigênio está na ponta: a cadeia é homogênea. No éter, CH₃–O–CH₃, o oxigênio está no meio: a cadeia é heterogênea.
+</Caixa>
+
+<Quiz aula="3-serie/aula-10" id="praticar-classifica" rotulo="Vamos praticar" />
+
+## Classifique antes de ver
+
+<Revela titulo="Pense primeiro, depois toque no ?" dica="Para cada cadeia, decida os quatro critérios: aberta ou fechada, normal ou ramificada, saturada ou insaturada, homogênea ou heterogênea." itens={[
+  { nome: 'CH₃–CH₂–CH₂–CH₃ (butano)', resposta: 'aberta, normal, saturada, homogênea' },
+  { nome: 'CH₂=CH–CH₃ (propeno)', resposta: 'aberta, normal, insaturada, homogênea' },
+  { nome: 'CH₃–CH(CH₃)–CH₃ (isobutano)', resposta: 'aberta, ramificada, saturada, homogênea', detalhe: 'O carbono do meio é terciário.' },
+  { nome: 'CH₃–CH₂–O–CH₂–CH₃ (éter etílico)', resposta: 'aberta, normal, saturada, heterogênea', detalhe: 'O oxigênio está entre dois carbonos.' },
+  { nome: 'ciclo-hexano', resposta: 'fechada, saturada, homogênea', detalhe: 'Num anel sem ramos, "normal" e "ramificada" não se aplicam.' },
+]} />
+
+## O mapa
+
+<div class="tw">
+
+| Critério | Opções |
+| --- | --- |
+| Forma | aberta × fechada (aromática, se tem anel benzênico) |
+| Ramificação | normal × ramificada |
+| Ligações entre C | saturada × insaturada |
+| Átomos no trilho | homogênea × heterogênea |
+
+</div>
+
+## Voltando ao começo
+
+Os detergentes antigos tinham uma cauda de carbonos **ramificada**. As bactérias dos rios, que "comem" a sujeira orgânica, conseguem quebrar cadeias em fila, um pedaço de cada vez, mas travam nos ramos. O detergente sobrevivia e fazia espuma. A solução foi trocar por uma cauda de cadeia **normal**: o detergente passou a ser **biodegradável**. A mesma quantidade de carbonos, só que em fila.
+
+<Verificacao aula="3-serie/aula-10" />
+
+<Quiz aula="3-serie/aula-10" id="enem-2023-133" rotulo="Agora uma do ENEM" />

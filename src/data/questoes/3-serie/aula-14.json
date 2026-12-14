@@ -1,0 +1,118 @@
+{
+  "aula": "3-serie/aula-14",
+  "titulo": "Aromáticos",
+  "questoes": [
+    {
+      "id": "praticar-xileno",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Num anel benzênico com dois grupos –CH₃ em carbonos frente a frente (posições 1 e 4), o composto é o</p>",
+      "alternativas": [
+        "o-xileno",
+        "m-xileno",
+        "p-xileno",
+        "tolueno"
+      ],
+      "correta": 2,
+      "explicacao": "1,4 é a posição para. Com dois metil, é um xileno: p-xileno."
+    },
+    {
+      "id": "desafio-naftaleno",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O naftaleno tem fórmula C₁₀H₈. Um estudante disse: \"Como tem 10 carbonos e poucos hidrogênios, deve ser um alcino\". Qual é o erro?</p>",
+      "alternativas": [
+        "Nenhum: é um alcino.",
+        "O naftaleno é um aromático, com dois anéis benzênicos colados; os poucos hidrogênios vêm dos anéis e das duplas do anel, não de uma tripla.",
+        "O naftaleno é um alcano.",
+        "O naftaleno não é hidrocarboneto."
+      ],
+      "correta": 1,
+      "explicacao": "Um alcino de 10 carbonos seria C₁₀H₁₈. O C₁₀H₈ tem 10 H a menos que isso: são os dois anéis e as duplas alternadas do sistema aromático."
+    },
+    {
+      "id": "fuvest-2022-77",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Para o monitoramento ambiental no entorno de um posto de gasolina, coletou-se uma amostra de solo que foi submetida de forma integral à análise de naftaleno, um composto presente na gasolina. A concentração encontrada foi de 2,0 mg de naftaleno por kg de solo úmido. Sabendo que essa amostra de solo contém 20% de água, qual é o resultado dessa análise por kg de solo seco?</p>",
+      "alternativas": [
+        "0,4 mg/kg",
+        "1,6 mg/kg",
+        "2,0 mg/kg",
+        "2,2 mg/kg",
+        "2,5 mg/kg"
+      ],
+      "correta": 4,
+      "explicacao": "Em 1 kg de solo úmido há 2,0 mg de naftaleno e 0,8 kg de solo seco (os outros 20% são água). 2,0 mg ÷ 0,8 kg = 2,5 mg por kg de solo seco. Tirar a água concentra o resultado, por isso o valor sobe.",
+      "fonte": "Fuvest 2022 · 1ª fase · prova V · questão 77",
+      "pontos": 1
+    },
+    {
+      "id": "av-ressonancia",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>As seis ligações entre carbonos do benzeno têm o mesmo comprimento porque</p>",
+      "alternativas": [
+        "todas são simples.",
+        "todas são duplas.",
+        "os elétrons das duplas se espalham pelo anel todo (ressonância).",
+        "o anel é dobrado como uma cadeira."
+      ],
+      "correta": 2,
+      "explicacao": "Pela ressonância, cada ligação é um meio-termo entre simples e dupla.",
+      "pontos": 1
+    },
+    {
+      "id": "av-btx",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Por que o benzeno da gasolina é motivo de cuidado nos postos de combustível?</p>",
+      "alternativas": [
+        "Porque é explosivo em contato com a água.",
+        "Porque é cancerígeno e evapora fácil, e a exposição repetida está ligada à leucemia.",
+        "Porque é radioativo.",
+        "Porque corrói o tanque do carro."
+      ],
+      "correta": 1,
+      "explicacao": "Por isso há limites de benzeno na gasolina e no ar e recomenda-se não completar o tanque \"até a boca\".",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O que quer dizer \"aromático\" na química orgânica hoje?</p>",
+      "resposta": "Que o composto tem pelo menos um anel benzênico. Não quer dizer que ele tenha cheiro."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é a fórmula molecular do tolueno e de onde vem o nome metilbenzeno?</p>",
+      "resposta": "C₇H₈. É um anel benzênico em que um H foi trocado por um grupo metil, –CH₃."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que o desenho de Kekulé, com três duplas fixas, não explica tudo sobre o benzeno?</p>",
+      "resposta": "Porque, com duplas fixas, haveria ligações curtas e longas e o benzeno reagiria como um alceno. Na verdade as seis ligações são iguais e o anel é muito estável: os elétrons estão espalhados (ressonância)."
+    }
+  ]
+}

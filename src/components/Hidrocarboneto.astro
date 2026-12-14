@@ -1,0 +1,186 @@
+---
+// 3ª série, Aulas 9, 11, 12 e 13: montador de hidrocarbonetos. O aluno escolhe o número de carbonos,
+// o tipo (alcano, alceno, alcino), a posição da insaturação e se a cadeia é aberta ou fechada, e vê a
+// estrutura (com os átomos ou só em linhas), a fórmula molecular, a condensada, a fórmula geral e o
+// nome pela IUPAC, com a forma antiga ao lado. Sem ramificações: cadeia normal ou um anel.
+interface Props { titulo?: string; n?: number; tipo?: 'ano' | 'eno' | 'ino'; ciclo?: boolean; linhas?: boolean; semCiclo?: boolean }
+const { titulo = 'Montador de hidrocarbonetos', n = 4, tipo = 'ano', ciclo = false, linhas = false, semCiclo = false } = Astro.props;
+---
+<figure class="diagrama-energia hc" data-hc data-n={n} data-tipo={tipo} data-ciclo={ciclo ? '1' : '0'} data-linhas={linhas ? '1' : '0'}>
+  <div class="de-cab"><span class="lbl">{titulo}</span><span class="de-dica">Monte a molécula e veja a fórmula e o nome.</span></div>
+  <div class="hc-controles">
+    <div class="hc-grupo"><span class="hc-rot">Carbonos</span>
+      <button type="button" data-hc="menos" aria-label="Menos um carbono">−</button>
+      <b data-hc="n" aria-live="polite"></b>
+      <button type="button" data-hc="mais" aria-label="Mais um carbono">+</button>
+    </div>
+    <div class="hc-grupo" role="group" aria-label="Tipo de ligação">
+      <button type="button" data-tipo="ano">só simples</button>
+      <button type="button" data-tipo="eno">uma dupla</button>
+      <button type="button" data-tipo="ino">uma tripla</button>
+    </div>
+    <div class="hc-grupo" data-hc="pos-g"><span class="hc-rot">Posição</span>
+      <button type="button" data-hc="pmenos" aria-label="Insaturação mais para a esquerda">−</button>
+      <b data-hc="p"></b>
+      <button type="button" data-hc="pmais" aria-label="Insaturação mais para a direita">+</button>
+    </div>
+    <div class="hc-grupo" role="group" aria-label="Cadeia e desenho">
+      {!semCiclo && <button type="button" data-hc="ciclo" aria-pressed="false">cadeia fechada</button>}
+      <button type="button" data-hc="linhas" aria-pressed="false">só linhas</button>
+    </div>
+  </div>
+  <svg class="de-svg hc-svg" viewBox="0 20 640 160" role="img" aria-label="Estrutura da molécula"><g data-hc="desenho"></g></svg>
+  <dl class="hc-dados" aria-live="polite">
+    <div><dt>Nome (IUPAC)</dt><dd data-hc="nome"></dd></div>
+    <div><dt>Fórmula molecular</dt><dd data-hc="mol"></dd></div>
+    <div><dt>Fórmula geral</dt><dd data-hc="geral"></dd></div>
+    <div class="hc-larga"><dt>Condensada</dt><dd data-hc="cond"></dd></div>
+  </dl>
+  <p class="de-res" data-hc="aviso"></p>
+</figure>
+<script>
+  const PREF = ['', 'met', 'et', 'prop', 'but', 'pent', 'hex', 'hept', 'oct', 'non', 'dec'];
+  const SUB = '₀₁₂₃₄₅₆₇₈₉';
+  const sub = (k: number) => String(k).split('').map((d) => SUB[+d]).join('');
+  const NS = 'http://www.w3.org/2000/svg';
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-hc]')) {
+    if (fig.tagName !== 'FIGURE') continue;
+    const q = (k: string) => fig.querySelector<HTMLElement>(`[data-hc="${k}"]`);
+    let n = Number(fig.dataset.n) || 4;
+    let tipo = (fig.dataset.tipo as 'ano' | 'eno' | 'ino') || 'ano';
+    let ciclo = fig.dataset.ciclo === '1';
+    let linhas = fig.dataset.linhas === '1';
+    let p = 1;
+    const tipos = [...fig.querySelectorAll<HTMLButtonElement>('[data-tipo]')];
+
+    const minN = () => (ciclo ? 3 : tipo === 'ano' ? 1 : 2);
+    const maxP = () => (ciclo || n < 4 ? 1 : Math.floor(n / 2));
+    function ajusta() {
+      if (ciclo && tipo === 'ino') tipo = 'eno';
+      n = Math.max(minN(), Math.min(10, n));
+      p = Math.max(1, Math.min(maxP(), p));
+    }
+    // ordem da ligação entre o carbono i e o i+1 (no anel, o último liga ao primeiro)
+    function ordem(i: number) {
+      if (tipo === 'ano') return 1;
+      const alvo = ciclo ? 0 : p - 1;
+      return i === alvo ? (tipo === 'eno' ? 2 : 3) : 1;
+    }
+    function hidrogenios(i: number) {
+      if (n === 1) return 4;
+      let soma = 0;
+      const lig = ciclo ? n : n - 1;
+      for (let b = 0; b < lig; b++) {
+        const a1 = b, a2 = (b + 1) % n;
+        if (a1 === i || a2 === i) soma += ordem(b);
+      }
+      return 4 - soma;
+    }
+    const rotulo = (h: number) => (h === 0 ? 'C' : h === 1 ? 'CH' : `CH${sub(h)}`);
+    function nome() {
+      const raiz = PREF[n];
+      if (ciclo) {
+        const base = `ciclo${raiz}`.replace('cicloh', 'ciclo-h'); // ciclo-hexano, ciclo-heptano
+        return { iupac: base + (tipo === 'ano' ? 'ano' : 'eno'), antigo: '' };
+      }
+      if (tipo === 'ano') return { iupac: raiz + 'ano', antigo: '' };
+      const suf = tipo === 'eno' ? 'eno' : 'ino';
+      if (n <= 3) return { iupac: raiz + suf, antigo: '' };
+      return { iupac: `${raiz}-${p}-${suf}`, antigo: `${p}-${raiz}${suf}` };
+    }
+    function geral() {
+      if (ciclo) return tipo === 'ano' ? 'CₙH₂ₙ (cicloalcano)' : 'CₙH₂ₙ₋₂ (cicloalceno)';
+      return tipo === 'ano' ? 'CₙH₂ₙ₊₂ (alcano)' : tipo === 'eno' ? 'CₙH₂ₙ (alceno)' : 'CₙH₂ₙ₋₂ (alcino)';
+    }
+    function pontos() {
+      if (ciclo) {
+        const r = n <= 4 ? 58 : 72;
+        return Array.from({ length: n }, (_, i) => {
+          const a = -Math.PI / 2 + (2 * Math.PI * i) / n + (n % 2 === 0 ? Math.PI / n : 0);
+          return [320 + r * Math.cos(a), 100 + r * Math.sin(a)];
+        });
+      }
+      const passo = Math.min(66, 560 / Math.max(1, n - 1));
+      const x0 = 320 - (passo * (n - 1)) / 2;
+      return Array.from({ length: n }, (_, i) => [x0 + i * passo, i % 2 ? 128 : 72]);
+    }
+    function linha(g: Element, x1: number, y1: number, x2: number, y2: number) {
+      const l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', x1.toFixed(1)); l.setAttribute('y1', y1.toFixed(1));
+      l.setAttribute('x2', x2.toFixed(1)); l.setAttribute('y2', y2.toFixed(1));
+      l.setAttribute('class', 'ink'); l.setAttribute('style', 'stroke-width:3;stroke-linecap:round');
+      g.appendChild(l);
+    }
+    function desenha() {
+      const g = q('desenho')!; g.replaceChildren();
+      const pts = pontos();
+      const lig = n === 1 ? 0 : ciclo ? n : n - 1;
+      const encolhe = linhas ? 0 : 22;
+      for (let b = 0; b < lig; b++) {
+        const [x1, y1] = pts[b], [x2, y2] = pts[(b + 1) % n];
+        const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+        const ax = x1 + ux * encolhe, ay = y1 + uy * encolhe, bx = x2 - ux * encolhe, by = y2 - uy * encolhe;
+        const o = ordem(b), nx = -uy * 6, ny = ux * 6;
+        if (o === 1) linha(g, ax, ay, bx, by);
+        else if (o === 2) { linha(g, ax + nx * 0.5, ay + ny * 0.5, bx + nx * 0.5, by + ny * 0.5); linha(g, ax - nx * 0.5, ay - ny * 0.5, bx - nx * 0.5, by - ny * 0.5); }
+        else { linha(g, ax + nx, ay + ny, bx + nx, by + ny); linha(g, ax, ay, bx, by); linha(g, ax - nx, ay - ny, bx - nx, by - ny); }
+      }
+      if (!linhas || n === 1) {
+        pts.forEach(([x, y], i) => {
+          const t = document.createElementNS(NS, 'text');
+          t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', (y + 7).toFixed(1));
+          t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', n > 8 ? '18' : '21');
+          t.setAttribute('font-weight', '700'); t.setAttribute('class', 'txt');
+          t.textContent = n === 1 ? 'CH₄' : rotulo(hidrogenios(i));
+          g.appendChild(t);
+        });
+      }
+      // Recorta o viewBox na molécula: cadeia curta fica grande, e no celular o texto continua legível.
+      const xs = pts.map((q) => q[0]);
+      const meio = (Math.min(...xs) + Math.max(...xs)) / 2;
+      const larg = Math.max(300, Math.max(...xs) - Math.min(...xs) + 100);
+      g.closest('svg')!.setAttribute('viewBox', `${(meio - larg / 2).toFixed(0)} 20 ${larg.toFixed(0)} 160`);
+    }
+    function mostra() {
+      ajusta();
+      q('n')!.textContent = String(n);
+      q('p')!.textContent = String(p);
+      tipos.forEach((b) => {
+        b.setAttribute('aria-pressed', b.dataset.tipo === tipo ? 'true' : 'false');
+        b.disabled = (b.dataset.tipo === 'ino' && ciclo) || (b.dataset.tipo !== 'ano' && n < 2);
+      });
+      const posG = q('pos-g')!;
+      posG.hidden = tipo === 'ano' || ciclo || n < 4;
+      q('ciclo')?.setAttribute('aria-pressed', ciclo ? 'true' : 'false');
+      q('linhas')!.setAttribute('aria-pressed', linhas ? 'true' : 'false');
+      let H = 0;
+      for (let i = 0; i < n; i++) H += hidrogenios(i);
+      q('mol')!.textContent = `C${n > 1 ? sub(n) : ''}H${sub(H)}`;
+      const nm = nome();
+      q('nome')!.textContent = nm.iupac + (nm.antigo ? ` (antigo: ${nm.antigo})` : '');
+      q('geral')!.textContent = geral();
+      if (ciclo) q('cond')!.textContent = 'anel de ' + n + ' carbonos';
+      else {
+        let s = '';
+        for (let i = 0; i < n; i++) {
+          s += n === 1 ? 'CH₄' : rotulo(hidrogenios(i));
+          if (i < n - 1) s += ordem(i) === 1 ? '–' : ordem(i) === 2 ? '=' : '≡';
+        }
+        q('cond')!.textContent = s;
+      }
+      const av: string[] = [];
+      if (tipo !== 'ano' && !ciclo && n >= 4) av.push(`A numeração começa pela ponta mais perto da ${tipo === 'eno' ? 'dupla' : 'tripla'}: por isso a posição vai só até ${maxP()}.`);
+      if (linhas && n > 1) av.push('Na fórmula de linhas, cada ponta e cada dobra é um carbono; os hidrogênios ficam subentendidos.');
+      q('aviso')!.textContent = av.join(' ');
+      desenha();
+    }
+    q('mais')!.addEventListener('click', () => { n++; mostra(); });
+    q('menos')!.addEventListener('click', () => { n--; mostra(); });
+    q('pmais')!.addEventListener('click', () => { p++; mostra(); });
+    q('pmenos')!.addEventListener('click', () => { p--; mostra(); });
+    tipos.forEach((b) => b.addEventListener('click', () => { tipo = b.dataset.tipo as typeof tipo; mostra(); }));
+    q('ciclo')?.addEventListener('click', () => { ciclo = !ciclo; mostra(); });
+    q('linhas')!.addEventListener('click', () => { linhas = !linhas; mostra(); });
+    mostra();
+  }
+</script>

@@ -199,8 +199,25 @@ export const series: Serie[] = [
           { numero: 7, titulo: 'Radiação: usos e riscos', resumo: 'Medicina, alimentos, agricultura e indústria; proteção (tempo, distância, blindagem) e os acidentes de Goiânia, Chernobyl e Fukushima' },
         ],
       },
-      { id: 'compostos-organicos', trimestre: 2, titulo: 'Estrutura dos compostos orgânicos', paginas: [43] },
-      { id: 'hidrocarbonetos', trimestre: 2, titulo: 'Hidrocarbonetos', paginas: [44, 45] },
+      {
+        id: 'compostos-organicos', trimestre: 2, titulo: 'Estrutura dos compostos orgânicos', paginas: [43],
+        aulas: [
+          { numero: 8, titulo: 'O átomo de carbono', resumo: 'Da química da vida à química do carbono: quatro ligações, cadeias, ligações simples, duplas e triplas e a geometria de cada carbono' },
+          { numero: 9, titulo: 'Fórmulas orgânicas', resumo: 'Uma molécula, quatro jeitos de escrever: fórmula molecular, estrutural, condensada e de linhas' },
+          { numero: 10, titulo: 'Classificação das cadeias', resumo: 'Carbonos primários a quaternários; cadeias abertas e fechadas, normais e ramificadas, saturadas e insaturadas, homogêneas e heterogêneas, aromáticas' },
+        ],
+      },
+      {
+        id: 'hidrocarbonetos', trimestre: 2, titulo: 'Hidrocarbonetos', paginas: [44, 45],
+        aulas: [
+          { numero: 11, titulo: 'Alcanos e a regra dos nomes', resumo: 'Hidrocarbonetos só com ligações simples; prefixo, infixo e sufixo; do metano ao decano' },
+          { numero: 12, titulo: 'Alcenos e alcinos', resumo: 'Duplas e triplas, posição da insaturação; o eteno que amadurece o mamão e o acetileno da solda' },
+          { numero: 13, titulo: 'Ramificações e ciclos', resumo: 'Cadeia principal, numeração e ramificações (metil, etil, isopropil); cicloalcanos e cicloalquenos' },
+          { numero: 14, titulo: 'Aromáticos', resumo: 'O anel de Kekulé, a ressonância do benzeno, tolueno, xileno e naftaleno, e o cuidado com o BTX' },
+          { numero: 15, titulo: 'Petróleo e combustíveis', resumo: 'Do poço capixaba à refinaria: destilação fracionada, frações, gás natural, octanagem e craqueamento' },
+          { numero: 16, titulo: 'Combustíveis e ambiente', resumo: 'Combustão completa e incompleta, efeito estufa, poluição do ar e alternativas: etanol, biodiesel, hidrogênio e motor elétrico' },
+        ],
+      },
       { id: 'funcoes-organicas', trimestre: 3, titulo: 'Funções orgânicas', paginas: [46] },
     ],
   },

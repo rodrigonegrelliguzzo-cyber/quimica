@@ -1,0 +1,118 @@
+---
+titulo: Alcenos e alcinos
+numero: 12
+serie: 3-serie
+tema: hidrocarbonetos
+habilidade: EM13CNT101QUIi/ES
+duracao: 50
+resumo: Hidrocarbonetos com uma dupla ou uma tripla. Como numerar a cadeia e dar a posição da insaturação; o eteno que amadurece o mamão e o acetileno da solda.
+gancho: Uma banana madura dentro de um saco de papel faz o mamão verde amadurecer mais rápido. Que substância passa de uma fruta para a outra?
+proxima:
+  pergunta: A gasolina "de alto desempenho" é rica em moléculas cheias de ramos. Como se dá nome a uma cadeia ramificada?
+  tema: Ramificações e ciclos
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Hidrocarboneto from '../../../components/Hidrocarboneto.astro';
+import Amadurece from '../../../cenas/Amadurece.astro';
+
+<p class="lead">Basta uma ligação dupla para um hidrocarboneto que mal reage virar um mensageiro das plantas. E uma tripla, para virar a chama mais quente da oficina.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Reconhecer alcenos e alcinos e as fórmulas gerais de cada um
+- Numerar a cadeia e indicar a posição da dupla ou da tripla no nome
+- Dar exemplos de alcenos e alcinos no dia a dia
+</Caixa>
+
+## O gancho
+
+O Espírito Santo é um dos maiores produtores de mamão do Brasil, com plantações enormes no norte do estado, em Linhares, Sooretama e Pinheiros. O mamão é colhido ainda verde, para aguentar a viagem até o mercado.
+
+Em casa, tem um truque antigo: pôr o mamão verde num saco de papel com uma banana madura. Em um ou dois dias ele amadurece. A banana não encosta no mamão. Alguma coisa passa pelo ar.
+
+<Nota>É um hidrocarboneto. E dos pequenos: só dois carbonos. A diferença está numa ligação.</Nota>
+
+## Alcenos
+
+<Caixa tipo="definicao">
+Os <mark class="laranja">**alcenos**</mark> são hidrocarbonetos de cadeia aberta com **uma** ligação dupla entre carbonos.
+
+Fórmula geral: **CₙH₂ₙ**
+</Caixa>
+
+A dupla "rouba" 2 hidrogênios do alcano de mesmo tamanho: etano C₂H₆, eteno C₂H₄. No nome, o infixo **an** vira **en**: et + en + o = **eteno**, que no comércio se chama **etileno**.
+
+<Amadurece />
+
+<Caixa tipo="dia">
+O eteno é um **hormônio vegetal**. As frutas maduras soltam eteno, e o eteno faz as frutas vizinhas amadurecerem. Nas câmaras de amadurecimento, as distribuidoras injetam eteno para amadurecer bananas e mamões de uma vez antes de mandar para o mercado. O eteno também é a matéria-prima do **polietileno**, o plástico mais produzido do mundo: sacolas, garrafas de produto de limpeza, filme plástico.
+</Caixa>
+
+## Onde está a dupla?
+
+Do buteno em diante, a dupla pode estar em lugares diferentes, e cada lugar é uma substância diferente. O nome precisa dizer onde.
+
+<Caixa tipo="definicao" rotulo="A regra da numeração">
+Numere a cadeia **a partir da ponta mais perto da dupla** (ou da tripla). A posição é o número do **primeiro** carbono da dupla e vai antes do infixo: but-**1**-eno, pent-**2**-eno.
+</Caixa>
+
+<div class="tw">
+
+| Fórmula condensada | Nome IUPAC | Nome antigo |
+| --- | --- | --- |
+| CH₂=CH–CH₂–CH₃ | but-1-eno | 1-buteno |
+| CH₃–CH=CH–CH₃ | but-2-eno | 2-buteno |
+| CH₂=CH–CH₂–CH₂–CH₃ | pent-1-eno | 1-penteno |
+
+</div>
+
+<Caixa tipo="cuidado">
+CH₃–CH₂–CH=CH₂ **não** é but-3-eno. Numerando pela outra ponta, a dupla fica no carbono 1: é but-1-eno, a mesma substância da primeira linha da tabela, desenhada ao contrário. Use sempre o menor número.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Mexa no montador">
+Escolha "uma dupla", 6 carbonos, e ande com a posição. Por que ela não passa de 3? Depois troque para "uma tripla".
+</Caixa>
+
+<Hidrocarboneto n={4} tipo="eno" semCiclo />
+
+<Nota>Os livros mais antigos e muitas provas ainda usam "1-buteno". As duas formas aparecem no vestibular: o número indica a mesma coisa, só muda o lugar onde ele é escrito.</Nota>
+
+<Quiz aula="3-serie/aula-12" id="praticar-nome" rotulo="Vamos praticar" />
+
+## Alcinos
+
+<Caixa tipo="definicao">
+Os <mark class="roxo">**alcinos**</mark> são hidrocarbonetos de cadeia aberta com **uma** ligação tripla entre carbonos.
+
+Fórmula geral: **CₙH₂ₙ₋₂**
+</Caixa>
+
+Infixo **in**: et + in + o = **etino**, o famoso **acetileno**. Queimado com oxigênio puro no maçarico, ele dá uma chama de cerca de 3 000 °C, quente o bastante para cortar e soldar aço. Os maçaricos das serralherias e oficinas de solda usam cilindros de acetileno.
+
+<Caixa tipo="cuidado">
+Alcenos e cicloalcanos têm a mesma fórmula geral, CₙH₂ₙ: o anel também "rouba" 2 hidrogênios. Só pela fórmula molecular, C₆H₁₂ pode ser hex-1-eno ou ciclo-hexano. Para saber qual é, precisa da fórmula estrutural.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Família | Ligação | Fórmula geral | Infixo | Exemplo |
+| --- | --- | --- | --- | --- |
+| alcano | só simples | CₙH₂ₙ₊₂ | an | propano |
+| alceno | uma dupla | CₙH₂ₙ | en | eteno (etileno) |
+| alcino | uma tripla | CₙH₂ₙ₋₂ | in | etino (acetileno) |
+
+</div>
+
+## Voltando ao começo
+
+Quem passa da banana para o mamão é o **eteno**, H₂C=CH₂, um alceno de dois carbonos. A banana madura solta o gás, o saco de papel segura o gás perto do mamão, e o eteno dispara o amadurecimento. Por isso o mamão amadurece mais rápido no saco do que solto na fruteira, e por isso não vale guardar a fruta verde junto com a madura se você quer que ela dure.
+
+<Verificacao aula="3-serie/aula-12" />
+
+<Quiz aula="3-serie/aula-12" id="desafio-dieno" rotulo="Desafio" />

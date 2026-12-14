@@ -1,0 +1,119 @@
+{
+  "aula": "3-serie/aula-10",
+  "titulo": "Classificação das cadeias",
+  "questoes": [
+    {
+      "id": "praticar-classifica",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>A cadeia CH₃–CH(CH₃)–CH=CH₂ é</p>",
+      "alternativas": [
+        "aberta, normal, saturada e homogênea.",
+        "aberta, ramificada, insaturada e homogênea.",
+        "fechada, ramificada, insaturada e heterogênea.",
+        "aberta, ramificada, saturada e heterogênea."
+      ],
+      "correta": 1,
+      "explicacao": "Tem pontas livres (aberta), um CH₃ pendurado no 2º carbono (ramificada), uma dupla (insaturada) e só carbonos no trilho (homogênea)."
+    },
+    {
+      "id": "enem-2023-133",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>O descarte de detergentes comuns nos esgotos domésticos ocasiona a formação de uma camada de espuma que impede a entrada de oxigênio na água. Os microrganismos que vivem nessas águas não são capazes de quebrar moléculas ramificadas, ocorrendo assim um desequilíbrio ambiental nos rios. A fórmula a seguir representa a estrutura química de um tensoativo presente na composição de um detergente não biodegradável.</p><p>[Figura descrita: um anel benzênico com o grupo –SO₃⁻ Na⁺ de um lado e, do outro, uma cadeia longa de carbonos com um grupo metil em quase todos eles, isto é, muito ramificada.]</p><p>Qual modificação química na estrutura desse tensoativo o tornaria um detergente biodegradável?</p>",
+      "alternativas": [
+        "Retirar a parte polar da molécula.",
+        "Eliminar as insaturações do anel aromático.",
+        "Trocar o grupo aniônico por um grupo neutro.",
+        "Alterar o grupo aniônico por um grupo catiônico.",
+        "Modificar a cadeia carbônica para cadeia normal."
+      ],
+      "correta": 4,
+      "explicacao": "O texto diz que os microrganismos não quebram moléculas ramificadas. A saída é trocar a cauda ramificada por uma cadeia normal. Mexer na parte polar ou no anel acabaria com a ação do detergente e não resolveria a ramificação.",
+      "fonte": "ENEM 2023 · 2º dia · caderno azul · questão 133 (figura descrita no enunciado)"
+    },
+    {
+      "id": "av-terciario",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>No 2-metilbutano, CH₃–CH(CH₃)–CH₂–CH₃, quantos carbonos são primários?</p>",
+      "alternativas": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correta": 2,
+      "explicacao": "Os três CH₃ (as duas pontas e o ramo) estão ligados a um carbono só: primários. O CH₂ é secundário e o CH é terciário.",
+      "pontos": 1
+    },
+    {
+      "id": "av-heterogenea",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Qual destas cadeias é heterogênea?</p>",
+      "alternativas": [
+        "CH₃–CH₂–OH",
+        "CH₃–O–CH₃",
+        "CH₃–CH₂–CH₂–Cl",
+        "CH₃–CH=CH₂"
+      ],
+      "correta": 1,
+      "explicacao": "Só no CH₃–O–CH₃ o oxigênio está entre dois carbonos. No etanol e no cloreto, o heteroátomo está na ponta.",
+      "pontos": 1
+    },
+    {
+      "id": "av-aromatica",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Uma cadeia fechada com um anel benzênico é classificada como</p>",
+      "alternativas": [
+        "alifática.",
+        "aromática.",
+        "heterogênea.",
+        "ramificada, sempre."
+      ],
+      "correta": 1,
+      "explicacao": "Ter anel benzênico é o que define uma cadeia aromática.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Classifique a cadeia CH₃–CH₂–CH₂–CH₂–CH₃ nos quatro critérios.</p>",
+      "resposta": "Aberta, normal, saturada e homogênea."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Como saber, olhando os carbonos, se uma cadeia aberta é ramificada?</p>",
+      "resposta": "Se ela tiver algum carbono terciário ou quaternário, tem três ou mais pontas: é ramificada."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que trocar a cadeia ramificada do detergente por uma normal ajudou os rios?</p>",
+      "resposta": "Porque as bactérias quebram cadeias normais com facilidade e travam nas ramificadas. Com cadeia normal, o detergente é biodegradado e não acumula espuma."
+    }
+  ]
+}

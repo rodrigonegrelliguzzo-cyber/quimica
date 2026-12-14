@@ -1,0 +1,35 @@
+---
+// 3ª série, Aula 8: o carbono faz 4 ligações e se liga a outros carbonos. Um carbono pega 4 hidrogênios
+// (metano); depois quatro carbonos se encadeiam (butano), cada um ainda com 4 ligações.
+import Cena from '../components/Cena.astro';
+const hs = [[0, -56], [56, 0], [0, 56], [-56, 0]];
+---
+<Cena nome="encadeamento" viewBox="0 0 600 220" duracao={6000}
+  rotulo="À esquerda, um átomo de carbono com quatro braços pega quatro hidrogênios e forma o metano. À direita, quatro carbonos se aproximam e se ligam em fila, formando uma cadeia; cada carbono continua com quatro ligações, completadas por hidrogênios."
+  legenda="Quatro ligações por carbono e carbonos ligados entre si: é daí que saem milhões de compostos.">
+  <g transform="translate(110,104)">
+    {hs.map(([x, y]) => <line x1="0" y1="0" x2={x * 0.62} y2={y * 0.62} class="ink" style="stroke-width:4" />)}
+    <circle r="20" fill="#16324f" />
+    <text y="7" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">C</text>
+    {hs.map(([x, y], k) => (
+      <g data-el={`h${k}`} data-x={x} data-y={y}>
+        <circle r="13" fill="#ffffff" stroke="#16324f" stroke-width="2.5" />
+        <text y="6" text-anchor="middle" font-size="17" font-weight="700" fill="#16324f">H</text>
+      </g>
+    ))}
+  </g>
+  <text data-el="t-metano" x="110" y="208" text-anchor="middle" class="txt" font-size="20" font-weight="700">metano, CH₄</text>
+  <line data-el="l1" x1="300" y1="104" x2="360" y2="104" class="ink" style="stroke-width:4" />
+  <line data-el="l2" x1="360" y1="104" x2="420" y2="104" class="ink" style="stroke-width:4" />
+  <line data-el="l3" x1="420" y1="104" x2="480" y2="104" class="ink" style="stroke-width:4" />
+  {[0, 1, 2, 3].map((k) => (
+    <g data-el={`c${k}`}>
+      <circle r="20" fill="#16324f" />
+      <text y="7" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">C</text>
+    </g>
+  ))}
+  <text data-el="t-cadeia" x="390" y="160" text-anchor="middle" class="txt" font-size="20">CH₃–CH₂–CH₂–CH₃</text>
+  <text data-el="t-butano" x="390" y="208" text-anchor="middle" class="txt" font-size="20" font-weight="700">butano, uma cadeia</text>
+  <text x="110" y="26" text-anchor="middle" class="txt-soft" font-size="19">4 ligações</text>
+  <text x="390" y="26" text-anchor="middle" class="txt-soft" font-size="19">carbono liga em carbono</text>
+</Cena>

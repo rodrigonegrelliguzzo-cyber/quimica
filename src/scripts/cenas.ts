@@ -1414,6 +1414,103 @@ const CENAS: Record<string, Render> = {
     }
     op(el('c1'), seg(p, 0.1, 0.2)); op(el('c2'), seg(p, 0.25, 0.35));
   },
+  // 3ª série, Aula 8: quatro H chegam no carbono (metano); quatro C se aproximam e se ligam em fila.
+  encadeamento(p, el) {
+    for (let k = 0; k < 4; k++) {
+      const h = el(`h${k}`);
+      const x = Number(h?.getAttribute('data-x')), y = Number(h?.getAttribute('data-y'));
+      const a = easeOut(seg(p, 0.02 + k * 0.05, 0.16 + k * 0.05));
+      xf(h, x * (2.2 - 1.2 * a), y * (2.2 - 1.2 * a)); op(h, seg(p, 0.02 + k * 0.05, 0.08 + k * 0.05));
+    }
+    op(el('t-metano'), seg(p, 0.3, 0.36));
+    const xs = [300, 360, 420, 480], de = [260, 330, 450, 520];
+    const b = easeOut(seg(p, 0.12, 0.34));
+    for (let k = 0; k < 4; k++) xf(el(`c${k}`), de[k] + (xs[k] - de[k]) * b, 104 + (k % 2 ? 1 : -1) * 40 * (1 - b));
+    for (let k = 1; k <= 3; k++) op(el(`l${k}`), seg(p, 0.32 + k * 0.02, 0.36 + k * 0.02));
+    op(el('t-cadeia'), seg(p, 0.42, 0.48)); op(el('t-butano'), seg(p, 0.42, 0.48));
+  },
+
+  // 3ª série, Aula 9: a fórmula estrutural vira condensada e depois de linhas; repousa na de linhas.
+  tresformulas(p, el) {
+    const a = seg(p, 0.14, 0.2), b = seg(p, 0.34, 0.4);
+    op(el('estrutural'), 1 - a); op(el('t1'), 1 - a);
+    op(el('condensada'), a * (1 - b)); op(el('t2'), a * (1 - b));
+    op(el('linhas'), b); op(el('t3'), b);
+  },
+
+  // 3ª série, Aula 10: seis carbonos em fila se curvam até fechar o anel.
+  fechacadeia(p, el) {
+    // A fila se curva por igual: cada ligação gira um ângulo a mais; com 60°, os seis fecham um hexágono.
+    const k = easeInOut(seg(p, 0.12, 0.42));
+    const fi = (k * Math.PI) / 3;
+    let x = 0, y = 0, h = fi * 2.5;
+    const pts: [number, number][] = [[0, 0]];
+    for (let i = 1; i < 6; i++) { x += 60 * Math.cos(h); y += 60 * Math.sin(h); pts.push([x, y]); h -= fi; }
+    const cx = pts.reduce((s, q) => s + q[0], 0) / 6, cy = pts.reduce((s, q) => s + q[1], 0) / 6;
+    for (const q of pts) { q[0] += 300 - cx; q[1] += 100 - cy; }
+    pts.forEach(([x, y], i) => xf(el(`c${i}`), x, y));
+    at(el('ligs'), 'd', 'M ' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L '));
+    const f = el('fecha');
+    at(f, 'x1', pts[5][0].toFixed(1)); at(f, 'y1', pts[5][1].toFixed(1));
+    at(f, 'x2', pts[0][0].toFixed(1)); at(f, 'y2', pts[0][1].toFixed(1));
+    op(f, seg(p, 0.4, 0.44));
+    op(el('t-aberta'), 1 - seg(p, 0.2, 0.26)); op(el('t-fechada'), seg(p, 0.4, 0.46));
+  },
+
+  // 3ª série, Aula 12: moléculas de eteno saem da banana e chegam no mamão, que amarela.
+  amadurece(p, el) {
+    for (let k = 0; k < 5; k++) {
+      const m = el(`e${k}`);
+      const x = Number(m?.getAttribute('data-x')), y = Number(m?.getAttribute('data-y'));
+      const t = (p * 2 + k * 0.2) % 1;
+      const px = 170 + (x - 170) * 0.2 + t * 260, py = y + 10 * Math.sin(2 * Math.PI * (2 * p + k * 0.3));
+      xf(m, Math.min(px, 420), py, 0); op(m, Math.min(1, t * 6) * (1 - seg(t, 0.85, 1)));
+    }
+    const c = easeInOut(seg(p, 0.05, 0.45));
+    at(el('mamao'), 'fill', misturaCor('#6aa84f', '#f3a531', c));
+    const tm = el('t-mamao'); if (tm) tm.textContent = c > 0.98 ? 'mamão maduro' : 'mamão verde';
+  },
+
+  // 3ª série, Aula 14: as duplas do benzeno trocam de lugar e terminam no círculo.
+  benzeno(p, el) {
+    const fim = seg(p, 0.4, 0.46);
+    const troca = p < 0.4 ? Math.floor(p / 0.08) % 2 : 0;
+    for (const i of [0, 2, 4]) op(el(`a${i}`), (troca ? 0 : 1) * (1 - fim));
+    for (const i of [1, 3, 5]) op(el(`b${i}`), (troca ? 1 : 0) * (1 - fim));
+    op(el('anel'), fim); op(el('t-kek'), 1 - fim); op(el('t-res'), fim);
+  },
+
+  // 3ª série, Aula 15: vapor sobe pela torre; gotas de cada fração escorrem pelos canos.
+  torre(p, el) {
+    const alvo = [46, 84, 122, 160, 200, 122];
+    for (let k = 0; k < 6; k++) {
+      const t = (p * 3 + k / 6) % 1;
+      xf(el(`v${k}`), 0, -(190 - alvo[k]) * t); op(el(`v${k}`), (1 - t) * Math.min(1, t * 8));
+    }
+    for (let k = 0; k < 5; k++) {
+      const t = (p * 2 + k * 0.2) % 1;
+      xf(el(`g${k}`), 100 * t, 0); op(el(`g${k}`), Math.min(1, t * 6) * (1 - seg(t, 0.85, 1)));
+    }
+    const ch = el('chama');
+    if (ch) ch.setAttribute('transform', `translate(156 222) scale(1 ${(1 + 0.12 * Math.sin(2 * Math.PI * 6 * p)).toFixed(3)}) translate(-156 -222)`);
+  },
+
+  // 3ª série, Aula 16: chama azul solta CO₂ e água; chama amarela solta fuligem e CO.
+  combustao(p, el) {
+    const tremor = (k: number) => `translate(${k} 170) scale(${(1 + 0.05 * Math.sin(2 * Math.PI * 8 * p)).toFixed(3)} ${(1 + 0.1 * Math.sin(2 * Math.PI * 6 * p + 1)).toFixed(3)}) translate(${-k} -170)`;
+    at(el('azul'), 'transform', tremor(150)); at(el('amarela'), 'transform', tremor(450));
+    for (let k = 0; k < 3; k++) {
+      const t = (p * 2 + k / 3) % 1;
+      xf(el(`co2${k}`), (k - 1) * 40 * t, -60 * t + 10); op(el(`co2${k}`), Math.min(1, t * 5) * (1 - seg(t, 0.8, 1)));
+    }
+    for (let k = 0; k < 6; k++) {
+      const t = (p * 2 + k / 6) % 1;
+      xf(el(`f${k}`), ((k % 3) - 1) * 30 * t + 8 * Math.sin(2 * Math.PI * (2 * p + k)), -46 * t); op(el(`f${k}`), Math.min(1, t * 5) * (1 - seg(t, 0.8, 1)));
+    }
+    const tc = (p * 2 + 0.5) % 1;
+    xf(el('co'), 50 * tc + 30, -30 * tc + 10); op(el('co'), Math.min(1, tc * 5) * (1 - seg(tc, 0.8, 1)));
+  },
+
 };
 
 // Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.

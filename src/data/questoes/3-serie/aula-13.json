@@ -1,0 +1,121 @@
+{
+  "aula": "3-serie/aula-13",
+  "titulo": "Ramificações e ciclos",
+  "questoes": [
+    {
+      "id": "praticar-ramificado",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é o nome de CH₃–CH₂–CH(CH₃)–CH₂–CH₂–CH₃?</p>",
+      "alternativas": [
+        "3-metil-hexano",
+        "4-metil-hexano",
+        "3-metilpentano",
+        "2-etilpentano"
+      ],
+      "correta": 0,
+      "explicacao": "A maior fila tem 6 carbonos (hexano). O ramo –CH₃ fica no carbono 3 numerando pela esquerda e no 4 pela direita: fica 3. 3-metil-hexano."
+    },
+    {
+      "id": "enem-2023-118",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>A gasolina é uma mistura de hidrocarbonetos de cadeias saturadas contendo de 8 a 12 átomos de carbono. Além disso, a gasolina de alto desempenho deve conter elevados teores de hidrocarbonetos de cadeias ramificadas, de forma a resistir à compressão e entrar em ignição apenas quando a vela aciona uma centelha elétrica no motor. No quadro, estão apresentados compostos que podem ser utilizados como combustíveis.</p><p>I: n-decano · II: n-heptano · III: 2,2,4-trimetilpentano · IV: 3-etil-4-metilex-1-eno · V: 3-etil-2-metilpentan-1-ol</p><p>Entre esses compostos, aquele que conferirá maior desempenho como combustível é o</p>",
+      "alternativas": [
+        "I.",
+        "II.",
+        "III.",
+        "IV.",
+        "V."
+      ],
+      "correta": 2,
+      "explicacao": "O texto pede cadeia saturada, de 8 a 12 carbonos e ramificada. I e II são normais (n-); IV tem dupla (eno); V é um álcool (ol), não hidrocarboneto. Sobra o 2,2,4-trimetilpentano: 8 carbonos, saturado e com três ramos. É o iso-octano, a referência 100 da octanagem.",
+      "fonte": "ENEM 2023 · 2º dia · caderno azul · questão 118 (quadro transcrito no enunciado)"
+    },
+    {
+      "id": "enem-2015-77",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Hidrocarbonetos podem ser obtidos em laboratório por descarboxilação oxidativa anódica, processo conhecido como eletrossíntese de Kolbe. Essa reação é utilizada na síntese de hidrocarbonetos diversos, a partir de óleos vegetais, os quais podem ser empregados como fontes alternativas de energia, em substituição aos hidrocarbonetos fósseis. O esquema ilustra simplificadamente esse processo.</p><p>[Esquema transcrito: 2 CH₃–CH₂–COOH → (eletrólise; KOH, metanol) → CH₃–CH₂–CH₂–CH₃ + 2 CO₂]</p><p>AZEVEDO, D. C.; GOULART, M. O. F. Estereosseletividade em reações eletródicas. Química Nova, n. 2, 1997 (adaptado).</p><p>Com base nesse processo, o hidrocarboneto produzido na eletrólise do ácido 3,3-dimetil-butanoico é o</p>",
+      "alternativas": [
+        "2,2,7,7-tetrametil-octano.",
+        "3,3,4,4-tetrametil-hexano.",
+        "2,2,5,5-tetrametil-hexano.",
+        "3,3,6,6-tetrametil-octano.",
+        "2,2,4,4-tetrametil-hexano."
+      ],
+      "correta": 2,
+      "explicacao": "No esquema, cada ácido perde o –COOH (vira CO₂) e os dois pedaços que sobram se juntam. O ácido 3,3-dimetil-butanoico é (CH₃)₃C–CH₂–COOH; o pedaço é (CH₃)₃C–CH₂–. Juntando dois: (CH₃)₃C–CH₂–CH₂–C(CH₃)₃. A maior fila tem 6 carbonos, com dois metil no carbono 2 e dois no 5: 2,2,5,5-tetrametil-hexano.",
+      "fonte": "ENEM 2015 · 1º dia · caderno azul · questão 77 (esquema transcrito no enunciado)",
+      "pontos": 1
+    },
+    {
+      "id": "av-ciclo",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Qual é a fórmula molecular do ciclopentano?</p>",
+      "alternativas": [
+        "C₅H₁₂",
+        "C₅H₁₀",
+        "C₅H₈",
+        "C₆H₁₂"
+      ],
+      "correta": 1,
+      "explicacao": "Cicloalcano: CₙH₂ₙ. Com 5 carbonos, C₅H₁₀.",
+      "pontos": 1
+    },
+    {
+      "id": "av-cadeia-principal",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Um estudante chamou CH₃–CH(CH₂–CH₃)–CH₃ de 2-etilpropano. Qual é o nome correto?</p>",
+      "alternativas": [
+        "2-etilpropano",
+        "2-metilbutano",
+        "3-metilbutano",
+        "pentano"
+      ],
+      "correta": 1,
+      "explicacao": "A maior fila passa pelo \"etil\": são 4 carbonos, não 3. A cadeia principal é butano, com um metil no carbono 2.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Desenhe a fórmula condensada do 2,3-dimetilpentano.</p>",
+      "resposta": "CH₃–CH(CH₃)–CH(CH₃)–CH₂–CH₃."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Em 3-etil-2-metil-hexano, por que o etil vem antes do metil?</p>",
+      "resposta": "Porque os ramos vão em ordem alfabética: e (etil) vem antes de m (metil). Os prefixos di, tri e os números não contam para a ordem."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que a gasolina de alto desempenho tem muitas moléculas ramificadas?</p>",
+      "resposta": "Porque cadeias ramificadas resistem à compressão no cilindro sem explodir antes da faísca (maior octanagem). As normais detonam antes e o motor \"bate pino\"."
+    }
+  ]
+}

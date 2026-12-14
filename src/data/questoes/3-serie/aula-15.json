@@ -1,0 +1,119 @@
+{
+  "aula": "3-serie/aula-15",
+  "titulo": "Petróleo e combustíveis",
+  "questoes": [
+    {
+      "id": "praticar-torre",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Na torre de destilação, qual fração sai mais perto do topo?</p>",
+      "alternativas": [
+        "diesel",
+        "querosene",
+        "gás (GLP)",
+        "asfalto"
+      ],
+      "correta": 2,
+      "explicacao": "O topo é a parte mais fria. Sobem até lá as moléculas menores, de ponto de ebulição mais baixo: o gás, com 1 a 4 carbonos."
+    },
+    {
+      "id": "enem-2018-124",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>O petróleo é uma fonte de energia de baixo custo e de larga utilização como matéria-prima para uma grande variedade de produtos. É um óleo formado de várias substâncias de origem orgânica, em sua maioria hidrocarbonetos de diferentes massas molares. São utilizadas técnicas de separação para obtenção dos componentes comercializáveis do petróleo. Além disso, para aumentar a quantidade de frações comercializáveis, otimizando o produto de origem fóssil, utiliza-se o processo de craqueamento.</p><p>O que ocorre nesse processo?</p>",
+      "alternativas": [
+        "Transformação das frações do petróleo em outras moléculas menores.",
+        "Reação de óxido-redução com transferência de elétrons entre as moléculas.",
+        "Solubilização das frações do petróleo com a utilização de diferentes solventes.",
+        "Decantação das moléculas com diferentes massas molares pelo uso de centrífugas.",
+        "Separação dos diferentes componentes do petróleo em função de suas temperaturas de ebulição."
+      ],
+      "correta": 0,
+      "explicacao": "Craquear é quebrar moléculas grandes em menores, que rendem mais gasolina e gás. A última alternativa descreve a destilação fracionada, que é outra etapa, física.",
+      "fonte": "ENEM 2018 · 2º dia · caderno azul · questão 124"
+    },
+    {
+      "id": "av-octanagem",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Uma gasolina tem octanagem 95. Isso significa que ela</p>",
+      "alternativas": [
+        "tem 95% de octano.",
+        "resiste à compressão como uma mistura de 95% de iso-octano e 5% de heptano.",
+        "tem 95 carbonos por molécula.",
+        "queima 95% do combustível."
+      ],
+      "correta": 1,
+      "explicacao": "A octanagem compara a resistência à detonação com a mistura-padrão de iso-octano (100) e heptano (0).",
+      "pontos": 1
+    },
+    {
+      "id": "av-fisica",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Qual etapa do refino é uma separação física, sem mudar as moléculas?</p>",
+      "alternativas": [
+        "craqueamento",
+        "reforma catalítica",
+        "destilação fracionada",
+        "combustão"
+      ],
+      "correta": 2,
+      "explicacao": "A destilação só separa por ponto de ebulição. Craqueamento e reforma mudam as moléculas.",
+      "pontos": 1
+    },
+    {
+      "id": "av-fossil",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Por que o petróleo é chamado de combustível fóssil e não renovável?</p>",
+      "alternativas": [
+        "Porque é extraído de fósseis de dinossauros.",
+        "Porque se formou de restos de seres vivos ao longo de milhões de anos e não se repõe na escala de tempo humana.",
+        "Porque é sólido como uma pedra.",
+        "Porque não pode ser queimado duas vezes."
+      ],
+      "correta": 1,
+      "explicacao": "Veio principalmente de plâncton soterrado, sob calor e pressão, durante milhões de anos.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Explique por que a gasolina sai acima do diesel na torre de destilação.</p>",
+      "resposta": "As moléculas da gasolina são menores (5 a 12 carbonos) que as do diesel (14 a 20), têm ponto de ebulição mais baixo e só condensam mais alto, na parte mais fria da torre."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Complete o craqueamento: C₁₂H₂₆ → C₆H₁₄ + ?</p>",
+      "resposta": "C₆H₁₂, um alceno de 6 carbonos (12 − 6 = 6 carbonos; 26 − 14 = 12 hidrogênios)."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que a refinaria precisa de craqueamento e reforma, além da destilação?</p>",
+      "resposta": "A destilação dá pouca gasolina e muito óleo pesado. O craqueamento quebra o óleo pesado em moléculas de gasolina e gás; a reforma ramifica as cadeias para aumentar a octanagem."
+    }
+  ]
+}

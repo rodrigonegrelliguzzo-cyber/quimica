@@ -1,0 +1,121 @@
+{
+  "aula": "3-serie/aula-16",
+  "titulo": "Combustíveis e ambiente",
+  "questoes": [
+    {
+      "id": "praticar-chama",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>A chama de um fogão está amarela e a panela fica preta por baixo. O que está acontecendo?</p>",
+      "alternativas": [
+        "Combustão completa, com excesso de gás carbônico.",
+        "Combustão incompleta, por falta de oxigênio: forma fuligem e monóxido de carbono.",
+        "O gás está com água.",
+        "A chama está mais quente que o normal."
+      ],
+      "correta": 1,
+      "explicacao": "Faltou ar. O carbono que não virou CO₂ sai como fuligem (o preto da panela, que brilha amarelo na chama) e como CO."
+    },
+    {
+      "id": "enem-2020-97",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>Grandes reservatórios de óleo leve de melhor qualidade e que produz petróleo mais fino foram descobertos no litoral brasileiro numa camada denominada pré-sal, formada há 150 milhões de anos.</p><p>A utilização desse recurso energético acarreta para o ambiente um desequilíbrio no ciclo do</p>",
+      "alternativas": [
+        "nitrogênio, devido à nitrificação ambiental transformando amônia em nitrito.",
+        "nitrogênio, devido ao aumento dos compostos nitrogenados no ambiente terrestre.",
+        "carbono, devido ao aumento dos carbonatos dissolvidos no ambiente marinho.",
+        "carbono, devido à liberação das cadeias carbônicas aprisionadas abaixo dos sedimentos.",
+        "fósforo, devido à liberação dos fosfatos acumulados no ambiente marinho."
+      ],
+      "correta": 3,
+      "explicacao": "O petróleo é carbono que ficou guardado sob os sedimentos por milhões de anos, fora do ciclo. Ao queimá-lo, esse carbono volta ao ar como CO₂ muito mais rápido do que o ciclo consegue absorver.",
+      "fonte": "ENEM 2020 · 2º dia · caderno azul · questão 97"
+    },
+    {
+      "id": "enem-2010-59",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>As cidades industrializadas produzem grandes proporções de gases como o CO₂, o principal gás causador de efeito estufa. Isso ocorre por causa da quantidade de combustíveis fósseis queimados, principalmente no transporte, mas também em caldeiras industriais. Além disso, nessas cidades concentram-se as maiores áreas com solos asfaltados e concretados, o que aumenta a retenção de calor, formando o que se conhece por \"ilhas de calor\". Tal fenômeno ocorre porque esses materiais absorvem o calor e o devolvem para o ar sob a forma de radiação térmica.</p><p>Em áreas urbanas, devido à atuação conjunta do efeito estufa e das \"ilhas de calor\", espera-se que o consumo de energia elétrica</p>",
+      "alternativas": [
+        "diminua devido à utilização de caldeiras por indústrias metalúrgicas.",
+        "aumente devido ao bloqueio da luz do sol pelos gases do efeito estufa.",
+        "diminua devido à não necessidade de aquecer a água utilizada em indústrias.",
+        "aumente devido à necessidade de maior refrigeração de indústrias e residências.",
+        "diminua devido à grande quantidade de radiação térmica reutilizada."
+      ],
+      "correta": 3,
+      "explicacao": "Mais calor retido na cidade significa mais ar-condicionado e ventiladores ligados: o consumo de eletricidade aumenta. Os gases do efeito estufa não bloqueiam a luz do Sol; eles seguram o calor.",
+      "fonte": "ENEM 2010 · 1º dia · caderno azul · questão 59",
+      "pontos": 1
+    },
+    {
+      "id": "av-octano",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Na combustão completa de 1 mol de octano, C₈H₁₈, formam-se</p>",
+      "alternativas": [
+        "8 mol de CO₂ e 9 mol de H₂O.",
+        "8 mol de CO e 9 mol de H₂O.",
+        "16 mol de CO₂ e 18 mol de H₂O.",
+        "4 mol de CO₂ e 9 mol de H₂O."
+      ],
+      "correta": 0,
+      "explicacao": "Cada C vira um CO₂ (8) e cada 2 H viram uma H₂O (18 ÷ 2 = 9). A equação balanceada é 2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O.",
+      "pontos": 1
+    },
+    {
+      "id": "av-etanol",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O etanol da cana também libera CO₂ ao queimar. Por que ele é considerado melhor para o clima que a gasolina?</p>",
+      "alternativas": [
+        "Porque não libera CO₂.",
+        "Porque o CO₂ liberado foi retirado do ar pela cana enquanto ela crescia.",
+        "Porque o CO₂ do etanol não é gás estufa.",
+        "Porque o etanol é fóssil."
+      ],
+      "correta": 1,
+      "explicacao": "É carbono que já estava no ciclo; o da gasolina estava guardado havia milhões de anos.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Escreva a combustão completa do propano, balanceada.</p>",
+      "resposta": "C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que um aquecedor a gás num banheiro fechado é perigoso?</p>",
+      "resposta": "Sem ventilação, falta oxigênio e a combustão fica incompleta, produzindo monóxido de carbono, que não tem cheiro e impede o sangue de transportar oxigênio."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Um carro elétrico não solta gases. Ele é sempre \"emissão zero\"? Explique.</p>",
+      "resposta": "Não necessariamente: depende de como a eletricidade foi gerada. Se vier de usina a carvão ou óleo, houve emissão na usina. Com fontes renováveis (hídrica, solar, eólica), a emissão é bem menor. Há também o impacto da produção das baterias."
+    }
+  ]
+}

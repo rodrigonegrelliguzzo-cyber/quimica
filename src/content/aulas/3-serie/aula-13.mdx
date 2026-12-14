@@ -1,0 +1,127 @@
+---
+titulo: Ramificações e ciclos
+numero: 13
+serie: 3-serie
+tema: hidrocarbonetos
+habilidade: EM13CNT101QUIi/ES
+duracao: 50
+resumo: Cadeia principal, numeração e ramificações (metil, etil, propil, isopropil); cicloalcanos e cicloalcenos. A molécula que dá a nota 100 da octanagem.
+gancho: A gasolina "de alto desempenho" é rica em moléculas cheias de ramos. Como se dá nome a uma cadeia ramificada?
+proxima:
+  pergunta: Um anel de seis carbonos tem cheiro, é estável demais e já foi chamado de "aromático" por isso. O que o benzeno tem de diferente?
+  tema: Aromáticos
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Hidrocarboneto from '../../../components/Hidrocarboneto.astro';
+import FechaCadeia from '../../../cenas/FechaCadeia.astro';
+
+<p class="lead">Dar nome a uma cadeia ramificada é como dar um endereço: primeiro a rua principal, depois o número de cada casa.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Achar a cadeia principal e numerá-la
+- Dar nome a um alcano ramificado com metil, etil, propil e isopropil
+- Reconhecer e dar nome a cicloalcanos e cicloalcenos
+</Caixa>
+
+## O gancho
+
+No motor a gasolina, a mistura de ar e combustível é comprimida pelo pistão e só deveria explodir quando a vela solta a faísca. Se ela explode antes, sozinha, o motor "bate pino": perde força e se desgasta.
+
+As moléculas de cadeia normal explodem fácil com a compressão. As cheias de ramos aguentam. Por isso a gasolina boa tem muitas moléculas ramificadas. E para conversar sobre elas, precisa de nome.
+
+<Nota>A molécula-padrão da gasolina boa tem 8 carbonos e três ramos. O nome dela tem número, vírgula, hífen e tudo. No fim da aula, você vai ler esse nome de olhos fechados.</Nota>
+
+## Os ramos
+
+Um ramo é um pedaço de alcano que "perdeu" um hidrogênio para se ligar à cadeia. O nome troca o **ano** por **il**.
+
+<div class="tw">
+
+| Alcano | Ramo | Fórmula do ramo |
+| --- | --- | --- |
+| metano | metil | –CH₃ |
+| etano | etil | –CH₂–CH₃ |
+| propano (pela ponta) | propil | –CH₂–CH₂–CH₃ |
+| propano (pelo meio) | isopropil | –CH(CH₃)₂ |
+
+</div>
+
+## O nome em quatro passos
+
+<Caixa tipo="definicao" rotulo="Receita">
+1\. A <mark>**cadeia principal**</mark> é a **maior sequência** de carbonos em fila, mesmo que faça curva no desenho. Se houver dupla ou tripla, ela tem que estar na cadeia principal.
+
+2\. Numere a cadeia pela ponta que dá **os menores números** aos ramos (e à dupla ou tripla, que tem prioridade).
+
+3\. Escreva cada ramo com a posição dele: 2-metil, 3-etil. Ramos repetidos ganham **di**, **tri**, **tetra**: 2,3-dimetil.
+
+4\. Ramos diferentes vão em **ordem alfabética** (etil antes de metil), e o nome da cadeia principal fecha: 3-etil-2-metil-hexano.
+</Caixa>
+
+<Caixa tipo="dia" rotulo="Exemplo resolvido">
+CH₃–CH(CH₃)–CH₂–CH₃
+
+A maior fila tem 4 carbonos: butano. Há um –CH₃ pendurado. Numerando pela esquerda, ele fica no carbono 2; pela direita, no 3. Fica o menor: **2-metilbutano**.
+</Caixa>
+
+<Caixa tipo="cuidado">
+A cadeia principal **não** é sempre a linha reta do desenho. Um "ramo" desenhado para baixo pode ser a continuação da fila mais longa. Antes de nomear, conte todos os caminhos possíveis de ponta a ponta.
+</Caixa>
+
+<Quiz aula="3-serie/aula-13" id="praticar-ramificado" rotulo="Vamos praticar" />
+
+## Ciclos
+
+<FechaCadeia />
+
+Quando a cadeia fecha um anel, o nome ganha o prefixo **ciclo**.
+
+<Caixa tipo="definicao">
+**Cicloalcanos** têm um anel só com ligações simples: ciclopropano, ciclobutano, ciclopentano, ciclo-hexano. **Cicloalcenos** têm uma dupla no anel: ciclo-hexeno.
+
+Fórmulas gerais: cicloalcano **CₙH₂ₙ**, cicloalceno **CₙH₂ₙ₋₂**.
+</Caixa>
+
+<Caixa tipo="praticar" rotulo="Mexa no montador">
+Aperte "cadeia fechada" e vá de 3 a 8 carbonos. Compare a fórmula molecular do ciclo-hexano com a do hex-1-eno, na cadeia aberta.
+</Caixa>
+
+<Hidrocarboneto n={6} ciclo />
+
+<Nota>O ciclo-hexano é a matéria-prima do náilon. Já o ciclopropano, com ângulos de 60° espremidos onde o carbono queria 109,5°, é tenso como uma mola: abre o anel com facilidade.</Nota>
+
+## Leia o nome
+
+<Revela titulo="Desenhe no caderno, depois confira" dica="Escreva a fórmula condensada antes de tocar no ?" itens={[
+  { nome: '2-metilpropano', resposta: 'CH₃–CH(CH₃)–CH₃', detalhe: 'O isobutano do isqueiro.' },
+  { nome: '2,3-dimetilbutano', resposta: 'CH₃–CH(CH₃)–CH(CH₃)–CH₃' },
+  { nome: '3-etilpentano', resposta: 'CH₃–CH₂–CH(CH₂CH₃)–CH₂–CH₃' },
+  { nome: '2,2,4-trimetilpentano', resposta: '(CH₃)₃C–CH₂–CH(CH₃)–CH₃', detalhe: 'O "iso-octano" da gasolina.' },
+]} />
+
+## O mapa
+
+<div class="tw">
+
+| Passo | O que fazer |
+| --- | --- |
+| 1 | achar a maior fila de carbonos (com a dupla ou tripla, se houver) |
+| 2 | numerar dando os menores números aos ramos |
+| 3 | posição + nome do ramo (di, tri, tetra se repetir) |
+| 4 | ramos em ordem alfabética + nome da cadeia principal |
+| Ciclos | ciclo + nome; CₙH₂ₙ (ciclano) e CₙH₂ₙ₋₂ (cicleno) |
+
+</div>
+
+## Voltando ao começo
+
+A molécula-padrão da gasolina boa é o **2,2,4-trimetilpentano**, conhecido como iso-octano: uma cadeia principal de 5 carbonos, com dois grupos metil no carbono 2 e um no carbono 4. Tem 8 carbonos no total, como o octano, mas compacto e cheio de ramos, aguenta a compressão sem explodir antes da hora. Por definição, ele vale **100** na escala de **octanagem**; o heptano, de cadeia normal, vale 0.
+
+<Verificacao aula="3-serie/aula-13" />
+
+<Quiz aula="3-serie/aula-13" id="enem-2023-118" rotulo="Agora uma do ENEM" />

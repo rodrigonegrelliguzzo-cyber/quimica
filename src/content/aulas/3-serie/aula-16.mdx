@@ -1,0 +1,136 @@
+---
+titulo: Combustíveis e ambiente
+numero: 16
+serie: 3-serie
+tema: hidrocarbonetos
+habilidade: EM13CNT309
+duracao: 50
+resumo: Combustão completa e incompleta, efeito estufa e poluição do ar. As alternativas ao petróleo e os diferentes motores.
+gancho: Por que a chama do fogão deve ser azul, e uma chama amarela soltando fumaça preta é sinal de problema?
+proxima:
+  pergunta: O álcool, o vinagre e o açúcar também são compostos de carbono, mas não são hidrocarbonetos. O que muda quando entra um oxigênio na molécula?
+  tema: Funções orgânicas
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Balanceia from '../../../components/Balanceia.astro';
+import Combustao from '../../../cenas/Combustao.astro';
+
+<p class="lead">Quase toda a energia que move carros, caminhões e navios vem de queimar hidrocarbonetos. O que sai do escapamento depende de como essa queima acontece.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Escrever e balancear a combustão completa de um hidrocarboneto
+- Diferenciar combustão completa e incompleta pelos produtos e pela chama
+- Avaliar impactos dos combustíveis fósseis e comparar alternativas e motores
+</Caixa>
+
+## O gancho
+
+Olhe a chama do fogão de casa. Se está tudo certo, ela é azul. Se a chama fica amarela, alta, e a panela sai preta por baixo, alguma coisa está errada, e o técnico de gás manda regular a entrada de ar.
+
+O gás é o mesmo. O que mudou?
+
+<Nota>Pista: o que mudou não foi o combustível, foi o outro reagente. Toda queima tem dois.</Nota>
+
+## Combustão completa
+
+<Caixa tipo="definicao">
+Na <mark class="azul">**combustão completa**</mark>, com oxigênio suficiente, o hidrocarboneto vira só **gás carbônico e água**, liberando o máximo de energia.
+</Caixa>
+
+CH₄ + 2 O₂ → CO₂ + 2 H₂O
+
+<Caixa tipo="praticar" rotulo="Balanceie">
+Ajuste os coeficientes da queima do propano (do botijão) e do octano (da gasolina). Quantos O₂ cada um gasta?
+</Caixa>
+
+<Balanceia titulo="Combustão completa" equacoes={[
+  { nome: 'Propano', reagentes: ['C3H8', 'O2'], produtos: ['CO2', 'H2O'] },
+  { nome: 'Octano', reagentes: ['C8H18', 'O2'], produtos: ['CO2', 'H2O'] },
+  { nome: 'Etanol', reagentes: ['C2H6O', 'O2'], produtos: ['CO2', 'H2O'] },
+]} />
+
+## Combustão incompleta
+
+<Combustao />
+
+<Caixa tipo="definicao">
+Na <mark class="laranja">**combustão incompleta**</mark>, falta oxigênio. Parte do carbono sai como **monóxido de carbono** (CO) ou como **fuligem** (carbono puro, C). A chama fica amarela e libera menos energia.
+</Caixa>
+
+Com pouco ar: 2 CH₄ + 3 O₂ → 2 CO + 4 H₂O
+
+Com menos ar ainda: CH₄ + O₂ → C + 2 H₂O
+
+<Caixa tipo="cuidado" rotulo="Perigo">
+O **CO** não tem cor nem cheiro e se prende à hemoglobina do sangue no lugar do oxigênio. Aquecedor a gás ou braseiro em lugar fechado pode matar sem aviso. Ambiente com chama precisa de ventilação.
+</Caixa>
+
+<Quiz aula="3-serie/aula-16" id="praticar-chama" rotulo="Vamos praticar" />
+
+## O que sai do escapamento
+
+<div class="tw">
+
+| Poluente | De onde vem | Efeito |
+| --- | --- | --- |
+| CO₂ | toda queima de carbono | **efeito estufa**, aquecimento global |
+| CO | combustão incompleta | tóxico |
+| fuligem (material particulado) | combustão incompleta, diesel | doenças respiratórias |
+| SO₂ | enxofre do diesel e do óleo | chuva ácida |
+| NO e NO₂ | N₂ do ar, no calor do motor | chuva ácida, smog |
+
+</div>
+
+<Caixa tipo="dia">
+O "S10" na bomba de diesel quer dizer no máximo 10 mg de enxofre por kg de diesel. Menos enxofre, menos SO₂ e menos chuva ácida. E o catalisador do escapamento dos carros transforma CO e NO em CO₂ e N₂.
+</Caixa>
+
+## O efeito estufa
+
+O CO₂ deixa passar a luz do Sol, mas segura parte do calor que a Terra devolve, como o vidro de uma estufa. O efeito estufa natural mantém o planeta habitável. O problema é o **excesso**: queimando petróleo, carvão e gás, devolvemos ao ar, em poucas décadas, carbono que ficou guardado debaixo da terra por milhões de anos.
+
+<Nota>Não é a quantidade de CO₂ de uma queima que importa, é a origem do carbono. O carbono do petróleo estava fora do ciclo; o da cana de açúcar foi tirado do ar no ano passado.</Nota>
+
+## As alternativas
+
+<div class="tw">
+
+| Opção | Vantagem | Limite |
+| --- | --- | --- |
+| etanol (cana) | renovável; a cana reabsorve o CO₂ ao crescer | área plantada, uso de diesel na lavoura |
+| biodiesel (óleos vegetais, sebo) | renovável; misturado ao diesel | área plantada |
+| gás natural (GNV) | queima mais limpa que a gasolina | ainda é fóssil |
+| hidrogênio | a queima só produz água | difícil de produzir limpo e de armazenar |
+| motor elétrico | não solta nada no uso; rende mais | depende de como a eletricidade é gerada; baterias |
+
+</div>
+
+<Caixa tipo="dia" rotulo="Motores">
+O **motor a combustão** transforma em movimento só uma parte da energia do combustível, algo como um quarto a um terço; o resto vira calor. O **motor elétrico** aproveita bem mais, perto de 90% da energia da bateria. A gasolina brasileira leva etanol misturado, e o carro flex queima qualquer mistura dos dois.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Resumo |
+| --- | --- |
+| Combustão completa | CO₂ + H₂O; chama azul |
+| Combustão incompleta | CO e fuligem; chama amarela |
+| Efeito estufa | excesso de CO₂ de carbono fóssil |
+| Chuva ácida | SO₂ e NOₓ |
+| Alternativas | etanol, biodiesel, GNV, hidrogênio, elétrico |
+
+</div>
+
+## Voltando ao começo
+
+A chama azul é a da **combustão completa**: entra ar suficiente, o gás vira CO₂ e água e libera o máximo de calor. Quando a entrada de ar fica entupida ou mal regulada, falta oxigênio e a queima é **incompleta**: as partículas de **fuligem** brilham amarelo na chama, sujam a panela de preto, e junto sai **monóxido de carbono**. Chama amarela gasta mais gás e é perigosa em cozinha fechada.
+
+<Verificacao aula="3-serie/aula-16" />
+
+<Quiz aula="3-serie/aula-16" id="enem-2020-97" rotulo="Agora uma do ENEM" />

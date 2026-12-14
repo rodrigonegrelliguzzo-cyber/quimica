@@ -1,0 +1,18 @@
+---
+// 3ª série, Aula 10: seis carbonos em fila se curvam e fecham um anel: cadeia aberta vira fechada.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="fechacadeia" viewBox="0 0 600 220" duracao={5000}
+  rotulo="Seis carbonos ligados em fila, uma cadeia aberta, se curvam aos poucos até a ponta encostar no começo e fechar um anel de seis carbonos: uma cadeia fechada."
+  legenda="Cadeia aberta tem duas pontas; cadeia fechada (cíclica) é um anel, sem pontas.">
+  <path data-el="ligs" d="" fill="none" class="ink" style="stroke-width:4;stroke-linejoin:round" />
+  <line data-el="fecha" x1="0" y1="0" x2="0" y2="0" class="ink" style="stroke-width:4" />
+  {[0, 1, 2, 3, 4, 5].map((k) => (
+    <g data-el={`c${k}`}>
+      <circle r="17" fill="#16324f" />
+      <text y="6" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">C</text>
+    </g>
+  ))}
+  <text data-el="t-aberta" x="300" y="206" text-anchor="middle" class="txt" font-size="21" font-weight="700">cadeia aberta</text>
+  <text data-el="t-fechada" x="300" y="206" text-anchor="middle" class="txt" font-size="21" font-weight="700">cadeia fechada (cíclica)</text>
+</Cena>

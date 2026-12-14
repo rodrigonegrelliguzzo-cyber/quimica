@@ -1,0 +1,116 @@
+{
+  "aula": "3-serie/aula-08",
+  "titulo": "O átomo de carbono",
+  "questoes": [
+    {
+      "id": "praticar-hidrogenios",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Na cadeia C–C=C, quantos hidrogênios faltam em cada carbono, da esquerda para a direita, para todos ficarem com 4 ligações?</p>",
+      "alternativas": [
+        "3, 2 e 3",
+        "3, 1 e 2",
+        "2, 1 e 2",
+        "3, 2 e 2"
+      ],
+      "correta": 1,
+      "explicacao": "O 1º carbono tem uma simples: faltam 3. O do meio tem uma simples e uma dupla (1 + 2 = 3): falta 1. O último tem só a dupla (2): faltam 2. É o propeno, CH₃–CH=CH₂."
+    },
+    {
+      "id": "desafio-propeno",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Um estudante desenhou a cadeia CH₃–CH=CH–CH₂–CH₃ e outro desenhou CH₃–C=CH–CH₃. Sobre os desenhos, é correto afirmar que</p>",
+      "alternativas": [
+        "os dois estão corretos.",
+        "só o primeiro está correto: no segundo, o 2º carbono faz só 3 ligações.",
+        "só o segundo está correto: no primeiro, o 3º carbono faz 5 ligações.",
+        "nenhum está correto, porque o carbono não faz dupla com outro carbono."
+      ],
+      "correta": 1,
+      "explicacao": "No segundo desenho, o C do grupo \"C=\" tem uma simples com CH₃ e uma dupla: 1 + 2 = 3 ligações. Falta um hidrogênio. O primeiro está certo: cada carbono soma 4."
+    },
+    {
+      "id": "av-tetravalencia",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>A propriedade do carbono que mais explica a existência de milhões de compostos orgânicos é</p>",
+      "alternativas": [
+        "ser um metal de transição.",
+        "formar ligações iônicas com o oxigênio.",
+        "fazer 4 ligações e se ligar a outros carbonos, formando cadeias estáveis.",
+        "ter 6 elétrons na camada de valência."
+      ],
+      "correta": 2,
+      "explicacao": "Tetravalência e encadeamento: com 4 ligações e cadeias de qualquer tamanho, o número de arranjos possíveis não tem fim. O carbono tem 4 elétrons de valência, não 6.",
+      "pontos": 1
+    },
+    {
+      "id": "av-etino",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>No etino (acetileno), HC≡CH, cada carbono faz</p>",
+      "alternativas": [
+        "uma ligação tripla com o outro carbono e uma simples com um hidrogênio.",
+        "uma ligação tripla com o outro carbono e duas simples com hidrogênios.",
+        "duas ligações duplas com hidrogênios.",
+        "três ligações simples com hidrogênios."
+      ],
+      "correta": 0,
+      "explicacao": "Tripla (3) + simples com H (1) = 4 ligações. A geometria em volta de cada carbono é linear, com 180°.",
+      "pontos": 1
+    },
+    {
+      "id": "av-geometria",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Qual é a geometria em volta do carbono do metano, CH₄?</p>",
+      "alternativas": [
+        "Linear, com 180°.",
+        "Trigonal plana, com 120°.",
+        "Tetraédrica, com cerca de 109,5°.",
+        "Quadrada, com 90°, como no desenho em cruz."
+      ],
+      "correta": 2,
+      "explicacao": "As quatro ligações simples se afastam ao máximo e apontam para os vértices de um tetraedro. O desenho em cruz no papel é só uma representação plana.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que o carbono, e não o silício, é a base da química dos seres vivos, se os dois fazem 4 ligações?</p>",
+      "resposta": "Porque o carbono forma cadeias estáveis com outros carbonos, de qualquer tamanho, e faz ligações simples, duplas e triplas. Cadeias de silício são instáveis."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Complete com hidrogênios: C–C≡C–C. Qual é a fórmula molecular?</p>",
+      "resposta": "CH₃–C≡C–CH₃. Os carbonos das pontas recebem 3 H cada; os da tripla não recebem nenhum (3 + 1 = 4). Fórmula C₄H₆."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Wöhler obteve ureia a partir de um sal mineral, em 1828. Por que isso foi importante?</p>",
+      "resposta": "Mostrou que uma substância de ser vivo podia ser feita em laboratório, sem \"força vital\". A química orgânica passou a ser a química dos compostos de carbono, não a dos seres vivos."
+    }
+  ]
+}

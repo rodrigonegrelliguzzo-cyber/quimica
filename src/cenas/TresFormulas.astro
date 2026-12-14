@@ -1,0 +1,32 @@
+---
+// 3ª série, Aula 9: o mesmo butano escrito de três jeitos, um virando o outro: estrutural completa,
+// condensada e de linhas (bastão).
+import Cena from '../components/Cena.astro';
+const xs = [150, 250, 350, 450];
+---
+<Cena nome="tresformulas" viewBox="0 0 600 220" duracao={7000}
+  rotulo="O butano aparece primeiro com todos os átomos e ligações desenhados. Os hidrogênios se recolhem e viram a fórmula condensada, CH3–CH2–CH2–CH3. Depois os símbolos somem e fica só um zigue-zague de três traços: a fórmula de linhas. Embaixo, a fórmula molecular C4H10 fica sempre igual."
+  legenda="Estrutural, condensada e de linhas: três desenhos da mesma molécula, C₄H₁₀.">
+  <g data-el="estrutural">
+    {xs.map((x, i) => (
+      <g>
+        <text x={x} y="98" text-anchor="middle" font-size="22" font-weight="700" class="txt">C</text>
+        <text x={x} y="48" text-anchor="middle" font-size="20" class="txt">H</text>
+        <text x={x} y="148" text-anchor="middle" font-size="20" class="txt">H</text>
+        <line x1={x} y1="56" x2={x} y2="76" class="thin" style="stroke-width:2.5" />
+        <line x1={x} y1="104" x2={x} y2="126" class="thin" style="stroke-width:2.5" />
+        {i < 3 && <line x1={x + 14} y1="91" x2={x + 86} y2="91" class="thin" style="stroke-width:2.5" />}
+      </g>
+    ))}
+    <text x="100" y="98" text-anchor="middle" font-size="20" class="txt">H</text>
+    <line x1="110" y1="91" x2="136" y2="91" class="thin" style="stroke-width:2.5" />
+    <text x="500" y="98" text-anchor="middle" font-size="20" class="txt">H</text>
+    <line x1="464" y1="91" x2="490" y2="91" class="thin" style="stroke-width:2.5" />
+  </g>
+  <text data-el="condensada" x="300" y="100" text-anchor="middle" font-size="26" font-weight="700" class="txt">CH₃–CH₂–CH₂–CH₃</text>
+  <path data-el="linhas" d="M 210 112 L 270 72 L 330 112 L 390 72" fill="none" class="ink" style="stroke-width:5;stroke-linecap:round;stroke-linejoin:round" />
+  <text data-el="t1" x="300" y="182" text-anchor="middle" font-size="20" class="txt-soft">estrutural</text>
+  <text data-el="t2" x="300" y="182" text-anchor="middle" font-size="20" class="txt-soft">condensada</text>
+  <text data-el="t3" x="300" y="182" text-anchor="middle" font-size="20" class="txt-soft">de linhas (bastão)</text>
+  <text x="300" y="212" text-anchor="middle" font-size="21" font-weight="700" class="txt">fórmula molecular: C₄H₁₀</text>
+</Cena>

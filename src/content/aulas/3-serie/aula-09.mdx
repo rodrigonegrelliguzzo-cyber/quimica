@@ -1,0 +1,113 @@
+---
+titulo: Fórmulas orgânicas
+numero: 9
+serie: 3-serie
+tema: compostos-organicos
+habilidade: EM13CNT101QUIi/ES
+duracao: 50
+resumo: Uma molécula, quatro jeitos de escrever. Fórmula molecular, estrutural, condensada e de linhas, e por que só a molecular não basta.
+gancho: A abelha-rainha e a operária soltam moléculas com os mesmos átomos, nas mesmas quantidades. Como elas conseguem ser diferentes?
+proxima:
+  pergunta: Por que alguns detergentes deixam espuma nos rios por semanas e outros somem em poucos dias?
+  tema: Classificação das cadeias
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Hidrocarboneto from '../../../components/Hidrocarboneto.astro';
+import TresFormulas from '../../../cenas/TresFormulas.astro';
+
+<p class="lead">Contar os átomos de uma molécula é como contar as letras de uma palavra: "amor" e "roma" têm as mesmas letras e querem dizer coisas bem diferentes.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Escrever a mesma molécula como fórmula molecular, estrutural, condensada e de linhas
+- Passar de uma fórmula para outra, contando os hidrogênios escondidos
+- Explicar por que duas substâncias podem ter a mesma fórmula molecular
+</Caixa>
+
+## O gancho
+
+Numa colmeia, a rainha solta uma substância que diz às operárias: "eu sou a rainha". As operárias produzem uma substância parecida, mas que não tem esse efeito.
+
+As duas moléculas têm exatamente os mesmos átomos, nas mesmas quantidades. E as abelhas sabem a diferença.
+
+<Nota>Se a conta dos átomos é igual, a diferença só pode estar em outro lugar. Guarde essa pista.</Nota>
+
+## A fórmula molecular
+
+<Caixa tipo="definicao">
+A <mark>**fórmula molecular**</mark> diz quais átomos há na molécula e quantos de cada: C₄H₁₀ tem 4 carbonos e 10 hidrogênios.
+</Caixa>
+
+Ela é curta e boa para fazer contas de massa molar. Mas não diz **como** os átomos estão ligados. E isso faz toda a diferença: com C₄H₁₀ dá para montar duas substâncias, o butano (os 4 carbonos em fila) e o isobutano (3 em fila e um pendurado no do meio). Os dois são gases do botijão de cozinha, com propriedades um pouco diferentes.
+
+## Três desenhos, uma molécula
+
+<TresFormulas />
+
+<div class="tw">
+
+| Fórmula | Mostra | Butano |
+| --- | --- | --- |
+| estrutural (plana) | todos os átomos e todas as ligações | cada C com os seus H desenhados |
+| condensada | os grupos de cada carbono | CH₃–CH₂–CH₂–CH₃ |
+| de linhas (bastão) | só o esqueleto de carbonos | um zigue-zague de 3 traços |
+
+</div>
+
+<Caixa tipo="definicao" rotulo="A fórmula de linhas">
+Cada **ponta** e cada **dobra** do zigue-zague é um carbono. Os hidrogênios ligados ao carbono não aparecem: cada carbono tem tantos H quantos faltam para completar 4 ligações. Átomos que não são C nem H (O, N, Cl…) são sempre escritos.
+</Caixa>
+
+<Nota>A fórmula de linhas parece preguiça, mas é o jeito que os químicos usam no dia a dia. Uma molécula de colesterol com todos os hidrogênios desenhados ocupa uma página; em linhas, cabe num cantinho.</Nota>
+
+<Caixa tipo="cuidado">
+Na fórmula de linhas, o traço de uma ponta a outra é **uma** ligação entre dois carbonos. Um zigue-zague com 3 traços tem **4** carbonos, não 3. Conte os vértices e as pontas, não os traços.
+</Caixa>
+
+## Monte e compare
+
+<Caixa tipo="praticar" rotulo="Mexa no montador">
+Monte uma cadeia de 5 carbonos só com ligações simples. Anote a fórmula condensada. Depois aperte "só linhas" e conte as pontas e as dobras. Por último, troque para "uma dupla" e veja quantos hidrogênios somem.
+</Caixa>
+
+<Hidrocarboneto n={5} semCiclo />
+
+Repare: cada vez que aparece uma ligação dupla, a molécula perde 2 hidrogênios. Os dois carbonos da dupla usaram um "braço" cada um para a segunda ligação entre eles.
+
+<Quiz aula="3-serie/aula-09" id="praticar-linhas" rotulo="Vamos praticar" />
+
+## Contando hidrogênios escondidos
+
+Para ir da fórmula de linhas à molecular, conte carbono por carbono:
+
+<Caixa tipo="dia" rotulo="Exemplo resolvido">
+Um zigue-zague de 5 carbonos, com uma dupla entre o 1º e o 2º.
+
+C1: a dupla conta 2 ligações, sobram 2 H. C2: dupla (2) + simples (1), sobra 1 H. C3 e C4: duas simples cada, sobram 2 H cada. C5, na ponta: uma simples, sobram 3 H.
+
+Total: 2 + 1 + 2 + 2 + 3 = 8 H. A fórmula molecular é **C₅H₁₀**, a do pent-1-eno.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Fórmula | Pergunta que responde |
+| --- | --- |
+| molecular | quantos átomos de cada? |
+| estrutural | quem está ligado a quem? |
+| condensada | a estrutural, em uma linha |
+| de linhas | o esqueleto, sem os H |
+
+</div>
+
+## Voltando ao começo
+
+As moléculas da rainha e da operária têm a mesma fórmula molecular, C₁₀H₁₈O₃. A diferença está na **fórmula estrutural**: um grupo –OH está preso no 9º carbono numa delas e no 10º, a ponta da cadeia, na outra. Um carbono de distância. Para nós, a fórmula molecular é igual. Para as antenas da abelha, são duas mensagens diferentes.
+
+<Verificacao aula="3-serie/aula-09" />
+
+<Quiz aula="3-serie/aula-09" id="enem-2018-132" rotulo="Agora uma do ENEM" />

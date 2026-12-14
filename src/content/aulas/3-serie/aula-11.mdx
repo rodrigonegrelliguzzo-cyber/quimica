@@ -1,0 +1,126 @@
+---
+titulo: Alcanos e a regra dos nomes
+numero: 11
+serie: 3-serie
+tema: hidrocarbonetos
+habilidade: EM13CNT101QUIi/ES
+duracao: 50
+resumo: Hidrocarbonetos só com ligações simples. Prefixo, infixo e sufixo, do metano ao decano, e onde cada alcano aparece no dia a dia.
+gancho: O gás do botijão, a gasolina e a parafina da vela são da mesma família. Como se dá nome a cada um deles?
+proxima:
+  pergunta: Uma banana madura dentro de um saco de papel faz o mamão verde amadurecer mais rápido. Que substância passa de uma fruta para a outra?
+  tema: Alcenos e alcinos
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Hidrocarboneto from '../../../components/Hidrocarboneto.astro';
+
+<p class="lead">Na química orgânica, o nome de uma substância não é apelido: é uma descrição. Quem sabe ler o nome sabe desenhar a molécula.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Reconhecer hidrocarbonetos e, entre eles, os alcanos
+- Montar o nome de um alcano de cadeia normal com prefixo, infixo e sufixo
+- Usar a fórmula geral CₙH₂ₙ₊₂ para achar a fórmula de um alcano
+</Caixa>
+
+## O gancho
+
+O botijão de cozinha tem propano e butano. A gasolina é, em boa parte, uma mistura de moléculas com 8 a 12 carbonos. A parafina da vela tem moléculas com 20 a 40 carbonos.
+
+Gás, líquido e sólido. E todos são da mesma família: só carbono e hidrogênio, só ligações simples.
+
+<Nota>Quanto maior a molécula, mais ela "gruda" nas vizinhas e mais alto é o ponto de ebulição. Gás, líquido e cera: é a mesma família, crescendo.</Nota>
+
+## Hidrocarbonetos
+
+<Caixa tipo="definicao">
+Os <mark>**hidrocarbonetos**</mark> são compostos formados **só** por carbono e hidrogênio.
+</Caixa>
+
+São a base do petróleo e do gás natural. Dividem-se em famílias, conforme o tipo de cadeia: alcanos, alcenos, alcinos, cicloalcanos, cicloalcenos e aromáticos. Hoje é a vez dos mais simples.
+
+<Caixa tipo="definicao">
+Os <mark class="verde">**alcanos**</mark> são hidrocarbonetos de cadeia aberta e saturada: só ligações simples entre carbonos.
+
+Fórmula geral: **CₙH₂ₙ₊₂**
+</Caixa>
+
+Com n carbonos, há 2n + 2 hidrogênios. Para 3 carbonos, 2 × 3 + 2 = 8: C₃H₈, o propano. Antigamente eram chamados de **parafinas**, do latim *parum affinis*, "pouca afinidade": reagem pouco.
+
+## O nome em três partes
+
+A IUPAC, a união internacional da química, montou o nome como um quebra-cabeça de três peças.
+
+<div class="tw">
+
+| Peça | Responde | Opções |
+| --- | --- | --- |
+| prefixo | quantos carbonos na cadeia? | met (1), et (2), prop (3), but (4), pent (5), hex (6), hept (7), oct (8), non (9), dec (10) |
+| infixo | que ligação entre os carbonos? | an (só simples), en (uma dupla), in (uma tripla) |
+| sufixo | que função? | o (hidrocarboneto) |
+
+</div>
+
+Prop + an + o = **propano**: 3 carbonos, só simples, hidrocarboneto. Hex + an + o = **hexano**.
+
+<Caixa tipo="cuidado">
+Met, et, prop e but não seguem os números gregos: vêm de nomes antigos (metanol, éter, ácido propiônico, ácido butírico). Do pent em diante, é grego: penta, hexa, hepta. Esses quatro primeiros são só decorar.
+</Caixa>
+
+<Hidrocarboneto n={3} semCiclo />
+
+<Caixa tipo="praticar" rotulo="Mexa no montador">
+Fique em "só simples" e vá de 1 a 10 carbonos. Para cada um, confira se o número de hidrogênios bate com 2n + 2.
+</Caixa>
+
+<Quiz aula="3-serie/aula-11" id="praticar-formula" rotulo="Vamos praticar" />
+
+## Do metano ao decano
+
+<div class="tw">
+
+| Nome | Fórmula | Estado a 25 °C | Onde aparece |
+| --- | --- | --- | --- |
+| metano | CH₄ | gás | gás natural (GNV), biogás, pântanos, arroto do gado |
+| etano | C₂H₆ | gás | gás natural |
+| propano | C₃H₈ | gás | botijão de cozinha (GLP) |
+| butano | C₄H₁₀ | gás | botijão e isqueiro |
+| pentano a decano | C₅H₁₂ a C₁₀H₂₂ | líquidos | gasolina, solventes |
+| a partir de C₁₈ | | sólidos | parafina, vaselina |
+
+</div>
+
+<Caixa tipo="dia">
+O Espírito Santo produz gás natural, em boa parte metano. Ele chega pelos gasodutos e vira GNV nos táxis, gás encanado nas casas e combustível nas indústrias da Grande Vitória.
+</Caixa>
+
+<Nota>O butano do isqueiro é gás, mas você vê líquido dentro dele. É que lá dentro ele está sob pressão. Apertou o botão, a pressão cai e o butano vira gás na hora.</Nota>
+
+## Propriedades
+
+Alcanos são **apolares**: não se misturam com a água e boiam nela (são menos densos). Dissolvem gordura, por isso o hexano é usado para extrair óleo de soja dos grãos. E queimam muito bem: quase toda a energia que tiramos do petróleo vem da queima de alcanos.
+
+## O mapa
+
+<div class="tw">
+
+| Ideia | Resumo |
+| --- | --- |
+| Hidrocarboneto | só C e H |
+| Alcano | cadeia aberta, só ligações simples |
+| Fórmula geral | CₙH₂ₙ₊₂ |
+| Nome | prefixo (nº de C) + an + o |
+| Estado | do C₁ ao C₄ gás; do C₅ ao C₁₇ líquido; a partir do C₁₈ sólido |
+
+</div>
+
+## Voltando ao começo
+
+Propano e butano do botijão, octano da gasolina, parafina da vela: todos são **alcanos**, e o nome conta o número de carbonos. A família é a mesma; o que muda é o tamanho da cadeia. Por isso o gás, o líquido e a cera queimam do mesmo jeito, liberando gás carbônico, água e calor.
+
+<Verificacao aula="3-serie/aula-11" />
+
+<Quiz aula="3-serie/aula-11" id="desafio-vela" rotulo="Desafio" />
