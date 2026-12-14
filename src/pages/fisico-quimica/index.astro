@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Mascote from '../../components/Mascote.astro';
+import Podcast from '../../components/Podcast.astro';
 import { areaFQ, temasFQ } from '../../data/fisico-quimica';
 import { url } from '../../lib/url';
 
@@ -38,6 +39,7 @@ const n = aulas.length;
           <div class="tema-cab"><h3>{t.titulo}</h3></div>
           <p class="rot">O que você vai estudar</p>
           <ul class="estudar">{t.topicos.map((o) => <li>{o}</li>)}</ul>
+          {t.podcast && <Podcast {...t.podcast} />}
           {t.aulas ? (
             <ul class="aulas">
               {t.aulas.map((a) => {

@@ -5,7 +5,8 @@
 // A aula aparece como "Disponível" quando existe src/content/fisico-quimica/aula-NN.mdx com o mesmo
 // número; antes disso, "Em breve". Tema sem `aulas` aparece como "aulas em preparação".
 export type AulaFQ = { numero: number; titulo: string; resumo: string };
-export type TemaFQ = { id: string; titulo: string; topicos: string[]; aulas?: AulaFQ[] };
+export type PodcastFQ = { id: string; titulo: string; programa: string; duracao: string };
+export type TemaFQ = { id: string; titulo: string; topicos: string[]; aulas?: AulaFQ[]; podcast?: PodcastFQ };
 
 export const areaFQ = {
   nome: 'Físico-Química',
@@ -25,6 +26,7 @@ export const temasFQ: TemaFQ[] = [
       'Lei de Hess, entalpias de formação, de combustão e de ligação',
       'Lei de Kirchhoff',
     ],
+    podcast: { id: '2xEl6c9HCJAqR3W1DbfMsu', titulo: 'Primeira Lei da Termodinâmica', programa: 'Termodinâmica e Termoquímica com Muse', duracao: '29 min' },
     aulas: [
       { numero: 1, titulo: 'A primeira lei da termodinâmica', resumo: 'Calor, trabalho e energia interna; trabalho de expansão; ΔU, ΔH e capacidades caloríficas' },
       { numero: 2, titulo: 'Termoquímica', resumo: 'Estado padrão, lei de Hess, entalpias de formação e de ligação, ΔH × ΔU e lei de Kirchhoff' },

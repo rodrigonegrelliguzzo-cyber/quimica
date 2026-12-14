@@ -50,7 +50,7 @@ ferramentas/gerar-forms.gs               Apps Script que cria o Google Forms ava
 - Notação: subscritos em HTML no texto (p<sub>ext</sub>, C<sub>p,m</sub>, Δ<sub>f</sub>H°); convenção IUPAC (ΔU = q + w), sempre avisando a do Castellan.
 - O professor pediu: sempre que possível, imagem vira animação (cena animada), para prender a atenção.
 - Cores: **calor laranja × trabalho azul** (as mesmas dos slides do professor e da área do `<TrabalhoPV />`).
-- Material-fonte do Tema 1: e-book "Primeira Lei e Termoquímica", Plano de aula 1 e os slides do professor (conversa "Processo seletivo IFES"). O Tema 2 (Segunda lei) tem e-book e slides lá, ainda sem aula no site.
+- Material-fonte do Tema 1: e-book "Primeira Lei e Termoquímica", Plano de aula 1 e os slides do professor (conversa "Processo seletivo IFES"). O Tema 2 (Segunda lei) tem e-book e slides lá, ainda sem aula no site. Podcast "Primeira Lei da Termodinâmica" (Spotify, programa "Termodinâmica e Termoquímica com Muse", 29 min) ligado ao Tema 1, no cartão do tema e em "Para ir além" das Aulas 1 e 2.
 
 ## Como uma aula é feita
 
@@ -99,6 +99,7 @@ Firmado com o professor na Aula 1. Toda aula nova segue:
 | `<Quiz aula="1-serie/aula-01" id="..." rotulo="...">` | múltipla escolha que corrige na hora |
 | `<Verificacao aula="1-serie/aula-01" />` | lista as questões abertas de prática, com resposta escondida |
 | `<Video id="link ou id do YouTube" titulo="..." />` | vídeo não listado, via youtube-nocookie, só carrega ao clicar |
+| `<Podcast id="link ou id do episódio do Spotify" titulo="..." programa? duracao? />` | player do Spotify (embed compacto) que só carrega ao apertar o play, com o link "Abrir no Spotify" sempre à vista. Na Físico-Química, o campo `podcast` do tema em `fisico-quimica.ts` mostra o player no cartão do tema |
 | `<Mohs />` | escala de dureza |
 | `<Curiosidade id="..." titulo="...">` | cartão que abre por cima da aula (fecha no botão, no Esc ou clicando fora); o conteúdo é MDX livre |
 | `<VerCuriosidade id="...">palavra</VerCuriosidade>` | abre a curiosidade de mesmo `id`; funciona no texto e dentro de tabela, com lampadinha |
@@ -180,7 +181,7 @@ Armadilhas:
 
 O mascote (cientista de jaleco, óculos de proteção na cabeça) é do professor. Ficam em `public/mascote/`: `mascote.png` (corpo inteiro, fundo transparente) e `mascote-rosto.png` (recorte do rosto para as notas). Ele fica de pé sobre a linha de baixo da capa e fala sempre por balão; a imagem é decorativa (`alt=""`) e o texto do balão é o conteúdo. Ao trocar a imagem por uma versão maior, manter o fundo transparente e conferir o rabicho do balão apontando para a cabeça.
 
-Tokens em `src/styles/caderno.css`: papel creme `#fffdf4` com pauta `#dfeaf5`, tinta `#16324f`, caneta `#1f6feb`, marca-texto `#ffe94a`. No tema escuro ("caderno à noite") só os tokens mudam. Fontes servidas pelo próprio site (Oswald nos títulos, Source Sans 3 no corpo, Caveat nas notas) — nenhuma requisição a terceiros além do YouTube, e só quando o aluno aperta o play.
+Tokens em `src/styles/caderno.css`: papel creme `#fffdf4` com pauta `#dfeaf5`, tinta `#16324f`, caneta `#1f6feb`, marca-texto `#ffe94a`. No tema escuro ("caderno à noite") só os tokens mudam. Fontes servidas pelo próprio site (Oswald nos títulos, Source Sans 3 no corpo, Caveat nas notas) — nenhuma requisição a terceiros além do YouTube e do Spotify, e só quando o aluno aperta o play.
 
 ## Conferir e publicar
 

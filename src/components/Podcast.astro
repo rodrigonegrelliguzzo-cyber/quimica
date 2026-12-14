@@ -1,0 +1,29 @@
+---
+// Episódio de podcast do Spotify. Nada é carregado do Spotify até o aluno apertar o play;
+// o link para abrir no aplicativo fica sempre à vista.
+interface Props { id: string; titulo: string; programa?: string; duracao?: string }
+const { id, titulo, programa, duracao } = Astro.props;
+const eid = (id.match(/episode\/([A-Za-z0-9]{22})/) ?? [])[1] ?? id;
+---
+<figure class="podcast" data-podcast={eid}>
+  <div class="tela">
+    <button type="button" class="play">▶ Ouvir: {titulo}</button>
+  </div>
+  <figcaption>
+    {programa && <span>{programa}</span>}
+    {duracao && <span>{duracao}</span>}
+    <a href={`https://open.spotify.com/episode/${eid}`} rel="noopener">Abrir no Spotify</a>
+  </figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>('figure.podcast[data-podcast]').forEach((f) => {
+    f.querySelector('.play')?.addEventListener('click', () => {
+      const ifr = document.createElement('iframe');
+      ifr.src = `https://open.spotify.com/embed/episode/${f.dataset.podcast}`;
+      ifr.title = f.querySelector('.play')?.textContent?.replace('▶ Ouvir: ', '') ?? 'Podcast';
+      ifr.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      ifr.loading = 'lazy';
+      f.querySelector('.tela')?.replaceChildren(ifr);
+    });
+  });
+</script>

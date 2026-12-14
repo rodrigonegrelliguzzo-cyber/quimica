@@ -948,3 +948,11 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; 
 .hc-dados dd { margin: 0; font-size: 1.12rem; font-weight: 600; overflow-wrap: anywhere; }
 .hc-larga { grid-column: 1 / -1; }
 .hc-svg { max-height: 190px; }
+
+/* ---------- podcast (Podcast.astro) ---------- */
+.podcast { border: 2.5px solid var(--line); border-radius: 3px; background: var(--surface-2); overflow: hidden; margin: 1rem 0; }
+.podcast .tela { height: 152px; display: flex; align-items: center; justify-content: center; padding: 0 .8rem; }
+.podcast .tela iframe { width: 100%; height: 152px; border: 0; }
+.podcast .play { font-size: .95rem; padding: .6rem 1rem; background: var(--surface); max-width: 100%; }
+.podcast figcaption { display: flex; flex-wrap: wrap; gap: .3rem 1rem; padding: .55rem .8rem; border-top: 1.5px solid var(--line); font-size: .86rem; color: var(--ink-soft); }
+.podcast figcaption a { margin-left: auto; }
