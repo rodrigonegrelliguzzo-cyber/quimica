@@ -202,6 +202,7 @@ O site publica cada banco em `/quimica/questoes/<serie>/aula-NN.json`. O script 
 - Fase 0 (testes num Chromebook de aluno): página em `/quimica/teste/`.
 - Físico-Química (ensino superior): Tema 1 publicado, Aulas 1 (primeira lei) e 2 (termoquímica); Tema 2 (segunda lei) em preparação.
 - Site organizado por série e trimestre, com o currículo inteiro das três séries mapeado em temas.
+- O fim da página inicial tem o cartão "Para praticar jogando", que leva (em outra aba) à plataforma de gamificação Alquimista, feita pelo professor em https://alquimista-blue.vercel.app/ (fora deste repositório). O site só aponta para ela: nenhum dado de aluno passa por aqui. Se a plataforma pedir login ou guardar dados de aluno, a regra 1 vale lá (conta institucional da SEDU), não aqui.
 - 1ª série, 1º trimestre completo: Aulas 1 a 7 (Propriedades dos materiais e substâncias), 8 a 12 (Estrutura da matéria e modelos atômicos) e 13 a 18 (Tabela periódica) publicadas.
 - 1ª série, 2º trimestre completo: Aulas 19 a 23 (Ligações químicas) e 24 a 28 (Transformações químicas) publicadas.
 - 1ª série, 3º trimestre completo: Aulas 29 a 34 (Funções inorgânicas) e 35 a 39 (Cálculo estequiométrico) publicadas. A 1ª série está inteira. A Aula 39 aponta, na "próxima aula", para a Aula 1 da 2ª série.
