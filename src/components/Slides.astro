@@ -1,0 +1,47 @@
+---
+// Apresentação da aula como passador de slides (imagens em public/). Sem dados de aluno, sem requisição externa.
+// pasta: relativa a public/ (ex.: 'img/fisico-quimica/aula-03'); arquivos slide-01.jpg, slide-02.jpg…
+import { url } from '../lib/url';
+interface Props { pasta: string; titulos: string[]; pdf?: string; titulo?: string }
+const { pasta, titulos, pdf, titulo = 'Apresentação da aula' } = Astro.props;
+const arquivos = titulos.map((_, i) => url(`${pasta}/slide-${String(i + 1).padStart(2, '0')}.jpg`));
+---
+<section class="slides" aria-label={titulo} data-total={titulos.length}>
+  <div class="slides-tela" tabindex="0">
+    {arquivos.map((src, i) => (
+      <img src={src} alt={`Slide ${i + 1}: ${titulos[i]}`} width="1600" height="900" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" hidden={i !== 0} data-slide={i} />
+    ))}
+  </div>
+  <div class="slides-barra">
+    <button type="button" class="slides-ant" aria-label="Slide anterior">Anterior</button>
+    <span class="slides-pos" aria-live="polite">1 / {titulos.length}</span>
+    <button type="button" class="slides-prox" aria-label="Próximo slide">Próximo</button>
+    <button type="button" class="slides-cheia">Tela cheia</button>
+    {pdf && <a class="slides-pdf" href={url(pdf)} target="_blank" rel="noopener">Baixar PDF</a>}
+  </div>
+  <p class="slides-nota">Use as setas do teclado para trocar de slide. Os cliques da apresentação aparecem aqui já completos.</p>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('section.slides').forEach((sec) => {
+    const imgs = [...sec.querySelectorAll<HTMLImageElement>('img[data-slide]')];
+    const pos = sec.querySelector<HTMLElement>('.slides-pos')!;
+    const tela = sec.querySelector<HTMLElement>('.slides-tela')!;
+    let i = 0;
+    const ir = (n: number) => {
+      i = Math.max(0, Math.min(imgs.length - 1, n));
+      imgs.forEach((im, k) => (im.hidden = k !== i));
+      pos.textContent = `${i + 1} / ${imgs.length}`;
+      const prox = imgs[i + 1]; if (prox) prox.loading = 'eager';
+    };
+    sec.querySelector('.slides-ant')?.addEventListener('click', () => ir(i - 1));
+    sec.querySelector('.slides-prox')?.addEventListener('click', () => ir(i + 1));
+    tela.addEventListener('click', () => ir(i + 1));
+    tela.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); ir(i + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); ir(i - 1); }
+    });
+    sec.querySelector('.slides-cheia')?.addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen(); else tela.requestFullscreen?.();
+    });
+  });
+</script>
