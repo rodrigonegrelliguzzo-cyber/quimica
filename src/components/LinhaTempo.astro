@@ -1,0 +1,37 @@
+---
+// Linha do tempo vertical: ano à esquerda, bolinha no trilho, texto à direita.
+// cor: 'azul' ou 'laranja' (as mesmas dos grifos). citacao opcional num cartão escuro ao lado.
+interface Item { ano: string; quem: string; texto: string; cor?: 'azul' | 'laranja' }
+interface Props { itens: Item[]; citacao?: string; autor?: string }
+const { itens, citacao, autor } = Astro.props;
+---
+<div class:list={['lt', { 'lt-com-cit': citacao }]} data-lt>
+  <ol class="lt-lista">
+    {itens.map((it, i) => (
+      <li class:list={['lt-item', `lt-${it.cor ?? 'laranja'}`]} style={`--i:${i}`}>
+        <span class="lt-ano">{it.ano}</span>
+        <span class="lt-ponto" aria-hidden="true"></span>
+        <span class="lt-txt"><b>{it.quem}</b> <span set:html={it.texto} /></span>
+      </li>
+    ))}
+  </ol>
+  {citacao && (
+    <figure class="lt-cit">
+      <span class="lt-aspas" aria-hidden="true">“</span>
+      <blockquote>{citacao}</blockquote>
+      {autor && <figcaption>{autor}</figcaption>}
+    </figure>
+  )}
+</div>
+<script>
+  // Os itens entram um a um quando a linha do tempo aparece na tela.
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-lt]').forEach((el) => {
+    if (reduz || !('IntersectionObserver' in window)) return;
+    el.classList.add('lt-espera');
+    const io = new IntersectionObserver((ents) => {
+      if (ents.some((e) => e.isIntersecting)) { el.classList.add('lt-entra'); io.disconnect(); }
+    }, { threshold: 0.25 });
+    io.observe(el);
+  });
+</script>

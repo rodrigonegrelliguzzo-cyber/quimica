@@ -100,6 +100,8 @@ Firmado com o professor na Aula 1. Toda aula nova segue:
 | `<Verificacao aula="1-serie/aula-01" />` | lista as questões abertas de prática, com resposta escondida |
 | `<Video id="link ou id do YouTube" titulo="..." />` | vídeo não listado, via youtube-nocookie, só carrega ao clicar |
 | `<Podcast id="link ou id do episódio do Spotify" titulo="..." programa? duracao? />` | player do Spotify (embed compacto) que só carrega ao apertar o play, com o link "Abrir no Spotify" sempre à vista. Na Físico-Química, o campo `podcast` do tema em `fisico-quimica.ts` mostra o player no cartão do tema |
+| `<LinhaTempo itens={[{ ano, quem, texto, cor? }]} citacao? autor? />` | linha do tempo vertical (ano, bolinha no trilho, texto), cor `azul` ou `laranja` como nos slides do professor; os itens entram um a um quando aparecem na tela (sem animação com `prefers-reduced-motion`). Com `citacao`, um cartão escuro ao lado (embaixo no celular). `texto` aceita HTML. Usada na Aula 3 de Físico-Química no lugar da tabela |
+| `<Foto src="img/..." alt largura altura legenda? credito? link? />` | foto de `public/` com legenda e crédito (o `link` vai no crédito). Só foto com licença livre e crédito ao autor. Hoje: o túmulo de Boltzmann (Daderot, Wikimedia Commons) na Aula 3 de Físico-Química |
 | `<Mohs />` | escala de dureza |
 | `<Curiosidade id="..." titulo="...">` | cartão que abre por cima da aula (fecha no botão, no Esc ou clicando fora); o conteúdo é MDX livre |
 | `<VerCuriosidade id="...">palavra</VerCuriosidade>` | abre a curiosidade de mesmo `id`; funciona no texto e dentro de tabela, com lampadinha |

@@ -1,0 +1,15 @@
+---
+// Foto com crédito. src é relativo a public/ (ex.: 'img/fisico-quimica/x.jpg').
+import { url } from '../lib/url';
+interface Props { src: string; alt: string; largura: number; altura: number; legenda?: string; credito?: string; link?: string }
+const { src, alt, largura, altura, legenda, credito, link } = Astro.props;
+---
+<figure class="foto">
+  <img src={url(src)} alt={alt} width={largura} height={altura} loading="lazy" decoding="async" />
+  {(legenda || credito) && (
+    <figcaption>
+      {legenda}{legenda && credito && <br />}
+      {credito && (link ? <a href={link} target="_blank" rel="noopener">{credito}</a> : credito)}
+    </figcaption>
+  )}
+</figure>

@@ -16,6 +16,8 @@ import Quiz from '../../components/Quiz.astro';
 import Verificacao from '../../components/Verificacao.astro';
 import Eq from '../../components/Eq.astro';
 import Podcast from '../../components/Podcast.astro';
+import LinhaTempo from '../../components/LinhaTempo.astro';
+import Foto from '../../components/Foto.astro';
 import Alquimista from '../../components/Alquimista.astro';
 import Joule from '../../cenas/Joule.astro';
 import Cafe from '../../cenas/Cafe.astro';
@@ -50,21 +52,19 @@ Em 1850, Clausius escreveu: a energia se conserva.
 
 Primeiro vieram as máquinas, depois as leis.
 
-<div class="tw">
-
-| Quando | Quem | O que aconteceu |
-| --- | --- | --- |
-| 1712 | Newcomen | Primeira máquina a vapor prática: bombeava água das minas |
-| 1769 | Watt | Patente do condensador separado: a máquina que moveu a Revolução Industrial |
-| 1824 | Carnot | Aos 28 anos: todo motor precisa de uma fonte quente e uma fria |
-| 1847 | Joule | Lua de mel nos Alpes e o termômetro na cachoeira |
-| 1848 | Kelvin | Cria a escala absoluta de temperatura |
-| 1850 | Clausius | Escreve a primeira lei e enuncia a segunda |
-| 1865 | Clausius | Cria a palavra **entropia** |
-
-</div>
-
-<Nota>"A ciência deve mais à máquina a vapor do que a máquina a vapor deve à ciência." Frase atribuída a Lawrence J. Henderson, fisiologista de Harvard (c. 1917).</Nota>
+<LinhaTempo
+  itens={[
+    { ano: '1712', quem: 'Newcomen', texto: 'Primeira máquina a vapor prática: bombeava água das minas.', cor: 'azul' },
+    { ano: '1769', quem: 'Watt', texto: 'Patente do condensador separado: a máquina que moveu a Revolução Industrial.', cor: 'azul' },
+    { ano: '1824', quem: 'Carnot', texto: 'Aos 28 anos: todo motor precisa de uma fonte quente e uma fria.' },
+    { ano: '1847', quem: 'Joule', texto: 'Lua de mel nos Alpes e o termômetro na cachoeira.' },
+    { ano: '1848', quem: 'Kelvin', texto: 'Cria a escala absoluta de temperatura.', cor: 'azul' },
+    { ano: '1850', quem: 'Clausius', texto: 'Escreve a primeira lei e enuncia a segunda.' },
+    { ano: '1865', quem: 'Clausius', texto: 'Cria a palavra <strong>entropia</strong>.' },
+  ]}
+  citacao="A ciência deve mais à máquina a vapor do que a máquina a vapor deve à ciência."
+  autor="Frase atribuída a Lawrence J. Henderson, fisiologista de Harvard (c. 1917)"
+/>
 
 ## Carnot
 
@@ -182,7 +182,11 @@ As duas leis, em uma frase cada.
 
 Ludwig Boltzmann (1844–1906) respondeu olhando para as moléculas, numa época em que muitos cientistas importantes duvidavam que átomos existissem. A resposta dele envolve contar arrumações e probabilidades. Os átomos só foram confirmados experimentalmente pouco depois da sua morte, com Einstein (1905) e Perrin (1908).
 
-No túmulo de Boltzmann, no Cemitério Central de Viena, está gravado **S = k log W**. O que significa o W? Isso fica para a próxima aula.
+No túmulo de Boltzmann, no Cemitério Central de Viena, está gravado **S = k log W**.
+
+<Foto src="img/fisico-quimica/tumulo-boltzmann.jpg" alt="Túmulo de Ludwig Boltzmann em Viena: busto de mármore sobre um pedestal, com a inscrição S = k log W no alto" largura={700} altura={855} legenda="Túmulo de Boltzmann, Cemitério Central de Viena" credito="Foto: Daderot, Wikimedia Commons" link="https://commons.wikimedia.org/wiki/File:Zentralfriedhof_Vienna_-_Boltzmann.JPG" />
+
+O que significa o W? Isso fica para a próxima aula.
 
 ## Para ir além
 

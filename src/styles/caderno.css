@@ -990,3 +990,29 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; 
 }
 .alq-fim { margin-top: .6rem; }
 .aula-corpo .alq { margin: 1rem 0 1.8rem; }
+
+/* Linha do tempo (<LinhaTempo>) */
+.lt { margin: 1.4rem 0 1.8rem; display: grid; gap: 1.4rem; }
+.lt-com-cit { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; }
+@media (max-width: 720px) { .lt-com-cit { grid-template-columns: 1fr; } }
+.lt .lt-lista { list-style: none; margin: 0; padding: 0; position: relative; }
+.lt-lista::before { content: ''; position: absolute; left: calc(4.65rem - 1px); top: .6rem; bottom: .6rem; width: 2px; background: var(--line); }
+.lt-item { display: grid; grid-template-columns: 3.6rem 1.5rem minmax(0, 1fr); gap: .2rem .3rem; align-items: start; padding: .42rem 0; }
+.lt-ano { font-family: var(--display); font-size: 1.3rem; font-weight: 600; line-height: 1.2; text-align: right; }
+.lt-ponto { width: .95rem; height: .95rem; border-radius: 50%; margin: .25rem auto 0; position: relative; z-index: 1; box-shadow: 0 0 0 3px var(--paper, #fffdf4); }
+.lt-txt { font-size: .98rem; line-height: 1.4; padding-top: .08rem; }
+.lt-azul .lt-ano { color: #2f7cc0; } .lt-azul .lt-ponto { background: #2f7cc0; }
+.lt-laranja .lt-ano { color: #e2582a; } .lt-laranja .lt-ponto { background: #e2582a; }
+.lt-cit { margin: 0; padding: 1.4rem 1.4rem 1.2rem; border-radius: 6px; background: #1e1512; color: #fbf6ef; position: relative; }
+.lt-aspas { font-family: Georgia, serif; font-size: 3.4rem; line-height: .7; color: #f0a24a; display: block; }
+.lt-cit blockquote { margin: .5rem 0 1rem; font-family: var(--display); font-size: 1.25rem; line-height: 1.35; font-weight: 500; }
+.lt-cit figcaption { font-size: .82rem; font-style: italic; color: #d9c9b8; }
+.lt-espera .lt-item { opacity: 0; transform: translateX(-.6rem); }
+.lt-espera .lt-cit { opacity: 0; }
+.lt-entra .lt-item { opacity: 1; transform: none; transition: opacity .45s ease-out, transform .45s ease-out; transition-delay: calc(var(--i) * 140ms); }
+.lt-entra .lt-cit { opacity: 1; transition: opacity .6s ease-out 1s; }
+
+/* Figura com foto e crédito */
+.foto { margin: 1.2rem auto 1.6rem; max-width: 340px; }
+.foto img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1.5px solid var(--line); }
+.foto figcaption { font-size: .82rem; color: var(--ink-soft); text-align: center; margin-top: .45rem; line-height: 1.4; }
