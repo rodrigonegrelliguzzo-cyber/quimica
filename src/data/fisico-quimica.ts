@@ -35,6 +35,7 @@ export const temasFQ: TemaFQ[] = [
   {
     id: 'segunda-lei',
     titulo: 'Segunda lei: entropia e energia de Gibbs',
+    podcast: { id: '4gtbK9zwe7oarvph80oar3', titulo: 'Segunda Lei da Termodinâmica: por que o café nunca esquenta sozinho', programa: 'Termodinâmica e Termoquímica com Muse', duracao: '31 min' },
     topicos: [
       'Processos espontâneos e o sentido das transformações',
       'Entropia: definição termodinâmica e estatística',
