@@ -130,9 +130,52 @@ Com a mesma fonte fria, subir a fonte quente de 100 °C para 227 °C dobra o ren
 
 Em 1865, Clausius cria a entropia.
 
-**O que Clausius notou no ciclo de Carnot.** Na máquina ideal, a razão calor / temperatura que entra é igual à que sai. Ela se comporta como uma propriedade do sistema.
+### De onde vem a entropia?
+
+No ciclo de Carnot (máquina ideal):
+
+<ol class="passos">
+<li>
+
+**Primeira lei:** o trabalho é o calor que entra menos o que sai.
+
+<Eq tex="\eta = \frac{w}{q_{\text{q}}} = \frac{q_{\text{q}} - q_{\text{f}}}{q_{\text{q}}} = 1 - \frac{q_{\text{f}}}{q_{\text{q}}}" />
+
+</li>
+<li>
+
+**Carnot,** com as temperaturas em kelvin:
+
+<Eq tex="\eta_{\max} = 1 - \frac{T_{\text{f}}}{T_{\text{q}}}" />
+
+</li>
+<li>
+
+**Mesma máquina, mesmo rendimento:** igualar os dois.
+
+<Eq tex="\frac{q_{\text{f}}}{q_{\text{q}}} = \frac{T_{\text{f}}}{T_{\text{q}}}" />
+
+</li>
+<li>
+
+**Multiplicar os dois lados** por q quente / T fria:
 
 <Eq tex="\frac{q_{\text{q}}}{T_{\text{q}}} = \frac{q_{\text{f}}}{T_{\text{f}}}" />
+
+</li>
+</ol>
+
+**Conferindo com o exemplo (500 K e 300 K).** Entram 1000 J da fonte quente; o trabalho é 400 J (40%), então saem 600 J para a fonte fria.
+
+<Eq tex="\frac{q_{\text{q}}}{T_{\text{q}}} = \frac{1000\ \text{J}}{500\ \text{K}} = 2{,}0\ \text{J/K}" />
+
+<Eq tex="\frac{q_{\text{f}}}{T_{\text{f}}} = \frac{600\ \text{J}}{300\ \text{K}} = 2{,}0\ \text{J/K}" />
+
+**A leitura de Clausius:** o q/T que entra é igual ao que sai. Na volta completa do ciclo, a soma dá zero.
+
+<Eq tex="\frac{q_{\text{q}}}{T_{\text{q}}} - \frac{q_{\text{f}}}{T_{\text{f}}} = 0" />
+
+**O que Clausius concluiu.** Na volta completa do ciclo, a soma de q / T dá zero. Uma grandeza assim se comporta como uma propriedade do sistema.
 
 <Caixa tipo="definicao" rotulo="Entropia">
 Variação de <mark>**entropia**</mark>: calor trocado de forma reversível, dividido pela temperatura em kelvin. Unidade: J/K.
