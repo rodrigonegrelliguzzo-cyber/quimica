@@ -42,6 +42,11 @@ export const temasFQ: TemaFQ[] = [
       'Terceira lei e entropias absolutas',
       'Energias de Helmholtz e de Gibbs; critério de espontaneidade',
     ],
+    aulas: [
+      { numero: 3, titulo: 'A segunda lei e a entropia', resumo: 'Máquinas térmicas e o rendimento de Carnot, enunciados de Clausius e de Kelvin, a entropia de Clausius e o sentido dos processos' },
+      { numero: 4, titulo: 'Entropia: cálculos e terceira lei', resumo: 'ΔS em aquecimento, mudança de fase e expansão; a entropia de Boltzmann; terceira lei e entropias absolutas' },
+      { numero: 5, titulo: 'Energias de Helmholtz e de Gibbs', resumo: 'Critério de espontaneidade a T e p constantes; ΔG = ΔH − TΔS e a relação com o equilíbrio' },
+    ],
   },
 ];
 

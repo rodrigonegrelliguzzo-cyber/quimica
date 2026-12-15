@@ -1,0 +1,331 @@
+---
+titulo: A segunda lei e a entropia
+numero: 3
+tema: segunda-lei
+duracao: 50
+resumo: Máquinas térmicas e o rendimento de Carnot, os enunciados de Clausius e de Kelvin, a entropia de Clausius e o sentido dos processos espontâneos.
+gancho: A energia se conserva sempre. Então por que o café esfria e nunca esquenta sozinho?
+proxima:
+  pergunta: Até aqui a entropia foi uma conta, calor dividido pela temperatura. O que ela mede, afinal? E por que S = k ln W está gravada num túmulo em Viena?
+  tema: Entropia — cálculos e terceira lei
+---
+
+import Caixa from '../../components/Caixa.astro';
+import Nota from '../../components/Nota.astro';
+import Quiz from '../../components/Quiz.astro';
+import Verificacao from '../../components/Verificacao.astro';
+import Curiosidade from '../../components/Curiosidade.astro';
+import VerCuriosidade from '../../components/VerCuriosidade.astro';
+import Eq from '../../components/Eq.astro';
+import M from '../../components/M.astro';
+import Joule from '../../cenas/Joule.astro';
+import Cafe from '../../cenas/Cafe.astro';
+import MaquinaTermica from '../../cenas/MaquinaTermica.astro';
+import Espalha from '../../cenas/Espalha.astro';
+
+<p class="lead">A primeira lei faz a contabilidade da energia, mas não diz para que lado as coisas acontecem. A segunda lei diz, e a grandeza que a traduz em número é a entropia.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Calcular o rendimento máximo de uma máquina térmica e explicar por que ele nunca chega a 100%
+- Enunciar a segunda lei nas formas de Clausius e de Kelvin e reconhecer que são equivalentes
+- Calcular variações de entropia em trocas de calor simples e usar ΔS do universo para decidir o sentido de um processo
+</Caixa>
+
+## O gancho
+
+Um café a 80 °C fica esquecido na mesa de uma sala a 25 °C. Meia hora depois, está frio, e a sala ficou um tiquinho mais quente.
+
+<Cafe />
+
+Agora imagine o filme ao contrário: o café volta a 90 °C sozinho, e a sala esfria um pouco. A energia total seria exatamente a mesma. A primeira lei, <M tex="\Delta U = q + w" />, aceita os dois sentidos: ela só confere se a soma fecha.
+
+Mesmo assim, ninguém nunca viu um café esquentar sozinho. **O que falta na primeira lei?**
+
+<Nota>Guarde o café. Ele volta no fim da aula, com números, para responder à pergunta.</Nota>
+
+## Revisão rápida
+
+Na <a href="../aula-01/">Aula 1</a>, Joule mostrou que o trabalho de um peso que desce aquece a água tanto quanto uma chama. Daí nasceu a energia interna, e Clausius escreveu em 1850:
+
+<Eq tex="\Delta U = q + w" />
+
+<Joule />
+
+A primeira lei é uma contabilidade: proíbe criar ou destruir energia, mas não proíbe nenhum sentido. Para achar o sentido, a física precisou olhar para as máquinas.
+
+<Curiosidade id="lua-de-mel" titulo="A cachoeira da lua de mel">
+Joule se casou com Amelia Grimes em agosto de 1847 e foi para os Alpes em viagem de núpcias. Conta-se, num relato de Kelvin escrito décadas depois, que os dois se cruzaram perto de Chamonix e que Joule carregava um termômetro enorme: queria medir se a água no pé de uma cachoeira era mais quente do que no alto.
+
+A ideia é a mesma das pás: a energia da queda vira energia interna quando a água bate lá embaixo. Quanto esquentaria? Para uma queda de 100 m:
+
+<Eq tex="\Delta T = \frac{g\,h}{c} = \frac{9{,}8 \times 100}{4184} \approx 0{,}23\ ^{\circ}\text{C}" />
+
+Com o respingo e a evaporação no caminho, não dá para medir nada conclusivo. A lua de mel é fato; o termômetro na cachoeira é "conta-se que".
+</Curiosidade>
+
+## Primeiro as máquinas
+
+As máquinas a vapor vieram quase um século e meio antes das leis que as explicam.
+
+<div class="tw">
+
+| Quando | Quem | O que aconteceu |
+| --- | --- | --- |
+| 1712 | Thomas Newcomen | Primeira máquina a vapor prática, para bombear água das minas |
+| 1769 | James Watt | Patente do condensador separado: a máquina da Revolução Industrial |
+| 1824 | Sadi Carnot | Aos 28 anos: todo motor precisa de uma fonte quente e de uma fria |
+| 1847 | James Joule | A <VerCuriosidade id="lua-de-mel">lua de mel nos Alpes</VerCuriosidade> e o termômetro na cachoeira |
+| 1848 | William Thomson (Kelvin) | Escala absoluta de temperatura |
+| 1850 | Rudolf Clausius | Escreve a primeira lei e enuncia a segunda |
+| 1851 | Kelvin | Enuncia a segunda lei a partir das máquinas |
+| 1865 | Clausius | Cria a palavra **entropia** |
+
+</div>
+
+<Nota>"A ciência deve mais à máquina a vapor do que a máquina a vapor deve à ciência." A frase é atribuída ao fisiologista Lawrence Henderson, por volta de 1917, e resume a tabela.</Nota>
+
+## Carnot
+
+Em 1824, o engenheiro francês Sadi Carnot publicou um livrinho, *Reflexões sobre a potência motriz do fogo*. A França queria entender por que as máquinas inglesas rendiam mais. A conclusão dele vale para qualquer motor que funcione com calor.
+
+<MaquinaTermica />
+
+<Caixa tipo="definicao" rotulo="Máquina térmica">
+Uma <mark>**máquina térmica**</mark> opera em ciclo: recebe o calor <mark class="laranja">q<sub>q</sub></mark> de uma fonte quente, entrega o <mark class="azul">trabalho w</mark> e devolve obrigatoriamente o calor q<sub>f</sub> a uma fonte fria. Como no ciclo ΔU = 0, o trabalho é a diferença: |w| = q<sub>q</sub> − |q<sub>f</sub>|.
+</Caixa>
+
+Carnot mostrou que, entre duas fontes, a máquina **reversível** é a melhor possível, e que o rendimento dela depende só das temperaturas. Com a escala absoluta de Kelvin, essa ideia ganhou a forma que usamos hoje:
+
+<Eq tex="\eta = \frac{|w|}{q_{\text{q}}} \le \eta_{\max} = 1 - \frac{T_{\text{f}}}{T_{\text{q}}}" />
+
+Com vapor a 100 °C e ar a 25 °C, o melhor motor possível aproveita:
+
+<Eq tex="\eta_{\max} = 1 - \frac{298\ \text{K}}{373\ \text{K}} \approx 0{,}20" />
+
+Só 20%, e isso com a máquina perfeita, sem atrito. Para aproveitar mais, é preciso esquentar mais a fonte quente: é por isso que usinas trabalham com vapor a centenas de graus.
+
+<Caixa tipo="cuidado">
+A fórmula com temperaturas absolutas **não é do próprio Carnot**. Ele ainda pensava no calor como o fluido calórico e não tinha a escala de Kelvin (1848). A forma η = 1 − T<sub>f</sub>/T<sub>q</sub> veio com Kelvin e Clausius.
+</Caixa>
+
+<Nota>Carnot morreu de cólera em 1832, aos 36 anos. Como se fazia com as vítimas da doença, boa parte dos seus papéis foi queimada. O livro só não se perdeu porque Clapeyron o retomou em 1834 e Kelvin o redescobriu depois.</Nota>
+
+<Quiz aula="fisico-quimica/aula-03" id="carnot" />
+
+## Duas faces
+
+A segunda lei tem dois enunciados clássicos, um olhando para o calor e outro para as máquinas.
+
+<Caixa tipo="definicao" rotulo="A segunda lei">
+**Clausius (1850):** o calor não passa, sozinho, de um corpo frio para um corpo quente.
+
+**Kelvin (1851):** nenhuma máquina, operando em ciclo, transforma integralmente em trabalho o calor retirado de uma única fonte.
+</Caixa>
+
+A geladeira tira calor do interior frio e o joga na cozinha, mas não viola Clausius: ela recebe trabalho elétrico para isso. A palavra que importa é "sozinho".
+
+Os dois enunciados são **equivalentes**. Se existisse uma máquina que violasse Kelvin, transformando todo o calor de uma fonte em trabalho, bastaria usar esse trabalho para mover uma geladeira: o conjunto levaria calor do frio para o quente sem ajuda nenhuma, violando Clausius. O raciocínio também funciona no sentido contrário.
+
+Faltava um número que dissesse, para qualquer processo, se ele pode acontecer. Clausius foi buscá-lo no ciclo de Carnot.
+
+## A entropia
+
+<ol class="passos">
+<li>
+
+**O que Clausius notou.** No ciclo reversível de Carnot, a razão entre calor e temperatura que entra é igual à que sai:
+
+<Eq tex="\frac{q_{\text{q}}}{T_{\text{q}}} + \frac{q_{\text{f}}}{T_{\text{f}}} = 0" />
+
+(q<sub>f</sub> é negativo: o calor sai do sistema.)
+
+</li>
+<li>
+
+**Uma função de estado.** Qualquer ciclo reversível pode ser montado com pedacinhos de ciclos de Carnot, e a soma de đq<sub>rev</sub>/T numa volta completa dá sempre zero. Uma grandeza cuja variação num ciclo é zero só depende do estado.
+
+<Eq tex="\oint \frac{\textit{đ}q_{\text{rev}}}{T} = 0" />
+
+</li>
+<li>
+
+**A definição.** Em 1865, Clausius chamou essa grandeza de entropia:
+
+<Eq tex="dS = \frac{\textit{đ}q_{\text{rev}}}{T} \qquad\Longrightarrow\qquad \Delta S = \int \frac{\textit{đ}q_{\text{rev}}}{T}" />
+
+</li>
+</ol>
+
+<Caixa tipo="definicao" rotulo="Entropia">
+A <mark>**entropia**</mark> S é uma função de estado cuja variação é o calor trocado **de forma reversível** dividido pela temperatura absoluta. Unidade: J/K. Para uma troca a temperatura constante, <M tex="\Delta S = q_{\text{rev}}/T" />.
+</Caixa>
+
+O nome vem do grego *tropé*, "transformação". Clausius o escolheu parecido com "energia" de propósito: para ele, as duas grandezas eram parentes. E fechou o artigo de 1865 com duas frases que resumem as duas leis:
+
+<Nota>"A energia do universo é constante. A entropia do universo tende a um máximo." Clausius escreveu a primeira lei e criou a entropia: é ele quem costura a aula inteira.</Nota>
+
+### Por que "reversível"?
+
+A entropia depende só do estado, mas o calor depende do caminho. Para calcular ΔS, escolhe-se um caminho **reversível** entre os mesmos estados inicial e final, mesmo que o processo real tenha sido outro. Num processo real, irreversível, vale a **desigualdade de Clausius**:
+
+<Eq tex="dS \ge \frac{\textit{đ}q}{T}" />
+
+A diferença é a entropia criada dentro do sistema pela irreversibilidade: atrito, mistura, calor passando por uma diferença finita de temperatura.
+
+<Caixa tipo="cuidado">
+Um gás que se expande no vácuo não troca calor (q = 0), mas a entropia dele **aumenta**. Pelo caminho reversível e isotérmico entre os mesmos estados, ΔS = nR ln(V<sub>2</sub>/V<sub>1</sub>) > 0. Nunca use o q do processo irreversível em ΔS = q/T.
+</Caixa>
+
+## O café
+
+Agora dá para responder ao gancho. Suponha que 1000 J saiam do café (cerca de 80 °C, 353 K) e entrem no ar da sala (25 °C, 298 K). A quantidade é pequena, então as temperaturas mal mudam e podemos tratá-las como constantes.
+
+<ol class="passos">
+<li>
+
+**O café perde entropia:**
+
+<Eq tex="\Delta S_{\text{café}} = -\frac{1000\ \text{J}}{353\ \text{K}} = -2{,}83\ \text{J/K}" />
+
+</li>
+<li>
+
+**A sala ganha mais do que isso:**
+
+<Eq tex="\Delta S_{\text{sala}} = +\frac{1000\ \text{J}}{298\ \text{K}} = +3{,}36\ \text{J/K}" />
+
+</li>
+<li>
+
+**O total aumenta:**
+
+<Eq tex="\Delta S_{\text{total}} = +0{,}52\ \text{J/K} > 0" />
+
+</li>
+</ol>
+
+No sentido contrário, com o calor indo da sala para o café, o total seria −0,52 J/K. É isso que a segunda lei proíbe. O mesmo calor "pesa" mais onde a temperatura é menor, porque T está no denominador.
+
+<Caixa tipo="definicao" rotulo="Critério de espontaneidade">
+Num processo espontâneo, a <mark>**entropia do universo**</mark> aumenta; no limite reversível, fica constante:
+
+<Eq tex="\Delta S_{\text{univ}} = \Delta S_{\text{sist}} + \Delta S_{\text{viz}} \ge 0" />
+</Caixa>
+
+<Quiz aula="fisico-quimica/aula-03" id="sentido" />
+
+## A flecha do tempo
+
+As leis de Newton funcionam igual para a frente e para trás: um filme de bolas de bilhar se chocando, passado ao contrário, parece perfeitamente possível. A segunda lei não é assim. Ela aponta um sentido, e o astrônomo Arthur Eddington chamou isso de **flecha do tempo** (1927).
+
+<Espalha />
+
+Ovo que quebra, perfume que se espalha, café que esfria: em todos, a entropia do universo aumenta, e por isso sabemos em que sentido o filme está passando.
+
+<Caixa tipo="cuidado" rotulo="Entropia é desordem?">
+"Desordem" é uma metáfora útil, mas imprecisa. O sentido rigoroso é a energia e a matéria se **espalhando**, ou, na linguagem de Boltzmann, o aumento do número de arranjos microscópicos compatíveis com o que se vê.
+
+E a ordem pode surgir num lugar, como num cristal que se forma ou num ser vivo que cresce, desde que a entropia do universo aumente mais em outro lugar.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| | O que diz | Em símbolos | Quem |
+| --- | --- | --- | --- |
+| **1ª lei** | A energia se conserva: é a contabilidade | ΔU = q + w | Joule, Mayer, Clausius (1850) |
+| **Máquina térmica** | Parte do calor sempre vai para a fonte fria | η<sub>max</sub> = 1 − T<sub>f</sub>/T<sub>q</sub> | Carnot (1824), Kelvin, Clausius |
+| **2ª lei** | O calor não vai sozinho do frio para o quente; nenhuma máquina converte todo o calor em trabalho | η &lt; 1 | Clausius (1850), Kelvin (1851) |
+| **Entropia** | Calor reversível dividido pela temperatura | dS = đq<sub>rev</sub>/T | Clausius (1865) |
+| **Critério** | Processos espontâneos aumentam S do universo | ΔS<sub>univ</sub> ≥ 0 | Clausius |
+
+</div>
+
+## Voltando ao começo
+
+**Por que o café esfria e nunca esquenta sozinho?** Porque só nesse sentido a entropia do universo aumenta. A primeira lei permite os dois sentidos; a segunda escolhe um. O calor sai do café quente e entra na sala fria, e a sala ganha mais entropia do que o café perde.
+
+<Verificacao aula="fisico-quimica/aula-03" />
+
+## Exercícios resolvidos
+
+**R1.** Uma usina térmica gera vapor a 550 °C e descarta calor num rio a 27 °C. Qual é o rendimento máximo? Se a usina real rende 40%, o que explica a diferença?
+
+<details>
+<summary>Ver resolução</summary>
+
+η<sub>max</sub> = 1 − 300 K / 823 K = 0,64, ou 64%.
+
+A usina real fica abaixo por causa das irreversibilidades: atrito, perdas de calor pelas paredes, calor passando por diferenças finitas de temperatura. Cada uma cria entropia.
+
+</details>
+
+**R2.** Calcule a variação de entropia de 1,00 mol de gelo que derrete a 0 °C, com Δ<sub>fus</sub>H = 6,01 kJ/mol.
+
+<details>
+<summary>Ver resolução</summary>
+
+A fusão no ponto de fusão é reversível e ocorre a T e p constantes, então q<sub>rev</sub> = Δ<sub>fus</sub>H.
+
+ΔS = 6010 J / 273,15 K = +22,0 J/K.
+
+</details>
+
+**R3.** O cálculo do café foi simplificado. Refaça com 200 g de café (c = 4,184 J g<sup>−1</sup> K<sup>−1</sup>) esfriando de 80 °C para 25 °C numa sala que se mantém a 25 °C.
+
+<details>
+<summary>Ver resolução</summary>
+
+Agora a temperatura do café muda, então se integra: dS = m c dT / T.
+
+ΔS<sub>café</sub> = m c ln(T<sub>2</sub>/T<sub>1</sub>) = 200 × 4,184 × ln(298,15/353,15) = −141,7 J/K.
+
+Calor recebido pela sala: q = m c ΔT = 200 × 4,184 × 55 = 46,0 kJ.
+
+ΔS<sub>sala</sub> = 46 024 J / 298,15 K = +154,4 J/K.
+
+ΔS<sub>univ</sub> = +12,7 J/K > 0. O sinal é o mesmo da conta simples.
+
+</details>
+
+**R4.** 1,00 mol de gás ideal se expande no vácuo, do volume V para 2V, num recipiente isolado. Calcule q, w, ΔU e ΔS.
+
+<details>
+<summary>Ver resolução</summary>
+
+Expansão livre: não há pressão externa, então w = 0. O recipiente é isolado, então q = 0. Logo ΔU = 0, e a temperatura do gás ideal não muda.
+
+Para ΔS, usa-se o caminho reversível isotérmico entre os mesmos estados: ΔS = nR ln(V<sub>2</sub>/V<sub>1</sub>) = 8,314 × ln 2 = +5,76 J/K. Como a vizinhança não trocou nada, ΔS<sub>univ</sub> = +5,76 J/K: o processo é espontâneo.
+
+</details>
+
+<Caixa tipo="cuidado" rotulo="Perguntas que costumam cair">
+**Por que "calor reversível" na definição de entropia?** Porque S é função de estado e q depende do caminho. Calcula-se ΔS por um caminho reversível entre os mesmos estados.
+
+**A geladeira viola a segunda lei?** Não. Ela leva calor do frio para o quente gastando trabalho; o enunciado de Clausius só proíbe que isso aconteça sozinho.
+
+**Uma máquina perfeita, sem atrito, teria rendimento 100%?** Não. Mesmo reversível, ela precisa entregar calor à fonte fria: η<sub>max</sub> = 1 − T<sub>f</sub>/T<sub>q</sub> &lt; 1.
+
+**A entropia de um sistema pode diminuir?** Pode, se a da vizinhança aumentar mais. O critério é a entropia do universo.
+</Caixa>
+
+<Curiosidade id="boltzmann" titulo="A fórmula no túmulo">
+No Cemitério Central de Viena, o túmulo de Ludwig Boltzmann (1844–1906) tem um busto e, no alto, uma inscrição: **S = k log W**.
+
+Boltzmann explicou a entropia olhando para as moléculas, numa época em que cientistas importantes, como Ostwald e Mach, duvidavam que átomos existissem. Ele morreu em 1906, e os átomos foram confirmados logo em seguida, com Einstein (1905) e Perrin (1908).
+
+Dois detalhes para não errar: o monumento com a fórmula foi instalado décadas depois da morte dele, e a forma com a constante k foi escrita por Planck, em 1900. O que é o W? Fica para a próxima aula.
+</Curiosidade>
+
+## Para ir além
+
+Quer um gostinho da próxima aula? <VerCuriosidade id="boltzmann">Abra a curiosidade sobre a fórmula no túmulo</VerCuriosidade>.
+
+- ATKINS, P.; DE PAULA, J. *Físico-Química*. 9. ed. LTC, 2012. v. 1, cap. 3, "A Segunda Lei".
+- CASTELLAN, G. W. *Fundamentos de Físico-Química*. LTC. Caps. 8 e 9.
+- LEVINE, I. N. *Físico-Química*. 6. ed. LTC, 2012. v. 1, cap. 3.
+- CARNOT, S. *Réflexions sur la puissance motrice du feu*. Paris: Bachelier, 1824.
+- CLAUSIUS, R. Über verschiedene für die Anwendung bequeme Formen der Hauptgleichungen der mechanischen Wärmetheorie. *Annalen der Physik*, v. 125, p. 353–400, 1865.
+
+A numeração dos capítulos pode mudar entre edições.

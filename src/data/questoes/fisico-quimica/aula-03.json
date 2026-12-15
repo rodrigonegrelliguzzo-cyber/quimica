@@ -1,0 +1,82 @@
+{
+  "aula": "fisico-quimica/aula-03",
+  "titulo": "A segunda lei e a entropia",
+  "questoes": [
+    {
+      "id": "carnot",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>Uma máquina térmica opera entre uma fonte quente a 227 °C e uma fonte fria a 27 °C. Qual é o rendimento máximo possível?</p>",
+      "alternativas": ["12%", "40%", "60%", "88%"],
+      "correta": 1,
+      "explicacao": "Em kelvin: T<sub>q</sub> = 500 K e T<sub>f</sub> = 300 K. η<sub>max</sub> = 1 − 300/500 = 0,40. Usar graus Celsius (1 − 27/227 = 0,88) é o erro clássico."
+    },
+    {
+      "id": "sentido",
+      "tipo": "multipla",
+      "uso": ["pratica"],
+      "enunciado": "<p>500 J passam espontaneamente de um bloco a 400 K para outro a 250 K, ambos grandes o bastante para manter a temperatura. Quanto vale ΔS do conjunto?</p>",
+      "alternativas": ["−0,75 J/K", "0", "+0,75 J/K", "+3,25 J/K"],
+      "correta": 2,
+      "explicacao": "ΔS = −500/400 + 500/250 = −1,25 + 2,00 = +0,75 J/K. Positivo: o processo é espontâneo, como esperado para o calor indo do quente para o frio."
+    },
+    {
+      "id": "av-geladeira",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>Uma geladeira retira calor do interior, a 4 °C, e o descarta na cozinha, a 25 °C. Sobre ela, é correto afirmar:</p>",
+      "alternativas": ["Viola o enunciado de Clausius, porque o calor vai do frio para o quente.", "Não viola a segunda lei, porque recebe trabalho elétrico para mover o calor.", "Viola o enunciado de Kelvin, porque transforma calor em trabalho.", "Só funciona porque diminui a entropia do universo."],
+      "correta": 1,
+      "explicacao": "O enunciado de Clausius proíbe que o calor passe do frio para o quente sozinho. A geladeira gasta trabalho, e a entropia do universo aumenta.",
+      "pontos": 1
+    },
+    {
+      "id": "av-fusao",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>A entalpia de vaporização da água no ponto de ebulição normal (373,15 K) é 40,7 kJ/mol. Qual é a entropia de vaporização?</p>",
+      "alternativas": ["+0,109 J/(K·mol)", "+40,7 J/(K·mol)", "+109 J/(K·mol)", "+152 J/(K·mol)"],
+      "correta": 2,
+      "explicacao": "No ponto de ebulição, a mudança de fase é reversível a T e p constantes: ΔS = ΔH/T = 40 700/373,15 = +109 J/(K·mol).",
+      "pontos": 1
+    },
+    {
+      "id": "av-livre",
+      "tipo": "multipla",
+      "uso": ["avaliativa"],
+      "enunciado": "<p>2,00 mol de gás ideal se expandem no vácuo, de 10 L para 30 L, num recipiente isolado. Quanto vale ΔS do gás? Use R = 8,314 J/(K·mol).</p>",
+      "alternativas": ["0, porque q = 0", "+9,13 J/K", "+18,3 J/K", "−18,3 J/K"],
+      "correta": 2,
+      "explicacao": "q = 0 no processo real, mas ΔS se calcula pelo caminho reversível isotérmico: ΔS = nR ln(V<sub>2</sub>/V<sub>1</sub>) = 2,00 × 8,314 × ln 3 = +18,3 J/K.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Por que a primeira lei não basta para explicar por que o café esfria? O que a segunda lei acrescenta?</p>",
+      "resposta": "A primeira lei só exige que a energia se conserve, e isso vale tanto para o café esfriar quanto para ele esquentar tirando calor da sala. A segunda lei dá o sentido: o processo espontâneo é aquele em que a entropia do universo aumenta, e isso só acontece com o calor indo do café quente para a sala fria."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Um motor de carro queima combustível a cerca de 1500 K e descarta os gases a cerca de 600 K. Calcule o rendimento máximo e explique por que o rendimento real (uns 30%) é menor.</p>",
+      "resposta": "η<sub>max</sub> = 1 − 600/1500 = 0,60, ou 60%. O real é menor por causa das irreversibilidades: atrito, calor perdido pelas paredes do motor, combustão rápida e trocas de calor com diferenças finitas de temperatura. Cada uma cria entropia e reduz o trabalho obtido."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Um cubo de gelo derrete sobre a mesa de uma sala a 25 °C. Usando ΔS = q/T, explique por que a entropia do universo aumenta.</p>",
+      "resposta": "O calor sai do ar a 298 K e entra no gelo a 273 K. A entropia que o gelo ganha, q/273, é maior que a que o ar perde, q/298, porque o mesmo calor dividido por uma temperatura menor dá um número maior. Então ΔS do universo é positivo."
+    },
+    {
+      "id": "v4",
+      "tipo": "aberta",
+      "uso": ["pratica"],
+      "enunciado": "<p>Mostre, com um argumento, que se existisse uma máquina que violasse o enunciado de Kelvin, seria possível violar o enunciado de Clausius.</p>",
+      "resposta": "Suponha uma máquina que tira calor q de uma única fonte quente e o converte todo em trabalho w = q. Use esse trabalho para mover uma geladeira que tira calor de uma fonte fria e entrega calor à mesma fonte quente. O conjunto, sem nenhum trabalho de fora, leva calor da fonte fria para a quente, o que o enunciado de Clausius proíbe."
+    }
+  ]
+}

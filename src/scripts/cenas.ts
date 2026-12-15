@@ -1274,6 +1274,53 @@ const CENAS: Record<string, Render> = {
     op(el('wmgh'), seg(p, 0.45, 0.5));
   },
 
+  // Físico-Química, Aula 3: café esfriando de 80 °C para 25 °C; vapor somindo; ondas de calor saindo.
+  cafe(p, el) {
+    const f = easeOut(seg(p, 0.03, 0.5));
+    const T = 80 - 55 * f;
+    const y = 50 + 105 * f;
+    at(el('merc'), 'y', y.toFixed(1)); at(el('merc'), 'height', (170 - y).toFixed(1));
+    const t = el('temp');
+    if (t) t.textContent = `${Math.round(T)} °C`;
+    for (let i = 0; i < 3; i++) {
+      const sway = Math.sin(p * Math.PI * 2 * 3 + i * 2) * 5;
+      xf(el(`v${i}`), sway, -6 * Math.sin(p * Math.PI * 2 * 2 + i));
+    }
+    op(el('vapor'), 0.9 * (1 - f));
+    for (let k = 0; k < 2; k++) {
+      const g = (p * 4 + k / 2) % 1;
+      const ond = el(`o${k}`);
+      xf(ond, 300 + 110 * g, 60 + 50 * k - 20 * g);
+      op(ond, (1 - f) * Math.sin(Math.PI * g));
+    }
+  },
+
+  // Físico-Química, Aula 3: máquina térmica; calor e trabalho fluindo, roda girando.
+  maquina(p, el) {
+    const d = (-p * 26 * 8).toFixed(1);
+    at(el('fq'), 'stroke-dashoffset', d);
+    at(el('ff'), 'stroke-dashoffset', (-p * 20 * 8).toFixed(1));
+    at(el('fw'), 'stroke-dashoffset', (-p * 20 * 8).toFixed(1));
+    xf(el('roda'), 300, 95, p * 360 * 2);
+  },
+
+  // Físico-Química, Aula 3: gás se espalhando quando a divisória sobe (flecha do tempo).
+  espalha(p, el) {
+    const abre = easeInOut(seg(p, 0.04, 0.12));
+    at(el('div'), 'y', (18 - 180 * abre).toFixed(1));
+    const f = easeOut(seg(p, 0.1, 0.5));
+    op(el('vacuo'), 1 - seg(p, 0.08, 0.2));
+    for (let i = 0; i < 26; i++) {
+      const m = el(`m${i}`);
+      if (!m) continue;
+      const ax = Number(m.getAttribute('data-ax')), ay = Number(m.getAttribute('data-ay'));
+      const bx = Number(m.getAttribute('data-bx')), by = Number(m.getAttribute('data-by'));
+      const x0 = 50 + ax * 236, y0 = 26 + ay * 160, x1 = 50 + bx * 500, y1 = 26 + by * 160;
+      const jx = Math.sin(p * Math.PI * 2 * (5 + (i % 4)) + i) * 4, jy = Math.cos(p * Math.PI * 2 * (4 + (i % 3)) + i) * 4;
+      xf(m, x0 + (x1 - x0) * f + jx, y0 + (y1 - y0) * f + jy);
+    }
+  },
+
   // Físico-Química, Aula 1: bomba de bicicleta. Compressão rápida, ar mais agitado e mais quente.
   bombabici(p, el) {
     const f = easeIn(seg(p, 0.06, 0.4));

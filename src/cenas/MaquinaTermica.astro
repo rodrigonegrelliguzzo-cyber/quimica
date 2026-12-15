@@ -1,0 +1,30 @@
+---
+// Físico-Química, Aula 3: a máquina térmica de Carnot. O calor q_q sai da fonte quente, uma parte vira
+// trabalho (azul) e o resto, q_f, vai obrigatoriamente para a fonte fria. Calor laranja, trabalho azul.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="maquina" viewBox="0 0 600 220" duracao={4000}
+  rotulo="À esquerda, um bloco laranja: a fonte quente. No meio, uma roda que gira: a máquina. À direita, um bloco azul-claro: a fonte fria. Uma seta laranja grossa leva o calor q quente da fonte quente para a máquina; uma seta laranja mais fina leva o calor q frio da máquina para a fonte fria; uma seta azul sai da máquina para baixo: o trabalho w."
+  legenda="Toda máquina térmica tira calor da fonte quente, transforma uma parte em trabalho e entrega o resto à fonte fria.">
+  <rect x="10" y="40" width="130" height="110" rx="12" fill="#e8743b" stroke="#16324f" stroke-width="2.5" />
+  <text x="75" y="88" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">fonte</text>
+  <text x="75" y="112" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">quente</text>
+  <text x="75" y="136" text-anchor="middle" font-size="19" fill="#ffffff">T<tspan font-size="14" dy="4">q</tspan></text>
+  <rect x="460" y="40" width="130" height="110" rx="12" fill="#8ec8ee" stroke="#16324f" stroke-width="2.5" />
+  <text x="525" y="88" text-anchor="middle" font-size="20" font-weight="700" fill="#16324f">fonte</text>
+  <text x="525" y="112" text-anchor="middle" font-size="20" font-weight="700" fill="#16324f">fria</text>
+  <text x="525" y="136" text-anchor="middle" font-size="19" fill="#16324f">T<tspan font-size="14" dy="4">f</tspan></text>
+  <path data-el="fq" d="M 144 95 L 236 95" stroke="#e8743b" stroke-width="16" stroke-dasharray="16 10" fill="none" />
+  <path d="M 234 81 L 256 95 L 234 109 Z" fill="#e8743b" />
+  <path data-el="ff" d="M 344 95 L 436 95" stroke="#e8743b" stroke-width="8" stroke-dasharray="12 8" fill="none" />
+  <path d="M 434 86 L 456 95 L 434 104 Z" fill="#e8743b" />
+  <path data-el="fw" d="M 300 142 L 300 192" stroke="#1f6feb" stroke-width="10" stroke-dasharray="12 8" fill="none" />
+  <path d="M 288 190 L 300 212 L 312 190 Z" fill="#1f6feb" />
+  <circle cx="300" cy="95" r="44" class="paperfill" stroke="#16324f" stroke-width="3" />
+  <g data-el="roda" stroke="#16324f" stroke-width="5" stroke-linecap="round">
+    <line x1="0" y1="0" x2="0" y2="-34" /><line x1="0" y1="0" x2="29" y2="17" /><line x1="0" y1="0" x2="-29" y2="17" />
+  </g>
+  <text x="196" y="70" text-anchor="middle" font-size="21" font-weight="700" fill="#e8743b">q<tspan font-size="15" dy="5">q</tspan></text>
+  <text x="396" y="70" text-anchor="middle" font-size="21" font-weight="700" fill="#e8743b">q<tspan font-size="15" dy="5">f</tspan></text>
+  <text x="330" y="186" font-size="21" font-weight="700" fill="#1f6feb">w</text>
+</Cena>

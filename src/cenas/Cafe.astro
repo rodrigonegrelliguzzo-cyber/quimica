@@ -1,0 +1,28 @@
+---
+// Físico-Química, Aula 3: o café esquecido na mesa. O termômetro cai de 80 °C para 25 °C, o vapor some e
+// as ondas de calor (laranja) saem da xícara para a sala. O caminho contrário nunca acontece.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="cafe" viewBox="0 0 600 230" duracao={7000}
+  rotulo="Uma xícara de café sobre a mesa, com vapor subindo. Ondas laranja de calor saem da xícara para o ar da sala. Um termômetro ao lado cai de 80 graus para 25 graus, a temperatura da sala, e o vapor desaparece. Embaixo, a legenda: sala a 25 graus."
+  legenda="O calor sai do café para a sala até as temperaturas se igualarem. O filme ao contrário, com o café esquentando sozinho, ninguém nunca viu.">
+  <rect x="0" y="196" width="600" height="34" fill="#b98a63" />
+  <ellipse cx="200" cy="198" rx="112" ry="14" fill="#ffffff" stroke="#16324f" stroke-width="2.5" />
+  <path d="M 118 92 L 282 92 Q 278 182 200 190 Q 122 182 118 92 Z" fill="#ffffff" stroke="#16324f" stroke-width="3" />
+  <path d="M 280 112 Q 330 112 322 140 Q 314 166 272 160" fill="none" stroke="#16324f" stroke-width="10" />
+  <ellipse cx="200" cy="94" rx="80" ry="10" fill="#6b3f24" />
+  <g data-el="vapor" fill="none" stroke="#9aa7b4" stroke-width="7" stroke-linecap="round">
+    <path data-el="v0" d="M 165 78 Q 150 60 165 42 Q 180 24 165 6" />
+    <path data-el="v1" d="M 200 78 Q 185 60 200 42 Q 215 24 200 6" />
+    <path data-el="v2" d="M 235 78 Q 220 60 235 42 Q 250 24 235 6" />
+  </g>
+  <g fill="none" stroke="#e8743b" stroke-width="4" stroke-linecap="round">
+    <path data-el="o0" d="M 0 0 q 8 -8 16 0 t 16 0 t 16 0" />
+    <path data-el="o1" d="M 0 0 q 8 -8 16 0 t 16 0 t 16 0" />
+  </g>
+  <rect x="452" y="30" width="16" height="140" rx="8" fill="#ffffff" stroke="#16324f" stroke-width="2.5" />
+  <circle cx="460" cy="176" r="13" fill="#e0483e" stroke="#16324f" stroke-width="2" />
+  <rect data-el="merc" x="456" y="50" width="8" height="120" fill="#e0483e" />
+  <text data-el="temp" x="490" y="80" class="txt" font-size="30">80 °C</text>
+  <text x="490" y="190" class="txt-soft" font-size="19">sala: 25 °C</text>
+</Cena>
