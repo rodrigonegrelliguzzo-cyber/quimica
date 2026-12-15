@@ -6,10 +6,10 @@
       "id": "carnot",
       "tipo": "multipla",
       "uso": ["pratica"],
-      "enunciado": "<p>Uma máquina térmica opera entre uma fonte quente a 227 °C e uma fonte fria a 27 °C. Qual é o rendimento máximo possível?</p>",
-      "alternativas": ["12%", "40%", "60%", "88%"],
+      "enunciado": "<p>Agora é com você: uma máquina térmica opera entre uma fonte quente a 327 °C e uma fonte fria a 27 °C. Qual é o rendimento máximo possível?</p>",
+      "alternativas": ["8%", "50%", "67%", "92%"],
       "correta": 1,
-      "explicacao": "Em kelvin: T<sub>q</sub> = 500 K e T<sub>f</sub> = 300 K. η<sub>max</sub> = 1 − 300/500 = 0,40. Usar graus Celsius (1 − 27/227 = 0,88) é o erro clássico."
+      "explicacao": "Em kelvin: T<sub>q</sub> = 600 K e T<sub>f</sub> = 300 K. η<sub>max</sub> = 1 − 300/600 = 0,50. Usar graus Celsius (1 − 27/327 ≈ 0,92) é o erro clássico."
     },
     {
       "id": "sentido",
