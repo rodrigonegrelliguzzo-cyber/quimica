@@ -1,0 +1,135 @@
+{
+  "aula": "3-serie/aula-22",
+  "titulo": "Aminas e amidas",
+  "questoes": [
+    {
+      "id": "praticar-classe",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>A dimetilamina, CH₃–NH–CH₃, é uma amina</p>",
+      "alternativas": [
+        "primária.",
+        "secundária.",
+        "terciária.",
+        "quaternária."
+      ],
+      "correta": 1,
+      "explicacao": "O nitrogênio está ligado a dois carbonos: amina secundária. Primária tem um carbono ligado ao N; terciária, três."
+    },
+    {
+      "id": "praticar-amida",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>CH₃–CO–NH₂ pertence à função</p>",
+      "alternativas": [
+        "amina.",
+        "amida.",
+        "aldeído.",
+        "cetona."
+      ],
+      "correta": 1,
+      "explicacao": "A carbonila ligada direto ao nitrogênio é a assinatura da amida. O nome é etanamida."
+    },
+    {
+      "id": "enem-2012-69",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>Uma dona de casa acidentalmente deixou cair na geladeira a água proveniente do degelo de um peixe, o que deixou um cheiro forte e desagradável dentro do eletrodoméstico. Sabe-se que o odor característico de peixe se deve às aminas e que esses compostos se comportam como bases.</p><p>Considerando-se os materiais disponíveis em uma residência, para eliminar do odor da geladeira há os seguintes materiais, com suas concentrações hidrogeniônicas, [H₃O⁺], em mol/L:</p><p>suco de limão: 10⁻²; leite: 10⁻⁶; vinagre: 10⁻³; álcool: 10⁻⁸; sabão: 10⁻¹²; carbonato de sódio/barrilha: 10⁻¹².</p><p>Dentre os materiais listados, quais são apropriados para amenizar esse odor?</p>",
+      "alternativas": [
+        "Álcool ou sabão.",
+        "Suco de limão ou álcool.",
+        "Suco de limão ou vinagre.",
+        "Suco de limão, leite ou sabão.",
+        "Sabão ou carbonato de sódio/barrilha."
+      ],
+      "correta": 2,
+      "explicacao": "Aminas são bases; para neutralizá-las, precisa de um ácido. Quanto maior a [H₃O⁺], mais ácido: suco de limão (10⁻²) e vinagre (10⁻³) são os ácidos da lista. O sabão e a barrilha são básicos (10⁻¹²), e o leite e o álcool são quase neutros.",
+      "fonte": "ENEM 2012 · 1º dia · caderno azul · questão 69"
+    },
+    {
+      "id": "av-ureia",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>A ureia, H₂N–CO–NH₂, usada como fertilizante, pertence à função</p>",
+      "alternativas": [
+        "amina.",
+        "amida.",
+        "ácido carboxílico.",
+        "éster."
+      ],
+      "correta": 1,
+      "explicacao": "Uma carbonila entre dois nitrogênios: amida (nesse caso, uma diamida).",
+      "pontos": 1
+    },
+    {
+      "id": "av-peptidica",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>A ligação que une os aminoácidos numa proteína, a ligação peptídica, é um grupo de função</p>",
+      "alternativas": [
+        "éter.",
+        "amida.",
+        "álcool.",
+        "cetona."
+      ],
+      "correta": 1,
+      "explicacao": "É o grupo –CO–NH–: carbonila ligada ao nitrogênio. Proteínas são cadeias de aminoácidos ligados por amidas.",
+      "pontos": 1
+    },
+    {
+      "id": "av-base",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>As aminas têm caráter básico porque</p>",
+      "alternativas": [
+        "o nitrogênio tem um par de elétrons livre que pode receber H⁺.",
+        "têm hidroxila.",
+        "são sais.",
+        "têm carbonila."
+      ],
+      "correta": 0,
+      "explicacao": "O par livre do N captura o H⁺ e forma o cátion R–NH₃⁺.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que o limão ajuda a tirar o cheiro de peixe?</p>",
+      "resposta": "O cheiro vem de aminas, que são bases voláteis. O ácido do limão reage com elas e forma sais, que não evaporam e não têm cheiro."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é a diferença entre amina e amida?</p>",
+      "resposta": "A amina é a amônia com H trocados por grupos de carbono. Na amida, o nitrogênio está ligado a uma carbonila (–CO–N)."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Escreva a fórmula da metilamina e diga se ela é primária, secundária ou terciária.</p>",
+      "resposta": "CH₃–NH₂. Primária, porque o N está ligado a um só carbono."
+    }
+  ]
+}

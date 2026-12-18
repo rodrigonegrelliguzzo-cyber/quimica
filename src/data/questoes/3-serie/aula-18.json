@@ -1,0 +1,135 @@
+{
+  "aula": "3-serie/aula-18",
+  "titulo": "Álcoois, enóis e fenóis",
+  "questoes": [
+    {
+      "id": "praticar-nome",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é o nome IUPAC de CH₃–CH₂–CH₂–OH?</p>",
+      "alternativas": [
+        "propan-1-ol",
+        "propan-2-ol",
+        "propanal",
+        "ácido propanoico"
+      ],
+      "correta": 0,
+      "explicacao": "3 carbonos (prop), só ligações simples (an) e a hidroxila na ponta, no carbono 1: propan-1-ol. O sufixo é -ol."
+    },
+    {
+      "id": "praticar-fenol",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual composto é um fenol?</p>",
+      "alternativas": [
+        "ciclo-hexanol",
+        "álcool benzílico (anel benzênico com um CH₂OH)",
+        "hidroxibenzeno, C₆H₅–OH",
+        "etanol"
+      ],
+      "correta": 2,
+      "explicacao": "No fenol a hidroxila está ligada direto ao anel benzênico. No álcool benzílico há um CH₂ no meio, e a hidroxila fica num carbono saturado: é álcool."
+    },
+    {
+      "id": "enem-2014-80",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>O fenol e a acetona são produzidos juntos na oxidação do cumeno e usados como matéria-prima de plásticos. Depois da síntese, esses dois compostos, que são polares e miscíveis entre si, precisam ser separados. O fenol faz ligações de hidrogênio entre suas moléculas e a acetona não. A técnica adequada para separá-los é a</p>",
+      "alternativas": [
+        "filtração.",
+        "ventilação.",
+        "decantação.",
+        "evaporação.",
+        "destilação fracionada."
+      ],
+      "correta": 4,
+      "explicacao": "Os dois formam uma mistura homogênea de líquidos, então filtração e decantação não servem. O fenol, por causa das ligações de hidrogênio, ferve em temperatura bem mais alta que a acetona: a destilação fracionada separa os dois pelos pontos de ebulição. Na evaporação o fenol também seria perdido.",
+      "fonte": "ENEM 2014 · 1º dia · caderno azul · questão 80 (enunciado resumido, equação descrita no texto)"
+    },
+    {
+      "id": "av-ponte",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O etanol ferve a uma temperatura muito maior que a do éter dimetílico, de mesma fórmula molecular. O motivo é</p>",
+      "alternativas": [
+        "o etanol ter mais carbono.",
+        "o etanol fazer ligações de hidrogênio por causa do –OH.",
+        "o éter ser apolar.",
+        "o éter ter massa molar maior."
+      ],
+      "correta": 1,
+      "explicacao": "Ligações de hidrogênio exigem H ligado a O (ou N ou F). O etanol tem; o éter não. Quebrar essas ligações pede mais energia, e por isso o ponto de ebulição é maior.",
+      "pontos": 1
+    },
+    {
+      "id": "av-enol",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Os enóis, com –OH em carbono de dupla, em geral</p>",
+      "alternativas": [
+        "são estáveis e muito comuns nos alimentos.",
+        "são instáveis e se transformam em aldeído ou cetona.",
+        "só existem em anéis aromáticos.",
+        "têm o mesmo nome dos fenóis."
+      ],
+      "correta": 1,
+      "explicacao": "É a tautomeria: o H da hidroxila migra e a dupla vai para o oxigênio. O enol vira aldeído ou cetona, bem mais estáveis.",
+      "pontos": 1
+    },
+    {
+      "id": "av-70",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O álcool 70 é mais usado como antisséptico que o álcool 96 porque, entre outros motivos, a água da mistura</p>",
+      "alternativas": [
+        "é o que mata os micro-organismos.",
+        "evita que o álcool evapore rápido demais e o ajuda a penetrar na célula do micro-organismo.",
+        "transforma o etanol em aldeído.",
+        "deixa o etanol mais inflamável."
+      ],
+      "correta": 1,
+      "explicacao": "O etanol puro age mais na superfície e evapora depressa; com cerca de 30% de água o contato dura mais e a mistura entra na célula. Por isso o 70 é o padrão para desinfecção.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Como o sufixo -ol aparece nos nomes dos álcoois? Dê um exemplo com a posição da hidroxila.</p>",
+      "resposta": "O sufixo -ol substitui o -o final do hidrocarboneto, com a posição antes dele: propan-2-ol é uma cadeia de 3 carbonos com a hidroxila no carbono 2."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é a diferença entre álcool e fenol?</p>",
+      "resposta": "No álcool, a hidroxila está ligada a carbono saturado; no fenol, direto a um carbono do anel benzênico."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que o etanol se mistura com a água em qualquer proporção?</p>",
+      "resposta": "Porque o –OH do etanol faz ligações de hidrogênio com as moléculas de água. A cadeia curta não atrapalha. Quando a cadeia cresce, a parte apolar domina e a mistura deixa de ser possível."
+    }
+  ]
+}

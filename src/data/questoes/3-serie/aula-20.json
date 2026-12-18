@@ -1,0 +1,135 @@
+{
+  "aula": "3-serie/aula-20",
+  "titulo": "Ácidos carboxílicos",
+  "questoes": [
+    {
+      "id": "praticar-nome",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O vinagre contém o ácido de fórmula CH₃–COOH. O nome IUPAC dele é</p>",
+      "alternativas": [
+        "ácido metanoico.",
+        "ácido etanoico.",
+        "ácido propanoico.",
+        "etanal."
+      ],
+      "correta": 1,
+      "explicacao": "2 carbonos contando o da carboxila (et), só simples (an) e ácido: ácido etanoico, o ácido acético."
+    },
+    {
+      "id": "desafio-formico",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>A picada da formiga dói por causa do ácido fórmico, o menor ácido carboxílico: um carbono só. Qual é a fórmula dele?</p>",
+      "alternativas": [
+        "CH₃–COOH",
+        "HCOOH",
+        "CH₃–OH",
+        "HCHO"
+      ],
+      "correta": 1,
+      "explicacao": "Um carbono (met) e carboxila: HCOOH, o ácido metanoico. O HCHO é o metanal."
+    },
+    {
+      "id": "enem-2014-58",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>A capacidade de limpeza e a eficiência de um sabão dependem de sua propriedade de formar micelas estáveis, que arrastam com facilidade as moléculas impregnadas no material a ser limpo. Tais micelas têm em sua estrutura partes capazes de interagir com substâncias polares, como a água, e partes que podem interagir com substâncias apolares, como as gorduras e os óleos.</p><p>SANTOS, W. L. P; MÓL, G. S. (Coords.). Química e sociedade. São Paulo: Nova Geração, 2005 (adaptado).</p><p>A substância capaz de formar as estruturas mencionadas é</p>",
+      "alternativas": [
+        "C₁₈H₃₆",
+        "C₁₇H₃₃COONa",
+        "CH₃CH₂COONa",
+        "CH₃CH₂CH₂COOH",
+        "CH₃CH₂CH₂CH₂OCH₂CH₂CH₂CH₃"
+      ],
+      "correta": 1,
+      "explicacao": "O sabão é um sal de ácido graxo: cauda longa apolar (C₁₇H₃₃–) e cabeça polar (–COO⁻ Na⁺). O C₁₈H₃₆ não tem parte polar; o CH₃CH₂COONa tem cauda curta demais; o ácido de 4 carbonos e o éter não são sais.",
+      "fonte": "ENEM 2014 · 1º dia · caderno azul · questão 58"
+    },
+    {
+      "id": "av-vinagre",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O ácido acético, principal soluto do vinagre, é um ácido</p>",
+      "alternativas": [
+        "forte, que ioniza totalmente na água.",
+        "fraco, que ioniza pouco na água.",
+        "inorgânico.",
+        "que só existe sólido."
+      ],
+      "correta": 1,
+      "explicacao": "Os ácidos carboxílicos são ácidos fracos: só uma pequena parte das moléculas libera H⁺ na água. Por isso o vinagre é comestível.",
+      "pontos": 1
+    },
+    {
+      "id": "av-sabao",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O sabão é obtido pela reação de uma gordura com uma base forte, como NaOH. O produto de interesse é</p>",
+      "alternativas": [
+        "um éster.",
+        "um sal de ácido graxo.",
+        "um hidrocarboneto.",
+        "um aldeído."
+      ],
+      "correta": 1,
+      "explicacao": "É a saponificação: o éster da gordura é quebrado pela base e dá glicerina mais o sal do ácido graxo, que é o sabão.",
+      "pontos": 1
+    },
+    {
+      "id": "av-nome",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Qual é a fórmula do ácido butanoico?</p>",
+      "alternativas": [
+        "CH₃CH₂CH₂COOH",
+        "CH₃CH₂COOH",
+        "CH₃CH₂CH₂CHO",
+        "CH₃CH₂CH₂CH₂OH"
+      ],
+      "correta": 0,
+      "explicacao": "4 carbonos contando a carboxila (but) e ácido: CH₃–CH₂–CH₂–COOH. Ele dá o cheiro da manteiga rançosa.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que o carbono da carboxila sempre é o carbono 1?</p>",
+      "resposta": "Porque o grupo –COOH fica na ponta da cadeia, e a numeração começa por ele; por isso o nome do ácido não leva número para a carboxila."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que o sabão limpa a gordura que a água sozinha não tira?</p>",
+      "resposta": "A cauda apolar do sabão gruda na gordura e a cabeça polar fica voltada para a água. Forma-se uma micela que prende a gordura e sai com a água do enxágue."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que o ácido acético dissolve bem na água?</p>",
+      "resposta": "A carboxila faz ligações de hidrogênio com a água, e a cadeia é curta. Quando a cadeia fica grande, a parte apolar domina e a solubilidade cai."
+    }
+  ]
+}

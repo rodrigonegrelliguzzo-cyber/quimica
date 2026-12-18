@@ -1,0 +1,137 @@
+{
+  "aula": "3-serie/aula-21",
+  "titulo": "Ésteres e éteres",
+  "questoes": [
+    {
+      "id": "praticar-nome",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O CH₃–COO–CH₂–CH₃ tem cheiro de solvente de esmalte. O nome dele é</p>",
+      "alternativas": [
+        "etanoato de etila.",
+        "etanoato de metila.",
+        "propanoato de etila.",
+        "éter dietílico."
+      ],
+      "correta": 0,
+      "explicacao": "A parte do ácido (CH₃COO–, 2 carbonos) vira etanoato; a parte do álcool (–CH₂CH₃) vira etila: etanoato (ou acetato) de etila."
+    },
+    {
+      "id": "enem-2012-58",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>A própolis é um produto natural conhecido por suas propriedades anti-inflamatórias e cicatrizantes. Esse material contém mais de 200 compostos identificados até o momento. Dentre eles, alguns são de estrutura simples, como é o caso do C₆H₅CO₂CH₂CH₃, cuja estrutura está mostrada a seguir.</p><p>[Figura descrita: um anel benzênico ligado ao grupo –CO–O–CH₂CH₃, o benzoato de etila.]</p><p>O ácido carboxílico e o álcool capazes de produzir o éster em apreço por meio da reação de esterificação são, respectivamente,</p>",
+      "alternativas": [
+        "ácido benzoico e etanol.",
+        "ácido propanoico e hexanol.",
+        "ácido fenilacético e metanol.",
+        "ácido propiônico e cicloexanol.",
+        "ácido acético e álcool benzílico."
+      ],
+      "correta": 0,
+      "explicacao": "O éster é benzoato de etila. A parte –CO–, com o anel, vem do ácido benzoico (C₆H₅COOH); a parte –O–CH₂CH₃ vem do etanol. Na esterificação, ácido + álcool → éster + água.",
+      "fonte": "ENEM 2012 · 1º dia · caderno azul · questão 58 (figura descrita no enunciado)"
+    },
+    {
+      "id": "desafio-biodiesel",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O biodiesel é feito com óleo vegetal e etanol ou metanol. O óleo é um éster da glicerina com ácidos graxos, e o biodiesel é uma mistura de ésteres desses ácidos com o álcool usado. A função orgânica do biodiesel é</p>",
+      "alternativas": [
+        "éter.",
+        "éster.",
+        "álcool.",
+        "hidrocarboneto."
+      ],
+      "correta": 1,
+      "explicacao": "Éster: o grupo –COO– continua lá. Na reação (transesterificação), a glicerina sai e o etanol ou metanol entra no lugar."
+    },
+    {
+      "id": "enem-2016-76",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Nucleófilos (Nu⁻) são bases de Lewis que reagem com haletos de alquila, por meio de uma reação chamada substituição nucleofílica (SN), como mostrado no esquema: R–X + Nu⁻ → R–Nu + X⁻ (R = grupo alquila e X = halogênio).</p><p>A reação de SN entre metóxido de sódio (Nu⁻ = CH₃O⁻) e brometo de metila fornece um composto orgânico pertencente à função</p>",
+      "alternativas": [
+        "éter.",
+        "éster.",
+        "álcool.",
+        "haleto.",
+        "hidrocarboneto."
+      ],
+      "correta": 0,
+      "explicacao": "O CH₃O⁻ substitui o Br⁻ no CH₃Br e forma CH₃–O–CH₃: um oxigênio entre dois grupos de carbono, R–O–R, que é um éter.",
+      "fonte": "ENEM 2016 · 1º dia · caderno azul · questão 76",
+      "pontos": 1
+    },
+    {
+      "id": "av-diferenca",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Qual é a diferença entre éter e éster?</p>",
+      "alternativas": [
+        "Nenhuma: são nomes do mesmo grupo.",
+        "O éter tem só um O entre dois carbonos (R–O–R); o éster tem R–CO–O–R, com uma carbonila.",
+        "O éster não tem oxigênio.",
+        "O éter tem carboxila."
+      ],
+      "correta": 1,
+      "explicacao": "A carbonila C=O separa as duas funções: o éster a tem; o éter, não.",
+      "pontos": 1
+    },
+    {
+      "id": "av-aroma",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O aroma de banana vem do etanoato de isopentila. Ele é um</p>",
+      "alternativas": [
+        "ácido.",
+        "éster.",
+        "éter.",
+        "aldeído."
+      ],
+      "correta": 1,
+      "explicacao": "O nome terminado em \"-oato de ...ila\" indica éster.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Como se forma um éster?</p>",
+      "resposta": "Pela esterificação: ácido carboxílico + álcool → éster + água."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Como se dá nome a um éter simples, como CH₃–O–CH₂CH₃?</p>",
+      "resposta": "Cita-se o grupo menor com o prefixo seguido de \"oxi\" e junta-se o nome da cadeia maior: metoxietano."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que o éter dietílico foi muito usado como anestésico e é perigoso nos laboratórios?</p>",
+      "resposta": "Porque é volátil e inflamável, com vapores que se acumulam. Sem hidrogênio ligado ao oxigênio, o éter não faz ligações de hidrogênio, e ferve em temperatura baixa (cerca de 35 °C)."
+    }
+  ]
+}

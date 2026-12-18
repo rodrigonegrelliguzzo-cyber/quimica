@@ -1,0 +1,116 @@
+{
+  "aula": "3-serie/aula-17",
+  "titulo": "Grupos funcionais",
+  "questoes": [
+    {
+      "id": "praticar-reconhece",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>A fórmula CH₃–CH₂–COOH tem o grupo carboxila. A função desse composto é</p>",
+      "alternativas": [
+        "álcool.",
+        "aldeído.",
+        "ácido carboxílico.",
+        "éster."
+      ],
+      "correta": 2,
+      "explicacao": "O grupo –COOH (carbonila mais hidroxila, no mesmo carbono) é a assinatura do ácido carboxílico. O composto é o ácido propanoico."
+    },
+    {
+      "id": "desafio-isomeros",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O etanol, CH₃–CH₂–OH, e o éter dimetílico, CH₃–O–CH₃, têm a mesma fórmula molecular, C₂H₆O. O etanol é líquido a 25 °C (ferve a 78 °C) e o éter dimetílico é gás (ferve a −24 °C). A melhor explicação é que</p>",
+      "alternativas": [
+        "têm massas molares diferentes.",
+        "têm funções diferentes, álcool e éter, e o grupo –OH do etanol faz ligação de hidrogênio.",
+        "o éter dimetílico é inorgânico.",
+        "o etanol tem mais átomos de carbono."
+      ],
+      "correta": 1,
+      "explicacao": "Mesma fórmula molecular, mesma massa molar: a diferença está no grupo funcional. O –OH do álcool prende as moléculas por ligações de hidrogênio; o éter, sem H ligado ao O, não faz."
+    },
+    {
+      "id": "av-cetona",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O composto CH₃–CO–CH₃ (acetona) pertence à função</p>",
+      "alternativas": [
+        "aldeído.",
+        "cetona.",
+        "éter.",
+        "ácido carboxílico."
+      ],
+      "correta": 1,
+      "explicacao": "A carbonila está entre dois carbonos: cetona. Se estivesse na ponta, ligada a um H, seria aldeído.",
+      "pontos": 1
+    },
+    {
+      "id": "av-amina",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O grupo característico das aminas é derivado</p>",
+      "alternativas": [
+        "da água, H₂O.",
+        "da amônia, NH₃.",
+        "do gás carbônico, CO₂.",
+        "do metano, CH₄."
+      ],
+      "correta": 1,
+      "explicacao": "Amina é a amônia em que um ou mais H foram trocados por grupos orgânicos. O grupo –NH₂ é o da amina primária.",
+      "pontos": 1
+    },
+    {
+      "id": "av-aldeido",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Qual fórmula representa um aldeído?</p>",
+      "alternativas": [
+        "CH₃–CH₂–OH",
+        "CH₃–CH₂–CHO",
+        "CH₃–CO–CH₃",
+        "CH₃–O–CH₃"
+      ],
+      "correta": 1,
+      "explicacao": "O grupo –CHO tem a carbonila na ponta da cadeia, ligada a um H. As outras são álcool, cetona e éter.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O que é um grupo funcional?</p>",
+      "resposta": "É um átomo ou um conjunto de átomos que dá à molécula um jeito próprio de reagir e propriedades características. Todas as substâncias com o mesmo grupo formam uma função orgânica."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que um hidrocarboneto não tem grupo funcional, no sentido desta aula?</p>",
+      "resposta": "Porque só tem carbono e hidrogênio ligados por ligações simples, duplas ou triplas. Os grupos funcionais desta aula levam um heteroátomo, como oxigênio ou nitrogênio."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual função tem o –OH ligado a um carbono saturado? E o –COOH?</p>",
+      "resposta": "O –OH em carbono saturado é álcool; o –COOH é ácido carboxílico."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+---
+// 3ª série, Aula 17: a mesma cauda CH₃CH₂– recebe, um por vez, quatro grupos diferentes. Cada grupo muda a função.
+import Cena from '../components/Cena.astro';
+const linhas = [
+  ['OH', 'álcool', '#2f9be0'],
+  ['CHO', 'aldeído', '#e8743b'],
+  ['COOH', 'ácido carboxílico', '#e05d8f'],
+  ['NH₂', 'amina', '#5fae2e'],
+];
+---
+<Cena nome="grupos" viewBox="0 0 600 220" duracao={5500}
+  rotulo="Quatro linhas com a mesma cauda de dois carbonos, CH3CH2. Na primeira entra o grupo OH, e a molécula vira um álcool. Na segunda entra CHO, um aldeído. Na terceira, COOH, um ácido carboxílico. Na quarta, NH2, uma amina."
+  legenda="A cauda é a mesma nas quatro linhas. O grupo que entra no final é que decide a função.">
+  {linhas.map(([g, nome, cor], k) => (
+    <g>
+      <text x="200" y={45 + k * 50} text-anchor="end" class="txt" font-size="30">CH₃CH₂–</text>
+      <text data-el={`g${k}`} x="205" y={45 + k * 50} class="txt" font-size="30" font-weight="700" style={`fill:${cor}`}>{g}</text>
+      <text data-el={`n${k}`} x="340" y={45 + k * 50} class="txt" font-size="24" style={`fill:${cor}`}>{nome}</text>
+    </g>
+  ))}
+</Cena>

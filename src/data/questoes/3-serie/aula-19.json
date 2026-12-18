@@ -1,0 +1,135 @@
+{
+  "aula": "3-serie/aula-19",
+  "titulo": "Aldeídos e cetonas",
+  "questoes": [
+    {
+      "id": "praticar-nome",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é o nome de CH₃–CO–CH₃?</p>",
+      "alternativas": [
+        "propanal",
+        "propanona",
+        "propan-2-ol",
+        "etanal"
+      ],
+      "correta": 1,
+      "explicacao": "3 carbonos (prop), ligações simples (an), carbonila no meio da cadeia: cetona, sufixo -ona. É a propanona, a acetona do removedor de esmalte."
+    },
+    {
+      "id": "praticar-funcao",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O butanal, CH₃CH₂CH₂CHO, é um</p>",
+      "alternativas": [
+        "cetona.",
+        "aldeído.",
+        "álcool.",
+        "éter."
+      ],
+      "correta": 1,
+      "explicacao": "O sufixo -al indica aldeído: a carbonila está na ponta da cadeia, com um H ligado a ela."
+    },
+    {
+      "id": "enem-2023-102",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>As cetonas fazem parte de famílias olfativas encontradas em muitos alimentos. A molécula de hexan-3-ona é um exemplo desses compostos voláteis responsáveis pelo aroma, podendo ser obtida por processos energéticos realizados em meio ácido, na presença de oxidantes como o permanganato de potássio.</p><p>Para se produzir esse composto volátil em laboratório, deve-se oxidar a molécula de</p>",
+      "alternativas": [
+        "hexanal.",
+        "hexan-1-ol.",
+        "hexan-3-ol.",
+        "hex-1-en-1-ol.",
+        "ácido hexanoico."
+      ],
+      "correta": 2,
+      "explicacao": "A oxidação de um álcool secundário dá cetona. A hexan-3-ona tem a carbonila no carbono 3; o álcool de partida é o hexan-3-ol, com a hidroxila no carbono 3. O hexan-1-ol, primário, daria aldeído e depois ácido.",
+      "fonte": "ENEM 2023 · 2º dia · caderno azul · questão 102"
+    },
+    {
+      "id": "av-etanal",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O nome de CH₃–CHO é</p>",
+      "alternativas": [
+        "metanal.",
+        "etanal.",
+        "etanol.",
+        "ácido etanoico."
+      ],
+      "correta": 1,
+      "explicacao": "2 carbonos (et), só simples (an), aldeído (al): etanal, ou acetaldeído.",
+      "pontos": 1
+    },
+    {
+      "id": "av-formol",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O formol, usado para conservar peças em laboratório, é uma solução aquosa de</p>",
+      "alternativas": [
+        "metanol.",
+        "metanal.",
+        "ácido metanoico.",
+        "propanona."
+      ],
+      "correta": 1,
+      "explicacao": "O formol é uma solução de metanal (formaldeído, HCHO), o menor dos aldeídos. É tóxico e exige cuidado.",
+      "pontos": 1
+    },
+    {
+      "id": "av-amendoa",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O benzaldeído (cheiro de amêndoa) tem a carbonila ligada a um anel benzênico e a um H. Ele é</p>",
+      "alternativas": [
+        "cetona.",
+        "aldeído.",
+        "fenol.",
+        "éster."
+      ],
+      "correta": 1,
+      "explicacao": "A carbonila ligada a um H, na ponta da molécula, caracteriza o aldeído; o anel só dá o aroma.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Como diferenciar aldeído de cetona olhando a carbonila?</p>",
+      "resposta": "No aldeído, a carbonila está na ponta da cadeia, ligada a um H. Na cetona, está entre dois carbonos."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Qual é a regra de numeração do nome de uma cetona como a pentan-2-ona?</p>",
+      "resposta": "Numera-se a cadeia a partir da ponta mais perto da carbonila; o número vai antes do sufixo -ona. No aldeído não precisa número: a carbonila sempre é o carbono 1."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que a acetona tira esmalte?</p>",
+      "resposta": "Porque dissolve a resina do esmalte, um solvente moderadamente polar que mistura com substâncias de polaridade intermediária; evapora rápido e deixa a unha seca."
+    }
+  ]
+}

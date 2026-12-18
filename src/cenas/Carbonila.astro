@@ -1,0 +1,19 @@
+---
+// 3ª série, Aula 19: a carbonila C=O na ponta (aldeído) e no meio (cetona) da cadeia.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="carbonila" viewBox="0 0 600 220" duracao={4500}
+  rotulo="Duas fórmulas. Em cima, butanal, CH3CH2CH2CHO, com a carbonila na ponta da cadeia, circulada em laranja: é um aldeído. Embaixo, butanona, CH3COCH2CH3, com a carbonila no meio da cadeia, circulada em roxo: é uma cetona."
+  legenda="A carbonila, C=O, é a mesma nas duas. Na ponta da cadeia, aldeído; entre dois carbonos, cetona.">
+  <text x="272" y="75" text-anchor="end" class="txt" font-size="30">CH₃CH₂CH₂–</text>
+  <text x="300" y="75" text-anchor="middle" class="txt" font-size="30" font-weight="700" style="fill:#e8743b">CHO</text>
+  <ellipse data-el="h1" cx="300" cy="64" rx="38" ry="26" fill="none" stroke="#e8743b" stroke-width="4" />
+  <text data-el="n1" x="410" y="75" class="txt" font-size="26" font-weight="700" style="fill:#e8743b">aldeído</text>
+  <text x="272" y="165" text-anchor="end" class="txt" font-size="30">CH₃–</text>
+  <text x="300" y="165" text-anchor="middle" class="txt" font-size="30" font-weight="700" style="fill:#8a5cd0">CO</text>
+  <text x="328" y="165" class="txt" font-size="30">–CH₂CH₃</text>
+  <ellipse data-el="h2" cx="300" cy="154" rx="30" ry="26" fill="none" stroke="#8a5cd0" stroke-width="4" />
+  <text data-el="n2" x="465" y="165" class="txt" font-size="26" font-weight="700" style="fill:#8a5cd0">cetona</text>
+  <text x="300" y="25" text-anchor="middle" class="txt-soft" font-size="21">grupo carbonila: C=O</text>
+  <text x="300" y="208" text-anchor="middle" class="txt-soft" font-size="20">na ponta: aldeído · no meio: cetona</text>
+</Cena>

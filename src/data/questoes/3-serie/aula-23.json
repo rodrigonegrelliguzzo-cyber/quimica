@@ -1,0 +1,151 @@
+{
+  "aula": "3-serie/aula-23",
+  "titulo": "Várias funções numa molécula",
+  "questoes": [
+    {
+      "id": "praticar-aspirina",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O ácido acetilsalicílico (aspirina) tem, entre outros grupos, uma carboxila e um grupo –O–CO–CH₃ ligado ao anel. As funções são</p>",
+      "alternativas": [
+        "ácido carboxílico e éster.",
+        "álcool e cetona.",
+        "ácido carboxílico e éter.",
+        "fenol e amida."
+      ],
+      "correta": 0,
+      "explicacao": "A carboxila é do ácido; o –O–CO–CH₃, com a carbonila ligada ao oxigênio e ao carbono, é um éster (o do ácido acético com o fenol do ácido salicílico)."
+    },
+    {
+      "id": "praticar-paracetamol",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>O paracetamol tem um anel benzênico com um –OH e um –NH–CO–CH₃. As funções são</p>",
+      "alternativas": [
+        "álcool e amina.",
+        "fenol e amida.",
+        "fenol e amina.",
+        "álcool e amida."
+      ],
+      "correta": 1,
+      "explicacao": "O –OH está direto no anel: fenol. O –NH–CO– com a carbonila ligada ao N é amida."
+    },
+    {
+      "id": "enem-2026-133",
+      "tipo": "multipla",
+      "uso": [
+        "pratica",
+        "avaliativa"
+      ],
+      "enunciado": "<p>A vanilina, C₈H₈O₃, é um composto orgânico responsável pelo odor característico do extrato da semente de baunilha, aromatizante largamente utilizado em alimentos, bebidas, perfumes e fármacos.</p><p>[Figura descrita: modelo de bolas e varetas da vanilina, um anel benzênico com três grupos em destaque: 1 = –CHO; 2 = –O–CH₃; 3 = –OH, ligados ao anel.]</p><p>Os grupos funcionais 1, 2 e 3 são, respectivamente,</p>",
+      "alternativas": [
+        "aldeído, éter e fenol.",
+        "cetona, éster e enol.",
+        "cetona, éster e fenol.",
+        "aldeído, éter e álcool.",
+        "cetona, amina e álcool."
+      ],
+      "correta": 0,
+      "explicacao": "O –CHO tem a carbonila ligada a um H: aldeído. O –O–CH₃ é um oxigênio entre dois carbonos, o do anel e o do metil: éter. O –OH está ligado direto ao anel: fenol.",
+      "fonte": "ENEM 2026 · 2º dia · caderno azul · questão 133 (figura descrita no enunciado)"
+    },
+    {
+      "id": "desafio-capsaicina",
+      "tipo": "multipla",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>A capsaicina, responsável pela ardência da pimenta, tem um anel benzênico com um –OH e um –O–CH₃, e uma cadeia ligada por –NH–CO–. Quais funções ela tem?</p>",
+      "alternativas": [
+        "fenol, éter e amida.",
+        "álcool, éster e amina.",
+        "ácido carboxílico e cetona.",
+        "fenol, aldeído e amina."
+      ],
+      "correta": 0,
+      "explicacao": "–OH no anel: fenol; –O–CH₃: éter; –NH–CO–: amida. Uma molécula só, três funções."
+    },
+    {
+      "id": "av-lactico",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>O ácido lático, CH₃–CH(OH)–COOH, presente no leite azedo, tem as funções</p>",
+      "alternativas": [
+        "ácido carboxílico e álcool.",
+        "ácido carboxílico e fenol.",
+        "éster e álcool.",
+        "aldeído e álcool."
+      ],
+      "correta": 0,
+      "explicacao": "A carboxila dá o ácido; o –OH no carbono saturado é álcool. O nome IUPAC é ácido 2-hidroxipropanoico.",
+      "pontos": 1
+    },
+    {
+      "id": "av-prioridade",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>Na regra básica de nomenclatura, quando uma molécula tem –COOH e –OH, a função que dá o nome-base é</p>",
+      "alternativas": [
+        "o álcool.",
+        "o ácido carboxílico; o –OH vira o prefixo \"hidroxi\".",
+        "nenhuma: usa-se sempre nome comum.",
+        "a que tiver mais carbonos."
+      ],
+      "correta": 1,
+      "explicacao": "A função de maior prioridade vira sufixo e as outras viram prefixos. Ácido tem prioridade sobre álcool: ácido 2-hidroxipropanoico.",
+      "pontos": 1
+    },
+    {
+      "id": "av-glicina",
+      "tipo": "multipla",
+      "uso": [
+        "avaliativa"
+      ],
+      "enunciado": "<p>A glicina, H₂N–CH₂–COOH, o menor aminoácido, tem as funções</p>",
+      "alternativas": [
+        "amina e ácido carboxílico.",
+        "amida e álcool.",
+        "amina e éster.",
+        "amida e ácido carboxílico."
+      ],
+      "correta": 0,
+      "explicacao": "O –NH₂ é amina e o –COOH é ácido. Por isso o nome: aminoácido.",
+      "pontos": 1
+    },
+    {
+      "id": "v1",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Quais funções tem a vanilina?</p>",
+      "resposta": "Aldeído, éter e fenol."
+    },
+    {
+      "id": "v2",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que é útil achar todos os grupos antes de dar nome a uma molécula?</p>",
+      "resposta": "Porque a função de maior prioridade define o sufixo do nome, e as outras viram prefixos. Sem achar todas, não se sabe qual manda."
+    },
+    {
+      "id": "v3",
+      "tipo": "aberta",
+      "uso": [
+        "pratica"
+      ],
+      "enunciado": "<p>Por que a aspirina e o paracetamol, com funções diferentes, não são a mesma substância?</p>",
+      "resposta": "Porque os grupos funcionais definem o comportamento: a aspirina tem uma carboxila e um éster; o paracetamol tem fenol e amida. Cada molécula interage de um jeito com o corpo."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+---
+// 3ª série, Aula 21: ácido acético + etanol. O OH do ácido e o H do álcool saem como água; as metades se juntam num éster.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="esterificacao" viewBox="0 0 600 220" duracao={6000}
+  rotulo="À esquerda, o ácido acético, CH3CO–OH, e à direita o etanol, H–OCH2CH3. O OH rosa do ácido e o H azul do álcool se soltam, se juntam embaixo numa molécula de água e as duas metades que sobram se unem no acetato de etila, um éster."
+  legenda="Ácido + álcool dão éster + água. A água sai do OH do ácido com o H do álcool.">
+  <text data-el="a" x="195" y="95" text-anchor="end" class="txt" font-size="30">CH₃CO–</text>
+  <text data-el="oh" x="200" y="95" class="txt" font-size="30" font-weight="700" style="fill:#e05d8f">OH</text>
+  <text data-el="mais" x="300" y="95" text-anchor="middle" class="txt" font-size="30">+</text>
+  <text data-el="h" x="345" y="95" text-anchor="middle" class="txt" font-size="30" font-weight="700" style="fill:#2f9be0">H–</text>
+  <text data-el="b" x="364" y="95" class="txt" font-size="30">OCH₂CH₃</text>
+  <text data-el="agua" x="300" y="175" text-anchor="middle" class="txt" font-size="30" font-weight="700" style="fill:#2f9be0">H₂O</text>
+  <text data-el="t1" x="300" y="35" text-anchor="middle" class="txt-soft" font-size="21">ácido acético + etanol</text>
+  <text data-el="t2" x="300" y="35" text-anchor="middle" class="txt" font-size="22" font-weight="700" style="fill:#5fae2e">acetato de etila (éster) + água</text>
+</Cena>

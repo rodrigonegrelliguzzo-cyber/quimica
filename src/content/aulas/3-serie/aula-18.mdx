@@ -1,0 +1,105 @@
+---
+titulo: Álcoois, enóis e fenóis
+numero: 18
+serie: 3-serie
+tema: funcoes-organicas
+habilidade: EM13CNT101QUIi/ES
+duracao: 50
+resumo: A hidroxila em carbono saturado, em carbono de dupla e no anel benzênico. Nomes com -ol, ponte de hidrogênio, tautomeria e o álcool 70 do dia a dia.
+gancho: No mercado há álcool 70 e álcool 96. Na prática de desinfetar, o 70 vale mais. Como a mistura com água pode ser melhor que o álcool puro?
+proxima:
+  pergunta: A acetona do removedor de esmalte e o cheiro de canela têm a mesma carbonila. O que os separa?
+  tema: Aldeídos e cetonas
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import PonteHidrogenio from '../../../cenas/PonteHidrogenio.astro';
+
+<p class="lead">Um único grupo, o –OH, aparece em três funções. O que muda é o carbono onde ele está pendurado.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Diferenciar álcool, enol e fenol pelo carbono ligado à hidroxila
+- Dar nome a um álcool simples com o sufixo -ol e a posição da hidroxila
+- Explicar com a ponte de hidrogênio por que o etanol é líquido e dissolve na água
+</Caixa>
+
+## O gancho
+
+O álcool 96 evapora rápido e coagula as proteínas da superfície da bactéria. O 70 tem cerca de 30% de água: demora mais para evaporar e consegue penetrar na célula, e é por isso que o protocolo de desinfecção de hospitais usa o 70. Mas antes de explicar isso, precisamos conhecer o –OH.
+
+<Nota>No Espírito Santo a cana vira etanol em usinas do norte do estado. O que sai da destilaria é o mesmo composto que está no frasco da farmácia.</Nota>
+
+## Álcool
+
+<Caixa tipo="definicao">
+<mark class="azul">**Álcool**</mark> é o composto que tem a hidroxila (–OH) ligada a um carbono **saturado**, isto é, um carbono que só faz ligações simples.
+</Caixa>
+
+No nome, o sufixo **-ol** troca o -o final do hidrocarboneto, e a posição da hidroxila vai antes dele: propan-**1**-ol, propan-**2**-ol. Numera-se a cadeia a partir da ponta mais perto da hidroxila.
+
+<div class="tw">
+
+| Fórmula | Nome | Onde aparece |
+| --- | --- | --- |
+| CH₃OH | metanol | combustível, solvente (tóxico) |
+| CH₃CH₂OH | etanol | bebidas, combustível, álcool 70 |
+| CH₃CH(OH)CH₃ | propan-2-ol | álcool isopropílico, limpeza de telas |
+| HOCH₂CH₂OH | etano-1,2-diol | etilenoglicol, aditivo do radiador |
+| HOCH₂CH(OH)CH₂OH | propano-1,2,3-triol | glicerina |
+
+</div>
+
+<Quiz aula="3-serie/aula-18" id="praticar-nome" rotulo="Vamos praticar" />
+
+## Ponte de hidrogênio
+
+O oxigênio do –OH puxa elétrons com força e deixa o H quase "pelado". Esse H é atraído pelo O de outra molécula, e forma-se a **ponte de hidrogênio**.
+
+<PonteHidrogenio />
+
+Duas consequências aparecem no dia a dia. A primeira: o etanol ferve a 78 °C, enquanto o éter dimetílico, com os mesmos átomos mas sem H ligado ao O, ferve a −24 °C. A segunda: o etanol dissolve na água em qualquer proporção, porque as hidroxilas formam pontes com a água. Quando a cadeia carbônica cresce, a parte apolar domina e o álcool passa a dissolver pouco.
+
+## Enol
+
+<Caixa tipo="definicao">
+<mark class="roxo">**Enol**</mark> é o composto com a hidroxila ligada a um carbono de **dupla** ligação: C=C–OH.
+</Caixa>
+
+O enol é instável. O H da hidroxila migra para o outro carbono e a dupla passa para o oxigênio: o enol vira aldeído ou cetona. Esse equilíbrio, que se chama **tautomeria**, é a razão pela qual quase nenhum enol puro aparece em frasco. O etenol, CH₂=CH–OH, vira etanal, CH₃–CHO.
+
+## Fenol
+
+<Caixa tipo="definicao">
+<mark class="verde">**Fenol**</mark> é o composto com a hidroxila ligada direto a um carbono do **anel benzênico**.
+</Caixa>
+
+O mais simples é o hidroxibenzeno, chamado só de **fenol**, C₆H₅–OH. Ele é o ácido mais forte da turma das hidroxilas: o anel puxa elétrons e facilita a saída do H⁺. Está na composição de desinfetantes e de plásticos, e é tóxico em quantidade. O fenol aparece na questão do ENEM abaixo.
+
+<Caixa tipo="cuidado">
+Álcool benzílico, C₆H₅–CH₂–OH, **não** é fenol. Tem um CH₂ entre o anel e a hidroxila, então o –OH está num carbono saturado: é álcool.
+</Caixa>
+
+<Quiz aula="3-serie/aula-18" id="praticar-fenol" rotulo="Vamos praticar" />
+
+## O mapa
+
+<div class="tw">
+
+| Função | Hidroxila ligada a | Exemplo |
+| --- | --- | --- |
+| álcool | carbono saturado | etanol |
+| enol | carbono de dupla | etenol (instável) |
+| fenol | carbono do anel benzênico | fenol |
+
+</div>
+
+## Voltando ao começo
+
+O álcool 96 tem pouca água e evapora depressa, agindo na superfície da bactéria. No álcool 70, a água retarda a evaporação e ajuda o etanol a entrar na célula, e é lá dentro que ele desorganiza as proteínas. Em casa, é por isso que o álcool 70 é a escolha para desinfetar as mãos e as superfícies.
+
+<Verificacao aula="3-serie/aula-18" />
+
+<Quiz aula="3-serie/aula-18" id="enem-2014-80" rotulo="Questão de vestibular" />

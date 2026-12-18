@@ -1558,6 +1558,56 @@ const CENAS: Record<string, Render> = {
     xf(el('co'), 50 * tc + 30, -30 * tc + 10); op(el('co'), Math.min(1, tc * 5) * (1 - seg(tc, 0.8, 1)));
   },
 
+  // 3ª série, Aula 17: quatro grupos entram, um por vez, na mesma cauda CH₃CH₂–.
+  grupos(p, el) {
+    for (let k = 0; k < 4; k++) {
+      const a = easeOut(seg(p, 0.02 + k * 0.1, 0.16 + k * 0.1));
+      xf(el(`g${k}`), (1 - a) * 330, 0); op(el(`g${k}`), a);
+      op(el(`n${k}`), seg(p, 0.14 + k * 0.1, 0.22 + k * 0.1));
+    }
+  },
+
+  // 3ª série, Aula 18: a segunda molécula sobe e a ponte de hidrogênio aparece.
+  pontehidrogenio(p, el) {
+    const a = easeInOut(seg(p, 0.04, 0.3));
+    xf(el('b'), (1 - a) * 120, (1 - a) * 40);
+    const q = seg(p, 0.3, 0.38);
+    op(el('ponte'), q); op(el('t-ponte'), q); op(el('t-pe'), seg(p, 0.4, 0.48));
+  },
+
+  // 3ª série, Aula 19: os textos entram e as carbonilas são circuladas.
+  carbonila(p, el) {
+    const a = easeOut(seg(p, 0.05, 0.25)), b = easeOut(seg(p, 0.2, 0.4));
+    at(el('h1'), 'transform', `translate(300 64) scale(${a.toFixed(3)}) translate(-300 -64)`); op(el('h1'), a);
+    at(el('h2'), 'transform', `translate(300 154) scale(${b.toFixed(3)}) translate(-300 -154)`); op(el('h2'), b);
+    op(el('n1'), seg(p, 0.22, 0.3)); op(el('n2'), seg(p, 0.38, 0.46));
+  },
+
+  // 3ª série, Aula 21: OH e H se soltam, viram água e as metades se unem.
+  esterificacao(p, el) {
+    const s = easeInOut(seg(p, 0.1, 0.38)), j = easeInOut(seg(p, 0.3, 0.5));
+    const oh = el('oh'), h = el('h');
+    xf(oh, (260 - 200) * s, 80 * s); op(oh, 1 - seg(p, 0.34, 0.42));
+    xf(h, (300 - 345) * s, 80 * s); op(h, 1 - seg(p, 0.34, 0.42));
+    op(el('mais'), 1 - seg(p, 0.1, 0.2));
+    op(el('agua'), seg(p, 0.36, 0.44));
+    xf(el('a'), 105 * j, 0); xf(el('b'), -62 * j, 0);
+    op(el('t1'), 1 - seg(p, 0.4, 0.46)); op(el('t2'), seg(p, 0.44, 0.52));
+  },
+
+  // 3ª série, Aula 22: o H⁺ do limão chega no N; o cheiro some.
+  aminalimao(p, el) {
+    const a = easeInOut(seg(p, 0.08, 0.32));
+    xf(el('hp'), 520 - (520 - 352) * a, 40 + (145 - 40) * a - 26 * a);
+    op(el('hp'), 1 - seg(p, 0.32, 0.38));
+    const t = seg(p, 0.32, 0.4);
+    op(el('m1'), 1 - t); op(el('m2'), t);
+    const drift = (p * 2) % 1;
+    xf(el('cheiro'), 0, -drift * 6 * (1 - t));
+    op(el('cheiro'), 1 - seg(p, 0.34, 0.44));
+    op(el('t1'), 1 - t); op(el('t2'), t);
+  },
+
 };
 
 // Cor aproximada de um metal aquecido: cinza, vermelho escuro, laranja, amarelo, quase branco.

@@ -1,0 +1,92 @@
+---
+titulo: Aldeídos e cetonas
+numero: 19
+serie: 3-serie
+tema: funcoes-organicas
+habilidade: EM13CNT101QUIi/ES
+duracao: 50
+resumo: A carbonila na ponta ou no meio da cadeia. Nomes com -al e -ona, acetona, formol, e os aromas de canela, baunilha e amêndoa.
+gancho: O cheiro da canela, o da amêndoa e o do removedor de esmalte vêm de moléculas que têm o mesmo grupo C=O. Como o grupo C=O pode dar cheiros tão diferentes?
+proxima:
+  pergunta: O vinagre é azedo por causa de um ácido orgânico. Como é a molécula dele e quem mais é da família?
+  tema: Ácidos carboxílicos
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Carbonila from '../../../cenas/Carbonila.astro';
+
+<p class="lead">Um carbono ligado a um oxigênio por uma ligação dupla é o grupo mais importante da química orgânica. Se ele fica na ponta da cadeia, é aldeído; se fica no meio, é cetona.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Reconhecer a carbonila e diferenciar aldeído de cetona
+- Dar nome a aldeídos (-al) e cetonas (-ona) simples
+- Citar exemplos do cotidiano: acetona, formol, canela, baunilha, amêndoa
+</Caixa>
+
+## O gancho
+
+Na cozinha, a canela, a baunilha e a amêndoa têm cheiros que a gente reconhece de longe. A acetona do armário do banheiro tem cheiro de outro universo. Tudo isso tem uma coisa em comum: a **carbonila**, o grupo C=O.
+
+<Nota>A carbonila é um ponto de ataque fácil. O oxigênio puxa os elétrons da ligação dupla e deixa o carbono "descoberto", o que facilita a reação. Por isso aldeídos e cetonas reagem tanto.</Nota>
+
+## Carbonila
+
+<Carbonila />
+
+<Caixa tipo="definicao">
+<mark class="laranja">**Aldeído**</mark> é o composto em que a carbonila está na **ponta** da cadeia, ligada a um H: **–CHO**.
+
+<mark class="roxo">**Cetona**</mark> é o composto em que a carbonila está **entre dois carbonos**: **–CO–**.
+</Caixa>
+
+## Aldeídos
+
+O sufixo é **-al**, e o carbono da carbonila é sempre o carbono 1, então não precisa de número. Metanal, HCHO; etanal, CH₃CHO; propanal, CH₃CH₂CHO.
+
+<Caixa tipo="dia">
+O **metanal** (formaldeído) em solução de uns 37% é o **formol**, que conserva peças biológicas. É tóxico e irrita os olhos e as vias respiratórias. O **cinamaldeído** dá o cheiro da canela, o **benzaldeído** o da amêndoa e a **vanilina**, que também tem um –OH e um éter, o da baunilha.
+</Caixa>
+
+## Cetonas
+
+O sufixo é **-ona**, com o número da posição da carbonila quando precisa: propan**ona**, butan**ona**, pentan-**2**-ona e pentan-**3**-ona (duas substâncias diferentes). A mais simples e mais famosa é a **propanona**, CH₃COCH₃, a acetona.
+
+<Caixa tipo="dia">
+A **acetona** do removedor de esmalte dissolve a resina do esmalte e evapora rápido. Em nosso corpo, quando o organismo gasta muita gordura, forma-se um pouco de acetona, que pode dar um hálito característico.
+</Caixa>
+
+<Quiz aula="3-serie/aula-19" id="praticar-nome" rotulo="Vamos praticar" />
+
+<Quiz aula="3-serie/aula-19" id="praticar-funcao" rotulo="Vamos praticar" />
+
+## De álcool para carbonila
+
+A oxidação dos álcoois leva à carbonila. Um álcool **primário** (–OH no carbono da ponta) oxida a aldeído e, se continuar, a ácido carboxílico. Um álcool **secundário** (–OH num carbono do meio) oxida a cetona e para ali. É essa regra que a questão do ENEM abaixo cobra.
+
+<Caixa tipo="cuidado">
+O aldeído é fácil de oxidar a ácido, e a cetona não é. Isso aparece nos testes que diferenciam as duas funções.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Função | Grupo | Nome | Exemplo |
+| --- | --- | --- | --- |
+| aldeído | –CHO, na ponta | -al | etanal, formol (metanal) |
+| cetona | –CO–, no meio | -ona | propanona (acetona) |
+| álcool primário | –OH em C da ponta | -ol | oxida a aldeído e depois a ácido |
+| álcool secundário | –OH em C do meio | -ol | oxida a cetona |
+
+</div>
+
+## Voltando ao começo
+
+A canela, a amêndoa e o esmalte têm a mesma carbonila, C=O. O que muda é onde ela fica e o que está ligado nela: o cinamaldeído e o benzaldeído são aldeídos ligados a anéis; a acetona é uma cetona pequena. Cada arranjo cheira diferente porque cada molécula encaixa de um jeito nos receptores do nariz.
+
+<Verificacao aula="3-serie/aula-19" />
+
+<Quiz aula="3-serie/aula-19" id="enem-2023-102" rotulo="Questão de vestibular" />

@@ -1,0 +1,101 @@
+---
+titulo: Grupos funcionais
+numero: 17
+serie: 3-serie
+tema: funcoes-organicas
+habilidade: EM13CNT101QUIi/ES
+duracao: 50
+resumo: A assinatura que muda o comportamento da molécula. O que é função orgânica e grupo funcional, e o mapa das dez funções oxigenadas e nitrogenadas.
+gancho: O álcool da farmácia, o vinagre e a acetona têm só carbono, hidrogênio e oxigênio. Um limpa a pele, outro tempera a salada e o terceiro tira esmalte. O que muda?
+proxima:
+  pergunta: Por que o álcool 70 mata mais micróbios que o álcool puro? E o que é o "enol", que quase ninguém vê?
+  tema: Álcoois, enóis e fenóis
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+import Grupos from '../../../cenas/Grupos.astro';
+
+<p class="lead">Nos hidrocarbonetos, a cadeia manda. Daqui para frente, quem manda é um pedacinho da molécula, o grupo que carrega o oxigênio ou o nitrogênio.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Explicar o que é grupo funcional e função orgânica
+- Reconhecer os grupos das dez funções do currículo
+- Dizer por que o mesmo esqueleto de carbonos pode dar substâncias bem diferentes
+</Caixa>
+
+## O gancho
+
+Pegue uma cadeia de dois carbonos, CH₃CH₂–. Se ela fica sozinha com mais um H, temos o **etano**, um gás de cozinha. Agora ligue a ela um grupo diferente e veja o que acontece com a cara da substância:
+
+- com **–OH**, é o etanol, o álcool da bebida e do posto de gasolina;
+- com **–COOH**, é o ácido acético, o vinagre;
+- com **–CHO**, é o etanal, um líquido que ferve a 20 °C e cheira a maçã verde;
+- com **–NH₂**, é a etilamina, um gás com cheiro de peixe.
+
+O esqueleto é o mesmo. O que muda tudo é o que está pendurado nele.
+
+<Grupos />
+
+<Nota>Pense numa cadeia de carbonos como a base de um carro. Dá para montar um táxi, um caminhão ou uma ambulância na mesma base. O que faz a diferença é a "carroceria": o grupo funcional.</Nota>
+
+## Grupo funcional
+
+<Caixa tipo="definicao">
+<mark>**Grupo funcional**</mark> é um átomo ou conjunto de átomos que dá às moléculas um comportamento químico característico.
+
+**Função orgânica** é o conjunto de substâncias que têm o mesmo grupo funcional.
+</Caixa>
+
+Quase sempre o grupo funcional leva um **heteroátomo**: um átomo diferente de carbono e de hidrogênio, em geral oxigênio ou nitrogênio. É nele que a molécula reage e é por ele que ela forma as ligações com outras moléculas, como as ligações de hidrogênio. Por isso o ponto de ebulição, a solubilidade e o cheiro dependem tanto da função.
+
+<Caixa tipo="cuidado">
+Substâncias com a mesma fórmula molecular podem ter funções diferentes. O etanol e o éter dimetílico são C₂H₆O. Um ferve a 78 °C; o outro, a −24 °C. Fórmula igual, função diferente, propriedades diferentes.
+</Caixa>
+
+<Quiz aula="3-serie/aula-17" id="praticar-reconhece" rotulo="Vamos praticar" />
+
+## O mapa
+
+O currículo pede dez funções. Aqui vai a vista geral; as próximas aulas entram em cada uma.
+
+<div class="tw">
+
+| Função | Grupo | Exemplo | Nome termina em |
+| --- | --- | --- | --- |
+| álcool | –OH em carbono saturado | etanol, CH₃CH₂OH | -ol |
+| enol | –OH em carbono de dupla | etenol, CH₂=CH–OH | -ol |
+| fenol | –OH no anel benzênico | fenol, C₆H₅OH | -ol |
+| aldeído | –CHO (carbonila na ponta) | etanal, CH₃CHO | -al |
+| cetona | –CO– (carbonila no meio) | propanona, CH₃COCH₃ | -ona |
+| ácido carboxílico | –COOH | ácido etanoico, CH₃COOH | ácido ...-oico |
+| éster | –COO– entre dois carbonos | etanoato de etila | -oato de ...-ila |
+| éter | –O– entre dois carbonos | metoxietano | ...-oxi... |
+| amina | –NH₂ e derivados | metilamina, CH₃NH₂ | -amina |
+| amida | –CO–N | etanamida, CH₃CONH₂ | -amida |
+
+</div>
+
+<Nota>Decorar tudo de uma vez não funciona. Veja o que tem de diferente em cada linha: onde está o oxigênio, se existe a carbonila (C=O), e se aparece nitrogênio.</Nota>
+
+## Teste seu olho
+
+<Revela titulo="Pense primeiro, depois toque no ?" dica="Procure o heteroatomo e veja se ele vem com uma carbonila, C=O." itens={[
+  { nome: 'CH₃–CH₂–OH', resposta: 'álcool', detalhe: 'O –OH está num carbono saturado.' },
+  { nome: 'CH₃–CHO', resposta: 'aldeído', detalhe: 'Carbonila na ponta, com um H.' },
+  { nome: 'CH₃–CO–CH₃', resposta: 'cetona', detalhe: 'Carbonila entre dois carbonos.' },
+  { nome: 'CH₃–COOH', resposta: 'ácido carboxílico', detalhe: 'Carbonila e hidroxila no mesmo carbono.' },
+  { nome: 'CH₃–O–CH₃', resposta: 'éter', detalhe: 'Oxigênio entre dois carbonos, sem carbonila.' },
+  { nome: 'CH₃–NH₂', resposta: 'amina', detalhe: 'Nitrogênio ligado a carbono.' },
+]} />
+
+<Quiz aula="3-serie/aula-17" id="desafio-isomeros" rotulo="Desafio" />
+
+## Voltando ao começo
+
+O que muda entre o álcool da farmácia, o vinagre e a acetona é o **grupo funcional**: –OH no álcool (etanol), –COOH no vinagre (ácido etanoico) e –CO– na acetona (propanona). Os três têm carbono, hidrogênio e oxigênio. O arranjo dos átomos de oxigênio é o que decide para que a substância serve.
+
+<Verificacao aula="3-serie/aula-17" />

@@ -1,0 +1,86 @@
+---
+titulo: Aminas e amidas
+numero: 22
+serie: 3-serie
+tema: funcoes-organicas
+habilidade: EM13CNT101QUIi/ES
+duracao: 50
+resumo: O cheiro de peixe e o limão na moqueca; amina como base, amida, ureia e a ligação peptídica das proteínas.
+gancho: Na moqueca capixaba, o peixe leva limão. A cozinheira diz que é para tirar o cheiro. O que é o cheiro do peixe e o que o limão faz com ele?
+proxima:
+  pergunta: Uma molécula pode ter vários grupos ao mesmo tempo. Como achar todos e dar nome a ela?
+  tema: Várias funções numa molécula
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import AminaLimao from '../../../cenas/AminaLimao.astro';
+
+<p class="lead">Quando o nitrogênio entra, a molécula ganha duas características: cheiro forte e caráter básico. E, na amida, ganha as proteínas.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Reconhecer amina e amida e dar nome a exemplos simples
+- Explicar por que o limão tira o cheiro de peixe
+- Relacionar a amida com a ureia e com as proteínas
+</Caixa>
+
+## O gancho
+
+O cheiro de peixe fresco é leve. O de peixe velho é forte, porque as bactérias quebram as proteínas e soltam **aminas** voláteis, como a trimetilamina. É essa a substância que a gente sente. E o limão da moqueca resolve o problema, como você vai ver.
+
+## Amina
+
+<Caixa tipo="definicao">
+<mark class="verde">**Amina**</mark> é a amônia, NH₃, em que um ou mais H foram trocados por grupos de carbono.
+</Caixa>
+
+Conforme o número de carbonos ligados ao N, a amina é **primária** (1), **secundária** (2) ou **terciária** (3). O nome junta os grupos e "amina": metilamina, dimetilamina, trimetilamina. Pela nomenclatura IUPAC, também pode ser metanamina, entre outros.
+
+<Quiz aula="3-serie/aula-22" id="praticar-classe" rotulo="Vamos praticar" />
+
+## Amina é base
+
+O nitrogênio tem um par de elétrons livre, que pode capturar um H⁺ e formar o cátion R–NH₃⁺. Por isso a amina é uma **base** e reage com ácidos. O produto é um **sal**, que não evapora e fica dissolvido na água.
+
+<AminaLimao />
+
+<Nota>Cheiro é molécula que evapora e chega ao nariz. Se a amina vira sal, ela fica presa na água e o cheiro some. É química de cozinha.</Nota>
+
+<Caixa tipo="dia">
+Na moqueca, o limão ou o vinagre neutraliza as aminas do peixe. Em casa, a água com limão tira o cheiro da tábua e das mãos. A questão do ENEM abaixo cobra exatamente isso.
+</Caixa>
+
+## Amida
+
+<Caixa tipo="definicao">
+<mark class="roxo">**Amida**</mark> é o composto em que a carbonila está ligada **direto ao nitrogênio**: **–CO–N**.
+</Caixa>
+
+O nome tem o sufixo **-amida**: etanamida, CH₃CONH₂. O exemplo mais conhecido do cotidiano é a **ureia**, H₂N–CO–NH₂, que o corpo elimina na urina e que a indústria usa como fertilizante.
+
+A amida é a ligação das **proteínas**: cada par de aminoácidos se une por uma amida, chamada de **ligação peptídica**. O náilon tem a mesma ligação e por isso é uma poliamida.
+
+<Caixa tipo="cuidado">
+Amina e amida só se diferenciam pela carbonila. A amina é básica; a amida, por causa da carbonila ao lado do N, quase não é básica.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Função | Grupo | Exemplo | Característica |
+| --- | --- | --- | --- |
+| amina | –NH₂ e derivados | metilamina | base, cheiro de peixe |
+| amida | –CO–N | etanamida, ureia | proteínas, náilon |
+
+</div>
+
+## Voltando ao começo
+
+O cheiro do peixe é de **aminas**, bases voláteis. O limão tem ácido cítrico, que dá H⁺ para a amina e a transforma em sal sem cheiro. Por isso a moqueca leva limão antes de ir para a panela.
+
+<Verificacao aula="3-serie/aula-22" />
+
+<Quiz aula="3-serie/aula-22" id="enem-2012-69" rotulo="Questão de vestibular" />

@@ -1,0 +1,29 @@
+---
+// 3ª série, Aula 18: duas moléculas de etanol; o H de uma é atraído pelo O da outra (ponte de hidrogênio).
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="pontehidrogenio" viewBox="0 0 600 220" duracao={5000}
+  rotulo="Duas moléculas de etanol, uma em cima da outra. A de baixo sobe até o oxigênio dela ficar logo abaixo do hidrogênio da de cima, e aparece uma linha tracejada entre os dois: a ponte de hidrogênio."
+  legenda="O H preso ao O de uma molécula é atraído pelo O de outra. Essa ponte prende as moléculas e o etanol demora a ferver.">
+  <g>
+    <text x="150" y="82" text-anchor="end" class="txt" font-size="26">CH₃CH₂</text>
+    <line x1="156" y1="70" x2="184" y2="70" stroke="#16324f" stroke-width="3" />
+    <circle cx="202" cy="70" r="16" fill="#e05d5d" stroke="#16324f" stroke-width="2" />
+    <text x="202" y="77" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">O</text>
+    <line x1="218" y1="70" x2="234" y2="70" stroke="#16324f" stroke-width="3" />
+    <circle cx="246" cy="70" r="12" fill="#fffdf4" stroke="#16324f" stroke-width="2" />
+    <text x="246" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#16324f">H</text>
+  </g>
+  <g data-el="b">
+    <text x="150" y="162" text-anchor="end" class="txt" font-size="26">CH₃CH₂</text>
+    <line x1="156" y1="150" x2="184" y2="150" stroke="#16324f" stroke-width="3" />
+    <circle cx="202" cy="150" r="16" fill="#e05d5d" stroke="#16324f" stroke-width="2" />
+    <text x="202" y="157" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">O</text>
+    <line x1="218" y1="150" x2="234" y2="150" stroke="#16324f" stroke-width="3" />
+    <circle cx="246" cy="150" r="12" fill="#fffdf4" stroke="#16324f" stroke-width="2" />
+    <text x="246" y="156" text-anchor="middle" font-size="17" font-weight="700" fill="#16324f">H</text>
+  </g>
+  <line data-el="ponte" x1="246" y1="86" x2="246" y2="134" stroke="#2f9be0" stroke-width="4" stroke-dasharray="6 6" />
+  <text data-el="t-ponte" x="290" y="116" class="txt" font-size="22" style="fill:#2f9be0">ponte de hidrogênio</text>
+  <text data-el="t-pe" x="300" y="210" text-anchor="middle" class="txt-soft" font-size="19">etanol ferve a 78 °C; o éter dimetílico, mesma fórmula, a −24 °C</text>
+</Cena>

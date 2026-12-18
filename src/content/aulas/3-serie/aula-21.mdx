@@ -1,0 +1,86 @@
+---
+titulo: Ésteres e éteres
+numero: 21
+serie: 3-serie
+tema: funcoes-organicas
+habilidade: EM13CNT101QUIi/ES
+duracao: 50
+resumo: Esterificação, aromas de frutas e biodiesel; éter (R–O–R) × éster (R–CO–O–R) e os nomes dos dois.
+gancho: O cheiro de banana, de abacaxi e de maçã nas balas pode ser fabricado em laboratório. A receita é um ácido e um álcool. Como duas substâncias de cheiro ruim dão um aroma de fruta?
+proxima:
+  pergunta: O cheiro do peixe vem de uma família de moléculas, e o limão ajuda a tirá-lo. Por quê?
+  tema: Aminas e amidas
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Esterificacao from '../../../cenas/Esterificacao.astro';
+
+<p class="lead">Dois grupos com oxigênio entre carbonos, parecidos no nome e bem diferentes na molécula. O éster tem carbonila; o éter, não.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Escrever e dar nome a um éster a partir do ácido e do álcool
+- Diferenciar éster de éter olhando a carbonila
+- Relacionar éster com aromas de frutas e com o biodiesel
+</Caixa>
+
+## O gancho
+
+O aroma de uma banana madura é, em grande parte, **etanoato de isopentila**. O de abacaxi, **butanoato de etila**. Os dois são feitos de ácidos de cheiro forte e álcoois. A indústria de alimentos usa essas reações para fazer aromatizantes.
+
+<Nota>A parte do ácido manda no começo do nome, e a do álcool no final: etanoato **de etila** = ácido etanoico + etanol.</Nota>
+
+## Éster
+
+<Caixa tipo="definicao">
+<mark class="verde">**Éster**</mark> é o composto em que o H da carboxila foi trocado por um grupo de carbono: **R–CO–O–R'**.
+</Caixa>
+
+Ele se forma na **esterificação**: ácido carboxílico + álcool → éster + água.
+
+<Esterificacao />
+
+Nome: o ácido vira "...oato" e o álcool vira "de ...ila". Ácido etanoico + etanol dá **etanoato de etila**. Ácido metanoico + metanol, metanoato de metila.
+
+<Quiz aula="3-serie/aula-21" id="praticar-nome" rotulo="Vamos praticar" />
+
+<Caixa tipo="dia">
+**Aromas:** os ésteres de cadeia curta têm cheiro de fruta e estão em flores e frutas. **Gorduras e óleos:** são ésteres da glicerina com ácidos graxos. **Biodiesel:** é feito trocando a glicerina do óleo por etanol ou metanol, e o resultado é uma mistura de ésteres. **Poliéster:** o plástico das garrafas PET e de tecidos é um polímero com muitos grupos éster.
+</Caixa>
+
+<Quiz aula="3-serie/aula-21" id="desafio-biodiesel" rotulo="Desafio" />
+
+## Éter
+
+<Caixa tipo="definicao">
+<mark class="azul">**Éter**</mark> é o composto em que um oxigênio está ligado a **dois grupos de carbono**: **R–O–R'**.
+</Caixa>
+
+No nome simples, cita-se o grupo menor com **oxi** e depois o hidrocarboneto maior: CH₃–O–CH₂CH₃ é **metoxietano**. O mais famoso é o **éter dietílico**, CH₃CH₂–O–CH₂CH₃, que já foi anestésico.
+
+Sem H ligado ao oxigênio, o éter não faz ponte de hidrogênio com ele mesmo. Por isso ferve em temperatura baixa e evapora com facilidade, e por isso é perigoso: os vapores são inflamáveis.
+
+<Caixa tipo="cuidado">
+**Éter** e **éster** são palavras quase iguais e funções diferentes. Olhe a carbonila: se o oxigênio tem um C=O do lado, é éster. Se não tem, é éter.
+</Caixa>
+
+## O mapa
+
+<div class="tw">
+
+| Função | Grupo | Exemplo | Nome |
+| --- | --- | --- | --- |
+| éster | R–CO–O–R' | etanoato de etila | ácido + álcool → éster + água |
+| éter | R–O–R' | metoxietano | -oxi- |
+
+</div>
+
+## Voltando ao começo
+
+As duas substâncias de cheiro ruim, ácido e álcool, perdem uma água ao se juntar e viram um éster, que tem cheiro de fruta. É isso que a cena mostra: sai o OH do ácido e o H do álcool, e as duas metades se unem.
+
+<Verificacao aula="3-serie/aula-21" />
+
+<Quiz aula="3-serie/aula-21" id="enem-2012-58" rotulo="Questão de vestibular" />

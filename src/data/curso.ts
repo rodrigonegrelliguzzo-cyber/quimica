@@ -218,7 +218,18 @@ export const series: Serie[] = [
           { numero: 16, titulo: 'Combustíveis e ambiente', resumo: 'Combustão completa e incompleta, efeito estufa, poluição do ar e alternativas: etanol, biodiesel, hidrogênio e motor elétrico' },
         ],
       },
-      { id: 'funcoes-organicas', trimestre: 3, titulo: 'Funções orgânicas', paginas: [46] },
+      {
+        id: 'funcoes-organicas', trimestre: 3, titulo: 'Funções orgânicas', paginas: [46],
+        aulas: [
+          { numero: 17, titulo: 'Grupos funcionais', resumo: 'A assinatura que muda o comportamento da molécula: função orgânica, grupo funcional e o mapa das funções oxigenadas e nitrogenadas' },
+          { numero: 18, titulo: 'Álcoois, enóis e fenóis', resumo: 'A hidroxila em carbono saturado, em carbono de dupla e no anel benzênico; nomes com -ol, ponte de hidrogênio e o álcool 70 do dia a dia' },
+          { numero: 19, titulo: 'Aldeídos e cetonas', resumo: 'A carbonila na ponta ou no meio da cadeia; nomes com -al e -ona; acetona, formol e os aromas de canela, baunilha e amêndoa' },
+          { numero: 20, titulo: 'Ácidos carboxílicos', resumo: 'A carboxila, o nome ácido ...-oico, vinagre, ácido fórmico da formiga e o sabão como sal de ácido graxo' },
+          { numero: 21, titulo: 'Ésteres e éteres', resumo: 'Esterificação, aromas de frutas e biodiesel; éter (R–O–R) × éster (R–CO–O–R) e os nomes dos dois' },
+          { numero: 22, titulo: 'Aminas e amidas', resumo: 'O cheiro de peixe e o limão na moqueca; amina como base, amida, ureia e a ligação peptídica das proteínas' },
+          { numero: 23, titulo: 'Várias funções numa molécula', resumo: 'Vanilina, paracetamol, aspirina e capsaicina: achar todos os grupos de uma molécula e dar nome com a função principal' },
+        ],
+      },
     ],
   },
 ];

@@ -1,0 +1,98 @@
+---
+titulo: Várias funções numa molécula
+numero: 23
+serie: 3-serie
+tema: funcoes-organicas
+habilidade: EM13CNT101QUIi/ES
+duracao: 50
+resumo: Vanilina, aspirina, paracetamol e capsaicina. Como achar todos os grupos de uma molécula e dar nome com a função principal.
+gancho: Um comprimido contra a dor, o cheiro de baunilha e a ardência da pimenta. Moléculas de uso comum com mais de uma função. Como achar todas?
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Nota from '../../../components/Nota.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Verificacao from '../../../components/Verificacao.astro';
+import Revela from '../../../components/Revela.astro';
+
+<p class="lead">Moléculas de verdade quase nunca têm uma função só. Para ler uma fórmula, é preciso caçar os grupos um a um.</p>
+
+<Caixa tipo="definicao" rotulo="Nesta aula você vai conseguir">
+- Identificar vários grupos funcionais na mesma molécula
+- Dar nome a compostos com mais de um grupo pela função de maior prioridade
+- Revisar as dez funções do trimestre
+</Caixa>
+
+## O gancho
+
+A **vanilina** da baunilha, o **paracetamol** da farmácia, a **aspirina** e a **capsaicina** da pimenta têm todas um anel benzênico e mais alguns grupos pendurados. Cada grupo é uma função. A molécula inteira é uma mistura delas.
+
+## Um método para achar os grupos
+
+<Caixa tipo="definicao" rotulo="Como caçar os grupos">
+1. Procure as carbonilas, C=O. Veja o que está ligado ao carbono dela: H (aldeído), carbono dos dois lados (cetona), –OH (ácido), –O–C (éster) ou N (amida).
+2. Procure oxigênios **sem** carbonila. Entre dois carbonos, é éter; com H e no anel, fenol; com H e em carbono saturado, álcool.
+3. Procure nitrogênios: ligados só a carbono e H são amina.
+</Caixa>
+
+<Nota>Fazer nessa ordem evita confundir éster com éter e amida com amina.</Nota>
+
+## Quatro moléculas do dia a dia
+
+<Revela titulo="Pense primeiro, depois toque no ?" dica="Use o método: carbonilas primeiro, depois oxigênios sem carbonila, depois nitrogênio." itens={[
+  { nome: 'Vanilina (baunilha)', resposta: 'aldeído, éter e fenol', detalhe: 'O –CHO, o –O–CH₃ e o –OH, todos no anel benzênico.' },
+  { nome: 'Aspirina (ácido acetilsalicílico)', resposta: 'ácido carboxílico e éster', detalhe: 'A carboxila do ácido salicílico e o grupo –O–CO–CH₃.' },
+  { nome: 'Paracetamol', resposta: 'fenol e amida', detalhe: 'O –OH direto no anel e o –NH–CO–CH₃.' },
+  { nome: 'Capsaicina (pimenta)', resposta: 'fenol, éter e amida', detalhe: 'O mesmo anel da vanilina, mais uma amida na cadeia.' },
+]} />
+
+<Quiz aula="3-serie/aula-23" id="praticar-aspirina" rotulo="Vamos praticar" />
+
+<Quiz aula="3-serie/aula-23" id="praticar-paracetamol" rotulo="Vamos praticar" />
+
+<Quiz aula="3-serie/aula-23" id="desafio-capsaicina" rotulo="Desafio" />
+
+## Dar nome com mais de um grupo
+
+Quando há mais de um grupo, **um só** vira o sufixo do nome: o de maior prioridade. Os outros viram **prefixos**. Numa ordem simplificada, a prioridade é: ácido carboxílico, éster, amida, aldeído, cetona, álcool (e fenol), amina e, por fim, éter.
+
+<div class="tw">
+
+| Se tem... | Prefixo | Exemplo |
+| --- | --- | --- |
+| –OH | hidroxi- | ácido 2-hidroxipropanoico (ácido lático) |
+| –NH₂ | amino- | ácido aminoetanoico (glicina) |
+| –O–R | metoxi-, etoxi- | metoxietano (éter simples) |
+
+</div>
+
+O ácido lático, CH₃–CH(OH)–COOH, tem um ácido e um álcool: o ácido manda, e o –OH vira "hidroxi". A glicina, H₂N–CH₂–COOH, é o menor **aminoácido**: o nome diz que tem uma amina e um ácido.
+
+<Caixa tipo="cuidado">
+O mesmo grupo pode ser sufixo numa molécula e prefixo em outra. O –OH é "-ol" no etanol e "hidroxi" no ácido lático.
+</Caixa>
+
+## O mapa final do trimestre
+
+<div class="tw">
+
+| Função | Grupo | Sufixo ou prefixo |
+| --- | --- | --- |
+| álcool, enol, fenol | –OH | -ol / hidroxi |
+| aldeído | –CHO | -al / oxo |
+| cetona | –CO– | -ona / oxo |
+| ácido carboxílico | –COOH | ácido ...-oico |
+| éster | –COO– | -oato de ...-ila |
+| éter | –O– | ...-oxi |
+| amina | –NH₂ | -amina / amino |
+| amida | –CO–N | -amida |
+
+</div>
+
+## Voltando ao começo
+
+Para achar as funções de uma molécula, ache primeiro as carbonilas e o que está ligado a elas, depois os oxigênios sem carbonila e por fim os nitrogênios. Funciona na vanilina (aldeído, éter e fenol), na aspirina (ácido e éster), no paracetamol (fenol e amida) e na capsaicina (fenol, éter e amida).
+
+<Verificacao aula="3-serie/aula-23" />
+
+<Quiz aula="3-serie/aula-23" id="enem-2026-133" rotulo="Questão de vestibular" />

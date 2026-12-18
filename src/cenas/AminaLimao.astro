@@ -1,0 +1,23 @@
+---
+// 3ª série, Aula 22: a amina (cheiro de peixe) recebe um H⁺ do limão e vira um sal sem cheiro.
+import Cena from '../components/Cena.astro';
+---
+<Cena nome="aminalimao" viewBox="0 0 600 220" duracao={5500}
+  rotulo="Uma amina, CH3NH2, com linhas onduladas de cheiro saindo dela. Um H positivo vem do limão, à direita, e prende no nitrogênio. A amina vira CH3NH3 positivo, um sal, e as linhas de cheiro desaparecem."
+  legenda="A amina é uma base: pega o H⁺ do limão e vira um sal, que não evapora e não tem cheiro.">
+  <circle cx="540" cy="60" r="34" fill="#f2e04a" stroke="#16324f" stroke-width="3" />
+  <path d="M 540 26 L 540 94 M 506 60 L 574 60 M 516 36 L 564 84 M 564 36 L 516 84" stroke="#16324f" stroke-width="1.5" fill="none" opacity=".45" />
+  <g data-el="cheiro">
+    <path d="M 255 90 q -12 -16 0 -30 q 12 -14 0 -28" fill="none" stroke="#5fae2e" stroke-width="4" stroke-linecap="round" />
+    <path d="M 300 90 q -12 -16 0 -30 q 12 -14 0 -28" fill="none" stroke="#5fae2e" stroke-width="4" stroke-linecap="round" />
+    <path d="M 345 90 q -12 -16 0 -30 q 12 -14 0 -28" fill="none" stroke="#5fae2e" stroke-width="4" stroke-linecap="round" />
+  </g>
+  <text data-el="m1" x="300" y="145" text-anchor="middle" class="txt" font-size="38" font-weight="700" style="fill:#5fae2e">CH₃–NH₂</text>
+  <text data-el="m2" x="300" y="145" text-anchor="middle" class="txt" font-size="38" font-weight="700" style="fill:#16324f">CH₃–NH₃⁺</text>
+  <g data-el="hp">
+    <circle cx="0" cy="0" r="17" fill="#e05d8f" stroke="#16324f" stroke-width="2" />
+    <text x="0" y="6" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">H⁺</text>
+  </g>
+  <text data-el="t1" x="300" y="200" text-anchor="middle" class="txt-soft" font-size="20">amina: cheiro de peixe</text>
+  <text data-el="t2" x="300" y="200" text-anchor="middle" class="txt-soft" font-size="20">sal de amina: sem cheiro</text>
+</Cena>
